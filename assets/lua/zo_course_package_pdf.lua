@@ -462,7 +462,7 @@ local function blocks_filter(blocks)
       end
       local lines=layout and reserve(index) or 6
       out:insert(pandoc.RawBlock('latex','\\Needspace{'..lines..'\\baselineskip}'))
-      if layout and b.identifier~='' then out:insert(pandoc.RawBlock('latex','\\gdef\\zoNextAnchor{'..b.identifier..'}')) end
+      if layout and b.identifier~='' then out:insert(pandoc.RawBlock('latex','\\zoPrepareHeading{'..b.identifier..'}')) end
     end
     -- Activity titles are body text, but must stay with their first paragraph.
     local activity_title=false

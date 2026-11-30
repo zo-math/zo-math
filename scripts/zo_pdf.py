@@ -280,6 +280,8 @@ def build(source: Path, variant: str = "full", preflight: bool = False,
                 variant=variant,
                 expected_input_state=input_state,
             )
+            from zo_pdf_variant_state import refresh_current
+            refresh_current(ROOT, source)
         print(f"PDF created: {relative_to_root(destination)}")
         print(f"PDF build receipt: {relative_to_root(receipt)}")
         if manifest is not None:
@@ -298,9 +300,17 @@ def status(source: Path, variant: str = "full") -> int:
         print(f"MISSING: {relative_to_root(destination)}")
         return 1
     if canonical_pdf_provenance_enabled(ROOT, source):
-        errors = validate_canonical_pdf_provenance(ROOT, source, variant=variant)
+        from zo_pdf_print_state import inspect_print_state
+        from zo_pdf_variant_state import evidence_path
+
+        if evidence_path(source).is_file():
+            report = inspect_print_state(ROOT, source, variant=variant)
+            errors = report['errors']
+            detail = f"Selected PDF inputs: {variant}; provenance status: {report['status']}."
+        else:
+            errors = validate_canonical_pdf_provenance(ROOT, source, variant=variant)
+            detail = "Canonical Git-tracked provenance manifest; mtime and local audit receipts are not used."
         label = "CURRENT" if not errors else "STALE"
-        detail = "Canonical Git-tracked provenance manifest; mtime and local audit receipts are not used."
         if errors:
             detail += " " + "; ".join(errors) + "."
         print(f"{label}: {relative_to_root(destination)} | {detail}")

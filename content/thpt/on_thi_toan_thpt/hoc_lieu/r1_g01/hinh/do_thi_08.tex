@@ -17,7 +17,7 @@
   zo graph v02 axis,
   xmin=-4.25,xmax=3.25,ymin=-2.5,ymax=7,
   restrict y to domain=-2.5:7,
-  xtick={-4,-3,-2,-1,1,2,3},ytick={-2,2,4,6},
+  xtick={-4,-3,-2,-1,1,2,3},xticklabels={$-4$,{},$-2$,$-1$,$1$,$2$,$3$},ytick={-2,2,4,6},
   xlabel={$x$},ylabel={$y$},
   every axis x label/.append style={at={(axis description cs:0.985,0.278)},anchor=south east},
   every axis y label/.append style={at={(axis description cs:0.585,0.985)},anchor=north west}
@@ -38,12 +38,7 @@
     coordinates {(-3,0) (-1,0) (2,0)};
 
   \begin{pgfonlayer}{zoGraphVTwoTextLayer}
-    \node[zo graph v02 tick label,anchor=north east]
-      at (axis cs:-3.10,-0.62) {$(-3;0)$};
-    \node[zo graph v02 tick label,anchor=north]
-      at (axis cs:-1,-0.72) {$(-1;0)$};
-    \node[zo graph v02 tick label,anchor=north]
-      at (axis cs:2.00,-0.72) {$(2;0)$};
+    \node[zo graph v02 tick label,anchor=north east,xshift=-2pt,yshift=-2pt] at (axis cs:-3,0) {\ensuremath{-3}};
     % Nhan nam ben phai dau trai cua duong cong.
     \node[zo graph v02 tick label,anchor=north west]
       at (axis cs:-3.75,5.65) {$y=k^\prime(x)$};

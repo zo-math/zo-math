@@ -14,11 +14,11 @@
 width=70mm,height=52mm,
   zo graph v02 axis,
   xmin=-3,xmax=3.5,
-  xtick={-1,2},
+  xtick={-1,2},xticklabels={{},{}},
   xlabel={$x$},
-  every axis x label/.append style={at={(axis description cs:0.985,0.45)},anchor=south east},
+  every axis x label/.append style={at={(axis description cs:0.985,0.432)},anchor=south east,yshift=3pt},
   ymin=-3.2,ymax=4.2,ytick=\empty,ylabel={$y$},
-  every axis y label/.append style={at={(axis description cs:0.55,0.985)},anchor=north west},
+  every axis y label/.append style={at={(axis description cs:0.462,0.985)},anchor=north west,xshift=3pt},
   title={B}
 ]
 
@@ -26,10 +26,12 @@ width=70mm,height=52mm,
     {10/9*(x+1)*(x-2)};
   \addplot[zo graph v02 point emphasized,forget plot] coordinates {(-1,0) (2,0)};
   \begin{pgfonlayer}{zoGraphVTwoTextLayer}
+    \node[zo graph v02 tick label,anchor=north east,xshift=-1pt,yshift=-2pt] at (axis cs:-1,0) {$-1$};
+    \node[zo graph v02 tick label,anchor=north west,xshift=1pt,yshift=-2pt] at (axis cs:2,0) {$2$};
     \node[zo graph v02 tick label,anchor=north west]
       at (axis cs:-1.66,3.91) {$y=f^\prime(x)$};
-    \node[zo graph v02 tick label,anchor=north east,xshift=-8pt,yshift=-18pt] at (axis cs:-1,0) {$C(-1;0)$};
-    \node[zo graph v02 tick label,anchor=north west] at (axis cs:2.08,-0.30) {$D(2;0)$};
+    \node[zo graph v02 tick label,anchor=south west,xshift=3pt,yshift=3pt] at (axis cs:-1,0) {$C$};
+    \node[zo graph v02 tick label,anchor=south east,xshift=-3pt,yshift=3pt] at (axis cs:2,0) {$D$};
     \node[zo graph v02 tick label,anchor=north east,xshift=-2pt,yshift=-2pt] at (axis cs:0,0) {$O$};
   \end{pgfonlayer}
 \end{axis}

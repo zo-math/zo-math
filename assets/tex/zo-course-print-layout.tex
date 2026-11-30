@@ -5,6 +5,10 @@
 % Bind the named destination when the heading is actually typeset, not before
 % a page break introduced by titlesec or the following content.
 \let\zoNextAnchor\empty
+\let\zoContentsAnchor\empty
+\newcommand{\zoPrepareHeading}[1]{%
+  \gdef\zoNextAnchor{#1}%
+  \gdef\zoContentsAnchor{#1}}
 \newcommand{\zoHeadingAnchor}{\ifx\zoNextAnchor\empty\else\hypertarget{\zoNextAnchor}{}\global\let\zoNextAnchor\empty\fi}
 \titleformat{\section}{\sffamily\bfseries\color{zoRed}\fontsize{23}{28}\selectfont}{}{0pt}{\zoHeadingAnchor}
 \titleformat{\subsection}{\sffamily\bfseries\color{zoInk}\fontsize{16}{21}\selectfont}{}{0pt}{\zoHeadingAnchor}
@@ -28,5 +32,19 @@
 % Compact section spacing inside the contents, keeping the 9.5 pt text size.
 \usepackage{etoolbox}
 \makeatletter
+% titlesec writes the contents before typesetting the heading. Use the same
+% destination for that entry and its bookmark as for links in the body.
+\AtBeginDocument{%
+  \let\zoOriginalAddContentsLine\ttl@addcontentsline
+  \def\ttl@addcontentsline#1#2{%
+    \ifx\zoContentsAnchor\empty
+      \zoOriginalAddContentsLine{#1}{#2}%
+    \else
+      \begingroup
+        \let\@currentHref\zoContentsAnchor
+        \global\let\zoContentsAnchor\empty
+        \zoOriginalAddContentsLine{#1}{#2}%
+      \endgroup
+    \fi}}
 \patchcmd{\l@section}{\addvspace{1.0em \@plus\p@}}{\addvspace{0.5em \@plus\p@}}{}{\PackageError{zo-course-print}{Unknown article contents layout}{Check the contents spacing binding.}}
 \makeatother
