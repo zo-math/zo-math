@@ -1,0 +1,23 @@
+.reader-content {
+  --zo-answer-action-size: 1rem;
+}
+
+.large-type .reader-content {
+  --zo-answer-action-size: 1.125rem;
+}
+
+.reader-content p.zo-answer-action-row {
+  margin-block: 0.75rem 1.25rem;
+  line-height: 1.5;
+}
+
+.reader-content a.zo-answer-action,
+.reader-content details > summary.zo-answer-action {
+  font-size: var(--zo-answer-action-size);
+  font-weight: 600;
+}
+
+.reader-content :is(a, summary).zo-answer-action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
