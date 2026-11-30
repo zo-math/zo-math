@@ -1,23 +1,41 @@
 """Shared titles and freshness labels for course PDF download cards."""
+import json
+import re
 from pathlib import Path
+from unicodedata import normalize
 import yaml
 from zo_pdf_print_state import inspect_print_states
 
 
-def apply_download_title(card, variant):
-    if variant == 'student':
-        title = 'Bản học sinh'
-        card.select_one('.zo-pdf-title').string = title
-        link = card.select_one('a[download]')
-        link['aria-label'] = 'Tải PDF: ' + title
+def apply_download_title(card, variant, editions=None, package=None):
+    if editions is None and variant != 'student':
+        return
+
+    title = editions[variant] if editions is not None else 'Bản học sinh'
+    card.select_one('.zo-pdf-title').string = title
+    link = card.select_one('a[download]')
+    link['aria-label'] = 'Tải PDF: ' + title
+    if package is None:
         link['download'] = link['download'].replace('_hoc_va_bai_tap_', '_hoc_sinh_')
+        return
+
+    ascii_title = normalize('NFD', title.lower().replace('đ', 'd')).encode('ascii', 'ignore').decode('ascii')
+    slug = re.sub(r'[^a-z0-9]+', '_', ascii_title).strip('_')
+    link['download'] = f"{package['id']}_{slug}_v{package['candidate_version']}.pdf"
 
 
 def apply(doc,root,package):
     for generated_note in doc.select('.prototype-note'):generated_note.decompose()
     package=Path(package);source=root/package/'index.qmd'
     config=yaml.safe_load((source.parent/'_quy_trinh/cau_hinh_san_xuat_qmd.yml').read_text(encoding='utf-8'))
-    by_output={v['output']:k for k,v in config['extensions']['pdf_variants'].items()}
+    extensions = config['extensions']
+    by_output = {definition['output']: variant for variant, definition in extensions['pdf_variants'].items()}
+    editions = print_package = None
+    if extensions.get('course_pdf_shell', {}).get('standard_edition_labels'):
+        from zo_course_pdf_layout import PROFILE
+
+        editions = json.loads((root / PROFILE).read_text('utf-8'))['edition_labels']
+        print_package = yaml.safe_load((source.parent / '_quy_trinh/ho_so/index.yml').read_text('utf-8'))['package']
     cards=doc.select('#tai-tai-lieu .zo-pdf-card')
     names=[Path(card.select_one('a[download]')['href']).name for card in cards]
     if len(names)!=len(by_output) or set(names)!=set(by_output):
@@ -27,7 +45,7 @@ def apply(doc,root,package):
     for card in cards:
         link=card.select_one('a[download]');name=Path(link['href']).name
         variant=by_output[name]
-        apply_download_title(card,variant)
+        apply_download_title(card, variant, editions, print_package)
         for role in card.select('.role'):
             if role.get_text(' ', strip=True) == 'TIỆN ÍCH · TẢI PDF':
                 role.decompose()

@@ -59,7 +59,7 @@ def refresh_versioned_reader_asset(site, report, page, name, render):
     selector = 'script[src]' if script else 'link[rel="stylesheet"][href]'
     attribute = 'src' if script else 'href'
     tag = 'script' if script else 'link'
-    pattern = re.compile(rf'{re.escape(name_path.stem)}\.([0-9a-f]{{16}}){re.escape(name_path.suffix)}')
+    pattern = re.compile(rf'{re.escape(name_path.stem)}(?:\.[0-9a-f]{{16}})?{re.escape(name_path.suffix)}')
     manifest = root / context.HOME / '_quy_trinh/ban_dang_duyet.json'
 
     def encode(data, prior):

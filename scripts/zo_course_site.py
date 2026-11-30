@@ -59,7 +59,7 @@ def prepare_reader(doc,key):
     if root.select('#tai-tai-lieu .zo-pdf-card'):
         from zo_course_pdf_download_state import apply as apply_pdf_state
         apply_pdf_state(doc,ROOT,c.BASE/'hoc_lieu'/key)
-    if key in {'r1_g01', 'r1_g02'}:
+    if key in {'r1_g01', 'r1_g02', 'r1_g03'}:
         support = root.select_one('#tai-tai-lieu .r1-download-support')
         if support is not None:
             from zo_web_2027_downloads import project_course_support
@@ -317,8 +317,20 @@ def _project_rendered(raw_paths,report,native_input):
 def validate_native_view_inputs(source, key, mirror, native_path):
     from zo_course_editorial import closure
 
-    inputs = [*closure(ROOT / source, ROOT), ROOT / source.parent / 'giao_dien/html.json',
-              ROOT / source.parent / 'giao_dien/he_nhan.json']
+    interface = ROOT / source.parent / 'giao_dien/html.json'
+    inputs = [*closure(ROOT / source, ROOT), ROOT / source.parent / 'giao_dien/he_nhan.json']
+    if key != 'r1_g03' or interface.is_file():
+        inputs.append(interface)
+    elif (mirror / interface.relative_to(ROOT)).exists():
+        raise ValueError('The isolated render has an undeclared G03 HTML configuration')
+    if key == 'r1_g03':
+        inputs.extend(ROOT / name for name in (
+            '_quarto.yml', '_quarto-on-thi-preview.yml',
+            'scripts/zo_web_2027_production.py', 'scripts/zo_web_2027_g03.py',
+            'scripts/zo_web_2027_downloads.py',
+            'scripts/zo_g03_revision_contract.py',
+            (source.parent / '_quy_trinh/revision_r01.json').as_posix(),
+        ))
     if key in {'r1_g01', 'r1_g02'}:
         # Quarto runs these package adapters inside the isolated copy, before
         # the current course site builder receives their rendered HTML.
@@ -352,7 +364,7 @@ def native_view_projection(source, view, native_input, related=()):
     key=next((key for key, path in c.PAGES.items() if path==page), None)
     native_path=(ROOT/native_input).resolve()
     ancestors=[p for p in native_path.parents if p.name=='docs']
-    if (key not in c.KEYS or view not in {'bai-hoc', 'phieu-luyen', 'tu-kiem-tra', 'on-lai', 'on-nen', 'sua-loi', 'loi-giai', 'nhat-ky', 'tai-tai-lieu'} or not native_path.is_relative_to(ROOT/'.quarto')
+    if (key not in c.KEYS or view not in {'bat-dau', 'bai-hoc', 'phieu-luyen', 'tu-kiem-tra', 'on-lai', 'on-nen', 'sua-loi', 'loi-giai', 'nhat-ky', 'nguon', 'tai-tai-lieu'} or not native_path.is_relative_to(ROOT/'.quarto')
             or not ancestors or native_path.relative_to(ancestors[0])!=page):
         raise ValueError('Expected the matching view HTML from an isolated Quarto build')
     validate_native_view_inputs(source, key, ancestors[0].parent, native_path)
@@ -375,13 +387,25 @@ def native_view_projection(source, view, native_input, related=()):
     fragments = {target: result[start:end]
                  for target, (start, end) in Locations(result, [view, *related]).spans.items()}
     reader = doc.select_one('.reader-content')
-    update_outline = view == 'loi-giai' or (view == 'sua-loi' and
-                                           reader.select_one('#sua-loi [data-zo-remediation-chooser]'))
-    outline = (next(entry for entry in json.loads(reader['data-zo-contents']) if entry['view'] == view)
+    update_outline = (view == 'loi-giai' or
+                      (view == 'sua-loi' and reader.select_one('#sua-loi [data-zo-remediation-chooser]')) or
+                      (key == 'r1_g03' and view in {'phieu-luyen', 'tu-kiem-tra'}))
+    outline_view = {'phieu-luyen': 'luyen-tap', 'tu-kiem-tra': 'kiem-tra'}.get(view, view)
+    outline = (next((entry for entry in json.loads(reader.get('data-zo-contents', '[]'))
+                     if entry['view'] == outline_view), None)
                if update_outline else None)
     assessment_gate = view == 'tu-kiem-tra' and reader.select_one('#tu-kiem-tra .zo-post-test-review')
     app_script = re.compile(r'<script\b[^>]*\bsrc="([^"]*/app(?:\.[0-9a-f]{16})?\.js)"')
-    runtime = app_script.search(result)[1] if assessment_gate else None
+    runtime = None
+    review_reader = key == 'r1_g03' and view == 'on-lai' and 'cach-thuc-hien-on-lai' in sections
+    foundation_reader = key == 'r1_g03' and view == 'on-nen' and 'huong-dan-on-nen' in sections
+    solution_reader = view == 'loi-giai' and 'cach-thuc-hien-dung-loi-giai' in sections
+    download_reader = key == 'r1_g03' and view == 'tai-tai-lieu' and 'huong-dan-tai-pdf' in sections
+    practice_reader = view == 'phieu-luyen' and 'dinh-huong-luyen-tap' in sections
+    if (view == 'bat-dau' or assessment_gate or review_reader or foundation_reader
+            or solution_reader or download_reader or practice_reader):
+        payload = (c.DESIGN / 'app.js').read_bytes().replace(b'\r\n', b'\n')
+        runtime = c.rel(c.versioned_asset('app.js', payload), page)
 
     def project_view(selected, before):
         if selected != page:
@@ -390,7 +414,7 @@ def native_view_projection(source, view, native_input, related=()):
         if runtime:
             binding = app_script.search(updated)
             if binding is None:
-                raise ValueError('The assessment gate needs the current reader script binding')
+                raise ValueError('The scoped view needs the current reader script binding')
             start, end = binding.span(1)
             updated = updated[:start] + runtime + updated[end:]
         return replace_view_outline(updated, outline) if outline else updated
@@ -411,7 +435,9 @@ def main(argv=None):
     native.add_argument('--native-foundation-input', type=Path, help='Import Ôn nền from a matching isolated native render')
     native.add_argument('--native-remediation-input', type=Path, help='Import Sửa lỗi from a matching isolated native render')
     native.add_argument('--native-solution-input', type=Path, help='Import Lời giải from a matching isolated native render')
+    native.add_argument('--native-start-input', type=Path, help='Import the Bắt đầu section from a matching isolated native render')
     native.add_argument('--native-journal-input', type=Path, help='Import Nhật kí from a matching isolated native render')
+    native.add_argument('--native-reference-input', type=Path, help='Import Tài liệu from a matching isolated native render')
     native.add_argument('--native-download-input', type=Path, help='Import Tải PDF from a matching isolated native render')
     parser.add_argument('--native-related', action='append', default=[], metavar='ID',
                         help='Import an additional disjoint HTML region from the same native render')
@@ -419,9 +445,11 @@ def main(argv=None):
                         help='For a hierarchy-only native Sửa lỗi build, keep an inspected current HTML baseline')
     mode.add_argument('--reader-catalog',action='store_true',help='Refresh only the configured course switcher and its data')
     mode.add_argument('--reader-nav-labels', action='store_true', help='Refresh shared navigation and full-text labels on all course reader pages')
+    mode.add_argument('--answer-actions', action='store_true', help='Refresh solution actions in every current course reader')
     mode.add_argument('--presence-copy',action='store_true',help='Refresh only the shared QR dialog script')
     args=parser.parse_args(argv)
     native_views = {
+        'bat-dau': args.native_start_input,
         'bai-hoc': args.native_lesson_input,
         'phieu-luyen': args.native_practice_input,
         'tu-kiem-tra': args.native_test_input,
@@ -430,6 +458,7 @@ def main(argv=None):
         'sua-loi': args.native_remediation_input,
         'loi-giai': args.native_solution_input,
         'nhat-ky': args.native_journal_input,
+        'nguon': args.native_reference_input,
         'tai-tai-lieu': args.native_download_input,
     }
     native_view, native_input = next(
@@ -449,6 +478,15 @@ def main(argv=None):
             refresh_reader_nav_labels(sys.modules[__name__], args.report or '_audit/course_reader_nav_labels.json')
         except (OSError, ValueError) as exc:
             parser.exit(1,str(exc)+'\n')
+        return 0
+    if args.answer_actions:
+        if args.command != 'assets' or args.page or args.all or native_input:
+            parser.error('Answer action refresh requires assets without a page or native input')
+        from zo_course_answer_actions import refresh
+        try:
+            refresh(sys.modules[__name__], args.report or '_audit/course_answer_actions.json')
+        except (OSError, ValueError) as exc:
+            parser.exit(1, str(exc) + '\n')
         return 0
     if args.presence_copy:
         if args.command!='assets' or args.page or args.all or native_input:

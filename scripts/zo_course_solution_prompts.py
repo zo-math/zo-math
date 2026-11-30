@@ -35,6 +35,9 @@ def copy_prompt(task, answer_id, document):
         classes = part.get('class', [])
         if (part.name in {'h2', 'h3', 'h4', 'h5', 'h6'} or part.has_attr('data-reading-label')
                 or part.css.match(support)
+                or (part.name == 'p' and part.find('a', recursive=False)
+                    and part.find('a', recursive=False).get_text(' ', strip=True) == 'Xem lời giải'
+                    and part.get_text(' ', strip=True).startswith('Xem lời giải'))
                 or part.select_one(':scope > .zo-task-title')):
             continue
         copy = deepcopy(part)

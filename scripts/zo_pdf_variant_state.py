@@ -63,13 +63,26 @@ def projection(root, source, variant, *, text=None, pipeline=None):
     scan(selected, package, (source,))
     graph_list = package / 'giao_dien/web_2027_figures.json'
     figure_dir = package / 'giao_dien/assets/figures_0_4'
+    graph_receipts = {figure_dir / 'manifest.json'}
     optional_figures, used_figures = set(), set()
+    package_graph_receipt = package / 'giao_dien/hinh_manifest.json'
+    if package_graph_receipt.is_file():
+        listing = json.loads(package_graph_receipt.read_text('utf-8'))
+        graph_receipts.add(package_graph_receipt)
+        for item in listing['figures']:
+            family = {package / contract._safe_relative_path(item[key], 'graph asset')
+                      for key in ('input', 'svg', 'pdf')}
+            optional_figures.update(family)
+            if family & references:
+                used_figures.update(family)
     if graph_list.is_file():
         listing = json.loads(graph_list.read_text('utf-8'))
-        for item in listing['figures']:
-            if item['role'] == 'cover':
-                continue
-            tex = package / contract._safe_relative_path(item['source'], 'graph source')
+        if 'figures' in listing:
+            sources = (item['source'] for item in listing['figures'] if item['role'] != 'cover')
+        else:
+            sources = (f'hinh/{name}.tex' for name in listing['graphs'])
+        for source_name in sources:
+            tex = package / contract._safe_relative_path(source_name, 'graph source')
             svg = figure_dir / tex.with_suffix('.svg').name
             pdf = svg.with_suffix('.pdf')
             family = {tex, svg, pdf}
@@ -82,7 +95,7 @@ def projection(root, source, variant, *, text=None, pipeline=None):
         path = root / item['path']
         # The whole-graph receipt and HTML adapter do not enter the rendered
         # document. Selected graph files are checked individually below.
-        if path in {figure_dir / 'manifest.json', package / 'giao_dien/html.json'}:
+        if path in graph_receipts or path == package / 'giao_dien/html.json':
             continue
         if path in optional_figures and path not in used_figures:
             continue

@@ -20,7 +20,9 @@ from zo_course_site_sources import context as c
 
 
 SECTION_ASSETS = {
+    'practice-task-layout': ('learning-format.css',),
     'lesson-labels': ('site.css',),
+    'full-text': ('learning-format.css',),
     'overview': ('learning-format.css', 'app.js'),
     'lesson-intro': ('learning-format.css', 'app.js'),
     'lesson-activity': ('learning-format.css',),
@@ -161,7 +163,7 @@ def declarations(source, root=None, *, output=None):
                 found[target] = Section(owner, target, layout, markdown, tuple(sorted(used)))
                 active = None
             elif re.match(r'<!--\s*/?zo-section\b', stripped):
-                marker = re.fullmatch(r'<!-- zo-section ([\w.-]+)(?: (markdown|overview|lesson-intro|lesson-activity|reading-body|reading-prefix|reading-structured|reading-heading|block-prefix|block-solution-prefix|block-table))?(?: output=([\w-]+\.html))? -->', stripped)
+                marker = re.fullmatch(r'<!-- zo-section ([\w.-]+)(?: (markdown|overview|lesson-intro|lesson-activity|reading-body|reading-prefix|reading-structured|reading-heading|reading-disclosure|group-heading|task-heading|block-prefix|block-solution-prefix|block-table))?(?: output=([\w-]+\.html))? -->', stripped)
                 if not marker or active:
                     raise ValueError(f'Invalid or nested section at {owner}:{index + 1}')
                 active = (index + 1, marker[1], marker[2] or 'markdown', marker[3])
@@ -252,6 +254,18 @@ def render(section):
         if result.returncode:
             raise ValueError(f'{section.target}: {result.stderr.strip()}')
         doc = BeautifulSoup(output.read_text(encoding='utf-8'), 'html.parser')
+    if section.target == 'nguon':
+        # The PDF filter keeps QMD references as public URLs in print.
+        # Pandoc fragments need the same local HTML links as the native web render.
+        from urllib.parse import urlunsplit
+
+        for link in doc.select('#tai-lieu-doi-chieu a[href]'):
+            url = urlsplit(link['href'])
+            if not url.scheme and not url.netloc and url.path.endswith('.qmd'):
+                target = (section.owner.parent / unquote(url.path)).resolve()
+                if not target.is_relative_to(c.ROOT) or not target.is_file():
+                    raise ValueError(f'Missing local reference: {link["href"]}')
+                link['href'] = urlunsplit(('', '', url.path[:-4] + '.html', url.query, url.fragment))
     if section.layout == 'reading-structured':
         for pair in doc.select('.zo-graph-pair'):
             from zo_graphics import set_lesson_graph_size
@@ -290,6 +304,18 @@ def render(section):
         doc.append(root)
         bind(doc, section.owner.parent.name, only=f'#{frame["id"]} table')
         raw = root.decode_contents()
+    elif section.layout == 'reading-disclosure':
+        from zo_course_tables import bind
+
+        root = doc.new_tag('main', attrs={'class': 'reader-content'})
+        root.extend(list(doc.contents))
+        doc.append(root)
+        for table in root.select('table'):
+            owner = table.find_parent(id=True)
+            if owner is None:
+                raise ValueError(f'{section.target}: expected a named table')
+            bind(doc, section.owner.parent.name, only=f'#{owner["id"]} table')
+        raw = root.decode_contents()
     else:
         raw = overview(doc) if section.layout == 'overview' else str(doc).strip()
     if section.layout == 'lesson-intro':
@@ -305,6 +331,7 @@ class Locations(HTMLParser):
         self.targets = targets
         self.ids = Counter()
         self.spans = {}
+        self.openings = {}
         self.active = None
         self.feed(text)
         self.close()
@@ -322,7 +349,8 @@ class Locations(HTMLParser):
         if key in self.targets:
             if self.active or key in self.spans or tag not in {'section','article','div','main','aside','nav','details'}:
                 raise ValueError(f'Ambiguous, nested or invalid HTML target: {key}')
-            self.active = (key, tag, self.source_position() + len(self.get_starttag_text()))
+            self.openings[key] = self.source_position()
+            self.active = (key, tag, self.openings[key] + len(self.get_starttag_text()))
             self.depth = 1
         elif self.active and tag == self.active[1]:
             self.depth += 1
@@ -344,6 +372,12 @@ def replace_block(old, new, layout, key):
         else:
             title = next((p for p in old.find_all('p', recursive=False)
                           if p.find(class_='zo-task-title', recursive=False)), None)
+            if title is None and layout == 'block-prefix':
+                first = old.find(recursive=False)
+                if first is not None and first.name == 'p':
+                    bold = first.find('strong', recursive=False)
+                    if bold is not None and bold.get_text(strip=True) == first.get_text(strip=True):
+                        title = first
             start = title.find_next_sibling() if title else None
         if start is None or start.name != 'p' or not new.contents or any(
                 p.name != 'p' for p in new.find_all(recursive=False)):
@@ -409,7 +443,7 @@ def replace_view_outline(text, entry):
 
 
 def project(text, fragments, output, *, reading_bodies=(), reading_prefixes=(), reading_structured=(),
-            reading_headings=(), block_layouts=None):
+            reading_headings=(), reading_disclosures=(), group_headings=(), task_headings=(), block_layouts=None):
     if not fragments:
         return text, {}
     index = Locations(text, fragments)
@@ -417,14 +451,23 @@ def project(text, fragments, output, *, reading_bodies=(), reading_prefixes=(), 
     evidence = {}
     links = []
     replacements = {}
+    opening_updates = {}
     for key, (start, end) in index.spans.items():
         before = text[start:end]
         old = BeautifulSoup(before, 'html.parser')
         old_ids = Counter(n['id'] for n in old.select('[id]'))
         new = BeautifulSoup(fragments[key], 'html.parser')
-        if key in reading_bodies or key in reading_prefixes or key in reading_structured or key in reading_headings:
+        if (key in reading_bodies or key in reading_prefixes or key in reading_structured
+                or key in reading_headings or key in reading_disclosures):
             region = old.find('div', class_='reading-region', recursive=False)
             heading = region.find(['h2', 'h3', 'h4'], recursive=False) if region else None
+            if key in reading_disclosures and region is not None and heading is None:
+                existing = region.select_one(':scope > details > summary > :is(h2, h3, h4)')
+                if existing is not None:
+                    disclosure = existing.parent.parent
+                    disclosure.insert_before(existing.extract())
+                    disclosure.decompose()
+                    heading = existing
             if heading is None or heading.get('data-anchor-id') != key or region.find_next_sibling():
                 raise ValueError(f'{key}: expected one reading region with its own heading')
             if key in reading_headings:
@@ -449,7 +492,57 @@ def project(text, fragments, output, *, reading_bodies=(), reading_prefixes=(), 
                     preserve_reading_blocks(region, new, key)
                 for node in list(heading.next_siblings):
                     node.extract()
-                region.extend(list(new.contents))
+                if key in reading_disclosures:
+                    disclosure = old.new_tag('details', attrs={'class': 'zo-learning-guidance r1-details zo-block zo-block-gray'})
+                    summary = old.new_tag('summary', attrs={'class': 'zo-block-title'})
+                    body = old.new_tag('div', attrs={'class': 'zo-block-body'})
+                    heading['style'] = 'font:inherit;margin:0'
+                    summary.append(heading.extract())
+                    body.extend(list(new.contents))
+                    disclosure.extend([summary, body])
+                    region.append(disclosure)
+                else:
+                    region.extend(list(new.contents))
+            new = old
+        if key in group_headings:
+            title = new.find('h3', recursive=False)
+            matches = old.find_all('h3', attrs={'data-anchor-id': key})
+            if (title is None or title.get('id') != key or len(matches) != 1
+                    or matches[0].get_text(' ', strip=True) != title.get_text(' ', strip=True)):
+                raise ValueError(f'{key}: expected one matching group title in QMD and HTML')
+            heading, = matches
+            region = heading.parent
+            if region.parent is not old:
+                if 'reading-region' not in region.get('class', []):
+                    raise ValueError(f'{key}: expected a group title in a reading region')
+                owner = region.find_parent(id=True)
+                if owner is None or owner.parent is not old or owner.get('data-zo-type') != 'task':
+                    raise ValueError(f'{key}: expected the misplaced title in a direct child task')
+                group_region = old.new_tag('div', attrs={
+                    'class': 'reading-region', 'data-reading-reason': 'Source-owned complete reading unit',
+                })
+                group_region.append(heading.extract())
+                owner.insert_before(group_region)
+            new = old
+        if key in task_headings:
+            title = new.find('h4', recursive=False)
+            first = old.find(recursive=False)
+            existing = first
+            if first and first.name in {'div', 'section'}:
+                existing = first.find('h4', recursive=False)
+            if title is None or existing is None or existing.get_text(' ', strip=True) != title.get_text(' ', strip=True):
+                raise ValueError(f'{key}: expected the same task title in the current HTML and QMD')
+            if existing.name == 'p':
+                existing.name = 'h4'
+                existing.clear()
+                existing.extend(list(title.contents))
+            if 'zo-learning-task--item' in title.get('class', []):
+                opening = text[index.openings[key]:start]
+                wrapper = BeautifulSoup(opening, 'html.parser').find()
+                classes = wrapper.get('class', [])
+                if 'zo-learning-task--item' not in classes:
+                    wrapper['class'] = classes + ['zo-learning-task--item']
+                    opening_updates[key] = str(wrapper).removesuffix(f'</{wrapper.name}>')
             new = old
         if block_layouts and key in block_layouts:
             replace_block(old, new, block_layouts[key], key)
@@ -478,7 +571,10 @@ def project(text, fragments, output, *, reading_bodies=(), reading_prefixes=(), 
             if not path.is_relative_to(c.OUT) or not path.is_file():
                 raise ValueError('Missing local section resource: ' + value)
     for key, (start, end) in sorted(index.spans.items(), key=lambda pair: pair[1][0], reverse=True):
-        text = text[:start] + replacements[key] + text[end:]
+        opening = opening_updates.get(key)
+        if opening is not None:
+            start = index.openings[key]
+        text = text[:start] + (opening or '') + replacements[key] + text[end:]
     return text, evidence
 
 
@@ -592,8 +688,15 @@ def build_sections(pages, targets, current, report, plan=False, *, prepare=None,
     layouts = {section.layout for values in pending.values() for section, _ in values.values()}
     if 'block-table' in layouts:
         protected.update(block_table_inputs())
+    runtime = getattr(prepare, 'runtime', None)
     for layout in sorted(layouts):
         for name in SECTION_ASSETS.get(layout, ()):
+            if name == 'app.js':
+                current_binding = 'app.' + digest((c.DESIGN / name).read_bytes().replace(b'\r\n', b'\n'))[:16] + '.js'
+                recipients = [page for page, candidates in pending.items()
+                              if any(section.layout == layout for section, _ in candidates.values())]
+                if runtime is not None or all(current_binding in (c.OUT / page).read_text('utf-8') for page in recipients):
+                    continue
             source = c.DESIGN/name
             output = c.ASSETS/name
             key = output.relative_to(c.OUT).as_posix()
@@ -619,7 +722,7 @@ def build_sections(pages, targets, current, report, plan=False, *, prepare=None,
             result.setdefault('updated_assets', []).append(key)
             if output.suffix == '.css':
                 result['updated_stylesheet'] = key
-    if (runtime := getattr(prepare, 'runtime', None)) is not None:
+    if runtime is not None:
         recorded_name = runtime.relative_to(c.OUT).as_posix()
         expected = (c.DESIGN / 'app.js').read_bytes().replace(b'\r\n', b'\n')
         if runtime.parent != c.ASSETS or runtime.read_bytes() != expected:
@@ -651,7 +754,7 @@ def build_sections(pages, targets, current, report, plan=False, *, prepare=None,
         if native_view and page in selected_pages:
             start, end = Locations(baseline, [native_view]).spans[native_view]
             lesson = BeautifulSoup(baseline[start:end], 'html.parser')
-            if any(lesson.find(id=key) is None for key in candidates):
+            if any(key != native_view and lesson.find(id=key) is None for key in candidates):
                 raise ValueError('A selected fragment falls outside the native lesson')
             for key in list(history.get(name, {})):
                 if key not in catalog[page] and lesson.find(id=key):
@@ -661,10 +764,17 @@ def build_sections(pages, targets, current, report, plan=False, *, prepare=None,
         reading_prefixes = {key for key, (section, _) in candidates.items() if section.layout == 'reading-prefix'}
         structured = {key for key, (section, _) in candidates.items() if section.layout == 'reading-structured'}
         headings = {key for key, (section, _) in candidates.items() if section.layout == 'reading-heading'}
+        disclosures = {key for key, (section, _) in candidates.items() if section.layout == 'reading-disclosure'}
+        group_headings = {key for key, (section, _) in candidates.items() if section.layout == 'group-heading'}
+        task_headings = {key for key, (section, _) in candidates.items() if section.layout == 'task-heading'}
         blocks = {key: section.layout for key, (section, _) in candidates.items() if section.layout.startswith('block-')}
+        group_fragments = {key: fragments.pop(key) for key in group_headings}
+        baseline, group_proof = project(baseline, group_fragments, output, group_headings=group_headings)
         after, proof = project(baseline, fragments, output, reading_bodies=reading_bodies,
                                reading_prefixes=reading_prefixes, reading_structured=structured,
-                               reading_headings=headings, block_layouts=blocks)
+                               reading_headings=headings, reading_disclosures=disclosures,
+                               task_headings=task_headings, block_layouts=blocks)
+        proof.update(group_proof)
         if preserve:
             old_view, new_view = (BeautifulSoup(value, 'html.parser').find(id=native_view)
                                   for value in (before.decode('utf-8'), after))
@@ -744,9 +854,21 @@ def full_projection(text, sections, output):
     reading_prefixes = {key for key, section in sections.items() if section.layout == 'reading-prefix'}
     structured = {key for key, section in sections.items() if section.layout == 'reading-structured'}
     headings = {key for key, section in sections.items() if section.layout == 'reading-heading'}
+    disclosures = {key for key, section in sections.items() if section.layout == 'reading-disclosure'}
+    group_headings = {key for key, section in sections.items() if section.layout == 'group-heading'}
+    task_headings = {key for key, section in sections.items() if section.layout == 'task-heading'}
     blocks = {key: section.layout for key, section in sections.items() if section.layout.startswith('block-')}
+    # A reading prefix can contain separately declared blocks after its prose.
+    # Project those prefixes first so the main pass sees disjoint regions.
+    prefixes = {key: fragments.pop(key) for key in reading_prefixes}
+    text, prefix_proof = project(text, prefixes, output, reading_prefixes=reading_prefixes)
+    # Group title ownership is resolved before projecting its child tasks.
+    group_fragments = {key: fragments.pop(key) for key in group_headings}
+    text, group_proof = project(text, group_fragments, output, group_headings=group_headings)
     result, proof = project(text, fragments, output, reading_bodies=reading_bodies,
-                            reading_prefixes=reading_prefixes, reading_structured=structured,
-                            reading_headings=headings, block_layouts=blocks)
+                            reading_structured=structured, reading_headings=headings, reading_disclosures=disclosures,
+                            task_headings=task_headings, block_layouts=blocks)
+    proof.update(prefix_proof)
+    proof.update(group_proof)
     return project_solution_prompts(result), {key: section_evidence(section, section.signature(), proof[key]['html'])
                     for key, section in sections.items()}

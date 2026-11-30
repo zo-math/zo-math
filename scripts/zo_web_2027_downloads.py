@@ -135,16 +135,36 @@ def apply_from_metadata(doc, page, output_root, package, *, create_missing=False
     metadata = yaml.safe_load(source.read_text(encoding='utf-8').split('---', 2)[1])
     section = metadata_section(doc,create_missing=create_missing)
     doc.body['class'] = list(dict.fromkeys(doc.body.get('class', []) + ['zo-web-2027-production']))
-    cards = doc.new_tag('div', attrs={'class':'r1-downloads'})
-    section.append(cards)
-    for item in metadata['r1-download-files'] + metadata['r1-section-download-files']:
+    cards = section.select_one('.r1-downloads')
+    if cards is None:
+        cards = doc.new_tag('div', attrs={'class': 'r1-downloads'})
+        section.append(cards)
+    part_marker = section.select_one('.r1-section-downloads')
+    part_cards = cards
+    if part_marker is not None:
+        heading = doc.new_tag('h3', attrs={'class': 'r1-section-download-heading'})
+        heading.string = 'Tải theo phần'
+        part_cards = doc.new_tag('ul', attrs={'class': 'r1-section-download-list'})
+        part_marker.insert_before(heading)
+        part_marker.replace_with(part_cards)
+    entries = [(item, cards) for item in metadata['r1-download-files']]
+    entries.extend((item, part_cards) for item in metadata['r1-section-download-files'])
+    for item, group in entries:
         filename = item['href']
         pdf = source.parent / filename
         pages = len(PdfReader(pdf).pages)
-        card = doc.new_tag('div', attrs={'class':'r1-download-card zo-pdf-card'})
-        copy_node = doc.new_tag('div', attrs={'class':'zo-pdf-copy'})
-        title = doc.new_tag('h3', attrs={'class':'zo-pdf-title'}); title.string = item['title']
-        description = doc.new_tag('p', attrs={'class':'zo-pdf-description'}); description.string = item['description']
+        in_part_list = group.name == 'ul'
+        if in_part_list:
+            card = doc.new_tag('li', attrs={'class': 'r1-section-download-item zo-pdf-card'})
+            title = doc.new_tag('span', attrs={'class': 'r1-section-download-title zo-pdf-title'})
+            description = doc.new_tag('span', attrs={'class': 'r1-section-download-description zo-pdf-description'})
+        else:
+            card = doc.new_tag('div', attrs={'class': 'r1-download-card zo-pdf-card'})
+            title = doc.new_tag('h3', attrs={'class': 'zo-pdf-title'})
+            description = doc.new_tag('p', attrs={'class': 'zo-pdf-description'})
+        copy_node = doc.new_tag('div', attrs={'class': 'zo-pdf-copy'})
+        title.string = item['title']
+        description.string = item['description']
         note = doc.new_tag('small', attrs={'class':'zo-pdf-version-note'})
         copy_node.extend([title, description, note])
         metric = doc.new_tag('div', attrs={'class':'zo-pdf-pages','data-pdf-pages':str(pages)})
@@ -154,7 +174,8 @@ def apply_from_metadata(doc, page, output_root, package, *, create_missing=False
         icon = doc.new_tag('svg', attrs={'viewBox':'0 0 24 24','aria-hidden':'true','focusable':'false'})
         icon.append(doc.new_tag('path', attrs={'d':'M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5','fill':'none','stroke':'currentColor','stroke-width':'1.7','stroke-linecap':'round','stroke-linejoin':'round'}))
         link.extend([icon, 'Tải PDF'])
-        card.extend([copy_node, metric, link]); cards.append(card)
+        card.extend([copy_node, metric, link])
+        group.append(card)
     css = output_root / 'assets/zo_web_2027/g01-downloads.css'
     css.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(ROOT / CSS, css)
     doc.head.append(doc.new_tag('link', rel='stylesheet', href=os.path.relpath(css,page.parent).replace('\\','/')))

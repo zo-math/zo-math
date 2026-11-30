@@ -199,11 +199,12 @@ def presentation_checks(doc,data):
             and 'ngày thực tế' in prose.get_text(' ',strip=True))
     elif calendar_spec.get('format')=='round-intro':
         intro=root.find(id=calendar_spec['anchor'])
-        rounds=settings.get('review_rounds',[])
+        rounds=calendar_spec.get('rounds',settings.get('review_rounds',[]))
+        checkpoint=calendar_spec.get('checkpoint','cp-kt')
         headings={h.get('data-anchor-id'):h.get_text(' ',strip=True) for h in root.select('#on-lai h3[data-anchor-id]')}
         checks['review calendar introduction and three round headings']=bool(
             intro and len(rounds)==3 and len({r['view'] for r in rounds})==3
-            and {'#cp-kt','#nhat-ky'}<={a['href'] for a in intro.select('a[href]')}
+            and {'#'+checkpoint,'#nhat-ky'}<={a['href'] for a in intro.select('a[href]')}
             and all(headings.get(r['view'])==r['label'] for r in rounds))
     else:
         checks['review calendar has three functional columns']=bool(calendar) and len(calendar.select('thead th'))==3 and len(calendar.select('tbody tr'))==3

@@ -191,7 +191,12 @@ def _inspect_legacy_print_state(root: Path, source: Path, *, variant: str = 'ful
 def _edition_equivalence(root, source, variant, report, evidence):
     from zo_pdf_variant_state import record_variant
 
-    if not _input_only_errors(report['errors'], variant):
+    other_definitions = {
+        f'variant definition drift: {name}'
+        for name in contract._variant_registry(root, source)
+        if name != variant
+    }
+    if not _input_only_errors(set(report['errors']) - other_definitions, variant):
         return report
     saved = evidence['variants'].get(variant)
     if not saved:

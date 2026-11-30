@@ -4,6 +4,7 @@ Runs only inside an isolated zo_pdf build. Never reads historical HTML/PDF.
 """
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
+import json
 import shutil
 import subprocess
 from xml.etree import ElementTree
@@ -58,7 +59,7 @@ def prepare(root: Path, mirror: Path, source: Path, definition: dict) -> dict:
     from zo_pdf_raster_illustrations import prepare as prepare_raster
     prepare_raster(root,mirror,source,shell)
     now = datetime.now(timezone(timedelta(hours=7)))
-    variant = definition['metadata']['subtitle'].split('—')[-1].strip()
+    edition_label = definition['metadata']['subtitle'].split('—')[-1].strip()
     downloads = meta.get('r1-download-files', []) + meta.get('r1-section-download-files', [])
     download = next((x for x in downloads if x['href']==definition['output']),None)
     if download is None:
@@ -67,23 +68,27 @@ def prepare(root: Path, mirror: Path, source: Path, definition: dict) -> dict:
     layout=None
     if shell.get('layout')=='course-print-v2':
         from zo_course_pdf_layout import model as print_model
-        layout=print_model(root,source,next(k for k,v in config.raw['extensions']['pdf_variants'].items() if v['output']==definition['output']))
+        edition = next(key for key, value in config.raw['extensions']['pdf_variants'].items()
+                       if value['output'] == definition['output'])
+        layout = print_model(root, source, edition)
+        if shell.get('standard_edition_labels'):
+            edition_label = layout['edition_labels'][edition]
     if layout:
         cover_logo(root, runtime)
         shutil.copy2(root/'assets/tex/zo-course-print-layout.tex',runtime/'zo-course-print-layout.tex')
         (mirror/'assets/tex/zo-course-print-runtime.json').write_text(
-            __import__('json').dumps(layout, ensure_ascii=False), encoding='utf-8')
+            json.dumps(layout, ensure_ascii=False), encoding='utf-8')
     fields = {
         'zoPrintTitle': meta['title'], 'zoPrintPackage': profile['package']['id'],
         'zoPrintVersion': profile['package']['candidate_version'],
-        'zoPrintVariant': variant, 'zoPrintDescription': download['description'],
+        'zoPrintVariant': edition_label, 'zoPrintDescription': download['description'],
         'zoPrintURL': definition['metadata']['zo-pdf-branding']['canonical-url'],
         'zoBuildDate': now.strftime('%d/%m/%Y'), 'zoBuildYear': str(now.year),
     }
     if layout and download.get('view'):
         from urllib.parse import urlencode
         fields['zoPrintURL'] += '?' + urlencode({'r1-view': download['view']})
-    if fields['zoPrintDescription'].strip().rstrip('.').casefold() == variant.casefold():
+    if fields['zoPrintDescription'].strip().rstrip('.').casefold() == edition_label.casefold():
         fields['zoPrintDescription'] = ''
     lines = [support_tex(model), r'\newif\ifzoCoursePrintVTwo', r'\zoCoursePrintVTwo'+('true' if layout else 'false')]
     lines += [r'\newif\ifzoPrintSupport', r'\zoPrintSupporttrue']

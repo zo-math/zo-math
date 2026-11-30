@@ -2,7 +2,7 @@
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 from datetime import datetime
-import os,json,hashlib,shutil,re
+import os,json,hashlib,shutil,re,sys
 import yaml
 from bs4 import BeautifulSoup
 
@@ -69,6 +69,19 @@ def presence_data():
     target=cfg['target']
     return dict(target=target,status=cfg['status'],date=datetime.fromisoformat(target).strftime('%H:%M · %d/%m/%Y'),notice='Ngày thi năm 2027 chưa được xác nhận; mốc này dùng để tham khảo khi lập kế hoạch ôn tập.',source=cfg['source_url'],qr=rel(Path('assets/course_site_2027/qr.jpg')),**presence_support_copy(),bank=fields['Ngân hàng'],account=fields['Số tài khoản'],owner=fields['Chủ tài khoản'],memo=fields['Nội dung chuyển khoản'])
 
+def versioned_asset(name, contents):
+    digest=hashlib.sha256(contents).hexdigest()[:16]
+    path=Path(name)
+    # The same directory preserves relative URLs inside stylesheets.
+    target=ASSETS/f'{path.stem}.{digest}{path.suffix}'
+    target.parent.mkdir(parents=True,exist_ok=True)
+    if not target.exists():
+        target.write_bytes(contents)
+    elif target.read_bytes()!=contents:
+        raise ValueError(f'Versioned course asset does not match its source: {target}')
+    return target.relative_to(OUT)
+
+
 def editorial_assets(page, *, installed_hashes=None):
     config=ROOT/page.parent/'giao_dien/html.json'
     if not config.is_file() or not json.loads(config.read_text('utf-8')).get('versioned_course_assets'):
@@ -82,16 +95,7 @@ def editorial_assets(page, *, installed_hashes=None):
                 raise ValueError(f'Installed course asset differs from its recorded output: {name}')
         else:
             contents=presence_script() if name=='presence.js' else (DESIGN/name).read_bytes().replace(b'\r\n',b'\n')
-        digest=hashlib.sha256(contents).hexdigest()[:16]
-        path=Path(name)
-        # The same directory preserves relative URLs inside stylesheets.
-        target=ASSETS/f'{path.stem}.{digest}{path.suffix}'
-        target.parent.mkdir(parents=True,exist_ok=True)
-        if not target.exists():
-            target.write_bytes(contents)
-        elif target.read_bytes()!=contents:
-            raise ValueError(f'Versioned course asset does not match its source: {target}')
-        assets[name]=target.relative_to(OUT)
+        assets[name]=versioned_asset(name, contents)
     return assets
 
 def limit_reader_catalog(text,page):
@@ -143,4 +147,7 @@ def finish(text,page):
     if doc.find(id='zo-web-analytics') is None:
         analytics=BeautifulSoup((ROOT/'assets/html/web-analytics.html').read_text('utf-8'),'html.parser')
         for node in list(analytics.contents):doc.body.append(node.extract())
-    return limit_reader_catalog(str(doc),page)
+    from zo_course_answer_actions import bind, install
+    text = limit_reader_catalog(str(doc), page)
+    context = sys.modules[__name__]
+    return bind(text, page, context, install(context))
