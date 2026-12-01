@@ -9,12 +9,14 @@
 \begin{tikzpicture}[zo graph v02 field]
 \zoGraphVTwoLayers
 \begin{axis}[zo graph v02 axis,width=11cm,height=7cm,
-    xmin=-12,xmax=7,ymin=-7,ymax=11,restrict y to domain=-7:11,
-    xtick={-1},ytick={-4,1,3},xlabel={$x$},ylabel={$y$},
+    xmin=-7,xmax=3,ymin=-7,ymax=11,restrict y to domain=-7:11,
+    xtick={-1},xticklabel style={xshift=-3pt},ytick={-4,1,3},yticklabels={$-4$,$1$,{}},xlabel={$x$},ylabel={$y$},
     every axis x label/.append style={at={(axis description cs:0.98,0.389)},anchor=south east},
-    every axis y label/.append style={at={(axis description cs:0.632,0.98)},anchor=north west}]
+    every axis y label/.append style={at={(axis description cs:0.7,0.98)},anchor=north west}]
 \node[zo graph v02 font sentinel] at (axis cs:0,0) {x};
-\addplot[zo graph v02 curve solid,domain=-12:-1.01,samples=501,forget plot] {1-2/x};
-\addplot[zo graph v02 curve solid,domain=-0.96:7,samples=501,forget plot] {-4+1/(x+1)};
+\addplot[zo graph v02 curve solid,domain=-7:-1.01,samples=501,forget plot] {1-2/x};
+\addplot[zo graph v02 curve solid,domain=-0.96:3,samples=501,forget plot] {-4+1/(x+1)};
+\addplot[zo graph v02 auxiliary,forget plot] coordinates {(0,3) (-1,3) (-1,0)};
 \addplot[zo graph v02 point open,forget plot] coordinates {(-1,3)};
+\node[zo graph v02 tick label,anchor=south east,xshift=-2pt,yshift=2pt] at (axis cs:0,3) {$3$};
 \end{axis}\end{tikzpicture}\end{document}

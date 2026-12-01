@@ -92,6 +92,10 @@ def adapt(path, output_root):
         if pending:wrap(section,pending,role)
         # Section-only headings belong with the next complete reading unit.
         for paper in list(section.select(":scope > .reading-region")):
+            heading = paper.find("h3", recursive=False)
+            if (section.has_attr("data-zo-outline-group") and heading is not None
+                    and heading.get("data-anchor-id", section.get("id")) == section.get("id")):
+                continue
             substantive=paper.select("p,li,table,figure,details")
             if substantive and any(n.get_text(" ",strip=True) or n.find("img") for n in substantive):continue
             next_paper=paper.find_next(class_="reading-region")
@@ -158,6 +162,26 @@ def adapt(path, output_root):
         scripts='<script src="r1-controller.js"></script><script src="site-ui.js"></script>')
     result=BeautifulSoup(rendered,"html.parser")
     apply_labels(result,binding,{})
+    from zo_course_contents import apply_contents
+
+    contents = []
+    for area, view, group_selector, child_selector in (
+        ('phieu-luyen', 'luyen-tap', 'section[data-zo-outline-group][id]',
+         'section[id][data-zo-type="task"], section[id][data-zo-type="checkpoint"]'),
+        ('tu-kiem-tra', 'kiem-tra', 'section.level3[id]',
+         'section[id][data-zo-type="task"], section[id][data-zo-type="checkpoint"]'),
+    ):
+        owner = result.find(id=area)
+        groups = owner.select(f':scope > {group_selector}')
+        items = []
+        for group in groups:
+            children = group.select(child_selector)
+            entries = [{'target': child['id'], 'label': child.find('h4').get_text(' ', strip=True)}
+                       for child in children]
+            items.append({'target': group['id'], 'children': entries})
+        if items:
+            contents.append({'view': view, 'items': items})
+    apply_contents(result.select_one('.reader-content'), {'contents': contents})
     fallback=result.new_tag("noscript");nav=result.new_tag("nav",attrs={"aria-label":"Các phần của học liệu"})
     for anchor,label in ROLES.items():
         para=result.new_tag("p");a=result.new_tag("a",href="#"+anchor);a.string=label;para.append(a);nav.append(para)
@@ -174,8 +198,10 @@ def adapt(path, output_root):
     apply_from_metadata(result,path,output_root,PACKAGE)
     if revision:
         note=result.select_one('#tai-tai-lieu .zo-pdf-current-note')
-        if note is None:raise ValueError('Missing PDF version warning')
-        note.string='Các PDF đang giữ bản cũ, chưa phản ánh bản sửa R01. Chỉ xem và góp ý HTML trong 10 đợt sửa; PDF sẽ được xây dựng sau khi toàn bộ kết quả đạt yêu cầu.'
+        if note is None and result.select_one('#huong-dan-tai-pdf') is None:
+            raise ValueError('Missing PDF version warning')
+        if note is not None:
+            note.string='Các PDF đang giữ bản cũ, chưa phản ánh bản sửa R01. Chỉ xem và góp ý HTML trong 10 đợt sửa; PDF sẽ được xây dựng sau khi toàn bộ kết quả đạt yêu cầu.'
         style=builder.output/'r01-reader.css'
         style.write_bytes((REPO/PACKAGE/'giao_dien/r01-reader.css').read_bytes())
         result.head.append(result.new_tag('link',rel='stylesheet',href=os.path.relpath(style,path.parent).replace('\\','/')))

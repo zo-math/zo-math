@@ -10,7 +10,7 @@
 \zoGraphVTwoLayers
 \begin{axis}[zo graph v02 axis,width=11cm,height=7cm,
     xmin=-8,xmax=10,ymin=-12,ymax=16,restrict y to domain=-12:16,
-    xtick={1},ytick={2},xlabel={$x$},ylabel={$y$},
+    xtick={1},xticklabel style={xshift=8pt},ytick={2},yticklabel style={yshift=7pt},xlabel={$x$},ylabel={$y$},
     every axis x label/.append style={at={(axis description cs:0.98,0.429)},anchor=south east},
     every axis y label/.append style={at={(axis description cs:0.444,0.98)},anchor=north west}]
 \node[zo graph v02 font sentinel] at (axis cs:0,0) {x};
@@ -19,4 +19,6 @@
 \addplot[zo graph v02 curve solid,domain=-8:0.92,samples=501,forget plot] {x+2+6/(x-1)};
 \addplot[zo graph v02 curve solid,domain=1.08:10,samples=501,forget plot] {x+2+6/(x-1)};
 
+\node[zo graph v02 tick label,anchor=west] at (axis cs:1.35,-8) {$x=1$};
+\node[zo graph v02 tick label,anchor=north] at (axis cs:6.2,6.8) {$y=x+2$};
 \end{axis}\end{tikzpicture}\end{document}

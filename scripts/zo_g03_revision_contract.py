@@ -14,13 +14,27 @@ def settings_for(path):
     return data
 
 def review_for(path,root):
-    if settings_for(path) is None:return None
-    review_path=Path(path).parent/'_quy_trinh/ho_so/video_titles_review.json'
-    if not review_path.is_file():review_path=Path(path).parent/'_quy_trinh/ho_so/video_availability_review.json'
-    if not review_path.is_file():review_path=Path(path).parent/'_quy_trinh/ho_so/video_editorial_review.json'
-    if not review_path.is_file():review_path=Path(path).parent/'_quy_trinh/ho_so/course_format_20261103_review.json'
-    if not review_path.is_file():review_path=Path(path).parent/'_quy_trinh/ho_so/lesson_titles_20261103_review.json'
-    if not review_path.is_file():review_path=Path(path).parent/'_quy_trinh/ho_so/r01_editorial_review.json'
+    settings = settings_for(path)
+    if settings is None:
+        return None
+    package = Path(path).parent
+    records = (package / '_quy_trinh/ho_so').resolve()
+    declared = settings.get('editorial_review')
+    if declared:
+        review_path = (package / declared).resolve()
+        if not review_path.is_relative_to(records):
+            raise ValueError('G03 editorial review escapes package records')
+    else:
+        names = (
+            'video_titles_review.json',
+            'video_availability_review.json',
+            'video_editorial_review.json',
+            'course_format_20261103_review.json',
+            'lesson_titles_20261103_review.json',
+            'r01_editorial_review.json',
+        )
+        review_path = next((records / name for name in names if (records / name).is_file()),
+                           records / names[-1])
     review=json.loads(review_path.read_text(encoding='utf-8'))
     if review.get('revision')!='R01-DOT03' or review.get('package')!='r1_g03':raise ValueError('G03 source review mismatch')
     if review.get('owner_HTML_acceptance') is not False:raise ValueError('Source review is not owner acceptance')

@@ -1,0 +1,23 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{backgrounds,arrows.meta}
+\input{zo_graph_v02.tex}
+\begin{document}
+\begin{tikzpicture}[zo graph v02 field]
+\zoGraphVTwoLayers
+\begin{axis}[zo graph v02 axis,width=11cm,height=7cm,
+    xmin=-7,xmax=7,ymin=-7,ymax=5,xtick=\empty,ytick=\empty,xlabel={$x$},ylabel={$y$},
+    every axis x label/.append style={at={(axis description cs:0.98,0.5833)},anchor=south east},
+    every axis y label/.append style={at={(axis description cs:0.51,0.98)},anchor=north west}]
+\node[zo graph v02 font sentinel] at (axis cs:0,0) {x};
+\addplot[zo graph v02 asymptote,domain=-7:7,samples=2,forget plot] {3};
+\addplot[zo graph v02 asymptote,domain=-7:7,samples=2,forget plot] {-5};
+\node[zo graph v02 tick label,anchor=south east] at (axis cs:6.5,3.12) {$y=3$};
+\node[zo graph v02 tick label,anchor=south west] at (axis cs:-6.5,-4.88) {$y=-5$};
+\end{axis}
+\end{tikzpicture}
+\end{document}
+
