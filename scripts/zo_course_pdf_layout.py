@@ -17,7 +17,9 @@ def enabled(config):
     return config.raw.get('extensions',{}).get('course_pdf_shell',{}).get('layout')=='course-print-v2'
 
 def area_page_breaks(shell,variant,metadata):
-    breaks=shell.get('main_area_page_breaks',['*'])
+    breaks = shell.get('main_area_page_breaks_by_variant', {}).get(
+        variant, shell.get('main_area_page_breaks', ['*'])
+    )
     part=next((v for v in metadata.get('r1-section-download-files',[]) if v['variant']==variant),None)
     if shell.get('flow_functional_opening') and part:
         if '*' in breaks:
@@ -42,6 +44,22 @@ def selected_source(full,variant="full"):
             if section=='bat-dau':keep=False
             if keep and section!='tai-tai-lieu':kept.append(chunk)
         text=''.join(kept)
+    if variant in {'student', 'kiem_tra'}:
+        lines = text.splitlines(keepends=True)
+        retained = []
+        review_depth = 0
+        for line in lines:
+            fence = re.match(r'^ {0,3}:{3,}([^\n]*)$', line)
+            if review_depth:
+                if fence:
+                    review_depth += 1 if fence[1].strip() else -1
+            elif fence and re.search(r'(?:\{|\s)\.zo-post-test-review(?=[\s}])', fence[1]):
+                review_depth = 1
+            else:
+                retained.append(line)
+        if review_depth:
+            raise ValueError('Unclosed post-test review block')
+        text = ''.join(retained)
     return text
 
 def model(root,source,variant="full"):

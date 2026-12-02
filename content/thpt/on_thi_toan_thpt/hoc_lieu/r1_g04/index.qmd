@@ -31,17 +31,17 @@ filters:
 - ../../../../../assets/lua/zo_course_package_pdf.lua
 r1-download-files:
 - href: index_hoc_sinh.pdf
-  download: Khao_sat_su_bien_thien_va_ve_do_thi_ham_so_g04_hoc_sinh_v0.1.pdf
-  title: Bản học và bài tập
-  description: Dùng để tự học và làm bài; không có phần lời giải.
+  download: R1-G04_ban_hoc_sinh_v0.1.pdf
+  title: Bản học sinh
+  description: Bài học và bài tập để tự làm. Mở lời giải của các nhiệm vụ chính trên trang học liệu.
 - href: index.pdf
-  download: Khao_sat_su_bien_thien_va_ve_do_thi_ham_so_g04_v0.1.pdf
+  download: R1-G04_ban_day_du_v0.1.pdf
   title: Bản đầy đủ
-  description: Có toàn bộ bài học, bài tập, lời giải và hướng dẫn chấm.
+  description: Có bài học, bài tập, lời giải và tiêu chí đối chiếu.
 r1-section-download-files:
 - variant: bai_hoc
   href: index_bai_hoc.pdf
-  download: Khao_sat_su_bien_thien_va_ve_do_thi_ham_so_g04_bai_hoc_v0.1.pdf
+  download: R1-G04_bai_hoc_v0.1.pdf
   title: Bài học
   description: Kiến thức, ví dụ và câu hỏi tự kiểm tra.
   start: bai-hoc
@@ -49,7 +49,7 @@ r1-section-download-files:
   view: bai-hoc
 - variant: luyen_tap
   href: index_luyen_tap.pdf
-  download: Khao_sat_su_bien_thien_va_ve_do_thi_ham_so_g04_luyen_tap_v0.1.pdf
+  download: R1-G04_luyen_tap_v0.1.pdf
   title: Luyện tập
   description: Các nhiệm vụ luyện tập, không kèm lời giải.
   start: phieu-luyen
@@ -57,7 +57,7 @@ r1-section-download-files:
   view: luyen-tap
 - variant: kiem_tra
   href: index_kiem_tra.pdf
-  download: Khao_sat_su_bien_thien_va_ve_do_thi_ham_so_g04_kiem_tra_v0.1.pdf
+  download: R1-G04_kiem_tra_v0.1.pdf
   title: Kiểm tra
   description: Nhiệm vụ kiểm tra và tiêu chí tự đánh giá; không kèm đáp án.
   start: tu-kiem-tra
@@ -65,7 +65,7 @@ r1-section-download-files:
   view: kiem-tra
 - variant: sua_loi
   href: index_sua_loi.pdf
-  download: Khao_sat_su_bien_thien_va_ve_do_thi_ham_so_g04_sua_loi_v0.1.pdf
+  download: R1-G04_sua_loi_v0.1.pdf
   title: Sửa lỗi
   description: Danh mục nút thắt nhận thức và các nhiệm vụ sửa lỗi.
   start: sua-loi
@@ -73,7 +73,7 @@ r1-section-download-files:
   view: sua-loi
 - variant: on_lai
   href: index_on_lai.pdf
-  download: Khao_sat_su_bien_thien_va_ve_do_thi_ham_so_g04_on_lai_v0.1.pdf
+  download: R1-G04_on_lai_v0.1.pdf
   title: Ôn lại
   description: Các lượt ôn lại và nhiệm vụ tự kiểm tra.
   start: on-lai
@@ -81,9 +81,9 @@ r1-section-download-files:
   view: on-lai
 - variant: loi_giai
   href: index_loi_giai.pdf
-  download: Khao_sat_su_bien_thien_va_ve_do_thi_ham_so_g04_loi_giai_v0.1.pdf
+  download: R1-G04_loi_giai_v0.1.pdf
   title: Lời giải
-  description: Lời giải, đáp án và hướng dẫn chấm.
+  description: Lời giải và tiêu chí đối chiếu theo từng phần.
   start: loi-giai
   end-before: nguon
   view: loi-giai
@@ -132,36 +132,42 @@ r1-tables:
   - 25.0
   - 25.0
   row_header: true
-- id: g04-table-luyen-tap
-  label: Hai chặng Luyện tập và nơi đối chiếu
-  widths: [18, 44, 38]
-  row_header: true
-- id: g04-table-on-lai
-  label: Lịch Ôn lại, nhiệm vụ và Điểm dừng
-  widths: [34, 40, 26]
-  row_header: true
 ---
 
 ::: {.zo-on-thi-package data-r1-title="Khảo sát sự biến thiên và vẽ đồ thị của hàm số" data-r1-code="R1-G04" data-r1-support-context="semantic" data-r1-lesson-count="7"}
 
 ## Bắt đầu {#bat-dau}
 
-Một bảng biến thiên đúng chưa bảo đảm hình vẽ đã đúng. Nếu quên một điểm bị loại, đặt sai giao điểm hoặc nối hai nhánh qua tiệm cận đứng, em có thể vẽ một đồ thị trái với chính phép tính của mình. Học liệu này giúp em tổ chức kết quả khảo sát và dùng các biểu diễn để kiểm tra lẫn nhau.
+<!-- zo-section tong-quan overview -->
+
+**Khi khảo sát một hàm số, em cần tìm những dữ kiện nào để vẽ đồ thị?**\
+**Dựa vào công thức và bảng biến thiên, em kiểm tra đồ thị đã vẽ như thế nào?**
+
+Dấu của đạo hàm trên từng khoảng cho biết chiều biến thiên. Khi phác đồ thị, em còn cần các mốc như giao điểm với trục tọa độ, điểm cực trị và đường tiệm cận, nếu có.
+
+**Chọn phần học**
+
+- [Bài học](#bai-hoc) — Cách khảo sát hàm bậc ba và hai họ phân thức, kèm ví dụ.
+- [Luyện tập](#phieu-luyen) — Bài tập lập bảng biến thiên, vẽ và kiểm tra đồ thị.
+- [Kiểm tra](#tu-kiem-tra) — Bài tự kiểm tra về khảo sát và vẽ đồ thị từ công thức.
+- [Ôn lại](#on-lai) — Ba lượt ôn vào các mốc 2–3 ngày, 7 ngày và 3–4 tuần sau khi hoàn tất lượt học chính.
 
 [**Học xong, em cần làm được gì?**]{#mục-tiêu .r1-orientation-label}
 
-Sau khi học và tự làm, em cần có thể:
-
 ::: {#g04-table-02 .table-scroll}
 | Mục tiêu | Việc em cần làm được |
-|---|---|
-| Tổ chức bản khảo sát | Lập bản khảo sát có đủ tập xác định, đạo hàm, biến thiên, cực trị, giới hạn và tiệm cận khi có; nhận ra thông tin còn thiếu. |
-| Khảo sát hàm số bậc ba | Vẽ đồ thị hàm số bậc ba; đọc dấu đạo hàm, cực trị và hai đầu đồ thị; phân biệt có cực trị với có điểm đạo hàm bằng $0$ nhưng không có cực trị. |
-| Khảo sát phân thức bậc nhất trên bậc nhất | Giữ đúng hai khoảng xác định, tìm tiệm cận và hướng của từng nhánh. |
-| Khảo sát phân thức bậc hai trên bậc nhất | Giữ đúng khoảng xác định và hướng nhánh; nối phép chia, tiệm cận xiên và biến thiên. |
-| Nhận biết đối xứng | Nhận biết tâm đối xứng; với hai họ phân thức đang xét, nhận biết các trục đối xứng theo hai đường phân giác của các tiệm cận. |
-| Kiểm các biểu diễn và diễn giải mô hình | Kiểm sự phù hợp giữa công thức, bảng biến thiên và đồ thị; giải thích kết quả trong điều kiện của biến và đơn vị của mô hình. |
+|:---------|:----------------------|
+| Tổ chức bản khảo sát | Em tìm tập xác định, tính đạo hàm, lập bảng biến thiên và ghi các giới hạn cần xét. Trước khi vẽ, em chỉ ra được **dữ kiện còn thiếu**, chẳng hạn giao điểm với trục tọa độ hoặc tiệm cận nếu có. |
+| Khảo sát hàm số bậc ba | Em dùng chiều biến thiên, cực trị và giới hạn ở hai đầu vô cực để vẽ đồ thị. Tại điểm có đạo hàm bằng $0$, em **xét dấu của đạo hàm ở hai phía** để kết luận về cực trị. |
+| Khảo sát phân thức bậc nhất trên bậc nhất | Em tìm được các tiệm cận và **xác định vị trí từng nhánh so với các tiệm cận**, bằng cách xét riêng hai khoảng của tập xác định. |
+| Khảo sát phân thức bậc hai trên bậc nhất | Em tìm được tiệm cận xiên bằng phép chia đa thức. Em dùng **giới hạn và chiều biến thiên trên mỗi khoảng xác định** để vẽ nhánh tương ứng. |
+| Nhận biết đối xứng | Em xác định được tâm đối xứng của đồ thị. Với hai họ phân thức đang xét, em xác định được **hai trục đối xứng là hai đường phân giác của các góc tạo bởi hai tiệm cận**. |
+| Kiểm các biểu diễn và diễn giải mô hình | Em phát hiện được chỗ không khớp giữa công thức, bảng biến thiên và đồ thị, chẳng hạn hình vẽ có một điểm tại hoành độ bị loại khỏi tập xác định. Với bài toán thực tế, em giải thích kết quả trong phạm vi giá trị mà biến được phép nhận và ghi đúng đơn vị. |
 :::
+
+**Kiến thức cần dùng.** Em cần biết tìm tập xác định, tính và xét dấu đạo hàm, xác định cực trị, tính giới hạn và tìm tiệm cận trong những trường hợp đơn giản. Nếu còn vướng một kĩ năng, em có thể xem lại ở phần [Ôn nền](#on-nen).
+
+<!-- /zo-section -->
 
 Ba họ hàm của phần khảo sát đầy đủ là
 $$
@@ -177,15 +183,17 @@ với đa thức tử không chia hết cho đa thức mẫu ở họ cuối. Đ
 
 <p class="zo-source-note">Nguồn đối chiếu: Chương trình giáo dục phổ thông môn Toán, phần lớp 12, trang 106.</p>
 
-### Tiên quyết
-
-Em cần biết tìm tập xác định, tính đạo hàm, xét dấu, xác định cực trị từ dấu đạo hàm, đọc giới hạn và tìm tiệm cận trong trường hợp đơn giản. Các kiến thức đã học trong “Đơn điệu và cực trị”, “Giá trị lớn nhất và giá trị nhỏ nhất”, “Đường tiệm cận” được nối lại ở đây; không cần làm lại toàn bộ những học liệu ấy nếu đã có nền phù hợp.
-
-[Khởi động](#khoi-dong) giúp tự kiểm một số thao tác thiết yếu. Thiếu phần nào thì mở đúng thẻ [Ôn nền](#on-nen), không coi làm đúng Khởi động là đã đạt cả học liệu.
+[]{#tiên-quyết}[Khởi động](#khoi-dong) giúp em tự kiểm một số thao tác cần dùng trước khi khảo sát hàm số. Nếu còn vướng, hãy chọn đúng mục trong [Ôn nền](#on-nen) rồi quay lại bài đang làm.
 
 ### Cách học và chọn nơi bắt đầu
 
-Chuẩn bị giấy để lưu bài tự làm, bảng và hình. Đọc Gợi mở rồi thử trả lời trước phần giải thích. Khi vẽ, ghi dữ kiện đã tính trước, sau đó mới nối dáng điệu đường cong. Sau mỗi mục, tự làm nhiệm vụ cuối mỗi mục.
+::: {#cach-doc-bat-dau}
+<!-- zo-section cach-doc-bat-dau -->
+
+Thử trả lời câu hỏi mở đầu trước khi đọc phần giải thích. Khi vẽ đồ thị, ghi các dữ kiện đã tính rồi phác từng nhánh theo chiều biến thiên. Sau mỗi mục, tự làm nhiệm vụ cuối mục và giữ bài trên giấy để đối chiếu.
+
+<!-- /zo-section -->
+:::
 
 - Cần học hoặc nhớ lại: mở [Bài học](#bai-hoc).
 - Đã nắm phần học, muốn tự thực hiện: mở [Luyện tập](#luyen-tap).
@@ -221,13 +229,19 @@ Sau khi hoàn tất, ghi ngày gốc và hẹn ôn sau khoảng $2$–$3$ ngày,
 
 ::: {#dinh-huong .zo-lesson-intro}
 
-Mỗi nét trên đồ thị được bảo đảm bởi dữ kiện nào? Khi khảo sát, em sẽ nối công thức, dấu đạo hàm, giới hạn và các điểm đặc biệt với cùng một hình vẽ; dùng chúng để phát hiện nét vẽ mâu thuẫn.
+<!-- zo-section dinh-huong lesson-intro -->
+
+Từ công thức của hàm số, em dựa vào đâu để đặt các điểm và vẽ đúng từng nhánh của đồ thị?
+
+Em sẽ lập bảng biến thiên, xác định các điểm đặc trưng và tìm tiệm cận nếu có. Sau khi vẽ, em đối chiếu từng nhánh với các dữ kiện đã tính.
+
+<!-- /zo-section -->
 
 :::
 
 ### Khởi động {#khoi-dong}
 
-Tự làm trước khi tra lời giải. Ghi cả điều kiện và lí do, không chỉ đáp số.
+Tự làm bốn nhiệm vụ trên giấy. Ghi điều kiện xác định và các bước tính để đối chiếu sau khi làm xong.
 
 :::::::::: {#KD01 .zo-learning-task data-zo-type="task" data-zo-task="G04-KD01" data-zo-function="function.warmup" data-zo-number="1" .zo-lesson-activity}
 
@@ -235,7 +249,6 @@ Tự làm trước khi tra lời giải. Ghi cả điều kiện và lí do, kh�
 
 Cho $r(x)=\frac{x^2-9}{x-3}$. Tìm tập xác định, rút gọn trên tập xác định ấy và giải thích vì sao sau rút gọn không được tự thêm điểm có hoành độ $3$ vào đồ thị.
 
-[Xem lời giải](#lg-KD01).
 
 ::::::::::
 
@@ -245,7 +258,6 @@ Cho $r(x)=\frac{x^2-9}{x-3}$. Tìm tập xác định, rút gọn trên tập x�
 
 Với $p(x)=x^3-12x$, tính $p^\prime(x)$, xét dấu trên các khoảng và xác định hoành độ cực trị. Một nghiệm của đạo hàm phải được kiểm thêm điều gì trước khi kết luận cực trị?
 
-[Xem lời giải](#lg-KD02).
 
 ::::::::::
 
@@ -255,7 +267,6 @@ Với $p(x)=x^3-12x$, tính $p^\prime(x)$, xét dấu trên các khoảng và x�
 
 Cho $q(x)=1+\frac{2}{x+2}$. Tính giới hạn khi $x\to-2^-$, $x\to-2^+$, $x\to-\infty$ và $x\to+\infty$. Ghi các đường tiệm cận tương ứng.
 
-[Xem lời giải](#lg-KD03).
 
 ::::::::::
 
@@ -265,11 +276,18 @@ Cho $q(x)=1+\frac{2}{x+2}$. Tính giới hạn khi $x\to-2^-$, $x\to-2^+$, $x\to
 
 Viết $\frac{x^2+2x+5}{x+1}$ thành một đa thức bậc nhất cộng một phân thức có tử là hằng số. Ghi điều kiện, rồi kiểm phép chia bằng cách lấy mẫu nhân với thương và cộng phần dư.
 
-[Xem lời giải](#lg-KD04).
 
 ::::::::::
 
-#### Điểm dừng 01 — Sau khi làm xong {#CP-KD data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 01 — Sau khi làm xong"}
+::: {.answer-link}
+[Xem lời giải](#lg-khoi-dong)
+:::
+
+#### Điểm dừng 01 — Đối chiếu bài Khởi động {#CP-KD data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 01 — Đối chiếu bài Khởi động"}
+
+<!-- zo-section CP-KD reading-disclosure -->
+
+So bài làm với lời giải của bốn nhiệm vụ. Nếu còn bước chưa giải thích được, chọn dòng tương ứng để ôn rồi quay lại bài.
 
 ::: {#g04-table-03 .table-scroll}
 | Bài/điều còn vướng | Phần cần ôn | Trở lại bài |
@@ -279,25 +297,26 @@ Viết $\frac{x^2+2x+5}{x+1}$ thành một đa thức bậc nhất cộng một 
 | Hướng giới hạn | Đọc đúng phía tiến tới. Xem [Giới hạn và tiệm cận](#nen-gioi-han). | [Nhiệm vụ 03 của Khởi động](#KD03) |
 | Phép chia đa thức | Kiểm thương và phần dư. Xem [Thương và phần dư](#nen-chia). | [Nhiệm vụ 04 của Khởi động](#KD04) |
 :::
-Nếu thao tác đã vững, vào [mục đầu Bài học](#bh-01) hoặc chọn hoạt động phù hợp; không phải đi qua mọi thẻ nền.
+Nếu đã giải thích được cách làm của cả bốn nhiệm vụ, sang [mục 1 của Bài học](#bh-01). Nếu vừa ôn lại, tự làm một câu nền chưa xem lời giải rồi quay lại nhiệm vụ còn vướng.
 
-### 1. Từ dữ kiện đến sơ đồ khảo sát {#bh-01}
+<!-- /zo-section -->
+
+### 1. Cần làm những bước nào khi khảo sát hàm số? {#bh-01}
 
 
 
-:::::::::: {#GM01 .zo-learning-task data-zo-type="task" data-zo-task="G04-GM01" data-zo-function="function.guided_thinking" data-zo-number="1" .zo-lesson-activity}
+:::::::::: {#GM01 .zo-learning-task data-zo-type="task" data-zo-task="G04-GM01" data-zo-function="function.guided_thinking" data-zo-number="1" .zo-lesson-activity data-zo-lead="true"}
 
-**Gợi mở 01 — Cùng đạo hàm, có cùng đồ thị?**
+<!-- zo-section GM01 lesson-lead -->
+Nếu chỉ biết một hàm số đồng biến trên tập xác định, em có xác định được đồ thị cắt trục tung ở đâu không?
 
-Thử trả lời trước khi đọc tiếp.
+Muốn xác định giao điểm với trục tung, em cần biết hàm số có xác định tại $0$ hay không và, nếu có, giá trị của hàm số tại đó. Khi vẽ đồ thị, ta phối hợp các điểm như thế với chiều biến thiên và các giới hạn.
 
-Hai hàm số $u(x)=x^3+x$ và $v(x)=x^3+x+2$ có cùng đạo hàm. Nếu biết dấu đạo hàm của chúng, em đã có thể vẽ chúng thành cùng một đồ thị chưa? Hãy so sánh tại $x=0$.
-
-Ta có $u(0)=0$ và $v(0)=2$. Dấu đạo hàm cho cùng chiều biến thiên nhưng chưa xác định vị trí đồ thị. Cần ghép thêm giá trị, giới hạn và các dữ kiện đặc trưng.
+<!-- /zo-section -->
 
 ::::::::::
 
-#### 1.1. Phương pháp — Sơ đồ khảo sát {#kt-01 data-zo-type="method" data-zo-unit="G04-U01"}
+#### Sơ đồ khảo sát {#kt-01 data-zo-type="method" data-zo-unit="G04-U01"}
 
 Một bản khảo sát gồm ba việc chính:
 
@@ -313,13 +332,16 @@ Trong bảng biến thiên, cần phân biệt giá trị hàm số tại một 
 
 :::::::::: {#VD01 .zo-lesson-activity}
 
+<!-- zo-section VD01 markdown -->
 **Ví dụ 01 — Cùng dấu đạo hàm, khác vị trí**
 
-Với hai hàm ở Gợi mở, $u^\prime(x)=v^\prime(x)=3x^2+1>0$ trên $\mathbb R$. Cả hai đồng biến trên $\mathbb R$, không có cực trị; cùng tiến tới $-\infty$ khi $x\to-\infty$ và $+\infty$ khi $x\to+\infty$.
+Với $u(x)=x^3+x$ và $v(x)=x^3+x+2$, $u^\prime(x)=v^\prime(x)=3x^2+1>0$ trên $\mathbb R$. Cả hai đồng biến trên $\mathbb R$, không có cực trị; cùng tiến tới $-\infty$ khi $x\to-\infty$ và $+\infty$ khi $x\to+\infty$.
 
 Nhưng $v(x)-u(x)=2$ với mọi $x$: đồ thị thứ hai cao hơn đồ thị thứ nhất một khoảng theo phương thẳng đứng bằng $2$ tại cùng hoành độ. Chỉ một bảng ghi dấu và chiều đi chưa quyết định được tung độ từng điểm.
 
 **Tự kiểm một hình vừa vẽ:** điểm đã đánh dấu có thỏa công thức không; chiều đường cong có khớp dấu đạo hàm không; hướng gần tiệm cận có đúng giới hạn một phía không; có vô tình thêm một điểm bị loại không?
+
+<!-- /zo-section -->
 
 ::::::::::
 
@@ -329,27 +351,26 @@ Nhưng $v(x)-u(x)=2$ với mọi $x$: đồ thị thứ hai cao hơn đồ thị
 
 Một bản khảo sát của $h(x)=x^3+x-1$ ghi: tập xác định $\mathbb R$; đạo hàm $3x^2+1>0$; đồng biến trên $\mathbb R$; đồ thị đi qua $O(0;0)$. Chỉ ra phần sai, sửa lại và bổ sung hai giới hạn ở vô cực. Bản sửa đã cho phép kết luận có cực trị chưa?
 
-[Xem lời giải](#lg-T01). Nếu chưa biết kiểm tra một điểm có thuộc đồ thị hay không, thay hoành độ của điểm vào công thức rồi so sánh kết quả với tung độ đã cho; xem cách dùng giá trị hàm số ở [Ví dụ 01](#VD01).
+[Xem lời giải](#lg-T01)
 
 ::::::::::
 
-### 2. Khảo sát và vẽ đồ thị hàm số bậc ba {#bh-02}
+### 2. Dựa vào đâu để vẽ đồ thị hàm bậc ba? {#bh-02}
 
 
 
-:::::::::: {#GM02 .zo-learning-task data-zo-type="task" data-zo-task="G04-GM02" data-zo-function="function.guided_thinking" data-zo-number="2" .zo-lesson-activity}
+:::::::::: {#GM02 .zo-learning-task data-zo-type="task" data-zo-task="G04-GM02" data-zo-function="function.guided_thinking" data-zo-number="2" .zo-lesson-activity data-zo-lead="true"}
 
-**Gợi mở 02 — Đổi dấu và đổi chiều**
+<!-- zo-section GM02 lesson-lead -->
+Nếu đạo hàm lần lượt mang dấu dương, âm, dương trên ba khoảng liên tiếp, đồ thị đổi chiều thế nào? Nếu đạo hàm bằng $0$ tại một điểm và dương ở cả hai phía, đồ thị có đổi chiều ở đó không?
 
-Thử trả lời trước khi đọc tiếp.
+Ở trường hợp đầu, hàm số lần lượt đồng biến, nghịch biến rồi đồng biến. Ở trường hợp sau, hàm số vẫn đồng biến ở cả hai phía của điểm đang xét. Khi dùng dấu đạo hàm để kết luận về cực trị, trước hết kiểm tra điểm đó thuộc tập xác định, rồi xét dấu ở hai phía.
 
-Nếu đạo hàm lần lượt mang dấu dương, âm, dương trên ba khoảng liên tiếp, đồ thị đổi chiều thế nào? Nếu đạo hàm chỉ bằng $0$ tại một điểm nhưng dương ở cả hai phía, điều gì trong dự đoán ấy phải thay đổi?
-
-Trường hợp đầu gợi hai lần đổi chiều; trường hợp sau không có sự đổi chiều tại mốc ấy. Để kết luận cực trị phải xét điểm thuộc tập xác định và dấu hai phía, không chỉ giải phương trình đạo hàm.
+<!-- /zo-section -->
 
 ::::::::::
 
-#### 2.1. Những thông tin cần giữ {#kt-02 data-zo-type="explanation" data-zo-unit="G04-U02"}
+#### Dấu của đạo hàm và tâm đối xứng {#kt-02 data-zo-type="explanation" data-zo-unit="G04-U02"}
 
 Với $f(x)=ax^3+bx^2+cx+d$, $a\ne0$, tập xác định là $\mathbb R$ và
 $$
@@ -383,22 +404,24 @@ Vì $f(x)=(x-1)^2(x+2)$, giao với trục hoành là $(-2;0)$ và $(1;0)$; giao
 
 ![Đồ thị đối chiếu với các dữ kiện đã trình bày trong lời giải.](giao_dien/assets/figures_0_4/VD02.svg)
 
-Hai giao điểm với trục hoành không phải hai điểm cực trị: phải đọc riêng nghiệm của hàm và nghiệm của đạo hàm.
+Điểm $(-2;0)$ là giao điểm với trục hoành, còn $(1;0)$ vừa là giao điểm vừa là điểm cực tiểu của đồ thị. Tìm giao điểm bằng cách giải $f(x)=0$. Khi tìm cực trị, xét dấu của $f^\prime(x)$ ở hai phía của mỗi nghiệm của đạo hàm.
+
+<!-- zo-section video-h01 video-card -->
 
 ::: {.content-visible when-format="html"}
 
 ```{=html}
 <details class="zo-block zo-block-gray zo-learning-video" id="video-h01" data-youtube-id="5kg3zmAnetM" data-scheduled-at="2026-11-16T19:00:00+07:00" data-public-playback="pending">
-<summary class="zo-block-title">Video: Giao điểm với trục hoành có phải là điểm cực trị?</summary>
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Giao trục hoành có phải là điểm cực trị?</summary>
 <div class="zo-block-body">
-<p class="zo-video-status" role="status">Dự kiến công khai lúc 19:00 ngày 16/11/2026 (giờ Việt Nam). Video đang chờ xác nhận xem được trên YouTube.</p>
 <div class="zo-video-player"></div>
-<p><a href="https://www.youtube.com/watch?v=5kg3zmAnetM" target="_blank" rel="noopener">Mở video trên YouTube</a></p>
 </div>
 </details>
 ```
 
 :::
+
+<!-- /zo-section -->
 
 ::::::::::
 
@@ -432,31 +455,30 @@ Hàm $u(x)=x^3+x$ ở Ví dụ 01 cũng không có cực trị, nhưng đạo h�
 
 Với $p(x)=-(x-1)^3+2$, tìm đạo hàm, lập bảng biến thiên, kết luận cực trị và xác định tâm đối xứng. Phác đồ thị bằng tâm và các điểm có hoành độ $0$, $2$; không cần viết chính xác giao điểm với trục hoành.
 
-[Xem lời giải](#lg-T02). Nếu còn nhầm đạo hàm bằng $0$ với cực trị, xem lại [Ví dụ 03](#VD03).
+[Xem lời giải](#lg-T02)
 
 ::::::::::
 
-### 3. Khảo sát hàm phân thức bậc nhất trên bậc nhất {#bh-03}
+### 3. Làm sao vẽ hai nhánh của đồ thị phân thức bậc nhất trên bậc nhất? {#bh-03}
 
 
 
-:::::::::: {#GM03 .zo-learning-task data-zo-type="task" data-zo-task="G04-GM03" data-zo-function="function.guided_thinking" data-zo-number="3" .zo-lesson-activity}
+:::::::::: {#GM03 .zo-learning-task data-zo-type="task" data-zo-task="G04-GM03" data-zo-function="function.guided_thinking" data-zo-number="3" .zo-lesson-activity data-zo-lead="true"}
 
-**Gợi mở 03 — Cùng tiệm cận, khác vị trí**
+<!-- zo-section GM03 lesson-lead -->
+Xét hai nhánh có tung độ $2+\frac{3}{x-1}$ và $2-\frac{3}{x-1}$ khi $x>1$. Em hãy dùng dấu của phần chênh so với $2$ để xác định mỗi nhánh nằm ở phía nào của tiệm cận ngang.
 
-Thử trả lời trước khi đọc tiếp.
+Khi $x>1$, mẫu $x-1$ dương. Vì vậy, thêm $\frac{3}{x-1}$ vào $2$ cho nhánh nằm trên $y=2$, còn trừ đi phân thức ấy cho nhánh nằm dưới $y=2$. Hai đồ thị có cùng tiệm cận nhưng các nhánh có thể nằm ở hai phía khác nhau của đường ngang.
 
-Hai đồ thị cùng có tiệm cận $x=1$, $y=2$ có nhất thiết cùng nằm về một phía của đường $y=2$ khi $x>1$ không? So sánh dấu của $\frac{3}{x-1}$ và $-\frac{3}{x-1}$ trên khoảng ấy.
-
-Một phần dư dương cho nhánh bên phải nằm trên đường ngang; phần dư âm cho nhánh bên phải nằm dưới. Hai đường tiệm cận chưa cho biết toàn bộ vị trí và chiều đi của các nhánh.
+<!-- /zo-section -->
 
 ::::::::::
 
-#### 3.1. Từ công thức đến hai nhánh {#kt-03 data-zo-type="explanation" data-zo-unit="G04-U03"}
+#### Từ công thức đến hai nhánh {#kt-03 data-zo-type="explanation" data-zo-unit="G04-U03"}
 
 Với $f(x)=\frac{ax+b}{cx+d}$, điều kiện $c\ne0$, $ad-bc\ne0$ bảo đảm đây không phải hàm hằng sau rút gọn. Ta xét mẫu khác $0$, tính đạo hàm và các giới hạn. Không kết luận đơn điệu trên “toàn tập xác định” chỉ từ một dấu đạo hàm nếu tập xác định gồm hai khoảng rời.
 
-Đồ thị nhận giao điểm hai tiệm cận làm tâm đối xứng; hai đường phân giác của các góc tạo bởi hai tiệm cận là các trục đối xứng. Khi dùng hình để nhận đối xứng, hai trục tọa độ phải có cùng tỉ lệ độ dài.
+Đồ thị nhận giao điểm hai tiệm cận làm tâm đối xứng; hai đường phân giác của các góc tạo bởi hai tiệm cận là các trục đối xứng. Muốn nhận ra trục đối xứng bằng hình, cần dùng cùng một độ dài cho một đơn vị trên hai trục tọa độ. Hình ở Ví dụ 04–05 dùng hai thang đo khác nhau để minh họa vị trí các nhánh so với tiệm cận. Với các hình này, dùng phương trình hai tiệm cận để xác định các trục đối xứng.
 
 <p class="zo-source-note">Nguồn đối chiếu: Sách giáo khoa Toán 12, tập một, bộ Kết nối tri thức với cuộc sống, Bài 4, trang 28–29.</p>
 
@@ -487,37 +509,43 @@ Hai tiệm cận là $x=1$, $y=2$.
 
 ![Hai nhánh phân thức nghịch biến, tách tại tiệm cận đứng và tiến tới tiệm cận ngang.](giao_dien/assets/figures_0_4/VD04.svg)
 
-Không đặt một điểm đặc ở giao hai tiệm cận: tâm đối xứng không thuộc đồ thị này.
+<!-- zo-section video-h02 video-card -->
 
 ::: {.content-visible when-format="html"}
 
 ```{=html}
 <details class="zo-block zo-block-gray zo-learning-video" id="video-h02" data-youtube-id="BqFPK0s_Bsc" data-scheduled-at="2026-11-17T05:00:00+07:00" data-public-playback="pending">
-<summary class="zo-block-title">Video: Biết tiệm cận, đặt hai nhánh đồ thị thế nào?</summary>
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Hai nhánh nằm đâu so với tiệm cận?</summary>
 <div class="zo-block-body">
-<p class="zo-video-status" role="status">Dự kiến công khai lúc 05:00 ngày 17/11/2026 (giờ Việt Nam). Video đang chờ xác nhận xem được trên YouTube.</p>
 <div class="zo-video-player"></div>
-<p><a href="https://www.youtube.com/watch?v=BqFPK0s_Bsc" target="_blank" rel="noopener">Mở video trên YouTube</a></p>
 </div>
 </details>
 ```
 
 :::
+
+<!-- /zo-section -->
+
+<!-- zo-section VD04 block-video-bridge -->
+Không đặt một điểm đặc ở giao hai tiệm cận: tâm đối xứng không thuộc đồ thị này.
+<!-- /zo-section -->
+
+<!-- zo-section video-h05 video-card -->
 
 ::: {.content-visible when-format="html"}
 
 ```{=html}
 <details class="zo-block zo-block-gray zo-learning-video" id="video-h05" data-youtube-id="81fOEFbITeo" data-scheduled-at="2026-11-18T19:00:00+07:00" data-public-playback="pending">
-<summary class="zo-block-title">Video: Tâm đối xứng có nhất thiết nằm trên đồ thị?</summary>
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Tâm đối xứng có thể nằm ngoài đồ thị?</summary>
 <div class="zo-block-body">
-<p class="zo-video-status" role="status">Dự kiến công khai lúc 19:00 ngày 18/11/2026 (giờ Việt Nam). Video đang chờ xác nhận xem được trên YouTube.</p>
 <div class="zo-video-player"></div>
-<p><a href="https://www.youtube.com/watch?v=81fOEFbITeo" target="_blank" rel="noopener">Mở video trên YouTube</a></p>
 </div>
 </details>
 ```
 
 :::
+
+<!-- /zo-section -->
 
 ::::::::::
 
@@ -527,31 +555,30 @@ Không đặt một điểm đặc ở giao hai tiệm cận: tâm đối xứng
 
 Khảo sát và vẽ đồ thị $g(x)=\frac{x}{x+2}=1-\frac{2}{x+2}$. Ghi tập xác định, đạo hàm, khoảng đơn điệu, cực trị, bốn giới hạn cần thiết, tiệm cận, giao điểm với các trục tọa độ và tâm đối xứng. Vì sao không nối đường cong qua $x=-2$?
 
-[Xem lời giải](#lg-T03). Nếu chưa biết kết hợp chiều biến thiên và tiệm cận để vẽ hai nhánh, xem lại [Ví dụ 04](#VD04).
+[Xem lời giải](#lg-T03)
 
 ::::::::::
 
-### 4. Khảo sát hàm phân thức bậc hai trên bậc nhất {#bh-04}
+### 4. Tiệm cận xiên giúp vẽ đồ thị phân thức bậc hai trên bậc nhất thế nào? {#bh-04}
 
 
 
-:::::::::: {#GM04 .zo-learning-task data-zo-type="task" data-zo-task="G04-GM04" data-zo-function="function.guided_thinking" data-zo-number="4" .zo-lesson-activity}
+:::::::::: {#GM04 .zo-learning-task data-zo-type="task" data-zo-task="G04-GM04" data-zo-function="function.guided_thinking" data-zo-number="4" .zo-lesson-activity data-zo-lead="true"}
 
-**Gợi mở 04 — Phần dư và cực trị**
-
-Thử trả lời trước khi đọc tiếp.
-
+<!-- zo-section GM04 lesson-lead -->
 So sánh hai hàm
 $$
 u(x)=x+1+\frac{1}{x-1},\qquad v(x)=x+1-\frac{1}{x-1}.
 $$
-Chúng cùng tiến gần đường thẳng nào khi $x\to+\infty$? Ở phía $x>1$, hàm nào nằm trên đường ấy? Có thể từ đó kết luận chúng có cùng cực trị không?
+Khi $x\to+\infty$, hai đồ thị tiến gần đường thẳng nào? Với $x>1$, đồ thị nào nằm trên đường ấy? Muốn so sánh cực trị của hai hàm, em cần kiểm tra thêm gì?
 
-Phần chênh lệch của cả hai với $x+1$ tiến về $0$, nhưng mang dấu trái nhau. Muốn biết cực trị phải tính đạo hàm; cùng tiệm cận không đủ.
+Cả hai đồ thị tiến gần đường thẳng $y=x+1$ khi $x\to+\infty$. Với $x>1$, đồ thị của $u$ nằm trên đường thẳng, còn đồ thị của $v$ nằm dưới. Để biết mỗi hàm có cực trị hay không, ta xét dấu của đạo hàm trên từng khoảng xác định.
+
+<!-- /zo-section -->
 
 ::::::::::
 
-#### 4.1. Phần thương, phần dư và đối xứng {#kt-04 data-zo-type="explanation" data-zo-unit="G04-U04"}
+#### Phần thương, phần dư và đối xứng {#kt-04 data-zo-type="explanation" data-zo-unit="G04-U04"}
 
 Sau phép chia, phân thức trong phạm vi bài có dạng “đa thức bậc nhất cộng phần dư trên mẫu bậc nhất”. Phần dư khác $0$ là điều cần giữ theo điều kiện của họ hàm. Tìm tiệm cận xiên bằng giới hạn của **hiệu** giữa hàm số và đa thức thương, với biến tiến tới từng đầu vô cực.
 
@@ -559,20 +586,22 @@ Sau phép chia, phân thức trong phạm vi bài có dạng “đa thức bậc
 
 <p class="zo-source-note">Nguồn đối chiếu: Sách giáo khoa Toán 12, tập một, bộ Kết nối tri thức với cuộc sống, Bài 4, trang 30–32.</p>
 
+<!-- zo-section video-h06 video-card -->
+
 ::: {.content-visible when-format="html"}
 
 ```{=html}
-<details class="zo-block zo-block-gray zo-learning-video" id="video-h06" data-youtube-id="JMlKXG7o_M0" data-scheduled-at="2026-11-19T05:00:00+07:00" data-public-playback="pending">
-<summary class="zo-block-title">Video: Hai tiệm cận có phải là hai trục đối xứng?</summary>
+<details class="zo-block zo-block-gray zo-learning-video" id="video-h06" data-youtube-id="JMlKXG7o_M0" data-scheduled-at="2026-11-19T19:00:00+07:00" data-public-playback="pending">
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Tiệm cận có phải là trục đối xứng?</summary>
 <div class="zo-block-body">
-<p class="zo-video-status" role="status">Dự kiến công khai lúc 05:00 ngày 19/11/2026 (giờ Việt Nam). Video đang chờ xác nhận xem được trên YouTube.</p>
 <div class="zo-video-player"></div>
-<p><a href="https://www.youtube.com/watch?v=JMlKXG7o_M0" target="_blank" rel="noopener">Mở video trên YouTube</a></p>
 </div>
 </details>
 ```
 
 :::
+
+<!-- /zo-section -->
 
 :::::::::: {#VD05 .zo-lesson-activity}
 
@@ -600,9 +629,11 @@ $$
 $$
 đường $y=x+1$ là tiệm cận xiên.
 
+<!-- zo-section g04-table-07 block-variation-labels -->
 ::: {#g04-table-07 .zo-native-bbt data-bbt="g04-table-07"}
 :::
-Giá trị $x=1$ không thuộc tập xác định, nên hai nhánh được xét riêng trên các khoảng ở hai phía của $1$. Hai nghiệm của phương trình $u^\prime(x)=0$ là $x=0$ và $x=2$.
+<!-- /zo-section -->
+Giá trị $x=1$ không thuộc tập xác định, nên hai nhánh được xét riêng trên các khoảng ở hai phía của $1$.
 
 Đồ thị giao cả hai trục tại $O(0;0)$, tâm đối xứng $I(1;2)$. Nhánh bên trái ở dưới đường xiên; nhánh bên phải ở trên. Hai trục đối xứng là hai đường phân giác của $x=1$ và $y=x+1$, không phải chính hai tiệm cận.
 
@@ -610,20 +641,22 @@ Giá trị $x=1$ không thuộc tập xác định, nên hai nhánh được xé
 
 Giá trị cực đại $0$ nhỏ hơn giá trị cực tiểu $4$ vẫn có thể xảy ra. Cực đại tại $x=0$ chỉ được so sánh với giá trị của hàm số ở các điểm đủ gần $0$; cực tiểu tại $x=2$ chỉ được so sánh với giá trị ở các điểm đủ gần $2$. Hai kết luận này không yêu cầu giá trị cực đại phải lớn hơn mọi giá trị cực tiểu.
 
+<!-- zo-section video-h04 video-card -->
+
 ::: {.content-visible when-format="html"}
 
 ```{=html}
 <details class="zo-block zo-block-gray zo-learning-video" id="video-h04" data-youtube-id="skiszwSA3bk" data-scheduled-at="2026-11-18T05:00:00+07:00" data-public-playback="pending">
-<summary class="zo-block-title">Video: Giá trị cực đại có thể nhỏ hơn giá trị cực tiểu?</summary>
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Cực đại nhỏ hơn cực tiểu, được không?</summary>
 <div class="zo-block-body">
-<p class="zo-video-status" role="status">Dự kiến công khai lúc 05:00 ngày 18/11/2026 (giờ Việt Nam). Video đang chờ xác nhận xem được trên YouTube.</p>
 <div class="zo-video-player"></div>
-<p><a href="https://www.youtube.com/watch?v=skiszwSA3bk" target="_blank" rel="noopener">Mở video trên YouTube</a></p>
 </div>
 </details>
 ```
 
 :::
+
+<!-- /zo-section -->
 
 ::::::::::
 
@@ -651,26 +684,30 @@ $$
 \lim_{x\to+\infty}[v(x)-(x+1)]=0.
 $$
 
+<!-- zo-section g04-table-08 block-variation-labels -->
 ::: {#g04-table-08 .zo-native-bbt data-bbt="g04-table-08"}
 :::
+<!-- /zo-section -->
 Tiệm cận và tâm vẫn là $x=1$, $y=x+1$, $I(1;2)$. Đồ thị giao với trục hoành tại $\left(-\sqrt{2};0\right)$, $\left(\sqrt{2};0\right)$, giao điểm với trục tung tại $(0;2)$. Nhánh trái nằm trên đường xiên, nhánh phải nằm dưới.
 
 ![Hai nhánh đồng biến không có cực trị, có cùng các tiệm cận với ví dụ trước.](giao_dien/assets/figures_0_4/VD06.svg)
+
+<!-- zo-section video-h03 video-card -->
 
 ::: {.content-visible when-format="html"}
 
 ```{=html}
 <details class="zo-block zo-block-gray zo-learning-video" id="video-h03" data-youtube-id="fPnd7CItgII" data-scheduled-at="2026-11-17T19:00:00+07:00" data-public-playback="pending">
-<summary class="zo-block-title">Video: Cùng tiệm cận, vì sao một hàm có cực trị, một hàm không?</summary>
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Cùng tiệm cận, sao cực trị khác nhau?</summary>
 <div class="zo-block-body">
-<p class="zo-video-status" role="status">Dự kiến công khai lúc 19:00 ngày 17/11/2026 (giờ Việt Nam). Video đang chờ xác nhận xem được trên YouTube.</p>
 <div class="zo-video-player"></div>
-<p><a href="https://www.youtube.com/watch?v=fPnd7CItgII" target="_blank" rel="noopener">Mở video trên YouTube</a></p>
 </div>
 </details>
 ```
 
 :::
+
+<!-- /zo-section -->
 
 ::::::::::
 
@@ -680,27 +717,26 @@ Tiệm cận và tâm vẫn là $x=1$, $y=x+1$, $I(1;2)$. Đồ thị giao với
 
 Cho $h(x)=x-1-\frac{4}{x-2}$. Tìm tập xác định, đạo hàm, biến thiên, cực trị, tiệm cận và tâm đối xứng. Lập bảng biến thiên và phác hai nhánh; dùng điểm có hoành độ $0$ để kiểm vị trí. Không cần giải chính xác giao với trục hoành.
 
-[Xem lời giải](#lg-T04). Nếu nhầm dấu đạo hàm hoặc vị trí hai nhánh so với tiệm cận xiên, xem lại [Ví dụ 05](#VD05) và [Ví dụ 06](#VD06).
+[Xem lời giải](#lg-T04)
 
 ::::::::::
 
-### 5. Giải thích kết quả khảo sát trong bài toán thực tế {#bh-05}
+### 5. Điều kiện của mô hình ảnh hưởng thế nào đến kết luận? {#bh-05}
 
 
 
-:::::::::: {#GM05 .zo-learning-task data-zo-type="task" data-zo-task="G04-GM05" data-zo-function="function.guided_thinking" data-zo-number="5" .zo-lesson-activity}
+:::::::::: {#GM05 .zo-learning-task data-zo-type="task" data-zo-task="G04-GM05" data-zo-function="function.guided_thinking" data-zo-number="5" .zo-lesson-activity data-zo-lead="true"}
 
-**Gợi mở 05 — Điều kiện của mô hình và giá trị có thể đạt**
-
-Thử trả lời trước khi đọc tiếp.
-
-Một công thức chi phí trung bình có dạng $A(x)=2+\frac{12}{x}$, trong đó $x$ là khối lượng sản phẩm, tính bằng tấn. Công thức có nghĩa toán học khi $x<0$, nhưng phần đồ thị đó có mô tả sản lượng không? Nếu chỉ xét $1\le x\le6$, đường ngang $y=2$ có cho biết giá trị nhỏ nhất trên đoạn này không?
+<!-- zo-section GM05 lesson-lead -->
+Một công thức chi phí trung bình có dạng $A(x)=2+\frac{12}{x}$, trong đó $x$ là khối lượng sản phẩm, tính bằng tấn. Phần công thức ứng với $x<0$ có diễn tả được chi phí sản xuất không? Nếu chỉ xét từ $1$ đến $6$ tấn, em có thể đọc giá trị nhỏ nhất từ đường ngang $y=2$ không?
 
 Khối lượng không âm; bài toán còn giới hạn khối lượng được xét. Trên đoạn ấy, giá trị nhỏ nhất phải được tìm trong đoạn, không lấy một giới hạn ở vô cực.
 
+<!-- /zo-section -->
+
 ::::::::::
 
-#### 5.1. Ba câu hỏi trước khi diễn giải {#kt-05 data-zo-type="explanation" data-zo-unit="G04-U05"}
+#### Phạm vi của kết luận trong mô hình {#kt-05 data-zo-type="explanation" data-zo-unit="G04-U05"}
 
 Đang xét tập nào? Giá trị nào được đạt trong tập đó? Kết luận đang nói về mô hình được cho hay về thực tế chưa được kiểm chứng?
 
@@ -736,60 +772,65 @@ Giá trị lớn nhất là $14$, đạt tại $x=1$. Không có giá trị nh�
 
 Một mô hình cho $B(x)=4+\frac{18}{x}$ triệu đồng mỗi tấn, với $x\ge2$. Tìm chiều biến thiên, giá trị lớn nhất và giải thích có hay không giá trị nhỏ nhất. Nếu chỉ xét $[2;6]$, kết luận về giá trị nhỏ nhất thay đổi thế nào? Không dùng riêng hình vẽ để thay lập luận.
 
-[Xem lời giải](#lg-T05). Nếu nhầm cận dưới với giá trị nhỏ nhất, xem lại [Ví dụ 07](#VD07).
+[Xem lời giải](#lg-T05)
 
 ::::::::::
 
 ### Khép lại bài học {#khep-lai}
 
-Không nhìn lời giải, em hãy giải thích vì sao cần biết tập xác định trước khi xét biến thiên; vì sao đạo hàm bằng $0$ chưa đủ kết luận cực trị; và vì sao cùng tiệm cận chưa quyết định cùng đồ thị. Chọn một hình của bài học, chỉ ra dữ kiện bảo đảm mỗi giao điểm, mốc cực trị và hướng nhánh.
+Tự trả lời trước khi xem lại bài.
 
-Nếu còn vướng, xem đúng mục đó. Nếu đã nắm cách làm, vào [Luyện tập](#luyen-tap) hoặc chọn hoạt động phù hợp; làm được câu ngay sau ví dụ chưa xác nhận việc nhớ sau khoảng trễ.
+- Khi đạo hàm bằng $0$ tại một điểm và dương ở cả hai phía, hàm số có cực trị tại điểm đó không? Vì sao?
+- Với phân thức có tiệm cận đứng, em dùng dữ kiện nào để biết nhánh ở mỗi phía đi lên hay đi xuống khi tiến gần đường đó?
+- Chọn một đồ thị trong bài. Giải thích cách kiểm tra một điểm đã đánh dấu và chiều biến thiên của đoạn đồ thị chứa điểm ấy.
+
+Sau khi giải thích được các ý trên, em có thể sang [Luyện tập](#phieu-luyen).
 
 ## Luyện tập {#phieu-luyen}
 
 <span id="luyen-tap"></span>
 
-Tự làm trước khi mở lời giải; giữ riêng bài làm ban đầu và kết quả sau hỗ trợ. Chọn chặng theo việc còn cần luyện; phần chưa làm chưa có bằng chứng.
+::: {#dinh-huong-luyen-tap}
+<!-- zo-section dinh-huong-luyen-tap lesson-intro -->
 
-::: {#g04-table-luyen-tap .table-scroll}
-| Chặng | Trọng tâm luyện tập | Nhiệm vụ và Điểm dừng |
-|---|---|---|
-| [Bậc ba và phân thức bậc nhất](#chang-1) | Khảo sát bậc ba và phân thức bậc nhất; kiểm dấu và hình vẽ | [Nhiệm vụ 10](#L01)–[12](#L03); [Điểm dừng 02](#CP01) |
-| [Phân thức bậc hai và mô hình](#chang-2) | Ghép tiệm cận xiên với biến thiên, diễn giải đúng tập đang xét | [Nhiệm vụ 13](#L04)–[15](#L06); [Điểm dừng 03](#CP02) |
+[]{#g04-table-luyen-tap}
+
+Tự làm sáu nhiệm vụ trong hai chặng và giữ bài làm ban đầu để đối chiếu. Cuối mỗi chặng, dùng Điểm dừng để tìm bước còn vướng và chọn phần cần ôn trước khi đi tiếp.
+
+<!-- /zo-section -->
 :::
 
 ::: {#huong-dan-luyen-tap data-zo-instructions="required"}
 
-Có thể chia Luyện tập thành nhiều buổi. Ghi rõ mức hỗ trợ với câu đã xem lời giải; không tính việc nhớ lại đáp án là bằng chứng mới. Khi vướng, dùng đường hỗ trợ phù hợp ở Điểm dừng rồi trở lại bài đang làm.
+Em có thể chia hai chặng thành nhiều buổi. Nếu đã dùng gợi ý hoặc xem lời giải, ghi phần em đã xem cạnh bài làm.
 
 :::
 
-### Chặng 1 — Bậc ba và phân thức bậc nhất {#chang-1 data-zo-context="stage:1"}
+### Chặng 1 — Bậc ba và phân thức bậc nhất {#chang-1 data-zo-context="stage:1" data-zo-outline-group="true"}
 
-Mục tiêu: tự tổ chức bản khảo sát, kiểm cực trị qua dấu và vẽ đúng nhánh. Làm các nhiệm vụ dưới đây theo nhu cầu đã xác định; phần chưa làm chưa có bằng chứng.
+Ở chặng này, em dùng dấu đạo hàm để xét cực trị và dùng các giới hạn để đặt hai nhánh của đồ thị phân thức.
 
 #### Nhiệm vụ 10 — Khảo sát một hàm bậc ba {#L01 .zo-learning-task data-zo-type="task" data-zo-task="G04-L01" data-zo-function="function.practice" data-zo-number="10"}
 
 Khảo sát và vẽ đồ thị $f(x)=x^3-3x^2+4$. Ghi đủ tập xác định, đạo hàm/dấu, cực trị, giới hạn, bảng biến thiên, giao điểm với các trục tọa độ và tâm đối xứng. Kiểm việc đường cong đi qua hay chạm trục hoành tại các giao điểm.
 
-[Xem lời giải](#lg-L01).
+[Xem lời giải](#lg-L01)
 
 
-#### Nhiệm vụ 11 — Không có cực trị theo hai cách {#L02 .zo-learning-task data-zo-type="task" data-zo-task="G04-L02" data-zo-function="function.practice" data-zo-number="11"}
+#### Nhiệm vụ 11 — So sánh hai hàm bậc ba {#L02 .zo-learning-task data-zo-type="task" data-zo-task="G04-L02" data-zo-function="function.practice" data-zo-number="11"}
 
 So sánh $p(x)=x^3+3x^2+3x$ với $q(x)=x^3+3x$. Tìm dấu đạo hàm và cực trị của mỗi hàm. Với $p$, tính tâm đối xứng và giải thích ý nghĩa của điểm có đạo hàm bằng $0$. Không yêu cầu khảo sát đầy đủ hai đồ thị.
 
-[Xem lời giải](#lg-L02).
+[Xem lời giải](#lg-L02)
 
 
-#### Nhiệm vụ 12 — Khảo sát phân thức với hai nhánh tăng {#L03 .zo-learning-task data-zo-type="task" data-zo-task="G04-L03" data-zo-function="function.practice" data-zo-number="12"}
+#### Nhiệm vụ 12 — Khảo sát phân thức bậc nhất trên bậc nhất {#L03 .zo-learning-task data-zo-type="task" data-zo-task="G04-L03" data-zo-function="function.practice" data-zo-number="12"}
 
 Khảo sát và vẽ đồ thị $f(x)=\frac{3x-8}{x-2}$. Nêu tập xác định, chiều biến thiên, cực trị, các giới hạn, tiệm cận, giao điểm với các trục tọa độ, tâm và các trục đối xứng.
 
-[Xem lời giải](#lg-L03).
+[Xem lời giải](#lg-L03)
 
-### Điểm dừng 02 — Đối chiếu chặng đầu {#CP01 data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 02 — Đối chiếu chặng đầu"}
+#### Điểm dừng 02 — Đối chiếu chặng đầu {#CP01 data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 02 — Đối chiếu chặng đầu"}
 
 ::: {#g04-table-10 .table-scroll}
 | Việc cần xác nhận | Bài làm cần đối chiếu | Nếu chưa đúng |
@@ -798,33 +839,33 @@ Khảo sát và vẽ đồ thị $f(x)=\frac{3x-8}{x-2}$. Nêu tập xác địn
 | Phân biệt điểm đạo hàm bằng $0$ với điểm cực trị bằng dấu hai phía | [Nhiệm vụ 11](#L02) | Xem [bậc ba không có cực trị](#VD03); [Nhiệm vụ 27 của Sửa lỗi, ý a](#S01) |
 | Giữ hai khoảng xác định; giới hạn, tiệm cận và hướng hai nhánh phân thức bậc nhất khớp nhau | [Nhiệm vụ 12](#L03) | Xem [phân thức bậc nhất](#bh-03); [Nhiệm vụ 28 của Sửa lỗi, ý a](#S02) |
 :::
-Chỉ dùng ý sửa chưa gặp trước đó và đúng lỗi. Nếu đúng, giải thích được và hình khớp dữ kiện, ghi bằng chứng rồi chọn chặng tiếp hoặc hoạt động phù hợp. Nếu sai thao tác, mở [Ôn nền](#on-nen); nếu hết câu mới, [ghi phần chưa xác nhận](#het-bai-moi). Sau hỗ trợ trở về Điểm dừng này; không phải làm lại mọi câu của chặng.
+Nếu giải thích được các bước và hình khớp dữ kiện, chuyển sang [Chặng 2](#chang-2). Nếu còn vướng, xem phần được dẫn ở đúng dòng rồi tự làm ý sửa lỗi em chưa gặp. [Ôn nền](#on-nen) giúp em tập lại thao tác còn yếu. Nếu đã hết câu phù hợp, [ghi kĩ năng cần thử lại](#het-bai-moi).
 
-### Chặng 2 — Tiệm cận xiên và điều kiện của mô hình {#chang-2 data-zo-context="stage:2"}
+### Chặng 2 — Tiệm cận xiên và điều kiện của mô hình {#chang-2 data-zo-context="stage:2" data-zo-outline-group="true"}
 
-Mục tiêu: phân biệt hai trường hợp có cực trị và không có cực trị của hàm phân thức bậc hai trên bậc nhất; giải thích kết quả của mô hình theo đúng điều kiện mà biến số được phép nhận.
+So sánh hai đồ thị phân thức có tiệm cận xiên rồi vận dụng cách khảo sát vào một mô hình có giới hạn sản lượng.
 
 #### Nhiệm vụ 13 — Khảo sát phân thức có tiệm cận xiên {#L04 .zo-learning-task data-zo-type="task" data-zo-task="G04-L04" data-zo-function="function.practice" data-zo-number="13"}
 
 Khảo sát và vẽ đồ thị $h(x)=\frac{x^2+2x+4}{x}$. Giải thích vì sao có thể có giá trị cực đại nhỏ hơn giá trị cực tiểu. Xác định tâm và mô tả hai trục đối xứng, không bắt buộc tìm phương trình các đường phân giác.
 
-[Xem lời giải](#lg-L04).
+[Xem lời giải](#lg-L04)
 
 
 #### Nhiệm vụ 14 — Dấu trừ làm thay đổi hai nhánh {#L05 .zo-learning-task data-zo-type="task" data-zo-task="G04-L05" data-zo-function="function.practice" data-zo-number="14"}
 
 Khảo sát và vẽ đồ thị $v(x)=\frac{x^2-x-3}{x+1}$. Kiểm lại dấu đạo hàm bằng cách viết dưới dạng thương và phần dư; xác định giao điểm với các trục tọa độ và tâm đối xứng.
 
-[Xem lời giải](#lg-L05).
+[Xem lời giải](#lg-L05)
 
 
 #### Nhiệm vụ 15 — Đồ thị chỉ trên khoảng sản lượng được phép {#L06 .zo-learning-task data-zo-type="task" data-zo-task="G04-L06" data-zo-function="function.practice" data-zo-number="15"}
 
 Một mô hình chi phí trung bình cho $A(x)=3+\frac{24}{x}$ triệu đồng mỗi tấn, với khối lượng $x\in[2;8]$ tấn. Lập bảng biến thiên và vẽ phần đồ thị ứng với $x\in[2;8]$. Tìm giá trị lớn nhất, giá trị nhỏ nhất và khối lượng để đạt từng giá trị ấy. Nhận xét câu “đường $y=3$ là tiệm cận ngang nên chi phí nhỏ nhất bằng $3$”.
 
-[Xem lời giải](#lg-L06).
+[Xem lời giải](#lg-L06)
 
-### Điểm dừng 03 — Đối chiếu khảo sát và diễn giải {#CP02 data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 03 — Đối chiếu khảo sát và diễn giải"}
+#### Điểm dừng 03 — Đối chiếu khảo sát và diễn giải {#CP02 data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 03 — Đối chiếu khảo sát và diễn giải"}
 
 ::: {#g04-table-11 .table-scroll}
 | Việc cần xác nhận | Bài làm cần đối chiếu | Nếu chưa đúng |
@@ -833,38 +874,69 @@ Một mô hình chi phí trung bình cho $A(x)=3+\frac{24}{x}$ triệu đồng m
 | Giải thích không có cực trị bằng dấu đạo hàm; bảng và hình thể hiện đúng từng khoảng | [Nhiệm vụ 14](#L05) | [Ví dụ không cực trị](#VD06); [Nhiệm vụ 28 của Sửa lỗi, ý c](#S02) |
 | Đọc giá trị được đạt trên đoạn đang xét, có đơn vị | [Nhiệm vụ 15](#L06) | [Điều kiện của mô hình](#bh-05); [Nhiệm vụ 28 của Sửa lỗi, ý d](#S02) |
 :::
-Nếu hình vẽ của trường hợp không có cực trị còn sai, dùng ý c chưa gặp trước đó và kiểm tra cả hình vẽ, không chỉ phép tính đạo hàm. Em có thể bắt đầu Kiểm tra khi đã chuẩn bị kĩ hoặc đủ tự tin, hoặc quay lại đúng mục học nếu cần. Khi đánh giá kết quả, không dùng số câu đúng ở những phần khác để bỏ qua một nội dung còn vướng.
+Nếu đồ thị ở Nhiệm vụ 14 còn sai, tự làm ý c của Nhiệm vụ 28 khi em chưa gặp ý này. So cả hai nhánh với dấu đạo hàm và các giới hạn đã tính. Khi đã chuẩn bị kĩ hoặc đủ tự tin, em có thể sang [Kiểm tra](#tu-kiem-tra).
 
 ## Kiểm tra {#tu-kiem-tra}
 
 <span id="kiem-tra"></span>
 
-Chọn khi đã chuẩn bị kĩ hoặc đủ tự tin. **Một lượt tự lực hoàn toàn**, không chia thành các đợt, không xem Bài học, gợi ý hoặc lời giải trong lượt. Thời lượng đề xuất cho bản này là $75$ phút; đây là bài kiểm theo mục tiêu học liệu, không mô phỏng một đề thi tốt nghiệp.
+::: {#dinh-huong-kiem-tra}
+<!-- zo-section dinh-huong-kiem-tra lesson-intro -->
 
-Ghi thời điểm bắt đầu; làm trên giấy, ghi cả bảng và hình. Nếu cần hỗ trợ hoặc phải dừng, kết thúc lượt, ghi phần đã làm và thời lượng thực tế rồi mới mở hỗ trợ. Không nối phần làm sau hỗ trợ vào kết quả độc lập. Chưa dùng thang điểm cộng dồn; đối chiếu từng mục tiêu ở cuối lượt.
+Khi đã chuẩn bị kĩ hoặc đủ tự tin, hãy tự làm cả bốn nhiệm vụ trong một lượt. Làm trên giấy, ghi các bước lập luận, bảng biến thiên và hình vẽ theo yêu cầu. Nếu cần dừng hoặc mở hỗ trợ, kết thúc lượt và ghi phần đã tự làm.
+
+**Thời gian đề xuất: 75 phút · 20 điểm**
+
+<!-- /zo-section -->
+:::
+
+### Đề bài {#de-kiem-tra}
 
 #### Nhiệm vụ 16 — Khảo sát hàm bậc ba {#K01 .zo-learning-task data-zo-type="task" data-zo-task="G04-K01" data-zo-function="function.test" data-zo-number="16"}
+
+**5 điểm.**
 
 Khảo sát và vẽ đồ thị $f(x)=-x^3+3x^2$. Trình bày tập xác định, đạo hàm và dấu, cực trị, giới hạn, bảng biến thiên, giao điểm với các trục tọa độ, tâm đối xứng. Giải thích việc đồ thị đi qua hay chạm trục hoành.
 
 
 #### Nhiệm vụ 17 — Khảo sát phân thức bậc nhất {#K02 .zo-learning-task data-zo-type="task" data-zo-task="G04-K02" data-zo-function="function.test" data-zo-number="17"}
 
+**4 điểm.**
+
 Khảo sát và vẽ đồ thị $f(x)=\frac{x+3}{x+1}$. Nêu tập xác định, đạo hàm, các giới hạn ở hai phía điểm loại và hai đầu vô cực, tiệm cận, bảng biến thiên, giao điểm với các trục tọa độ và tâm đối xứng.
 
 
 #### Nhiệm vụ 18 — Khảo sát phân thức bậc hai {#K03 .zo-learning-task data-zo-type="task" data-zo-task="G04-K03" data-zo-function="function.test" data-zo-number="18"}
+
+**7 điểm.**
 
 Khảo sát và vẽ đồ thị $h(x)=\frac{x^2+3x}{x-1}$. Nêu đầy đủ các dữ kiện của sơ đồ khảo sát; xác định tâm đối xứng và mô tả cách xác định các trục đối xứng, không cần tìm phương trình các trục ấy.
 
 
 #### Nhiệm vụ 19 — Kết luận trong tập đang xét của mô hình {#K04 .zo-learning-task data-zo-type="task" data-zo-task="G04-K04" data-zo-function="function.test" data-zo-number="19"}
 
+**4 điểm.**
+
 Một mô hình chi phí trung bình là $B(x)=5+\frac{18}{x}$ triệu đồng mỗi tấn, áp dụng với $3\le x\le9$ tấn. Tìm chiều biến thiên, giá trị lớn nhất và nhỏ nhất trên tập đang xét này. Nhận xét lời giải “đường tiệm cận ngang là $y=5$ nên chi phí trung bình nhỏ nhất là $5$ triệu đồng mỗi tấn”. Có thể dùng bài toán này để kết luận chi phí ở sản lượng $20$ tấn không?
 
-### Điểm dừng 04 — Kết thúc lượt và đối chiếu kết quả {#CPK data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 04 — Kết thúc lượt và đối chiếu kết quả"}
+### Sau khi hoàn thành bài kiểm tra {#sau-khi-hoan-thanh-kiem-tra}
 
-Lưu bài ban đầu, đánh dấu chỗ chưa làm; sau đó mới [Xem lời giải](#lg-kiem-tra).
+<!-- zo-section sau-khi-hoan-thanh-kiem-tra reading-prefix -->
+
+Khi đã làm xong cả đề, bấm [Xem lời giải](#lg-kiem-tra) để mở nhóm lời giải Kiểm tra.
+
+<!-- /zo-section -->
+
+#### Điểm dừng 04 — Kết thúc lượt và đối chiếu kết quả {#CPK data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 04 — Kết thúc lượt và đối chiếu kết quả"}
+
+Giữ bài làm ban đầu và đánh dấu phần chưa làm. Mở lời giải từng nhiệm vụ và tự chấm theo **Căn cứ cho điểm**. Ghi riêng điểm bài tự làm và kết quả sau khi sửa. [Dùng bảng ở dưới để chọn mục tiêu cần ôn lại.]{.zo-post-test-review-reference}
+
+::: {.zo-post-test-review}
+
+<details class="zo-block zo-learning-guidance">
+<summary class="zo-block-title">Xem lại những ý em còn vướng</summary>
+
+<!-- zo-section g04-table-12 block-table -->
 
 ::: {#g04-table-12 .table-scroll}
 | Mục tiêu cần kiểm | Bài làm cần đối chiếu | Biểu hiện cần có |
@@ -872,9 +944,15 @@ Lưu bài ban đầu, đánh dấu chỗ chưa làm; sau đó mới [Xem lời g
 | Tổ chức bản khảo sát | [Nhiệm vụ 16](#K01), [17](#K02), [18](#K03) | Trình bày đủ các dữ kiện được yêu cầu; công thức, đạo hàm, biến thiên, giới hạn, bảng và hình phù hợp với nhau, giữ đúng tập xác định. |
 | Khảo sát hàm số bậc ba | [Nhiệm vụ 16](#K01) | Dùng dấu đạo hàm để kết luận biến thiên và cực trị; nối các mốc, giới hạn, giao điểm với hình; giải thích việc đi qua hay chạm trục hoành. |
 | Khảo sát phân thức bậc nhất trên bậc nhất | [Nhiệm vụ 17](#K02) | Giữ điểm loại và hai khoảng xác định; tìm đúng giới hạn, tiệm cận và giao điểm; bảng và hai nhánh đồ thị thể hiện đúng chiều biến thiên. |
-| Khảo sát phân thức bậc hai trên bậc nhất | [Nhiệm vụ 18](#K03) | Nối phép chia với tiệm cận xiên; xét đúng dấu đạo hàm, cực trị và giới hạn trên từng khoảng; bảng và hình khớp các dữ kiện ấy. |
+| Khảo sát phân thức bậc hai trên bậc nhất | [Nhiệm vụ 18](#K03) | Tìm đúng đường thẳng và dùng giới hạn để xác nhận tiệm cận xiên. Xét dấu đạo hàm, cực trị và giới hạn trên từng khoảng. Kiểm tra bảng biến thiên và đồ thị có khớp các dữ kiện ấy không. |
 | Nhận biết đối xứng | [Nhiệm vụ 16](#K01), [17](#K02), [18](#K03) | Xác định đúng tâm đối xứng. Với Nhiệm vụ 18, mô tả đúng cách xác định các trục đối xứng từ hai đường tiệm cận; không yêu cầu tìm phương trình các trục ấy. |
 | Kiểm các biểu diễn và diễn giải mô hình | [Nhiệm vụ 16](#K01)–[18](#K03); [Nhiệm vụ 19](#K04) | Đối chiếu công thức, bảng và hình; kết luận chiều biến thiên và các giá trị được đạt trong đúng tập đang xét, có đơn vị; bác việc lấy tiệm cận làm giá trị nhỏ nhất hoặc dùng mô hình ngoài điều kiện đã cho. |
+:::
+
+<!-- /zo-section -->
+
+</details>
+
 :::
 
 Sau khi kết thúc lượt, chọn hỗ trợ theo phần còn vướng:
@@ -885,24 +963,23 @@ Sau khi kết thúc lượt, chọn hỗ trợ theo phần còn vướng:
 - **Phân thức bậc hai và đối xứng:** [Nhiệm vụ 30 của Sửa lỗi, ý b](#S04).
 - **Điều kiện của mô hình, giá trị đạt và đơn vị:** [Nhiệm vụ 30 của Sửa lỗi, ý d](#S04).
 
-Với mỗi mục tiêu, ghi phần đã tự làm đúng, lỗi cụ thể còn mắc, phần chưa có bài làm để đối chiếu hoặc phần đã dùng trợ giúp. Bài Kiểm tra này chưa hỏi riêng hai trường hợp: hàm bậc ba không có cực trị và hàm phân thức bậc hai trên bậc nhất không có cực trị. Để nhận xét hai trường hợp ấy, xem thêm bài tự làm tương ứng trong Bài học hoặc Luyện tập; không suy rằng vẽ đúng các đồ thị trong bài Kiểm tra là đã làm đúng mọi trường hợp.
+Với mỗi mục tiêu, ghi phần em tự làm đúng và bước còn vướng hoặc đã dùng hỗ trợ. Muốn tự kiểm thêm trường hợp không có cực trị, xem [Nhiệm vụ 11](#L02) về hàm bậc ba và [Nhiệm vụ 14](#L05) về hàm phân thức.
 
-Nếu lỗi thiết yếu đã được xác nhận đúng bằng câu phù hợp chưa gặp trước đó, ghi phần sửa riêng. Nếu chưa có bằng chứng phù hợp, giữ mục tiêu chưa xác nhận. Khi đủ điều kiện hoàn tất lượt chính, ghi ngày gốc và hẹn [Ôn lại](#on-lai); không bắt chờ hết các lượt ôn mới được học nội dung tiếp theo đủ tiên quyết.
+Sau khi sửa, tự làm một bài phù hợp mà em chưa gặp. Ghi kết quả thử lại vào [Nhật kí](#nhat-ky). Khi đã hoàn tất lượt học chính, ghi ngày hoàn tất và hẹn [Ôn lại](#on-lai).
 
 ## Ôn lại {#on-lai}
 
-Ghi ngày hẹn cụ thể tính từ ngày hoàn tất lượt chính. Các mốc dưới đây là lịch đề xuất; ghi khoảng trễ thực tế nếu đổi lịch. Chỉ mở lượt đến ngày hẹn. Trước khi tự làm, chưa đọc lại Bài học và chưa mở đề của lượt sau. Sau khi tự làm mới đối chiếu. Câu đã xem hoặc đã dùng để sửa trước đó không còn đo được khả năng nhớ độc lập như dự định.
+::: {#cach-thuc-hien-on-lai}
+<!-- zo-section cach-thuc-hien-on-lai lesson-intro -->
 
+[]{#g04-table-on-lai}
 
-::: {#g04-table-on-lai .table-scroll}
-| Thời điểm ôn | Nhiệm vụ cần tự làm | Điểm dừng |
-|---|---|---|
-| Sau khoảng $2$–$3$ ngày | [Nhiệm vụ 20](#O01) | [Điểm dừng 05](#CP-O01) |
-| Sau khoảng $7$ ngày | [Nhiệm vụ 21](#O02) | [Điểm dừng 06](#CP-O02) |
-| Sau khoảng $3$–$4$ tuần | [Nhiệm vụ 22](#O03) | [Điểm dừng 07](#CP-O03) |
+Sau khi đối chiếu ở [Điểm dừng 04](#CPK) và hoàn tất lượt học chính, ghi ngày hoàn tất vào [Nhật kí](#nhat-ky). Tính ba ngày hẹn từ ngày đó. Đến ngày hẹn, mở đúng lượt và tự làm trước khi đọc lại Bài học hoặc xem lời giải. Nếu đổi lịch, ghi ngày em thực sự làm bài.
+
+<!-- /zo-section -->
 :::
 
-### Lượt 1 — Sau khoảng $2$–$3$ ngày {#on-luot-1 data-zo-context="round:1" data-zo-review-disclosure="closed"}
+### Ôn lần 1 — Sau 2–3 ngày {#on-luot-1 data-zo-context="round:1" data-zo-review-disclosure="closed"}
 
 
 
@@ -910,13 +987,13 @@ Ghi ngày hẹn cụ thể tính từ ngày hoàn tất lượt chính. Các m�
 
 Không xem Bài học, tự lập danh sách những việc cần làm rồi khảo sát và phác đồ thị $f(x)=x^3-6x^2+9x$. Trình bày căn cứ cho hình vẽ và nhận xét đối xứng. Giữ bản tự làm trước khi mở lời giải.
 
-[Xem lời giải](#lg-O01).
+[Xem lời giải](#lg-O01)
 
-#### Điểm dừng 05 {#CP-O01 data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 05"}
+#### Điểm dừng 05 — Kiểm đồ thị hàm bậc ba {#CP-O01 data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 05 — Kiểm đồ thị hàm bậc ba"}
 
-Giữ bài tự làm, sau đó [Xem lời giải](#lg-O01). Ghi phần tự làm được và phần đã dùng trợ giúp.
+So các điểm cực trị, tâm và chỗ đồ thị gặp trục hoành với hình em đã vẽ. Nếu hình lệch dữ kiện, tự làm ý b của [Nhiệm vụ 31](#S05) khi em chưa gặp ý này. Ghi riêng kết quả tự làm và phần đã sửa vào [Nhật kí](#nhat-ky).
 
-### Lượt 2 — Sau khoảng $7$ ngày {#on-luot-2 data-zo-context="round:2" data-zo-review-disclosure="closed"}
+### Ôn lần 2 — Sau 7 ngày {#on-luot-2 data-zo-context="round:2" data-zo-review-disclosure="closed"}
 
 
 
@@ -926,13 +1003,13 @@ a) Khảo sát và phác đồ thị $f(x)=2-\frac{4}{x+1}$. Tự tổ chức b�
 
 b) Mô hình $A(x)=2+\frac{30}{x}$ triệu đồng mỗi tấn áp dụng trên $3\le x\le15$ tấn. Tìm giá trị lớn nhất, nhỏ nhất. Một bạn chọn $2$ làm giá trị nhỏ nhất. Em có đồng ý không? Giải thích dựa trên điều kiện áp dụng của mô hình.
 
-[Xem lời giải](#lg-O02).
+[Xem lời giải](#lg-O02)
 
-#### Điểm dừng 06 {#CP-O02 data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 06"}
+#### Điểm dừng 06 — Kiểm hai nhánh và phạm vi mô hình {#CP-O02 data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 06 — Kiểm hai nhánh và phạm vi mô hình"}
 
-Giữ bài tự làm, sau đó [Xem lời giải](#lg-O02). Ghi phần tự làm được và phần đã dùng trợ giúp.
+Kiểm bốn giới hạn của phân thức và xem em đã so sánh chi phí đúng trên đoạn cho trước chưa. Nếu còn vướng, tự làm ý a của [Nhiệm vụ 32](#S06) để kiểm lại hai nhánh, hoặc ý d để kiểm lại phạm vi mô hình. Chọn ý em chưa gặp. Ghi riêng kết quả tự làm và phần đã sửa vào [Nhật kí](#nhat-ky).
 
-### Lượt 3 — Sau khoảng $3$–$4$ tuần {#on-luot-3 data-zo-context="round:3" data-zo-review-disclosure="closed"}
+### Ôn lần 3 — Sau 3–4 tuần {#on-luot-3 data-zo-context="round:3" data-zo-review-disclosure="closed"}
 
 
 
@@ -940,23 +1017,31 @@ Giữ bài tự làm, sau đó [Xem lời giải](#lg-O02). Ghi phần tự làm
 
 Khảo sát và phác đồ thị $h(x)=x+2+\frac{1}{x}$. Tự tổ chức bản khảo sát và trình bày căn cứ cho hình vẽ. Nhận xét đối xứng, mô tả cách xác định các trục đối xứng; không cần viết phương trình các trục.
 
-[Xem lời giải](#lg-O03).
+[Xem lời giải](#lg-O03)
 
-#### Điểm dừng 07 {#CP-O03 data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 07"}
+#### Điểm dừng 07 — Kiểm tiệm cận xiên và tính đối xứng {#CP-O03 data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 07 — Kiểm tiệm cận xiên và tính đối xứng"}
 
-Giữ bài tự làm, sau đó [Xem lời giải](#lg-O03). Ghi phần tự làm được và phần đã dùng trợ giúp.
+Kiểm vị trí hai nhánh so với tiệm cận xiên và cách xác định các trục đối xứng. Nếu còn vướng, tự làm ý b của [Nhiệm vụ 32](#S06) khi em chưa gặp ý đó. Ghi riêng kết quả tự làm và phần đã sửa vào [Nhật kí](#nhat-ky).
 
 ## Ôn nền {#on-nen}
 
-Chọn đúng thao tác đang vướng; không cần làm cả bốn thẻ. Trong thẻ, đọc một mẫu, tự hoàn thành bước còn thiếu rồi đóng phần trợ giúp để làm nhiệm vụ cuối. Chỉ dùng câu chưa xem lời giải để nhận xét việc tự làm; câu đã gặp dùng để học lại. Sau đó quay về bước đang vướng của bài gốc. Làm được một thao tác nền chưa có nghĩa là đã hoàn thành một bài khảo sát.
+::: {#huong-dan-on-nen}
+<!-- zo-section huong-dan-on-nen lesson-intro -->
+
+Chọn thẻ theo bước em đang vướng. Đọc ví dụ, tự làm bước tiếp theo và đối chiếu. Sau đó thử một nhiệm vụ em chưa làm và chưa xem lời giải, rồi quay về bước đang vướng trong bài gốc.
+
+<!-- /zo-section -->
+:::
 
 <details id="nen-mien" class="zo-learning-guidance r1-foundation-unit"><summary>Tập xác định và điểm bị loại</summary>
 
+**Dùng thẻ này khi** em rút gọn được phân thức nhưng chưa biết phải bỏ điểm nào khỏi đồ thị.
+
 **Nối điều kiện với hình vẽ.** Với $f(x)=\frac{x^2-16}{x-4}$, điều kiện ban đầu là $x\ne4$. Trên tập ấy, $f(x)=x+4$. Vì thế đồ thị nằm trên đường thẳng $y=x+4$ nhưng bỏ điểm $(4;8)$. Rút gọn biểu thức không đưa điểm bị loại trở lại đồ thị.
 
-**Em hoàn thành bước còn thiếu.** Với $g(x)=\frac{x^2-2x-15}{x-5}$, đã có $x^2-2x-15=(x-5)(x+3)$. Hãy viết tập xác định, biểu thức rút gọn kèm điều kiện và tọa độ điểm bị bỏ.
+**Làm tiếp một bước.** Với $g(x)=\frac{x^2-2x-15}{x-5}$, đã có $x^2-2x-15=(x-5)(x+3)$. Hãy viết tập xác định, biểu thức rút gọn kèm điều kiện và tọa độ điểm bị bỏ.
 
-<details id="g04-completion-domain"><summary>Đối chiếu bước hoàn thành</summary>
+<details id="g04-completion-domain"><summary>Đối chiếu bước vừa làm</summary>
 
 $D=\mathbb R\setminus\{5\}$; $g(x)=x+3$ với $x\ne5$. Đồ thị là đường thẳng $y=x+3$ bỏ điểm $(5;8)$. Chỉ viết $g(x)=x+3$ mà mất điều kiện là chưa đủ.
 
@@ -965,17 +1050,14 @@ $D=\mathbb R\setminus\{5\}$; $g(x)=x+3$ với $x\ne5$. Đồ thị là đường
 :::: {#N1-Q .r1-foundation-confirmation data-zo-type="task" data-zo-function="function.foundation_confirmation" data-zo-task="G04-N1-Q" data-zo-number="23"}
 **Nhiệm vụ 23 — Tập xác định trên hình vẽ**
 
-Tự làm với $h(x)=\frac{x^2+x-12}{x+4}$: xác định tập xác định, rút gọn rồi mô tả chính xác đồ thị. Điểm nào trên đường thẳng rút gọn không thuộc đồ thị? Đồ thị cắt trục tung ở đâu?
+Cho $h(x)=\frac{x^2+x-12}{x+4}$: xác định tập xác định, rút gọn rồi mô tả chính xác đồ thị. Điểm nào trên đường thẳng rút gọn không thuộc đồ thị? Đồ thị cắt trục tung ở đâu?
 
-<details><summary>Đáp án và tiêu chí đối chiếu</summary>
+<details><summary>Xem lời giải</summary>
 
 $D=\mathbb R\setminus\{-4\}$; $h(x)=x-3$ với $x\ne-4$. Đồ thị là đường thẳng $y=x-3$ bỏ điểm $(-4;-7)$; giao điểm với trục tung là $(0;-3)$. Cần giữ điều kiện trong cả biểu thức và hình vẽ.
 
 </details>
 ::::
-
-**Nếu cần ôn kiến thức trước đó hoặc quay về bài đang làm:**
-
 
 Mở [Tập xác định và khoảng xét](../r1_g01/index.qmd?r1-view=on-nen&r1-return-page=r1_g04&r1-return=nen-mien&r1-return-view=on-nen&r1-return-label=T%E1%BA%ADp+x%C3%A1c+%C4%91%E1%BB%8Bnh+v%C3%A0+%C4%91i%E1%BB%83m+b%E1%BB%8B+lo%E1%BA%A1i#nen-n-txd-01). Giữ điều kiện của hàm số ban đầu khi rút gọn. Sau khi ôn, quay về [Nhiệm vụ 01 của Khởi động](#KD01) nếu em mở thẻ từ đó; nếu đang làm một bài khảo sát khác, trở lại bước tìm tập xác định của bài ấy. Làm đúng câu ôn nền chỉ cho biết em đã làm được thao tác đó, chưa thay cho việc hoàn thành bài khảo sát.
 
@@ -983,15 +1065,17 @@ Mở [Tập xác định và khoảng xét](../r1_g01/index.qmd?r1-view=on-nen&r
 
 <details id="nen-dao-ham" class="zo-learning-guidance r1-foundation-unit"><summary>Đạo hàm và xét dấu</summary>
 
+**Dùng thẻ này khi** em tính được đạo hàm nhưng chưa xác định được dấu và chiều biến thiên trên từng khoảng.
+
 **Từ đạo hàm đến từng khoảng biến thiên.** Với $f(x)=\frac{2x+3}{x-2}$, đặt $u=2x+3$, $v=x-2$. Trên $x\ne2$, quy tắc đạo hàm thương cho
 $$
 f^\prime(x)=\frac{u^\prime v-uv^\prime}{v^2}=\frac{2(x-2)-(2x+3)}{(x-2)^2}=\frac{-7}{(x-2)^2}<0.
 $$
 Mẫu bình phương dương trên tập xác định. Do đó hàm nghịch biến trên từng khoảng $(-\infty;2)$ và $(2;+\infty)$. Không nối hai khoảng qua điểm bị loại.
 
-**Em hoàn thành bước còn thiếu.** Với $g(x)=\frac{x+4}{x-3}$, đã có $g^\prime(x)=\frac{(x-3)-(x+4)}{(x-3)^2}$. Rút gọn tử, xét dấu rồi ghi các khoảng biến thiên.
+**Làm tiếp một bước.** Với $g(x)=\frac{x+4}{x-3}$, đã có $g^\prime(x)=\frac{(x-3)-(x+4)}{(x-3)^2}$. Rút gọn tử, xét dấu rồi ghi các khoảng biến thiên.
 
-<details id="g04-completion-derivative"><summary>Đối chiếu bước hoàn thành</summary>
+<details id="g04-completion-derivative"><summary>Đối chiếu bước vừa làm</summary>
 
 $g^\prime(x)=\frac{-7}{(x-3)^2}<0$ với $x\ne3$. Hàm nghịch biến trên từng khoảng $(-\infty;3)$ và $(3;+\infty)$.
 
@@ -1006,7 +1090,7 @@ a) $u(x)=\frac{4x-7}{x-3}$.
 
 b) $v(x)=x+1-\frac{9}{x+2}$.
 
-<details><summary>Đáp án và tiêu chí đối chiếu</summary>
+<details><summary>Xem lời giải</summary>
 
 a) Với $x\ne3$, $u^\prime(x)=\frac{4(x-3)-(4x-7)}{(x-3)^2}=\frac{-5}{(x-3)^2}<0$. Hàm nghịch biến trên từng khoảng $(-\infty;3)$ và $(3;+\infty)$.
 
@@ -1017,9 +1101,6 @@ b) Với $x\ne-2$, $v^\prime(x)=1+\frac{9}{(x+2)^2}>0$. Đạo hàm của $-\fra
 </details>
 ::::
 
-**Nếu cần ôn kiến thức trước đó hoặc quay về bài đang làm:**
-
-
 Mở [Đạo hàm đa thức](../r1_g01/index.qmd?r1-view=on-nen&r1-return-page=r1_g04&r1-return=nen-dao-ham&r1-return-view=on-nen&r1-return-label=%C4%90%E1%BA%A1o+h%C3%A0m+v%C3%A0+x%C3%A9t+d%E1%BA%A5u#nen-n-dh-01) khi sai đạo hàm đa thức; mở [Xét dấu biểu thức có nhân tử](../r1_g01/index.qmd?r1-view=on-nen&r1-return-page=r1_g04&r1-return=nen-dao-ham&r1-return-view=on-nen&r1-return-label=%C4%90%E1%BA%A1o+h%C3%A0m+v%C3%A0+x%C3%A9t+d%E1%BA%A5u#nen-n-dau-01) khi sai dấu. Với đạo hàm phân thức, dùng phần thực hành ngay trong thẻ này; nếu cần nối với toàn bộ bản khảo sát, xem [Ví dụ 04](#VD04), [Ví dụ 05](#VD05), rồi tự làm đúng ý phân thức trong nhóm Sửa lỗi thuộc nơi phát hiện.
 
 Trở về [Khởi động — Đạo hàm và dấu](#KD02) hoặc bước đạo hàm của bài gốc. Xét đúng dấu chưa tự xác nhận việc gọi tên cực trị, tiệm cận hoặc vẽ hình.
@@ -1027,6 +1108,8 @@ Trở về [Khởi động — Đạo hàm và dấu](#KD02) hoặc bước đ�
 </details>
 
 <details id="nen-gioi-han" class="zo-learning-guidance r1-foundation-unit"><summary>Giới hạn và giá trị được đạt</summary>
+
+**Dùng thẻ này khi** em chưa biết đặt nhánh nào ở phía trên hoặc dưới tiệm cận, hoặc dễ nhầm cận với giá trị đạt được.
 
 **Nối giới hạn với hai nhánh.** Dùng lại đồ thị của [Ví dụ 04](#VD04), $f(x)=2+\frac{3}{x-1}$, để học cách đọc; đây không phải một câu kiểm tra mới. Khi $x<1$, ta có $f(x)<2$; khi $x>1$, ta có $f(x)>2$. Kết hợp với $f^\prime(x)<0$ trên từng khoảng:
 
@@ -1037,9 +1120,9 @@ Trở về [Khởi động — Đạo hàm và dấu](#KD02) hoặc bước đ�
 
 Điểm $(0;-1)$ giúp kiểm vị trí nhánh trái. Giao hai tiệm cận $(1;2)$ là tâm đối xứng, không phải một điểm thuộc đồ thị. Với hàm này, dấu của $f(x)-2$ cho biết phía trên hay dưới đường $y=2$; chỉ biết tên hai tiệm cận thì chưa đủ để đặt hai nhánh.
 
-**Em hoàn thành bước còn thiếu.** Cho $g(x)=\frac{3x-11}{x-4}=3+\frac{1}{x-4}$. Đã biết $\lim_{x\to4^-}g(x)=-\infty$. Tìm giới hạn bên phải, hai giới hạn ở vô cực và vị trí mỗi nhánh so với $y=3$.
+**Làm tiếp một bước.** Cho $g(x)=\frac{3x-11}{x-4}=3+\frac{1}{x-4}$. Đã biết $\lim_{x\to4^-}g(x)=-\infty$. Tìm giới hạn bên phải, hai giới hạn ở vô cực và vị trí mỗi nhánh so với $y=3$.
 
-<details id="g04-completion-limits"><summary>Đối chiếu bước hoàn thành</summary>
+<details id="g04-completion-limits"><summary>Đối chiếu bước vừa làm</summary>
 
 $\lim_{x\to4^+}g(x)=+\infty$; hai giới hạn khi $x\to\pm\infty$ đều bằng $3$. Với $x<4$, nhánh nằm dưới $y=3$; với $x>4$, nhánh nằm trên $y=3$. Căn cứ là dấu của $g(x)-3=\frac{1}{x-4}$.
 
@@ -1052,7 +1135,7 @@ a) Với $q(x)=4-\frac{6}{x-2}$, tìm giới hạn tại hai phía của $2$ và
 
 b) Chi phí trung bình $A(x)=6+\frac{40}{x}$ triệu đồng mỗi tấn chỉ áp dụng khi $4\le x\le10$ tấn. Tìm giá trị nhỏ nhất, lớn nhất trên đoạn này. Một bạn chọn $6$ triệu đồng mỗi tấn làm giá trị nhỏ nhất bằng cách cho $x$ tăng mãi. Em có đồng ý không? Giải thích.
 
-<details><summary>Đáp án và tiêu chí đối chiếu</summary>
+<details><summary>Xem lời giải</summary>
 
 a) $D=\mathbb R\setminus\{2\}$. Giới hạn bên trái tại $2$ là $+\infty$, bên phải là $-\infty$; hai giới hạn ở vô cực đều bằng $4$. $q^\prime(x)=\frac{6}{(x-2)^2}>0$, nên mỗi nhánh đều đi lên. Nhánh trái nằm trên $y=4$, đi từ gần $4$ tới $+\infty$; nhánh phải nằm dưới $y=4$, đi từ $-\infty$ tới gần $4$. Nhánh trái qua $(0;7)$. Hình không nối qua $x=2$; vị trí, chiều đi và bốn đầu nhánh phải khớp các dữ kiện.
 
@@ -1063,9 +1146,6 @@ Hai ý kiểm hai việc khác nhau; ghi riêng ý đã tự làm được.
 </details>
 ::::
 
-**Nếu cần ôn kiến thức trước đó hoặc quay về bài đang làm:**
-
-
 Mở [Giới hạn một phía](../r1_g03/index.qmd?r1-view=on-nen&r1-return-page=r1_g04&r1-return=nen-gioi-han&r1-return-view=on-nen&r1-return-label=Gi%E1%BB%9Bi+h%E1%BA%A1n+v%C3%A0+gi%C3%A1+tr%E1%BB%8B+%C4%91%C6%B0%E1%BB%A3c+%C4%91%E1%BA%A1t#N-GH-02) khi nhầm hướng/dấu; [Giới hạn ở vô cực](../r1_g03/index.qmd?r1-view=on-nen&r1-return-page=r1_g04&r1-return=nen-gioi-han&r1-return-view=on-nen&r1-return-label=Gi%E1%BB%9Bi+h%E1%BA%A1n+v%C3%A0+gi%C3%A1+tr%E1%BB%8B+%C4%91%C6%B0%E1%BB%A3c+%C4%91%E1%BA%A1t#N-GH-03) khi bỏ một đầu hoặc thay vô cực như một số; [Cận và giá trị được đạt](../r1_g02/index.qmd?r1-view=on-nen&r1-return-page=r1_g04&r1-return=nen-gioi-han&r1-return-view=on-nen&r1-return-label=Gi%E1%BB%9Bi+h%E1%BA%A1n+v%C3%A0+gi%C3%A1+tr%E1%BB%8B+%C4%91%C6%B0%E1%BB%A3c+%C4%91%E1%BA%A1t#nen-n-gh-01) khi nhầm cận với giá trị nhỏ nhất.
 
 Chỉ dùng phần phù hợp với phân thức đang học, không cần làm nhánh căn của thẻ giới hạn ở vô cực. Trở về [Khởi động — Giới hạn có hướng](#KD03) hoặc bài đang làm trước khi mở hỗ trợ; nếu vướng mô hình, trở về [mục đọc đúng tập đang xét](#bh-05).
@@ -1074,15 +1154,17 @@ Chỉ dùng phần phù hợp với phân thức đang học, không cần làm 
 
 <details id="nen-chia" class="zo-learning-guidance r1-foundation-unit"><summary>Biến đổi phân thức</summary>
 
+**Dùng thẻ này khi** em chưa chắc phép chia đa thức hoặc chưa biết dùng phần dư để tìm tiệm cận xiên.
+
 **Thương và dư dẫn tới đường nào?** Với $f(x)=\frac{x^2+2x+8}{x+2}$, chia tử cho mẫu được thương $x$, dư $8$, vì $x(x+2)+8=x^2+2x+8$. Do đó
 $$
 f(x)=x+\frac{8}{x+2}\quad(x\ne-2).
 $$
 Hiệu $f(x)-x$ tiến về $0$ khi $x\to\pm\infty$, nên $y=x$ là tiệm cận xiên. Đường $x=-2$ là tiệm cận đứng; giao hai tiệm cận là tâm $(-2;-2)$. Phải kiểm thương bằng phép nhân lại và kiểm giới hạn của hiệu, không chỉ nhìn bậc của tử, mẫu.
 
-**Em hoàn thành bước còn thiếu.** Với $g(x)=\frac{x^2-2x+7}{x-1}$, đã tìm được thương $x-1$. Tìm số dư, viết lại phân thức kèm điều kiện và kết luận tiệm cận xiên từ giới hạn của hiệu.
+**Làm tiếp một bước.** Với $g(x)=\frac{x^2-2x+7}{x-1}$, đã tìm được thương $x-1$. Tìm số dư, viết lại phân thức kèm điều kiện và kết luận tiệm cận xiên từ giới hạn của hiệu.
 
-<details id="g04-completion-division"><summary>Đối chiếu bước hoàn thành</summary>
+<details id="g04-completion-division"><summary>Đối chiếu bước vừa làm</summary>
 
 $(x-1)^2+6=x^2-2x+7$, nên $g(x)=x-1+\frac{6}{x-1}$ với $x\ne1$. Hiệu $g(x)-(x-1)=\frac{6}{x-1}\to0$ ở cả hai đầu vô cực; tiệm cận xiên là $y=x-1$.
 
@@ -1093,15 +1175,12 @@ $(x-1)^2+6=x^2-2x+7$, nên $g(x)=x-1+\frac{6}{x-1}$ với $x\ne1$. Hiệu $g(x)-
 
 Cho $h(x)=\frac{x^2-4x+10}{x-2}$. Chia tử cho mẫu và kiểm bằng phép nhân lại. Xác định hai tiệm cận, tâm đối xứng và phía của mỗi nhánh so với tiệm cận xiên. Giải thích căn cứ cho các kết luận ấy; chưa cần khảo sát toàn bộ hàm số.
 
-<details><summary>Đáp án và tiêu chí đối chiếu</summary>
+<details><summary>Xem lời giải</summary>
 
 $(x-2)^2+6=x^2-4x+10$, nên $h(x)=x-2+\frac{6}{x-2}$ với $x\ne2$. Hiệu $h(x)-(x-2)$ tiến về $0$ ở hai đầu vô cực, cho tiệm cận xiên $y=x-2$. Giới hạn bên trái tại $2$ là $-\infty$, bên phải là $+\infty$, cho tiệm cận đứng $x=2$. Tâm là giao hai tiệm cận $I(2;0)$. Hiệu âm khi $x<2$ và dương khi $x>2$: nhánh trái dưới đường $y=x-2$, nhánh phải trên đường ấy. Đây mới là dữ kiện về tiệm cận và vị trí; muốn vẽ hoàn chỉnh còn phải xét biến thiên và các điểm đặc biệt.
 
 </details>
 ::::
-
-**Nếu cần ôn kiến thức trước đó hoặc quay về bài đang làm:**
-
 
 Mở [Biến đổi phân thức: giữ điều kiện, kiểm thương và dư](../r1_g03/index.qmd?r1-view=on-nen&r1-return-page=r1_g04&r1-return=nen-chia&r1-return-view=on-nen&r1-return-label=Bi%E1%BA%BFn+%C4%91%E1%BB%95i+ph%C3%A2n+th%E1%BB%A9c#N-DS-01). Ví dụ của thẻ cũng xuất hiện trong Khởi động để nối nền đã học; nếu đã xem, dùng nó để nhớ thao tác, không nhận là bằng chứng tự lực mới. Sau tự kiểm nền chưa gặp trước đó, quay về [Khởi động — Thương và phần dư](#KD04) hoặc bước chia của bài gốc. Cần kiểm giới hạn phần dư khi kết luận tiệm cận.
 
@@ -1111,9 +1190,17 @@ Khi mở thẻ ở học liệu khác, dùng liên kết “Quay lại” phía 
 </details>
 ## Sửa lỗi {#sua-loi}
 
-Dùng sau khi đã tự làm và biết điều cần sửa; riêng Kiểm tra phải kết thúc lượt trước. Không cần làm tất cả các câu ở đây. Chọn theo **nơi phát hiện và mục tiêu thực sự sai**, xem lại đúng phần rồi tự làm ý phù hợp chưa gặp trước đó. Giữ bài ban đầu và ghi mức hỗ trợ.
+::: {#cach-thuc-hien-sua-loi}
+<!-- zo-section cach-thuc-hien-sua-loi lesson-intro -->
 
-### Chọn đúng ý và nơi quay về {#chon-sua-loi}
+Giữ bài làm ban đầu và dùng bảng Tra lỗi để tìm bước cần sửa. Sau khi sửa, tự làm một ý phù hợp mà em chưa làm và chưa xem lời giải. Làm xong mới mở lời giải để đối chiếu rồi quay về bài hoặc Điểm dừng đã dẫn em đến đây.
+
+<!-- /zo-section -->
+:::
+
+### Tra lỗi {#chon-sua-loi data-zo-remediation-chooser="true"}
+
+Tìm dòng giống với bài làm của em rồi chọn bài tự kiểm theo phần em vừa làm. Nếu gặp lỗi trong Bài học, chọn nhóm **Sau Luyện tập**. Hãy kết thúc lượt Kiểm tra trước khi dùng phần này.
 
 ::: {#g04-table-13 .table-scroll data-zo-remediation="bottlenecks-v1"}
 
@@ -1121,7 +1208,7 @@ Mỗi dòng dưới đây chỉ ra một điều cần phân biệt để hiểu
 
 | Nút thắt nhận thức | Biểu hiện dễ nhầm | Câu hỏi và cách tháo gỡ | Tự kiểm tra |
 |---|---|---|---|
-| Công thức và tập xác định | Thêm điểm sau rút gọn hoặc vẽ đường nối qua giá trị làm mẫu bằng $0$. | **Hàm số có giá trị tại điểm đó không?** Giữ điểm bị loại trong bảng và hình; xét riêng các nhánh của tập xác định. [Xem lại kiến thức](#kt-01). | **Sau Luyện tập:** [Nhiệm vụ 28, ý a](#S02). **Sau Kiểm tra:** [Nhiệm vụ 30, ý a](#S04). **Sau Ôn lại:** [Nhiệm vụ 32, ý a](#S06). Các ý này kiểm điểm bị loại của phân thức; chưa có bài Sửa lỗi riêng về mất điểm sau rút gọn. |
+| Công thức và tập xác định | Thêm điểm sau rút gọn hoặc vẽ đường nối qua giá trị làm mẫu bằng $0$. | **Hàm số có giá trị tại điểm đó không?** Ghi mốc bị loại trong bảng biến thiên và xét riêng các khoảng ở hai phía. Khi vẽ, để hở vị trí điểm bị khuyết nếu đồ thị tiến tới một điểm hữu hạn. Nếu có tiệm cận đứng, dừng mỗi nhánh ở phía tương ứng của tiệm cận. [Xem lại kiến thức](#kt-01). | **Sau Luyện tập:** [Nhiệm vụ 28, ý a](#S02). **Sau Kiểm tra:** [Nhiệm vụ 30, ý a](#S04). **Sau Ôn lại:** [Nhiệm vụ 32, ý a](#S06). Nếu đã bỏ quên điều kiện sau khi rút gọn, tự làm [Nhiệm vụ 23 trong Ôn nền](#N1-Q) khi em chưa gặp bài này. |
 | Đạo hàm và dấu của đạo hàm | Sai dấu khi đạo hàm phần phân thức, kéo theo bảng và hình sai. | **Phép đạo hàm và dấu trên từng khoảng đã được kiểm riêng chưa?** Giữ dấu của phần dư; tính lại đạo hàm trước khi kết luận biến thiên. [Xem lại kiến thức](#VD06). | **Sau Luyện tập:** [Nhiệm vụ 28, ý b và c](#S02). **Sau Kiểm tra:** [Nhiệm vụ 30, ý b và c](#S04). **Sau Ôn lại:** [Nhiệm vụ 32, ý b và c](#S06). |
 | Đạo hàm bằng không và sự đổi chiều | Coi mọi nghiệm của đạo hàm là điểm cực trị. | **Dấu hai phía có thay đổi không?** Phân biệt nghiệm kép của đạo hàm với hai nghiệm phân biệt; nêu lí do có hoặc không có cực trị. [Xem lại kiến thức](#VD03). | **Sau Luyện tập:** [Nhiệm vụ 27, ý a](#S01). **Sau Kiểm tra:** [Nhiệm vụ 29, ý a](#S03). **Sau Ôn lại:** [Nhiệm vụ 31, ý a](#S05). |
 | Nghiệm của hàm số và nghiệm của đạo hàm | Dùng giao điểm với trục hoành để đếm cực trị hoặc nhầm chạm trục với cắt trục. | **Đang giải $f(x)=0$ hay $f^\prime(x)=0$?** Tìm giao điểm và xét cực trị riêng; đối chiếu dấu, chiều biến thiên tại từng điểm. [Xem lại kiến thức](#VD02). | **Sau Luyện tập:** [Nhiệm vụ 27, ý b](#S01). **Sau Kiểm tra:** [Nhiệm vụ 29, ý b](#S03). **Sau Ôn lại:** [Nhiệm vụ 31, ý b](#S05). |
@@ -1139,11 +1226,11 @@ Mỗi dòng dưới đây chỉ ra một điều cần phân biệt để hiểu
 :::
 Các ý a, b, c của nhóm phân thức kiểm các trường hợp khác nhau; mỗi ý có bảng và hình để đối chiếu. Đúng một ý không tự xác nhận ý còn lại. Chỉ chọn ý khớp lỗi và chưa gặp trước đó.
 
-### Khi câu phù hợp đã gặp trước đó hoặc vẫn chưa đúng {#het-bai-moi}
+[]{#het-bai-moi}**Khi đã gặp bài phù hợp.**
 
 Bài đã gặp trước đây vẫn có thể dùng để ôn cách làm, nhưng không được coi là một bài mới để tự kiểm tra. Nếu đã biết lời giải hoặc đã làm bài với trợ giúp, hãy ghi rõ điều đó; không tính lần làm lại là kết quả tự giải một bài mới. Không làm trước bài Kiểm tra, bài của lượt Ôn lại sau hoặc bài Sửa lỗi dành cho phần học khác chỉ để thay một bài đã gặp. Khi không còn bài phù hợp để kiểm tra thêm, ghi “Chưa có bài mới để xác nhận thêm ở mục tiêu này”, xem lại phần đang vướng và tiếp tục nội dung khác mà em đã đủ kiến thức.
 
-### Sau Luyện tập {#sua-sau-luyen data-zo-context="after:area.practice"}
+### Sau Luyện tập {#sua-sau-luyen data-zo-context="after:area.practice" data-zo-review-disclosure="closed"}
 
 #### Nhiệm vụ 27 — Bậc ba {#S01 .zo-learning-task data-zo-type="task" data-zo-task="G04-S01" data-zo-function="function.remediation" data-zo-number="27"}
 
@@ -1151,7 +1238,7 @@ a) Khảo sát và phác đồ thị $p(x)=-(x+2)^3+5$ theo đủ sơ đồ. Đ�
 
 b) Khảo sát và phác đồ thị $f(x)=x^3+3x^2-4$: tập xác định, đạo hàm/dấu, cực trị, giới hạn, bảng biến thiên, giao điểm với các trục tọa độ và tâm.
 
-[Xem lời giải](#lg-S01).
+[Xem lời giải](#lg-S01)
 
 #### Nhiệm vụ 28 — Phân thức và bài toán thực tế {#S02 .zo-learning-task data-zo-type="task" data-zo-task="G04-S02" data-zo-function="function.remediation" data-zo-number="28"}
 
@@ -1163,11 +1250,11 @@ c) Khảo sát và vẽ $v(x)=x+3-\frac{1}{x+1}$ theo đủ sơ đồ; mô tả 
 
 d) Mô hình $A(x)=1+\frac{20}{x}$ triệu đồng mỗi tấn áp dụng với $x\ge2$ tấn. Tìm giá trị lớn nhất, giải thích có hay không giá trị nhỏ nhất. Xét lại nếu tập đang xét là $[2;10]$.
 
-[Xem lời giải](#lg-S02).
+[Xem lời giải](#lg-S02)
 
 **Sau đối chiếu:** ghi đúng ý đã xác nhận, trở về [Nhiệm vụ 05](#T01), [06](#T02), [07](#T03), [08](#T04), [09](#T05), hoặc [Điểm dừng 02](#CP01), [Điểm dừng 03](#CP02) đã gọi. Không tự chọn một nơi khác để bỏ qua tiêu chí còn thiếu.
 
-### Sau Kiểm tra {#sua-sau-kiem data-zo-context="after:area.test"}
+### Sau Kiểm tra {#sua-sau-kiem data-zo-context="after:area.test" data-zo-review-disclosure="closed"}
 
 #### Nhiệm vụ 29 — Bậc ba {#S03 .zo-learning-task data-zo-type="task" data-zo-task="G04-S03" data-zo-function="function.remediation" data-zo-number="29"}
 
@@ -1175,7 +1262,7 @@ a) Khảo sát và phác đồ thị $p(x)=-(x-2)^3+3$ theo đủ sơ đồ. Đ�
 
 b) Khảo sát và phác đồ thị $f(x)=-x^3-3x^2+4$ theo đủ sơ đồ. Dùng ý b để xác nhận lỗi ở bài khảo sát bậc ba; ý a kiểm riêng trường hợp không có cực trị.
 
-[Xem lời giải](#lg-S03).
+[Xem lời giải](#lg-S03)
 
 #### Nhiệm vụ 30 — Phân thức và bài toán thực tế {#S04 .zo-learning-task data-zo-type="task" data-zo-task="G04-S04" data-zo-function="function.remediation" data-zo-number="30"}
 
@@ -1187,11 +1274,11 @@ c) Khảo sát và vẽ $v(x)=x+2-\frac{4}{x+2}$ theo đủ sơ đồ; mô tả 
 
 d) Mô hình $A(x)=4+\frac{24}{x}$ triệu đồng mỗi tấn áp dụng với $x\ge3$ tấn. Xét giá trị lớn nhất, có hay không giá trị nhỏ nhất; rồi xét lại trên $[3;12]$.
 
-[Xem lời giải](#lg-S04).
+[Xem lời giải](#lg-S04)
 
 **Sau đối chiếu:** trở về [kết quả Kiểm tra](#CPK), giữ bài gốc và ghi bằng chứng sửa tách biệt. Chỉ ý phù hợp được xác nhận, không đổi cả kết quả lượt thành “tự lực”.
 
-### Sau Ôn lại {#sua-sau-on data-zo-context="after:area.review"}
+### Sau Ôn lại {#sua-sau-on data-zo-context="after:area.review" data-zo-review-disclosure="closed"}
 
 #### Nhiệm vụ 31 — Bậc ba {#S05 .zo-learning-task data-zo-type="task" data-zo-task="G04-S05" data-zo-function="function.remediation" data-zo-number="31"}
 
@@ -1199,7 +1286,7 @@ a) Khảo sát và phác đồ thị $p(x)=(x-1)^3-2$ theo đủ sơ đồ. Đ�
 
 b) Khảo sát và phác đồ thị $f(x)=x^3+6x^2+9x$ theo đủ sơ đồ. Dùng đúng ý chưa gặp trước đó theo trường hợp cần xác nhận sau khoảng trễ.
 
-[Xem lời giải](#lg-S05).
+[Xem lời giải](#lg-S05)
 
 #### Nhiệm vụ 32 — Phân thức và bài toán thực tế {#S06 .zo-learning-task data-zo-type="task" data-zo-task="G04-S06" data-zo-function="function.remediation" data-zo-number="32"}
 
@@ -1211,7 +1298,7 @@ c) Khảo sát và vẽ $v(x)=x-1-\frac{1}{x-2}$ theo đủ sơ đồ; mô tả 
 
 d) Mô hình $A(x)=2+\frac{36}{x}$ triệu đồng mỗi tấn áp dụng với $x\ge3$ tấn. Xét giá trị lớn nhất, có hay không giá trị nhỏ nhất; rồi xét lại trên $[3;9]$.
 
-[Xem lời giải](#lg-S06).
+[Xem lời giải](#lg-S06)
 
 **Sau đối chiếu:** trở về [Điểm dừng 05](#CP-O01), [Điểm dừng 06](#CP-O02) hoặc [Điểm dừng 07](#CP-O03) đã gọi. Ghi khoảng trễ thực tế và phần hỗ trợ; nếu tái lỗi, hẹn kiểm riêng lỗi ấy ở buổi sau, không ghi nhớ bền chỉ vì vừa sửa đúng.
 
@@ -1219,61 +1306,71 @@ d) Mô hình $A(x)=2+\frac{36}{x}$ triệu đồng mỗi tấn áp dụng với 
 
 <span id="nhat-ki"></span>
 
-Dùng khi cần lưu kết quả, lỗi, mức hỗ trợ, lịch hẹn hoặc điểm tiếp tục; không bắt ghi sau từng câu. Mẫu dưới giữ đúng các trường của [Nhật kí học tập dùng chung](../r1_g03/index.qmd?r1-view=nhat-ky&r1-return-page=r1_g04&r1-return=nhat-ky&r1-return-view=nhat-ky&r1-return-label=Nh%E1%BA%ADt+k%C3%AD#nhat-ki). Sao chép ra giấy hoặc công cụ ghi chú và tự điền; không có trạng thái đạt điền sẵn.
+::: {#huong-dan-ghi-nhat-ki}
+<!-- zo-section huong-dan-ghi-nhat-ki lesson-intro -->
 
-**Ghi ngắn khi cần lưu một lỗi hoặc hẹn ôn:**
+Khi cần nhớ chỗ còn vướng, hẹn ngày ôn hoặc đánh dấu nơi học tiếp, em có thể ghi vài dòng.
 
-1. Em đang làm bài nào, ý nào và đã tự làm được đến đâu?
-2. Chỗ sai đầu tiên là gì? Ghi lại dòng tính hoặc kết luận của mình.
-3. Em đã dùng hỗ trợ nào và sửa được điều gì?
-4. Câu nào chưa xem sẽ dùng để kiểm lại, vào ngày nào và quay về Điểm dừng nào?
+1. **Em đã làm bài nào?** Ghi phần em tự làm và hỗ trợ đã dùng, nếu có.
+2. **Em vướng ở bước nào?** Ghi dòng tính hoặc kết luận còn sai.
+3. **Em đã sửa và thử lại ra sao?** Ghi cách sửa và kết quả nếu em đã tự làm một bài mới.
+4. **Lần tới em làm gì?** Ghi nơi sẽ học tiếp hoặc ngày hẹn tự kiểm lại.
 
-**Ví dụ của gói này, chưa phải kết quả của em:** Ở [Nhiệm vụ 12](#L03), em tính được dấu đạo hàm nhưng viết “đồng biến trên toàn bộ tập xác định”. Sau khi xem lại [phân thức bậc nhất](#bh-03), em sửa thành “đồng biến trên từng khoảng xác định”. Em hẹn tự làm ý a của [Nhiệm vụ 28](#S02) nếu chưa xem, rồi quay về [Điểm dừng 02](#CP01). Chưa làm câu hẹn thì chưa ghi đã xác nhận sửa được lỗi; lời giải vừa xem chỉ là hỗ trợ.
+<!-- /zo-section -->
+:::
 
-<details id="g04-journal-full" class="zo-learning-guidance"><summary>Mẫu đầy đủ 14 trường khi cần theo dõi lâu dài</summary>
+**Ví dụ.** Ở [Nhiệm vụ 12](#L03), em phải khảo sát một hàm phân thức. Em tính đúng dấu đạo hàm nhưng kết luận hàm đồng biến trên toàn tập xác định. Sau khi xem lại [cách xét hai nhánh](#bh-03), em sửa thành đồng biến trên từng khoảng xác định. Em hẹn làm ý a của [Nhiệm vụ 28](#S02) để thử lại và sẽ quay về [Điểm dừng 02](#CP01). Kết quả vào ngày hẹn: **Chưa kiểm lại**.
 
-Mẫu chung dưới đây giữ thêm ngày học, phạm vi kết luận và lịch sử hỗ trợ. Ví dụ dài trong mẫu thuộc gói Đơn điệu và cực trị; không phải bài đã làm của em ở R1-G04.
+<details id="g04-journal-full" class="zo-learning-guidance"><summary>Mẫu nhật kí chi tiết</summary>
+
+Điền những ô em đã có thông tin. Mẫu có một ví dụ đã điền ở chuyên đề Đơn điệu và cực trị.
 
 {{< include ../_dung_chung/nhat_ki_hoc_tap.qmd >}}
 
 </details>
 
-Ghi tên nội dung và lỗi bằng lời có nghĩa; chỉ ghi mã lỗi/Nền khi hệ đang dùng có mã phù hợp. “Đã xác nhận lỗi này trong lượt” khác với “nhớ sau khoảng trễ”. Nếu câu đã gặp trước đó hoặc chưa có câu xác nhận phù hợp, ghi rõ; đừng đổi thành đạt chỉ vì đã sửa bài gốc.
+Ghi riêng kết quả tự làm ngay sau khi sửa và kết quả vào ngày hẹn. Lịch [Ôn lại](#on-lai) toàn chuyên đề tính từ ngày em hoàn tất lượt học chính.
 
 ## Lời giải {#loi-giai}
 
-Mở sau khi đã tự làm. Mỗi lời giải có đường trở về đúng đề; phần quyết định tiếp tục nằm ở Điểm dừng tương ứng. Chỉ mở lời giải của nhiệm vụ cần đối chiếu; giữ lại bài tự làm để nhận ra bước đúng và bước cần sửa.
+::: {#cach-thuc-hien-dung-loi-giai}
+<!-- zo-section cach-thuc-hien-dung-loi-giai lesson-intro -->
 
-### Bài học {#lg-bai-hoc}
+Sau khi tự làm, mở lời giải của nhiệm vụ cần đối chiếu. So các bước tính, dữ kiện dùng để vẽ và kết luận với bài làm của em. Dùng mũi tên để quay lại chỗ vừa đọc hoặc về đề gốc nếu em mở lời giải từ mục lục.
+
+<!-- /zo-section -->
+:::
+
+### Bài học {#lg-bai-hoc data-zo-solution-group="true" data-zo-solution-prompts="true"}
 
 #### Khởi động {#lg-khoi-dong}
 
-##### Nhiệm vụ 01 — Tập xác định trước và sau rút gọn {#lg-KD01}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-KD01" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 01 — Tập xác định trước và sau rút gọn</summary>
 
 $D=\mathbb R\setminus\{3\}$. Trên tập xác định ấy, $r(x)=x+3$. Điểm $(3;6)$ không thuộc đồ thị vì công thức ban đầu không xác định tại $3$. Tiêu chí: giữ điều kiện trong cả phép biến đổi và hình; không coi rút gọn là quyền mở rộng tập xác định.
 
+
+::: {.answer-link}
+[Xem đề bài](#KD01)
+:::
+
 </details>
 
-[Xem đề bài](#KD01).
-
-##### Nhiệm vụ 02 — Đạo hàm và dấu {#lg-KD02}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-KD02" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 02 — Đạo hàm và dấu</summary>
 
 $p^\prime(x)=3x^2-12=3(x-2)(x+2)$. Dấu lần lượt là $+$, $-$, $+$ trên $(-\infty;-2)$, $(-2;2)$, $(2;+\infty)$. Cực đại tại $x=-2$, cực tiểu tại $x=2$. Trước kết luận, kiểm tra giá trị đang xét có thuộc tập xác định hay không và đạo hàm đổi dấu qua điểm ấy. Nếu chỉ tìm được hai nghiệm của phương trình đạo hàm bằng $0$ mà chưa xét dấu, kết luận chưa đủ căn cứ.
 
+
+::: {.answer-link}
+[Xem đề bài](#KD02)
+:::
+
 </details>
 
-[Xem đề bài](#KD02).
-
-##### Nhiệm vụ 03 — Giới hạn có hướng {#lg-KD03}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-KD03" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 03 — Giới hạn có hướng</summary>
 
 Khi $x\to-2^-$, mẫu âm và tiến tới $0$, nên $q(x)\to-\infty$. Khi $x\to-2^+$, mẫu dương và tiến tới $0$, nên $q(x)\to+\infty$.
 $$
@@ -1281,14 +1378,15 @@ $$
 $$
 Hai đường tiệm cận là $x=-2$, $y=1$. Tiêu chí: đủ bốn hướng, phân biệt phương trình đường thẳng với giá trị giới hạn.
 
+
+::: {.answer-link}
+[Xem đề bài](#KD03)
+:::
+
 </details>
 
-[Xem đề bài](#KD03).
-
-##### Nhiệm vụ 04 — Thương và phần dư {#lg-KD04}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-KD04" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 04 — Thương và phần dư</summary>
 
 Với $x\ne-1$,
 $$
@@ -1296,16 +1394,17 @@ $$
 $$
 vì $(x+1)(x+1)+4=x^2+2x+5$. Bài làm cần có phần dư $4$, giữ mẫu số và điều kiện xác định. Khi lấy mẫu nhân với thương rồi cộng phần dư, kết quả phải đúng bằng tử số ban đầu.
 
-</details>
 
-[Xem đề bài](#KD04).
+::: {.answer-link}
+[Xem đề bài](#KD04)
+:::
+
+</details>
 
 #### Nhiệm vụ trong Bài học {#lg-tu-kiem-tra}
 
-##### Nhiệm vụ 05 — Tìm mâu thuẫn trước khi nối nét {#lg-T01}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-T01" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 05 — Tìm mâu thuẫn trước khi nối nét</summary>
 
 $h(0)=-1$, nên đồ thị đi qua $(0;-1)$, không qua $O$. Các kết quả về tập xác định, đạo hàm và đồng biến đã đúng.
 $$
@@ -1313,14 +1412,15 @@ $$
 $$
 Hàm không có cực trị vì đạo hàm dương trên $\mathbb R$. Tiêu chí: chỉ sửa phần sai, giữ phần đúng và nêu lí do không có cực trị.
 
+
+::: {.answer-link}
+[Xem đề bài](#T01)
+:::
+
 </details>
 
-[Xem đề bài](#T01).
-
-##### Nhiệm vụ 06 — Một điểm dừng không đổi chiều {#lg-T02}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-T02" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 06 — Một điểm dừng không đổi chiều</summary>
 
 Tập xác định $\mathbb R$; $p^\prime(x)=-3(x-1)^2$. Đạo hàm âm hai phía của $1$, bằng $0$ tại $1$; hàm nghịch biến trên $\mathbb R$, không có cực trị.
 $$
@@ -1335,14 +1435,15 @@ Tâm $I(1;2)$; các điểm kiểm $(0;3)$, $(2;1)$. Không có tiệm cận. H�
 
 Đúng bảng và điểm chưa đủ nếu hình lại quay đầu tại $x=1$; phải kiểm cả chiều đường cong.
 
+
+::: {.answer-link}
+[Xem đề bài](#T02)
+:::
+
 </details>
 
-[Xem đề bài](#T02).
-
-##### Nhiệm vụ 07 — Hai nhánh đồng biến {#lg-T03}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-T03" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 07 — Hai nhánh đồng biến</summary>
 
 $D=\mathbb R\setminus\{-2\}$, $g^\prime(x)=\frac{2}{(x+2)^2}>0$. Hàm đồng biến trên từng khoảng $(-\infty;-2)$ và $(-2;+\infty)$, không có cực trị.
 $$
@@ -1352,20 +1453,23 @@ $$
 \lim_{x\to-\infty}g(x)=1,\quad\lim_{x\to+\infty}g(x)=1.
 $$
 
+<!-- zo-section g04-table-15 block-variation-labels -->
 ::: {#g04-table-15 .zo-native-bbt data-bbt="g04-table-15"}
 :::
+<!-- /zo-section -->
 Tiệm cận $x=-2$, $y=1$, tâm $I(-2;1)$. Giao cả hai trục tại $O$. Hai đường phân giác $y-1=\pm(x+2)$ là trục đối xứng. Không nối qua $-2$ vì điểm này không thuộc tập xác định; các giới hạn còn cho thấy hai nhánh đi về hai phía vô cực.
 
 ![Hai nhánh đồng biến của phân thức, điểm giao điểm với các trục tọa độ ở gốc tọa độ.](giao_dien/assets/figures_0_4/T03.svg)
 
+
+::: {.answer-link}
+[Xem đề bài](#T03)
+:::
+
 </details>
 
-[Xem đề bài](#T03).
-
-##### Nhiệm vụ 08 — Kiểm lại dấu của phần dư {#lg-T04}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-T04" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 08 — Kiểm lại dấu của phần dư</summary>
 
 $D=\mathbb R\setminus\{2\}$,
 $$
@@ -1384,20 +1488,23 @@ $$
 $$
 Tiệm cận $x=2$, $y=x-1$; tâm $I(2;1)$; $h(0)=1$.
 
+<!-- zo-section g04-table-16 block-variation-labels -->
 ::: {#g04-table-16 .zo-native-bbt data-bbt="g04-table-16"}
 :::
+<!-- /zo-section -->
 Nhánh trái nằm trên đường xiên, nhánh phải nằm dưới. Tiêu chí: dấu cộng trong đạo hàm, đúng hướng ở điểm bị loại và hình đi qua $(0;1)$.
 
 ![Phân thức bậc hai có hai nhánh đồng biến và tâm không thuộc đồ thị.](giao_dien/assets/figures_0_4/T04.svg)
 
+
+::: {.answer-link}
+[Xem đề bài](#T04)
+:::
+
 </details>
 
-[Xem đề bài](#T04).
-
-##### Nhiệm vụ 09 — Chi phí trên hai tập đang xét {#lg-T05}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-T05" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 09 — Chi phí trên hai tập đang xét</summary>
 
 $B^\prime(x)=-\frac{18}{x^2}<0$ trên tập đang xét $x\ge2$. Giá trị lớn nhất $B(2)=13$, đơn vị triệu đồng mỗi tấn.
 $$
@@ -1405,50 +1512,55 @@ $$
 $$
 Không có giá trị nhỏ nhất trên $[2;+\infty)$: với mỗi $x$, chọn khối lượng lớn hơn thì $B$ nhỏ hơn. Trên $[2;6]$, giá trị nhỏ nhất là $B(6)=7$, đạt tại $6$. Tiêu chí: hai tập đang xét cho hai kết luận khác nhau, không gọi $4$ là giá trị nhỏ nhất.
 
+
+::: {.answer-link}
+[Xem đề bài](#T05)
+:::
+
 </details>
 
-[Xem đề bài](#T05).
+### Luyện tập {#lg-luyen-tap data-zo-solution-group="true" data-zo-solution-prompts="true"}
 
-### Luyện tập {#lg-luyen-tap}
-
-#### Nhiệm vụ 10 — Khảo sát một hàm bậc ba {#lg-L01}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-L01" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 10 — Khảo sát một hàm bậc ba</summary>
 
 Tập xác định là $\mathbb R$. Ta có $f^\prime(x)=3x(x-2)$. Hàm số đồng biến trên $(-\infty;0)$ và $(2;+\infty)$, nghịch biến trên $(0;2)$. Hàm đạt cực đại tại $x=0$, giá trị cực đại bằng $4$; đạt cực tiểu tại $x=2$, giá trị cực tiểu bằng $0$. Các điểm cực trị tương ứng của đồ thị là $(0;4)$ và $(2;0)$.
 $$
 \lim_{x\to-\infty}f(x)=-\infty,\qquad\lim_{x\to+\infty}f(x)=+\infty.
 $$
 
+<!-- zo-section g04-table-17 block-variation-labels -->
 ::: {#g04-table-17 .zo-native-bbt data-bbt="g04-table-17"}
 :::
+<!-- /zo-section -->
 Dấu đạo hàm bằng $0$ tại $0$, $2$; dấu trên các khoảng là dấu đã ghi ở trên. $f(x)=(x+1)(x-2)^2$, nên giao điểm với trục hoành tại $(-1;0)$, $(2;0)$; giao điểm với trục tung tại $(0;4)$. Tâm $I(1;2)$; không có tiệm cận. Đồ thị đi qua trục hoành tại $-1$, chạm rồi đổi chiều tại $2$.
 
 ![Đồ thị bậc ba với hai cực trị và tâm ở giữa chúng.](giao_dien/assets/figures_0_4/L01.svg)
 
 Tiêu chí: không nhầm hai nghiệm của hàm với hai hoành độ cực trị; hình phải phù hợp cả bảng và giao điểm.
 
+
+::: {.answer-link}
+[Xem đề bài](#L01)
+:::
+
 </details>
 
-[Xem đề bài](#L01).
-
-#### Nhiệm vụ 11 — Không có cực trị theo hai cách {#lg-L02}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-L02" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 11 — So sánh hai hàm bậc ba</summary>
 
 $p^\prime(x)=3(x+1)^2$, dương hai phía $-1$ và bằng $0$ tại $-1$; $p$ đồng biến trên $\mathbb R$, không có cực trị. Tâm của đồ thị $p$ là $I(-1;-1)$.
 $q^\prime(x)=3x^2+3>0$ trên $\mathbb R$, nên $q$ cũng đồng biến, không có cực trị nhưng không có điểm đạo hàm bằng $0$. Tiêu chí: nêu được sự khác nhau của hai đạo hàm và vì sao cả hai đều không có cực trị.
 
+
+::: {.answer-link}
+[Xem đề bài](#L02)
+:::
+
 </details>
 
-[Xem đề bài](#L02).
-
-#### Nhiệm vụ 12 — Khảo sát phân thức với hai nhánh tăng {#lg-L03}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-L03" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 12 — Khảo sát phân thức bậc nhất trên bậc nhất</summary>
 
 $f(x)=3-\frac{2}{x-2}$, $D=\mathbb R\setminus\{2\}$, $f^\prime(x)=\frac{2}{(x-2)^2}>0$. Đồng biến trên từng khoảng $(-\infty;2)$ và $(2;+\infty)$; không cực trị.
 $$
@@ -1456,20 +1568,23 @@ $$
 \lim_{x\to-\infty}f(x)=3,\quad\lim_{x\to+\infty}f(x)=3.
 $$
 
+<!-- zo-section g04-table-18 block-variation-labels -->
 ::: {#g04-table-18 .zo-native-bbt data-bbt="g04-table-18"}
 :::
+<!-- /zo-section -->
 Tiệm cận $x=2$, $y=3$; tâm $I(2;3)$; các trục đối xứng $y-3=\pm(x-2)$. Đồ thị giao với trục hoành $\left(\frac{8}{3};0\right)$, trục tung $(0;4)$.
 
 ![Hai nhánh phân thức tăng về tiệm cận đứng và ngang đúng hướng.](giao_dien/assets/figures_0_4/L03.svg)
 
+
+::: {.answer-link}
+[Xem đề bài](#L03)
+:::
+
 </details>
 
-[Xem đề bài](#L03).
-
-#### Nhiệm vụ 13 — Khảo sát phân thức có tiệm cận xiên {#lg-L04}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-L04" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 13 — Khảo sát phân thức có tiệm cận xiên</summary>
 
 $h(x)=x+2+\frac{4}{x}$, $D=\mathbb R\setminus\{0\}$,
 $$
@@ -1487,22 +1602,25 @@ $$
 \lim_{x\to+\infty}[h(x)-(x+2)]=0.
 $$
 
+<!-- zo-section g04-table-19 block-variation-labels -->
 ::: {#g04-table-19 .zo-native-bbt data-bbt="g04-table-19"}
 :::
+<!-- /zo-section -->
 Đạo hàm bằng $0$ tại $-2$, $2$. Tiệm cận $x=0$, $y=x+2$; tâm $I(0;2)$. Tử $(x+1)^2+3>0$, nên không giao điểm với trục hoành; không có điểm trên trục tung vì $0$ bị loại. Hai trục đối xứng là hai phân giác của hai tiệm cận.
 
 ![Hai nhánh của phân thức có hai cực trị, không giao các trục tọa độ.](giao_dien/assets/figures_0_4/L04.svg)
 
 Cực trị là so sánh trong lân cận; hai cực trị thuộc hai nhánh khác nhau. Không lấy quan hệ giữa hai giá trị ấy để bác bỏ kết quả.
 
+
+::: {.answer-link}
+[Xem đề bài](#L04)
+:::
+
 </details>
 
-[Xem đề bài](#L04).
-
-#### Nhiệm vụ 14 — Dấu trừ làm thay đổi hai nhánh {#lg-L05}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-L05" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 14 — Dấu trừ làm thay đổi hai nhánh</summary>
 
 $v(x)=x-2-\frac{1}{x+1}$, $D=\mathbb R\setminus\{-1\}$, $v^\prime(x)=1+\frac{1}{(x+1)^2}>0$. Đồng biến trên từng khoảng xác định, không cực trị.
 $$
@@ -1516,20 +1634,23 @@ $$
 \lim_{x\to+\infty}[v(x)-(x-2)]=0.
 $$
 
+<!-- zo-section g04-table-20 block-variation-labels -->
 ::: {#g04-table-20 .zo-native-bbt data-bbt="g04-table-20"}
 :::
+<!-- /zo-section -->
 Tiệm cận $x=-1$, $y=x-2$; tâm $I(-1;-3)$. Đồ thị giao với trục tung $(0;-3)$; giao điểm với trục hoành $\left(\frac{1-\sqrt{13}}{2};0\right)$, $\left(\frac{1+\sqrt{13}}{2};0\right)$. Hai phân giác của tiệm cận là các trục đối xứng. Nhánh trái nằm trên đường xiên, nhánh phải nằm dưới.
 
 ![Phân thức có phần dư âm, không cực trị, hai nhánh đều tăng.](giao_dien/assets/figures_0_4/L05.svg)
 
+
+::: {.answer-link}
+[Xem đề bài](#L05)
+:::
+
 </details>
 
-[Xem đề bài](#L05).
-
-#### Nhiệm vụ 15 — Đồ thị chỉ trên khoảng sản lượng được phép {#lg-L06}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-L06" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 15 — Đồ thị chỉ trên khoảng sản lượng được phép</summary>
 
 $A^\prime(x)=-\frac{24}{x^2}<0$ trên $[2;8]$; $A(2)=15$, $A(8)=6$.
 
@@ -1541,38 +1662,50 @@ Giá trị lớn nhất $15$, đạt tại $2$ tấn; nhỏ nhất $6$, đạt t
 
 Đề bài chỉ xét $x\in[2;8]$, nên không xét $x\to+\infty$ cho đồ thị này. Đường tiệm cận ngang của hàm số mở rộng ngoài đoạn không xác định giá trị nhỏ nhất trên $[2;8]$. Cần so sánh các giá trị trên chính đoạn đã cho và kiểm tra nơi đạt được.
 
+
+::: {.answer-link}
+[Xem đề bài](#L06)
+:::
+
 </details>
 
-[Xem đề bài](#L06).
+### Kiểm tra {#lg-kiem-tra data-zo-solution-group="true" data-zo-solution-prompts="true"}
 
-### Kiểm tra {#lg-kiem-tra}
+Chấp nhận cách giải tương đương nếu lập luận và kết quả đáp ứng yêu cầu của đề.
 
-#### Nhiệm vụ 16 — Khảo sát hàm bậc ba {#lg-K01}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-K01" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 16 — Khảo sát hàm bậc ba</summary>
 
 Tập xác định $\mathbb R$; $f^\prime(x)=-3x(x-2)$. Dấu đạo hàm trên ba khoảng chia bởi $0$, $2$ lần lượt là $-$, $+$, $-$; bằng $0$ tại hai mốc. Hàm số đạt cực tiểu tại $x=0$, giá trị cực tiểu bằng $0$; điểm cực tiểu của đồ thị là $(0;0)$, hàm số đạt cực đại tại $x=2$, giá trị cực đại bằng $4$; điểm cực đại của đồ thị là $(2;4)$.
 $$
 \lim_{x\to-\infty}f(x)=+\infty,\qquad \lim_{x\to+\infty}f(x)=-\infty.
 $$
 
+<!-- zo-section g04-table-22 block-variation-labels -->
 ::: {#g04-table-22 .zo-native-bbt data-bbt="g04-table-22"}
 :::
-Vì $f(x)=x^2(3-x)$, giao điểm với trục hoành tại $(0;0)$, $(3;0)$; giao điểm với trục tung tại $(0;0)$. Tâm $I(1;2)$; không có tiệm cận. Đồ thị chạm trục hoành tại $0$, đi qua tại $3$.
+<!-- /zo-section -->
+Vì $f(x)=x^2(3-x)$, giao điểm với trục hoành tại $(0;0)$, $(3;0)$; giao điểm với trục tung tại $(0;0)$. Tâm $I(1;2)$; không có tiệm cận. Gần hoành độ $0$, hai thừa số cho thấy hàm số dương ở cả hai phía nên đồ thị chạm trục hoành tại đó. Qua hoành độ $3$, thừa số $3-x$ đổi dấu còn $x^2$ vẫn dương, nên đồ thị cắt trục hoành.
 
 ![Đồ thị bậc ba có cực tiểu tại gốc tọa độ.](giao_dien/assets/figures_0_4/K01.svg)
 
-Tiêu chí đối chiếu: đủ dữ kiện khảo sát, đúng chiều ở cả ba khoảng, đúng hai loại cực trị và đúng sự tiếp xúc/giao cắt. Hình không khớp bảng thì chưa xác nhận kĩ năng vẽ.
+**Căn cứ cho điểm (5 điểm)**
+
+- 1 điểm cho tập xác định và đạo hàm đúng (mỗi nội dung 0,5 điểm).
+- 1 điểm cho dấu đạo hàm và các khoảng biến thiên đúng (0,5 điểm), xác định đúng cực trị (0,5 điểm).
+- 1 điểm cho hai giới hạn ở vô cực (0,5 điểm) và bảng biến thiên đúng (0,5 điểm).
+- 1 điểm cho các giao điểm với hai trục tọa độ (0,5 điểm) và giải thích đúng vì sao đồ thị chạm trục hoành tại hoành độ 0, cắt tại hoành độ 3 (0,5 điểm).
+- 1 điểm cho tâm đối xứng đúng (0,5 điểm) và đồ thị khớp với các dữ kiện đã tính (0,5 điểm).
+
+
+::: {.answer-link}
+[Xem đề bài](#K01)
+:::
 
 </details>
 
-[Xem đề bài](#K01).
-
-#### Nhiệm vụ 17 — Khảo sát phân thức bậc nhất {#lg-K02}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-K02" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 17 — Khảo sát phân thức bậc nhất</summary>
 
 Ta có $f(x)=1+\frac{2}{x+1}$, tập xác định $\mathbb R\setminus\{-1\}$ và $f^\prime(x)=-\frac{2}{(x+1)^2}<0$. Hàm nghịch biến trên từng khoảng $(-\infty;-1)$, $(-1;+\infty)$, không có cực trị.
 $$
@@ -1580,29 +1713,40 @@ $$
 \lim_{x\to-\infty}f(x)=\lim_{x\to+\infty}f(x)=1.
 $$
 
+<!-- zo-section g04-table-23 block-variation-labels -->
 ::: {#g04-table-23 .zo-native-bbt data-bbt="g04-table-23"}
 :::
+<!-- /zo-section -->
 Tiệm cận $x=-1$, $y=1$; tâm $I(-1;1)$; giao điểm với các trục tọa độ tại $(-3;0)$ và $(0;3)$. Nhánh trái dưới tiệm cận ngang, nhánh phải trên tiệm cận ngang.
 
 ![Đồ thị phân thức bậc nhất với hai nhánh nghịch biến.](giao_dien/assets/figures_0_4/K02.svg)
 
-Tiêu chí: không ghép hai khoảng thành một khoảng nghịch biến, không vẽ nối qua điểm bị loại; giới hạn, giao điểm, tâm và hình thống nhất.
+<!-- zo-section lg-K02 block-solution-rubric -->
+**Căn cứ cho điểm (4 điểm)**
+
+- 1 điểm cho tập xác định và đạo hàm đúng (mỗi nội dung 0,5 điểm).
+- 1 điểm cho bốn giới hạn đúng (0,5 điểm) và hai tiệm cận đúng (0,5 điểm).
+- 0,5 điểm cho bảng biến thiên đúng trên từng khoảng.
+- 0,5 điểm cho hình vẽ thể hiện đúng chiều biến thiên và vị trí của từng nhánh so với các tiệm cận. Các nhánh tiến sát đúng các tiệm cận ở mỗi đầu và đi qua các giao điểm với trục tọa độ.
+- 1 điểm cho các giao điểm với hai trục tọa độ (0,5 điểm) và tâm đối xứng đúng (0,5 điểm).
+<!-- /zo-section -->
+
+
+::: {.answer-link}
+[Xem đề bài](#K02)
+:::
 
 </details>
 
-[Xem đề bài](#K02).
-
-#### Nhiệm vụ 18 — Khảo sát phân thức bậc hai {#lg-K03}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-K03" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 18 — Khảo sát phân thức bậc hai</summary>
 
 Ta có
 $$
 h(x)=x+4+\frac{4}{x-1},\qquad D=\mathbb R\setminus\{1\},\qquad
 h^\prime(x)=1-\frac{4}{(x-1)^2}=\frac{(x+1)(x-3)}{(x-1)^2}.
 $$
-Đạo hàm bằng $0$ tại $-1$, $3$. Hàm số đạt cực đại tại $x=-1$, giá trị cực đại bằng $1$; điểm cực đại của đồ thị là $(-1;1)$; hàm số đạt cực tiểu tại $x=3$, giá trị cực tiểu bằng $9$; điểm cực tiểu của đồ thị là $(3;9)$.
+Đạo hàm dương trên $(-\infty;-1)$ và $(3;+\infty)$, âm trên $(-1;1)$ và $(1;3)$. Hàm số đạt cực đại tại $x=-1$, giá trị cực đại bằng $1$; điểm cực đại của đồ thị là $(-1;1)$; hàm số đạt cực tiểu tại $x=3$, giá trị cực tiểu bằng $9$; điểm cực tiểu của đồ thị là $(3;9)$.
 $$
 \lim_{x\to1^-}h(x)=-\infty,\qquad \lim_{x\to1^+}h(x)=+\infty;
 $$
@@ -1614,65 +1758,83 @@ $$
 \lim_{x\to+\infty}[h(x)-(x+4)]=0.
 $$
 
+<!-- zo-section g04-table-24 block-variation-labels -->
 ::: {#g04-table-24 .zo-native-bbt data-bbt="g04-table-24"}
 :::
+<!-- /zo-section -->
 Tiệm cận đứng $x=1$, tiệm cận xiên $y=x+4$, tâm $I(1;5)$. Hai trục đối xứng là hai đường phân giác của các góc tạo bởi hai tiệm cận, không phải chính các tiệm cận. Đồ thị giao với trục hoành tại $(-3;0)$, $(0;0)$; giao điểm với trục tung tại $(0;0)$. Nhánh trái dưới, nhánh phải trên đường xiên.
 
 ![Đồ thị phân thức bậc hai với hai cực trị và đường tiệm cận xiên.](giao_dien/assets/figures_0_4/K03.svg)
 
-Tiêu chí: phép chia, dấu đạo hàm, bốn khoảng, giới hạn hai phía, hai tiệm cận và hình cùng đúng; hiểu tâm và trục đối xứng theo hai vai trò khác nhau.
+<!-- zo-section lg-K03 block-solution-rubric -->
+**Căn cứ cho điểm (7 điểm)**
+
+- 1,5 điểm cho tập xác định, đạo hàm và việc tìm đúng đường thẳng $y=x+4$ làm ứng viên tiệm cận xiên (mỗi nội dung 0,5 điểm). Có thể dùng phép chia đa thức hoặc cách tìm hệ số của đường thẳng bằng giới hạn.
+- 1,5 điểm cho dấu đạo hàm và các khoảng biến thiên (0,5 điểm), cực trị (0,5 điểm) và bảng biến thiên đúng (0,5 điểm).
+- 1 điểm cho hai giới hạn một phía tại $x=1$ và kết luận về tiệm cận đứng.
+- 1 điểm cho các giới hạn của hàm số và của hiệu $h(x)-(x+4)$ ở hai đầu vô cực (mỗi nhóm giới hạn 0,5 điểm). Dùng giới hạn của hiệu để kết luận $y=x+4$ là tiệm cận xiên.
+- 0,5 điểm cho các giao điểm với hai trục tọa độ.
+- 0,5 điểm cho hình vẽ thể hiện đúng chiều biến thiên và vị trí của từng nhánh so với các tiệm cận. Các nhánh tiến sát đúng các tiệm cận ở mỗi đầu và đi qua các cực trị, giao điểm với trục tọa độ.
+- 1 điểm cho tâm đối xứng đúng (0,5 điểm) và mô tả đúng cách xác định hai trục đối xứng (0,5 điểm).
+<!-- /zo-section -->
+
+
+::: {.answer-link}
+[Xem đề bài](#K03)
+:::
 
 </details>
 
-[Xem đề bài](#K03).
-
-#### Nhiệm vụ 19 — Kết luận trong tập đang xét của mô hình {#lg-K04}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-K04" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 19 — Kết luận trong tập đang xét của mô hình</summary>
 
 Điều kiện của mô hình $[3;9]$. Vì $B^\prime(x)=-\frac{18}{x^2}<0$ trên $(3;9)$, hàm giảm trên đoạn; $B(3)=11$, $B(9)=7$. Giá trị lớn nhất là $11$ triệu đồng mỗi tấn tại $3$ tấn, nhỏ nhất là $7$ triệu đồng mỗi tấn tại $9$ tấn.
 
 Đường $y=5$ gắn với giới hạn khi $x\to+\infty$ của công thức mở rộng, không phải giá trị nhỏ nhất trên đoạn đã cho. Đồ thị bị giới hạn ở đoạn không có nhánh tiến ra vô cực. Không kết luận cho $20$ tấn từ mô hình chỉ được giả thiết áp dụng trên $[3;9]$.
 
-Bài làm cần dùng đúng điều kiện về sản lượng, xét hai đầu mút của đoạn, ghi đơn vị cho kết quả và không áp dụng công thức cho sản lượng nằm ngoài điều kiện đề bài.
+**Căn cứ cho điểm (4 điểm)**
+
+- 1 điểm nếu giải thích được chi phí trung bình giảm trên đoạn sản lượng đã cho.
+- 1 điểm nếu tìm đúng giá trị lớn nhất, nơi đạt và đơn vị.
+- 1 điểm nếu tìm đúng giá trị nhỏ nhất, nơi đạt và đơn vị.
+- 1 điểm nếu giải thích vì sao 5 triệu đồng mỗi tấn chưa phải giá trị nhỏ nhất (0,5 điểm) và vì sao mô hình chưa cho phép kết luận ở sản lượng 20 tấn (0,5 điểm).
+
+
+::: {.answer-link}
+[Xem đề bài](#K04)
+:::
 
 </details>
 
-[Xem đề bài](#K04).
+### Ôn lại {#lg-on-lai data-zo-solution-group="true" data-zo-solution-prompts="true"}
 
-### Ôn lại {#lg-on-lai}
-
-#### Nhiệm vụ 20 — Khảo sát một hàm bậc ba {#lg-O01}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-O01" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 20 — Khảo sát một hàm bậc ba</summary>
 
 Tập xác định $\mathbb R$; $f^\prime(x)=3(x-1)(x-3)$. Dấu $+$, $-$, $+$ trên ba khoảng, bằng $0$ tại $1$, $3$. Hàm số đạt cực đại tại $x=1$, giá trị cực đại bằng $4$; điểm cực đại của đồ thị là $(1;4)$, hàm số đạt cực tiểu tại $x=3$, giá trị cực tiểu bằng $0$; điểm cực tiểu của đồ thị là $(3;0)$.
 $$
 \lim_{x\to-\infty}f(x)=-\infty,\qquad \lim_{x\to+\infty}f(x)=+\infty.
 $$
 
+<!-- zo-section g04-table-25 block-variation-labels -->
 ::: {#g04-table-25 .zo-native-bbt data-bbt="g04-table-25"}
 :::
+<!-- /zo-section -->
 $f(x)=x(x-3)^2$; giao điểm với trục hoành tại $(0;0)$, $(3;0)$ và trục tung tại $(0;0)$. Tâm $I(2;2)$; không tiệm cận. Đồ thị đi qua trục hoành tại $0$ và chạm tại $3$.
 
 ![Đồ thị bậc ba dùng cho lần ôn sau khoảng trễ đầu tiên.](giao_dien/assets/figures_0_4/O01.svg)
 
-Tiêu chí: tự khôi phục quy trình và hình đúng; đây là mẫu kiểm bậc ba, không thay kiểm hai họ phân thức.
+Tại hoành độ có nghiệm kép của phương trình $f(x)=0$, đồ thị chạm trục hoành. Khi phác hình, kiểm thêm dấu của đạo hàm để đặt đúng hai điểm cực trị.
 
 
-
-**Sau khi tự làm và đối chiếu:** Tự nhớ đủ quy trình, tính đúng và hình khớp thì ghi bằng chứng bậc ba sau khoảng trễ này. Nếu lỗi, xem [mục bậc ba](#bh-02), chọn [Nhiệm vụ 31 của Sửa lỗi, ý b](#S05) chưa gặp trước đó. Ý a xác nhận riêng trường hợp không có cực trị. Sau sửa quay về [Điểm dừng 05](#CP-O01); không ghi đạt hai họ phân thức từ lượt này.
+::: {.answer-link}
+[Xem đề bài](#O01)
+:::
 
 </details>
 
-[Xem đề bài](#O01).
-
-#### Nhiệm vụ 21 — Khảo sát và đọc mô hình {#lg-O02}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-O02" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 21 — Khảo sát và đọc mô hình</summary>
 
 a) Tập xác định là $\mathbb R\setminus\{-1\}$. Đạo hàm $f^\prime(x)=\frac{4}{(x+1)^2}>0$, nên hàm số đồng biến trên từng khoảng $(-\infty;-1)$ và $(-1;+\infty)$, không có cực trị.
 $$
@@ -1680,28 +1842,27 @@ $$
 \lim_{x\to-\infty}f(x)=\lim_{x\to+\infty}f(x)=2.
 $$
 
+<!-- zo-section g04-table-26 block-variation-labels -->
 ::: {#g04-table-26 .zo-native-bbt data-bbt="g04-table-26"}
 :::
+<!-- /zo-section -->
 Tiệm cận $x=-1$, $y=2$; tâm $I(-1;2)$; giao điểm với các trục tọa độ tại $(1;0)$, $(0;-2)$. Nhánh trái trên, nhánh phải dưới tiệm cận ngang.
 
 ![Đồ thị phân thức bậc nhất với hai nhánh đồng biến.](giao_dien/assets/figures_0_4/O02.svg)
 
 b) $A^\prime(x)=-\frac{30}{x^2}<0$; hàm giảm trên $[3;15]$. Giá trị lớn nhất $A(3)=12$, nhỏ nhất $A(15)=4$, đều tính bằng triệu đồng mỗi tấn. Cận $2$ của công thức mở rộng không được đạt trên đoạn; đoạn kết thúc ở $15$.
 
-Đối chiếu và ghi kết quả từng ý. Làm được ý a về khảo sát phân thức chưa cho biết em đã tìm đúng giá trị lớn nhất, nhỏ nhất và giữ đúng điều kiện của mô hình ở ý b.
+Ở ý a, dấu của $f(x)-2$ cho biết nhánh nào nằm trên hoặc dưới tiệm cận ngang. Ở ý b, dùng chiều biến thiên trên đoạn sản lượng để chọn đầu mút cần tính.
 
 
-
-**Sau khi tự làm và đối chiếu:** Nếu ý a còn sai, xem lại [phân thức bậc nhất](#bh-03), rồi tự làm [Nhiệm vụ 32 của Sửa lỗi, ý a](#S06) nếu chưa gặp trước đó. Nếu ý b còn sai, xem lại [cách giải thích kết quả trong mô hình](#bh-05), rồi dùng ý d của nhiệm vụ ấy. Sau đó quay lại [Điểm dừng 06](#CP-O02), ghi kết quả từng ý và trợ giúp đã dùng. Việc sửa đúng ngay sau khi xem lời giải chưa cho biết em còn nhớ cách làm sau một thời gian.
+::: {.answer-link}
+[Xem đề bài](#O02)
+:::
 
 </details>
 
-[Xem đề bài](#O02).
-
-#### Nhiệm vụ 22 — Khảo sát một hàm phân thức {#lg-O03}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-O03" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 22 — Khảo sát một hàm phân thức</summary>
 
 Tập xác định $\mathbb R\setminus\{0\}$; $h^\prime(x)=1-\frac{1}{x^2}=\frac{(x-1)(x+1)}{x^2}$. Đạo hàm bằng $0$ tại $-1$, $1$; hàm số đạt cực đại tại $x=-1$, giá trị cực đại bằng $0$; điểm cực đại của đồ thị là $(-1;0)$, hàm số đạt cực tiểu tại $x=1$, giá trị cực tiểu bằng $4$; điểm cực tiểu của đồ thị là $(1;4)$.
 $$
@@ -1714,38 +1875,43 @@ $$
 \lim_{x\to-\infty}[h(x)-(x+2)]=0,\qquad \lim_{x\to+\infty}[h(x)-(x+2)]=0.
 $$
 
+<!-- zo-section g04-table-27 block-variation-labels -->
 ::: {#g04-table-27 .zo-native-bbt data-bbt="g04-table-27"}
 :::
+<!-- /zo-section -->
 Tiệm cận $x=0$, $y=x+2$; tâm $I(0;2)$. Trục đối xứng là hai đường phân giác của các góc tạo bởi hai tiệm cận. Vì $h(x)=\frac{(x+1)^2}{x}$, giao điểm với trục hoành tại $(-1;0)$, không giao điểm với trục tung. Nhánh trái dưới, nhánh phải trên đường xiên.
 
-![Đồ thị có tiệm cận đứng trùng trục tung; không có điểm thuộc đồ thị trên trục này.](giao_dien/assets/figures_0_4/O03.svg)
+<!-- zo-section lg-O03 block-figure-caption -->
 
-Tiêu chí: không đặt giá trị hàm tại điểm loại, không gọi điểm ấy là cực trị; hình phải thể hiện đúng hai cực trị và hai nhánh.
+![Tiệm cận đứng $x=0$ trùng với trục tung.](giao_dien/assets/figures_0_4/O03.svg){fig-alt="Hai nhánh của đồ thị ở hai phía trục tung. Không có điểm thuộc đồ thị trên trục này."}
+
+<!-- /zo-section -->
+
+Dùng dấu của $h(x)-(x+2)=\frac{1}{x}$ để kiểm nhánh nào nằm dưới, nhánh nào nằm trên tiệm cận xiên.
 
 
-
-**Sau khi tự làm và đối chiếu:** Nếu còn lỗi, xem [phân thức bậc hai](#bh-04), rồi tự làm [Nhiệm vụ 32 của Sửa lỗi, ý b](#S06) nếu chưa gặp trước đó. Ý c kiểm trường hợp không có cực trị, không thay cho trường hợp có cực trị ở ý b. Sau khi sửa, quay lại [Điểm dừng 07](#CP-O03) và ghi phần em tự làm được, phần đã dùng hỗ trợ. Lượt ôn này kiểm tra cách khảo sát hàm phân thức bậc hai có cực trị; làm đúng bài này chưa cho biết kết quả ở mọi dạng hàm khác. Nếu vừa xem lời giải rồi làm lại, chưa thể dựa vào lần đó để kết luận mình còn nhớ sau một thời gian.
+::: {.answer-link}
+[Xem đề bài](#O03)
+:::
 
 </details>
 
-[Xem đề bài](#O03).
-
-### Sửa lỗi {#lg-sua-loi}
+### Sửa lỗi {#lg-sua-loi data-zo-solution-group="true" data-zo-solution-prompts="true"}
 
 #### Sau Luyện tập {#lg-sl}
 
-##### Nhiệm vụ 27 — Bậc ba {#lg-S01}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-S01" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 27 — Bậc ba</summary>
 
 a) Tập xác định $\mathbb R$; $p^\prime(x)=-3(x+2)^2$, dấu âm ở cả hai phía của $-2$, bằng $0$ chỉ tại mốc này. Hàm nghịch biến trên $\mathbb R$, không cực trị.
 $$
 \lim_{x\to-\infty}p(x)=+\infty,\qquad \lim_{x\to+\infty}p(x)=-\infty.
 $$
 
+<!-- zo-section g04-table-28 block-variation-labels -->
 ::: {#g04-table-28 .zo-native-bbt data-bbt="g04-table-28"}
 :::
+<!-- /zo-section -->
 Tâm $I(-2;5)$; không tiệm cận. Đồ thị giao với trục hoành tại $\left(\sqrt[3]{5}-2;0\right)$, giao điểm với trục tung tại $(0;-3)$. Hoành độ giao điểm với trục hoành được tìm từ phương trình $p(x)=0$, không phải từ phương trình đạo hàm.
 
 ![Đồ thị bậc ba không có cực trị, dùng để kiểm lại cả lập luận và hình vẽ.](giao_dien/assets/figures_0_4/S01a.svg)
@@ -1758,22 +1924,25 @@ $$
 \lim_{x\to-\infty}f(x)=-\infty,\qquad\lim_{x\to+\infty}f(x)=+\infty.
 $$
 
+<!-- zo-section g04-table-29 block-variation-labels -->
 ::: {#g04-table-29 .zo-native-bbt data-bbt="g04-table-29"}
 :::
+<!-- /zo-section -->
 $f(x)=(x-1)(x+2)^2$; giao điểm với trục hoành tại $(-2;0)$, $(1;0)$; giao điểm với trục tung $(0;-4)$. Tâm $I(-1;-2)$; không tiệm cận.
 
 ![Đồ thị bậc ba cho ý khảo sát đầy đủ sau luyện tập.](giao_dien/assets/figures_0_4/S01.svg)
 
 Tiêu chí ý b: toàn bộ chuỗi dữ kiện và hình thống nhất; làm được ý a không thay được ý b.
 
+
+::: {.answer-link}
+[Xem đề bài](#S01)
+:::
+
 </details>
 
-[Xem đề bài](#S01).
-
-##### Nhiệm vụ 28 — Phân thức và bài toán thực tế {#lg-S02}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-S02" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 28 — Phân thức và bài toán thực tế</summary>
 
 a) Tập xác định $\mathbb R\setminus\{-2\}$; $f(x)=2-\frac{4}{x+2}$; $f^\prime(x)=\frac{4}{(x+2)^2}>0$. Hàm đồng biến trên từng khoảng $(-\infty;-2)$, $(-2;+\infty)$, không cực trị.
 $$
@@ -1782,8 +1951,10 @@ $$
 \lim_{x\to-\infty}f(x)=\lim_{x\to+\infty}f(x)=2.
 $$
 
+<!-- zo-section g04-table-30 block-variation-labels -->
 ::: {#g04-table-30 .zo-native-bbt data-bbt="g04-table-30"}
 :::
+<!-- /zo-section -->
 Tiệm cận $x=-2$, $y=2$; tâm $I(-2;2)$; giao điểm với trục hoành tại $(0;0)$, giao điểm với trục tung tại $(0;0)$. Hai trục đối xứng là $y-2=\pm(x+2)$. Nhánh trái ở trên, nhánh phải ở dưới tiệm cận ngang.
 
 ![Hai nhánh phân thức và các tiệm cận để đối chiếu bài làm.](giao_dien/assets/figures_0_4/S02a.svg)
@@ -1804,8 +1975,10 @@ $$
 \lim_{x\to+\infty}[h(x)-(x+3)]=0.
 $$
 
+<!-- zo-section g04-table-31 block-variation-labels -->
 ::: {#g04-table-31 .zo-native-bbt data-bbt="g04-table-31"}
 :::
+<!-- /zo-section -->
 Tiệm cận $x=-1$, $y=x+3$; tâm $I(-1;2)$. Đồ thị giao với trục hoành tại $(-2;0)$ vì $h(x)=\frac{(x+2)^2}{x+1}$; giao điểm với trục tung $(0;4)$. Nhánh trái dưới, nhánh phải trên đường xiên. Hai trục đối xứng là hai đường phân giác của các góc tạo bởi hai tiệm cận.
 
 ![Phân thức bậc hai có hai cực trị để đối chiếu bài làm.](giao_dien/assets/figures_0_4/S02b.svg)
@@ -1822,8 +1995,10 @@ $$
 $$
 Tiệm cận $x=-1$, $y=x+3$; tâm $I(-1;2)$. Nhánh trái trên, nhánh phải dưới đường xiên.
 
+<!-- zo-section g04-table-32 block-variation-labels -->
 ::: {#g04-table-32 .zo-native-bbt data-bbt="g04-table-32"}
 :::
+<!-- /zo-section -->
 Đồ thị giao với trục hoành tại $\left(-2-\sqrt{2};0\right)$, $\left(-2+\sqrt{2};0\right)$; giao điểm với trục tung $(0;2)$. Các trục đối xứng là hai đường phân giác của các góc tạo bởi $x=-1$ và $y=x+3$.
 
 ![Phân thức bậc hai không có cực trị, có đủ giao điểm và hai nhánh để đối chiếu.](giao_dien/assets/figures_0_4/S02c.svg)
@@ -1834,24 +2009,27 @@ d) $A^\prime(x)=-\frac{20}{x^2}<0$. Trên $[2;+\infty)$, lớn nhất $A(2)=11$;
 
 Tiêu chí: đánh dấu riêng ý đã tự làm; ý a không xác nhận phân thức bậc hai, ý b không xác nhận trường hợp không cực trị, ý c xác nhận riêng trường hợp không cực trị, ý d không xác nhận khảo sát phân thức.
 
-</details>
 
-[Xem đề bài](#S02).
+::: {.answer-link}
+[Xem đề bài](#S02)
+:::
+
+</details>
 
 #### Sau Kiểm tra {#lg-sk}
 
-##### Nhiệm vụ 29 — Bậc ba {#lg-S03}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-S03" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 29 — Bậc ba</summary>
 
 a) Tập xác định $\mathbb R$; $p^\prime(x)=-3(x-2)^2$, dấu âm ở cả hai phía của $2$, bằng $0$ chỉ tại mốc này. Hàm nghịch biến trên $\mathbb R$, không cực trị.
 $$
 \lim_{x\to-\infty}p(x)=+\infty,\qquad \lim_{x\to+\infty}p(x)=-\infty.
 $$
 
+<!-- zo-section g04-table-33 block-variation-labels -->
 ::: {#g04-table-33 .zo-native-bbt data-bbt="g04-table-33"}
 :::
+<!-- /zo-section -->
 Tâm $I(2;3)$; không tiệm cận. Đồ thị giao với trục hoành tại $\left(2+\sqrt[3]{3};0\right)$, giao điểm với trục tung tại $(0;11)$. Hoành độ giao điểm với trục hoành được tìm từ phương trình $p(x)=0$, không phải từ phương trình đạo hàm.
 
 ![Đồ thị bậc ba không có cực trị, dùng để kiểm lại cả lập luận và hình vẽ.](giao_dien/assets/figures_0_4/S03a.svg)
@@ -1862,22 +2040,25 @@ $$
 \lim_{x\to-\infty}f(x)=+\infty,\qquad\lim_{x\to+\infty}f(x)=-\infty.
 $$
 
+<!-- zo-section g04-table-34 block-variation-labels -->
 ::: {#g04-table-34 .zo-native-bbt data-bbt="g04-table-34"}
 :::
+<!-- /zo-section -->
 $f(x)=-(x-1)(x+2)^2$; giao điểm với trục hoành $(-2;0)$, $(1;0)$; giao điểm với trục tung $(0;4)$; tâm $I(-1;2)$; không tiệm cận.
 
 ![Đồ thị bậc ba đối chiếu sau lượt kiểm tra.](giao_dien/assets/figures_0_4/S03.svg)
 
 Tiêu chí: dữ kiện đúng và hình đúng; giữ nguyên kết quả bài kiểm tra cũ, ghi bằng chứng sửa riêng.
 
+
+::: {.answer-link}
+[Xem đề bài](#S03)
+:::
+
 </details>
 
-[Xem đề bài](#S03).
-
-##### Nhiệm vụ 30 — Phân thức và bài toán thực tế {#lg-S04}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-S04" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 30 — Phân thức và bài toán thực tế</summary>
 
 a) Tập xác định $\mathbb R\setminus\{1\}$; $f(x)=3+\frac{3}{x-1}$; $f^\prime(x)=-\frac{3}{(x-1)^2}<0$. Hàm nghịch biến trên từng khoảng $(-\infty;1)$, $(1;+\infty)$, không cực trị.
 $$
@@ -1886,8 +2067,10 @@ $$
 \lim_{x\to-\infty}f(x)=\lim_{x\to+\infty}f(x)=3.
 $$
 
+<!-- zo-section g04-table-35 block-variation-labels -->
 ::: {#g04-table-35 .zo-native-bbt data-bbt="g04-table-35"}
 :::
+<!-- /zo-section -->
 Tiệm cận $x=1$, $y=3$; tâm $I(1;3)$; giao điểm với trục hoành tại $(0;0)$, giao điểm với trục tung tại $(0;0)$. Hai trục đối xứng là $y-3=\pm(x-1)$. Nhánh trái ở dưới, nhánh phải ở trên tiệm cận ngang.
 
 ![Hai nhánh phân thức và các tiệm cận để đối chiếu bài làm.](giao_dien/assets/figures_0_4/S04a.svg)
@@ -1908,8 +2091,10 @@ $$
 \lim_{x\to+\infty}[h(x)-(x+2)]=0.
 $$
 
+<!-- zo-section g04-table-36 block-variation-labels -->
 ::: {#g04-table-36 .zo-native-bbt data-bbt="g04-table-36"}
 :::
+<!-- /zo-section -->
 Tiệm cận $x=-2$, $y=x+2$; tâm $I(-2;0)$. Không giao điểm với trục hoành vì tử $(x+2)^2+4>0$; giao điểm với trục tung tại $(0;4)$. Nhánh trái dưới, nhánh phải trên đường xiên. Hai trục đối xứng là hai đường phân giác của các góc tạo bởi hai tiệm cận.
 
 ![Phân thức bậc hai có hai cực trị để đối chiếu bài làm.](giao_dien/assets/figures_0_4/S04b.svg)
@@ -1926,8 +2111,10 @@ $$
 $$
 Tiệm cận $x=-2$, $y=x+2$; tâm $I(-2;0)$. Nhánh trái trên, nhánh phải dưới đường xiên.
 
+<!-- zo-section g04-table-37 block-variation-labels -->
 ::: {#g04-table-37 .zo-native-bbt data-bbt="g04-table-37"}
 :::
+<!-- /zo-section -->
 Đồ thị giao với trục hoành tại $(-4;0)$, $(0;0)$; giao điểm với trục tung $(0;0)$. Các trục đối xứng là hai đường phân giác của các góc tạo bởi $x=-2$ và $y=x+2$.
 
 ![Phân thức bậc hai không có cực trị, có đủ giao điểm và hai nhánh để đối chiếu.](giao_dien/assets/figures_0_4/S04c.svg)
@@ -1938,24 +2125,27 @@ d) $A^\prime(x)=-\frac{24}{x^2}<0$. Trên $[3;+\infty)$, lớn nhất $A(3)=12$,
 
 Tiêu chí và giới hạn từng ý như tên kĩ năng trong đề; kết quả sửa được ghi riêng, không thay bài kiểm tra gốc.
 
-</details>
 
-[Xem đề bài](#S04).
+::: {.answer-link}
+[Xem đề bài](#S04)
+:::
+
+</details>
 
 #### Sau Ôn lại {#lg-so}
 
-##### Nhiệm vụ 31 — Bậc ba {#lg-S05}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-S05" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 31 — Bậc ba</summary>
 
 a) Tập xác định $\mathbb R$; $p^\prime(x)=3(x-1)^2$, dấu dương ở cả hai phía của $1$, bằng $0$ chỉ tại mốc này. Hàm đồng biến trên $\mathbb R$, không cực trị.
 $$
 \lim_{x\to-\infty}p(x)=-\infty,\qquad \lim_{x\to+\infty}p(x)=+\infty.
 $$
 
+<!-- zo-section g04-table-38 block-variation-labels -->
 ::: {#g04-table-38 .zo-native-bbt data-bbt="g04-table-38"}
 :::
+<!-- /zo-section -->
 Tâm $I(1;-2)$; không tiệm cận. Đồ thị giao với trục hoành tại $\left(1+\sqrt[3]{2};0\right)$, giao điểm với trục tung tại $(0;-3)$. Hoành độ giao điểm với trục hoành được tìm từ phương trình $p(x)=0$, không phải từ phương trình đạo hàm.
 
 ![Đồ thị bậc ba không có cực trị, dùng để kiểm lại cả lập luận và hình vẽ.](giao_dien/assets/figures_0_4/S05a.svg)
@@ -1966,22 +2156,25 @@ $$
 \lim_{x\to-\infty}f(x)=-\infty,\qquad\lim_{x\to+\infty}f(x)=+\infty.
 $$
 
+<!-- zo-section g04-table-39 block-variation-labels -->
 ::: {#g04-table-39 .zo-native-bbt data-bbt="g04-table-39"}
 :::
+<!-- /zo-section -->
 $f(x)=x(x+3)^2$; giao điểm với trục hoành $(-3;0)$, $(0;0)$; giao điểm với trục tung $(0;0)$; tâm $I(-2;-2)$; không tiệm cận.
 
 ![Đồ thị bậc ba dành cho xác nhận sau ôn lại.](giao_dien/assets/figures_0_4/S05.svg)
 
 Tiêu chí: tự khôi phục đủ quy trình; ghi khoảng trễ thực tế và phần đã phải xem hỗ trợ.
 
+
+::: {.answer-link}
+[Xem đề bài](#S05)
+:::
+
 </details>
 
-[Xem đề bài](#S05).
-
-##### Nhiệm vụ 32 — Phân thức và bài toán thực tế {#lg-S06}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-S06" class="zo-block zo-block-gray r1-solution">
+<summary class="zo-block-title">Nhiệm vụ 32 — Phân thức và bài toán thực tế</summary>
 
 a) Tập xác định $\mathbb R\setminus\{-2\}$; $f(x)=1-\frac{3}{x+2}$; $f^\prime(x)=\frac{3}{(x+2)^2}>0$. Hàm đồng biến trên từng khoảng $(-\infty;-2)$, $(-2;+\infty)$, không cực trị.
 $$
@@ -1990,8 +2183,10 @@ $$
 \lim_{x\to-\infty}f(x)=\lim_{x\to+\infty}f(x)=1.
 $$
 
+<!-- zo-section g04-table-40 block-variation-labels -->
 ::: {#g04-table-40 .zo-native-bbt data-bbt="g04-table-40"}
 :::
+<!-- /zo-section -->
 Tiệm cận $x=-2$, $y=1$; tâm $I(-2;1)$; giao điểm với trục hoành tại $(1;0)$, giao điểm với trục tung tại $\left(0;-\frac{1}{2}\right)$. Hai trục đối xứng là $y-1=\pm(x+2)$. Nhánh trái ở trên, nhánh phải ở dưới tiệm cận ngang.
 
 ![Hai nhánh phân thức và các tiệm cận để đối chiếu bài làm.](giao_dien/assets/figures_0_4/S06a.svg)
@@ -2012,8 +2207,10 @@ $$
 \lim_{x\to+\infty}[h(x)-(x-1)]=0.
 $$
 
+<!-- zo-section g04-table-41 block-variation-labels -->
 ::: {#g04-table-41 .zo-native-bbt data-bbt="g04-table-41"}
 :::
+<!-- /zo-section -->
 Tiệm cận $x=2$, $y=x-1$; tâm $I(2;1)$. Không giao điểm với trục hoành vì $x^2-3x+3=\left(x-\frac{3}{2}\right)^2+\frac{3}{4}>0$; giao điểm với trục tung $\left(0;-\frac{3}{2}\right)$. Nhánh trái dưới, nhánh phải trên đường xiên. Hai trục đối xứng là hai đường phân giác của các góc tạo bởi hai tiệm cận.
 
 ![Phân thức bậc hai có hai cực trị để đối chiếu bài làm.](giao_dien/assets/figures_0_4/S06b.svg)
@@ -2030,8 +2227,10 @@ $$
 $$
 Tiệm cận $x=2$, $y=x-1$; tâm $I(2;1)$. Nhánh trái trên, nhánh phải dưới đường xiên.
 
+<!-- zo-section g04-table-42 block-variation-labels -->
 ::: {#g04-table-42 .zo-native-bbt data-bbt="g04-table-42"}
 :::
+<!-- /zo-section -->
 Đồ thị giao với trục hoành tại $\left(\frac{3-\sqrt{5}}{2};0\right)$, $\left(\frac{3+\sqrt{5}}{2};0\right)$; giao điểm với trục tung $\left(0;-\frac{1}{2}\right)$. Các trục đối xứng là hai đường phân giác của các góc tạo bởi $x=2$ và $y=x-1$.
 
 ![Phân thức bậc hai không có cực trị, có đủ giao điểm và hai nhánh để đối chiếu.](giao_dien/assets/figures_0_4/S06c.svg)
@@ -2042,15 +2241,50 @@ d) $A^\prime(x)=-\frac{36}{x^2}<0$. Trên $[3;+\infty)$, lớn nhất $A(3)=14$,
 
 Tiêu chí: tách kết quả các ý; bài làm ngay sau hỗ trợ chưa chứng minh nhớ lâu. Lên lịch xác nhận tiếp nếu còn tái lỗi; không lấy trước câu của lượt ôn khác.
 
+
+::: {.answer-link}
+[Xem đề bài](#S06)
+:::
+
 </details>
 
-[Xem đề bài](#S06).
+## Tài liệu {#nguon}
 
-## Nguồn {#nguon}
+<!-- zo-section nguon reading-body -->
+
+::: {#tai-lieu-doi-chieu}
 
 <a id="nguon-ct"></a>
 
-- Bộ Giáo dục và Đào tạo. *Chương trình giáo dục phổ thông môn Toán*, ban hành kèm Thông tư 32/2018/TT-BGDĐT. Phần lớp 12, trang 106–107.
-- *Sách giáo khoa Toán 12, tập một*, bộ Kết nối tri thức với cuộc sống. Bài 4, trang 26–32: sơ đồ khảo sát, hàm bậc ba, hai họ phân thức và tính đối xứng.
+- **Chương trình giáo dục phổ thông môn Toán.** Bộ Giáo dục và Đào tạo, 2018, ban hành kèm Thông tư 32/2018/TT-BGDĐT. Đối chiếu yêu cầu về khảo sát và vẽ đồ thị hàm số ở lớp 12, trang 106–107.
+- **Toán 12, tập một — Kết nối tri thức với cuộc sống.** Nhà xuất bản Giáo dục Việt Nam. Bài 4, trang 26–32. Đối chiếu sơ đồ khảo sát, cách vẽ đồ thị hàm bậc ba và hai họ phân thức, tâm và trục đối xứng.
+- **[Đơn điệu và cực trị](../r1_g01/index.qmd).** Ôn dấu đạo hàm, chiều biến thiên và cực trị.
+- **[Giá trị lớn nhất và giá trị nhỏ nhất](../r1_g02/index.qmd).** Ôn cách xác định giá trị đạt được trên tập đang xét.
+- **[Đường tiệm cận](../r1_g03/index.qmd).** Ôn các giới hạn dùng để tìm tiệm cận đứng, ngang và xiên.
+
+ZO Math biên soạn ví dụ, đồ thị, bài tập, tình huống mô hình hóa và lời giải.
+
+:::
+
+<!-- /zo-section -->
+
+## Tải PDF {#tai-tai-lieu}
+
+::: {#huong-dan-tai-pdf}
+<!-- zo-section huong-dan-tai-pdf lesson-intro -->
+
+<!-- Mốc bố cục thẻ Tải PDF. -->
+
+<!-- /zo-section -->
+:::
+
+::: r1-downloads
+:::
+
+::: r1-section-downloads
+:::
+
+::: r1-download-support
+:::
 
 :::

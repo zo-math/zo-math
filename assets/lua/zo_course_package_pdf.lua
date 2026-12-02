@@ -122,6 +122,8 @@ local function prepare(doc)
   if variant=='student' or variant=='kiem_tra' then
     doc=doc:walk({Div=function(d)
       if d.classes:includes('zo-post-test-review') then return {} end
+    end,Span=function(s)
+      if s.classes:includes('zo-post-test-review-reference') then return {} end
     end})
   end
   local root=nil

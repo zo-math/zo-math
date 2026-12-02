@@ -16,18 +16,21 @@ width=11cm,height=7cm,
 xmin=-6,xmax=2,ymin=-4,ymax=4,
 restrict y to domain=-4:4,unbounded coords=jump,
 xtick={-4,-2},ytick=\empty,
+xticklabels={{},{}},
 xlabel={$x$},ylabel={$y$},
-every axis x label/.append style={at={(axis description cs:1,0.5)},anchor=south west,xshift=5pt,yshift=4pt},
-every axis y label/.append style={at={(axis description cs:0.75,1)},anchor=south west,xshift=4pt,yshift=4pt}
+every axis x label/.append style={at={(axis description cs:1,0.5)},anchor=south east,inner sep=0pt,xshift=-5pt,yshift=5pt},
+every axis y label/.append style={at={(axis description cs:0.75,1)},anchor=north west,inner sep=0pt,xshift=5pt,yshift=-5pt}
 ]
 \node[zo graph v02 font sentinel] at (axis cs:0,0) {x};
 \addplot[zo graph v02 asymptote,forget plot] coordinates {(-2,-4) (-2,4)};
-\addplot[zo graph v02 asymptote,domain=-6:2,samples=2,forget plot] {x+2};
+\addplot[zo graph v02 asymptote,forget plot] coordinates {(-6,-4) (2,4)};
 \addplot[zo graph v02 curve solid,domain=-5.992:-2.008,samples=501,forget plot] {x+2-4/(x+2)};
 \addplot[zo graph v02 curve solid,domain=-1.992:1.992,samples=501,forget plot] {x+2-4/(x+2)};
 \addplot[zo graph v02 point,forget plot] coordinates {(-4,0) (0,0)};
 \addplot[only marks,mark=x,mark size=2.3pt,draw=zoGraphVTwoText,line width=0.6pt,on layer=zoGraphVTwoMarkerLayer,forget plot] coordinates {(-2,0)};
 \begin{pgfonlayer}{zoGraphVTwoTextLayer}
+\node[zo graph v02 tick label,inner sep=0pt,anchor=north,xshift=3pt,yshift=-5pt] at (axis cs:-4,0) {$-4$};
+\node[zo graph v02 tick label,inner sep=0pt,anchor=north,xshift=10pt,yshift=-5pt] at (axis cs:-2,0) {$-2$};
 \node[zo graph v02 protected label,anchor=south east,xshift=-7pt,yshift=7pt] at (axis cs:-2,0) {$I$};
 \node[zo graph v02 tick label,anchor=south east,xshift=-4pt,yshift=4pt] at (axis cs:0,0) {$O$};
 \end{pgfonlayer}

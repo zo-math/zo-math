@@ -1,6 +1,6 @@
 """Canonical graph data -> paired SVG/PDF assets through the ZO Math graph adapter."""
 from pathlib import Path
-import argparse, concurrent.futures, hashlib, io, json, math, shutil, subprocess, sys, tempfile
+import argparse, concurrent.futures, hashlib, io, json, math, os, subprocess, sys, tempfile, time
 sys.path.insert(0,str(Path(__file__).resolve().parents[6]/"scripts"))
 import sympy as sp
 from PIL import Image, ImageDraw
@@ -13,6 +13,39 @@ EVIDENCE=PACKAGE/"_quy_trinh/ho_so"
 x=sp.Symbol("x",real=True)
 H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def number(v):return f"{float(v):.9g}"
+
+
+def replace_file(source, destination):
+    for attempt in range(7):
+        try:
+            os.replace(source, destination)
+            return
+        except OSError as exc:
+            if getattr(exc, "winerror", None) not in (5, 32, 1224) or attempt == 6:
+                raise
+            time.sleep(0.3 * (attempt + 1))
+
+
+def write_text_file(path, text):
+    if path.is_file() and path.read_text(encoding="utf-8") == text:
+        return
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        stream.write(text.encode("utf-8"))
+    temporary = Path(stream.name)
+    try:
+        replace_file(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+def visible_line_segment(line, xmin, xmax, ymin, ymax):
+    slope = line.diff(x)
+    if slope == 0:
+        return (xmin, xmax) if ymin <= line <= ymax else None
+    crossings = sorted((level - line.subs(x, 0)) / slope for level in (ymin, ymax))
+    lo, hi = max(xmin, crossings[0]), min(xmax, crossings[1])
+    return (lo, hi) if lo < hi else None
+
+
 def make_source(s, update_sources=False):
     f=sp.sympify(s["expr"],locals={"x":x});df=sp.diff(f,x)
     actual=[v for v in sp.solve(sp.together(df).as_numer_denom()[0],x) if v.is_real]
@@ -44,14 +77,24 @@ def make_source(s, update_sources=False):
     for px,py in pts+s["critical"]+([s["center"]] if s["center"] else []):
         if abs(px-round(px))<1e-8 and px!=0:xticks.add(round(px))
         if abs(py-round(py))<1e-8 and py!=0:yticks.add(round(py))
-    def sparse(values):
-        chosen=[]
-        for v in sorted(values):
-            if not chosen or v-chosen[-1]>=1:chosen.append(v)
-        return ",".join(map(str,chosen))
     def tick_option(values):
-        chosen=sparse(values)
-        return "{"+chosen+"}" if chosen else r"\empty"
+        return "{"+",".join(map(str, sorted(values)))+"}" if values else r"\empty"
+
+    shifted_x = dict(s.get("shifted_x_labels", {}))
+    pole = s["pole"]
+    if pole in xticks:
+        shifted_x.setdefault(str(pole), [10 if pole < 0 else 7, -5])
+    x_label_rise = s.get("x_label_rise", 5)
+    y_label_inset = s.get("y_label_inset", 5)
+    shifted_y = s.get("shifted_y_labels", {})
+    x_label_anchor = "north east" if x_label_rise < 0 else "south east"
+    y_label_anchor = "north east" if y_label_inset < 0 else "north west"
+
+    def custom_ticks(axis, values, shifted):
+        if not shifted:
+            return []
+        labels = ",".join("{}" if str(v) in shifted else "{$"+str(v)+"$}" for v in sorted(values))
+        return [f"{axis}ticklabels={{{labels}}},"]
     if s["line"] and not sp.sympify(s["line"],locals={"x":x}).has(x):
         level=float(sp.sympify(s["line"]))
         if level!=0 and abs(level-round(level))<1e-8:yticks.add(round(level))
@@ -66,16 +109,43 @@ def make_source(s, update_sources=False):
       f"xmin={xmin},xmax={xmax},ymin={ymin},ymax={ymax},",
       f"restrict y to domain={ymin}:{ymax},unbounded coords=jump,",
       f"xtick={tick_option(xticks)},ytick={tick_option(yticks)},",
+      *custom_ticks("x", xticks, shifted_x),
+      *custom_ticks("y", yticks, shifted_y),
       "xlabel={$x$},ylabel={"+("$A$" if s["domain"] else "$y$")+"},",
-      r"every axis x label/.append style={at={(axis description cs:1,"+number((0-ymin)/(ymax-ymin))+r")},anchor=south west,xshift=5pt,yshift=4pt},",
-      r"every axis y label/.append style={at={(axis description cs:"+number((0-xmin)/(xmax-xmin))+r",1)},anchor=south west,xshift=4pt,yshift=4pt}",
+      r"every axis x label/.append style={at={(axis description cs:1,"+number((0-ymin)/(ymax-ymin))+r")},anchor="+x_label_anchor+",inner sep=0pt,xshift=-5pt,yshift="+str(x_label_rise)+"pt},",
+      r"every axis y label/.append style={at={(axis description cs:"+number((0-xmin)/(xmax-xmin))+r",1)},anchor="+y_label_anchor+",inner sep=0pt,xshift="+str(y_label_inset)+"pt,yshift=-5pt}",
       "]",r"\node[zo graph v02 font sentinel] at (axis cs:0,0) {x};"]
     if s["pole"] is not None and s["pole"]!=0:
         lines.append(r"\addplot[zo graph v02 asymptote,forget plot] coordinates {("+f"{s['pole']},{ymin}"+") ("+f"{s['pole']},{ymax}"+")};")
     if s["line"]:
         line=sp.sympify(s["line"],locals={"x":x})
         assert all(sp.limit(f-line,x,e)==0 for e in [-sp.oo,sp.oo])
-        lines.append(r"\addplot[zo graph v02 asymptote,domain="+f"{xmin}:{xmax}"+r",samples=2,forget plot] {"+s["line"].replace("**","^")+"};")
+        segment = visible_line_segment(line, xmin, xmax, ymin, ymax)
+        if segment is not None:
+            coordinates = " ".join(f"({number(px)},{number(line.subs(x,px))})" for px in segment)
+            lines.append(r"\addplot[zo graph v02 asymptote,forget plot] coordinates {"+coordinates+"};")
+    guides = set()
+    point_targets = {tuple(p) for p in s["critical"] + s.get("projections", [])}
+    for px, py in point_targets:
+        assert sp.simplify(f.subs(x, px) - py) == 0, (s["id"], px, py)
+        if px and py and all(sp.sympify(v).is_integer for v in (px, py)):
+            guides.update({((px, 0), (px, py)), ((0, py), (px, py))})
+    if s["center"]:
+        cx, cy = s["center"]
+        pole = s["pole"]
+        if cx and cy and all(sp.sympify(v).is_integer for v in (cx, cy)):
+            if pole is None:
+                assert sp.simplify(f.subs(x, cx) - cy) == 0, s["id"]
+                guides.update({((cx, 0), (cx, cy)), ((0, cy), (cx, cy))})
+            else:
+                line = sp.sympify(s["line"], locals={"x": x})
+                assert cx == pole and line.subs(x, cx) == cy, s["id"]
+                # The vertical asymptote already locates the abscissa of the center.
+                if line.has(x):
+                    guides.add(((0, cy), (cx, cy)))
+    for start, end in sorted(guides):
+        coordinates = " ".join(f"({number(px)},{number(py)})" for px, py in (start, end))
+        lines.append(r"\addplot[zo graph v02 auxiliary,forget plot] coordinates {"+coordinates+"};")
     for lo,hi in zip(bounds,bounds[1:]):
         eps=0.008 if s["pole"] is not None else 0
         if s["domain"]:eps=0
@@ -88,6 +158,19 @@ def make_source(s, update_sources=False):
         cx,cy=s["center"]
         lines.append(r"\addplot[only marks,mark=x,mark size=2.3pt,draw=zoGraphVTwoText,line width=0.6pt,on layer=zoGraphVTwoMarkerLayer,forget plot] coordinates {("+f"{cx},{cy}"+")};")
     lines.append(r"\begin{pgfonlayer}{zoGraphVTwoTextLayer}")
+    for mapping, values, axis in ((shifted_x, xticks, "x"), (shifted_y, yticks, "y")):
+        for tick, offsets in mapping.items():
+            dx, dy, *side = offsets
+            assert int(tick) in values, (s["id"], tick)
+            anchor = side[0] if side else ("north" if axis == "x" else "east")
+            coords = f"{tick},0" if axis == "x" else f"0,{tick}"
+            lines.append(r"\node[zo graph v02 tick label,inner sep=0pt,"+
+                         f"anchor={anchor},xshift={dx}pt,yshift={dy}pt] at (axis cs:{coords}) "+ "{$"+tick+"$};")
+    for label in s.get("asymptote_labels", []):
+        px,py=label["at"]
+        dx,dy=label["shift"]
+        lines.append(r"\node[zo graph v02 protected label,anchor="+label["anchor"]+
+                     f",xshift={dx}pt,yshift={dy}pt] at (axis cs:{px},{py}) "+"{$"+label["text"]+"$};")
     if s["center"]:
         slanted=s["pole"] is not None and s["line"] and sp.sympify(s["line"],locals={"x":x}).has(x)
         rising=s["pole"] is None and df.subs(x,cx)>0
@@ -104,7 +187,7 @@ def make_source(s, update_sources=False):
     source=ROOT/(s["id"]+".tex"); generated=header+"\n".join(lines)+"\n"
     if source.exists() and source.read_text("utf-8") != generated and not update_sources:
         raise ValueError("TEX differs from canonical JSON/generator; review the difference before --update-sources: "+str(source))
-    source.write_text(generated,encoding="utf-8")
+    write_text_file(source, generated)
     return {"id":s["id"],"source":source.name,"formula":str(f),"derivative":str(sp.factor(df)),
       "roots":[str(v) for v in roots],"critical":[[str(v),str(f.subs(x,v))] for v in actual],
       "view":[xmin,xmax,ymin,ymax],"frame_cm":[layout["frame_width_cm"],layout["frame_height_cm"]],"axis_unit_cm":[layout["frame_width_cm"]/(xmax-xmin),layout["frame_height_cm"]/(ymax-ymin)],"purpose":s["purpose"]}
@@ -115,8 +198,10 @@ def build(s, update_sources=False):
           "graph",str(ROOT/rec["source"]),"--style","0.4","--surface","paper","--layout","lesson-g03","--check","--out-dir",tmp]
         run=subprocess.run(cmd,cwd=REPO,text=True,encoding="utf-8",errors="replace",capture_output=True)
         if run.returncode:raise RuntimeError(s["id"]+"\n"+run.stdout+run.stderr)
-        shutil.copy2(Path(tmp)/(s["id"]+".svg"),OUTPUT/(s["id"]+".svg"))
-        shutil.copy2(Path(tmp)/(s["id"]+".pdf"),OUTPUT/(s["id"]+".pdf"))
+        for suffix in (".svg", ".pdf"):
+            artifact = Path(tmp)/(s["id"]+suffix)
+            destination = OUTPUT/artifact.name
+            replace_file(artifact, destination)
         rec.update({"svg_sha256":H(OUTPUT/(s["id"]+".svg")),
           "pdf_sha256":H(OUTPUT/(s["id"]+".pdf")),"tool_check":"passed",
           "style":"0.4","surface":"paper","pdf_retained":True})
@@ -158,7 +243,7 @@ def main():
         records=list(pool.map(lambda spec:build(spec,args.update_sources),selected))
     if graph_inputs(PACKAGE,REPO)!=inputs_before:
         raise ValueError("Graph inputs changed during generation; refuse a mixed receipt")
-    report.write_text(json.dumps(sorted(kept+records,key=lambda r:r["id"]),ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    write_text_file(report, json.dumps(sorted(kept+records,key=lambda r:r["id"]),ensure_ascii=False,indent=2)+"\n")
     from zo_course_math_assets import graph_inputs, canonical_digest
     manifest_path=PACKAGE/"giao_dien/hinh_manifest.json"
     manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -173,6 +258,6 @@ def main():
                        "spec_sha256":canonical_digest(by_id[figure["name"]])})
     manifest["tool"]="scripts/zo_graphics.py graph --style 0.4 --surface paper --layout lesson-g03 --check"
     manifest["source_hashes"]=inputs_before
-    manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    write_text_file(manifest_path, json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
     if all((OUTPUT/(s["id"]+".svg")).exists() for s in specs):previews(specs)
 if __name__=="__main__":main()
