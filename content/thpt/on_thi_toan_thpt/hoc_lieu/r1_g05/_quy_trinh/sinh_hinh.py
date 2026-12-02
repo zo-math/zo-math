@@ -179,7 +179,7 @@ def cut_fold(s):
   dim(ax,(0,0),(L,0),labels[0],.55);dim(ax,(0,0),(0,W),labels[1],-.5,label_gap=.62)
  if not s.get('cover'):
   dim(ax,(L-x,W),(L,W),'x',-.35)
-  txt(ax,L/2,W/2,'Đáy',12);txt(ax,L/2,W+1.05,'Cắt bốn góc',12)
+  txt(ax,L/2,W/2,'Đáy',10);txt(ax,L/2,W+1.05,'Cắt bốn góc',10)
   txt(ax,L/2,-1.35,'Nét đứt: đường gấp',9)
  ax.set_xlim(-1.6,L+.5);ax.set_ylim(-1.7,W+1.5);ax.set_aspect('equal');ax.axis('off')
  open_box(axes[1],L-2*x,W-2*x,x,(labels[2],labels[3],labels[4]))
@@ -188,12 +188,12 @@ def cut_fold(s):
   points=np.array([project(0,0),project(L-2*x,0),project(L-2*x,W-2*x),project(0,W-2*x)])
   axes[1].set_xlim(points[:,0].min()-.2,points[:,0].max()+.2)
   axes[1].set_ylim(-.2,points[:,1].max()+x+.2)
- if not s.get('cover'):txt(axes[1],.5,1.02,'Gấp thành hộp không nắp',12,coordinates='axes')
  fig.subplots_adjust(left=.02,right=.98,bottom=.05,top=.90,wspace=.10)
  return fig
 
 def garden(s):
- fig,ax=plt.subplots(figsize=(16/2.54,9/2.54));L,D=s['length'],s['depth']
+ width_cm=14.8 if s['partitions'] else 16
+ fig,ax=plt.subplots(figsize=(width_cm/2.54,9/2.54));L,D=s['length'],s['depth']
  p=lambda x,y,z=0:project(x,y,z)
  poly(ax,[p(0,0),p(L,0),p(L,D),p(0,D)],C['surface'])
  # Wall and masonry pattern are context; fence geometry is separate.
@@ -215,8 +215,8 @@ def garden(s):
  dim(ax,p(0,0),p(L,0),'y',.65)
  dim(ax,p(0,0),p(0,D),'x',-.5)
  dim(ax,p(L,0),p(L,D),'x',.5)
- if s['partitions']:txt(ax,*p(L/2,D/2,.45),'x',11,color=C['main'])
- txt(ax,.5,.94,'Tường — không rào cạnh này',12,coordinates='axes')
+ if s['partitions']:txt(ax,*p(L/2,D/2,.45),'x',10,color=C['main'])
+ txt(ax,.5,.94,'Tường',10,coordinates='axes')
  ax.set_xlim(-D*.65-1.5,L+1.5);ax.set_ylim(-1.6,.35*(L+D)+2);ax.set_aspect('equal');ax.axis('off')
  fig.subplots_adjust(left=.02,right=.98,bottom=.03,top=.98);return fig
 
@@ -260,8 +260,7 @@ def kiosk(s):
   poly(ax,[(u,4.3),(u+.55,4.3),(u+.38,4.55),(u+.16,4.55)],'white')
   line(ax,(u+.15,3.8),(u+.4,3.8),C['hidden'],lw=.6)
  poly(ax,[(7.3,3.45),(9.05,3.45),(9.05,4.65),(7.3,4.65)],'white',color=C['main'])
- txt(ax,8.18,4.25,'Giá bán',12,color=C['main']);txt(ax,8.18,3.85,'p',15,color=C['main'])
- txt(ax,5.6,.35,'Số lượng vẽ chỉ minh họa bối cảnh',10)
+ txt(ax,8.18,4.25,'Giá bán',10,color=C['main']);txt(ax,8.18,3.85,'p',10,color=C['main'])
  fig.subplots_adjust(left=.01,right=.99,bottom=.01,top=.99);return fig
 
 def check_kiosk(fig):
@@ -300,7 +299,7 @@ def kiosk_regressions():
 
 def tank(s):
  fig,ax=plt.subplots(figsize=(12/2.54,9/2.54));open_box(ax,s['side'],s['side'],s['height'],('x','x','h'),True)
- txt(ax,.5,1.04,'Không có nắp',12,coordinates='axes');fig.subplots_adjust(left=.05,right=.95,bottom=.05,top=.88);return fig
+ fig.subplots_adjust(left=.05,right=.95,bottom=.05,top=.88);return fig
 
 BUILD={'cut_fold':cut_fold,'garden':garden,'kiosk':kiosk,'tank':tank}
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()

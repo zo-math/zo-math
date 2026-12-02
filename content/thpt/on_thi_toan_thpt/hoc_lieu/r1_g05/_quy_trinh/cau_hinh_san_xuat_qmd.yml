@@ -77,6 +77,7 @@ extensions:
   pdf_provenance_manifest: giao_dien/pdf_provenance.json
   course_pdf_shell:
     layout: course-print-v2
+    standard_edition_labels: true
     reference: D0_owner_approved_2026_10_14
     cover_lines:
     - Ứng dụng đạo hàm
@@ -92,6 +93,12 @@ extensions:
     - nhat-ky
     - loi-giai
     - nguon
+    main_area_page_breaks_by_variant:
+      full: [bat-dau, phieu-luyen, tu-kiem-tra, on-lai, loi-giai, nguon]
+      student: [phieu-luyen, tu-kiem-tra, on-lai, nguon]
+    heading_reserve_lines:
+      nv-26: 24
+      nguon: 21
     flow_functional_opening: true
   pdf_variants:
     full:
@@ -99,7 +106,7 @@ extensions:
       description: Dùng để đọc toàn bộ bài học, nhiệm vụ, hỗ trợ và lời giải.
       metadata:
         toc: false
-        subtitle: Lập mô hình một biến và kiểm tra kết luận trong bối cảnh — Bản đầy đủ, có lời giải
+        subtitle: Lập mô hình một biến và kiểm tra kết luận trong bối cảnh — Bản đầy đủ
         zo-pdf-branding:
           collection: ZO Math · Ôn thi Toán THPT 2027
           short-title: Ứng dụng đạo hàm trong thực tiễn
