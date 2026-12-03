@@ -18,6 +18,12 @@ format:
 filters:
 - ../../../../../assets/lua/zo_course_learning.lua
 r1-tables:
+- id: giai16-tich-luy
+  label: Khoảng, mm · Tần số · Tần số tích lũy
+  row_header: true
+- id: giai15-tan-so
+  label: Khoảng, mm · Tần số
+  row_header: true
 - id: r2g01-table-01
   label: Mục tiêu · Việc em cần làm được
   row_header: true
@@ -28,8 +34,9 @@ r1-tables:
   label: Em còn vướng ở đâu? · Mở phần ôn nào? · Ôn xong, làm lại
   row_header: true
 - id: r2g01-table-04
-  label: Dòng trong bảng gốc · Loài · Năm · Chiều dài cánh bơi, mm
+  label: Dòng · Loài · Năm · Chiều dài (mm)
   row_header: true
+  min_width: 25em
 - id: r2g01-table-05
   label: Vị trí · 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8
   row_header: true
@@ -46,13 +53,10 @@ r1-tables:
   label: Loài · Số giá trị hợp lệ · Tổng chiều dài, mm · Trung bình, mm · Trung vị, mm
   row_header: true
 - id: r2g01-table-10
-  label: Ngày · Lượng giáng thủy được ghi, mm · Ký hiệu vết giáng thủy
+  label: Ngày · Giáng thủy (mm) · Ký hiệu T
   row_header: true
 - id: r2g01-table-11
-  label: Lượng giáng thủy được ghi, mm · Số ngày
-  row_header: true
-- id: r2g01-table-12
-  label: Chặng · Trọng tâm luyện tập · Nhiệm vụ và Điểm dừng
+  label: Giáng thủy (mm) · Số ngày
   row_header: true
 - id: r2g01-table-13
   label: Việc cần xác nhận · Bài làm cần đối chiếu · Nếu chưa đúng
@@ -75,11 +79,8 @@ r1-tables:
 - id: r2g01-table-19
   label: Mục tiêu cần kiểm · Bài làm cần đối chiếu · Biểu hiện cần có
   row_header: true
-- id: r2g01-table-20
-  label: Lượt ôn · Thời điểm · Trọng tâm
-  row_header: true
 - id: r2g01-table-21
-  label: Chiều dài cánh bơi, mm · Số cá thể
+  label: Khoảng (mm) · Số cá thể
   row_header: true
 - id: r2g01-table-22
   label: Nút thắt nhận thức · Biểu hiện dễ nhầm · Câu hỏi và cách tháo gỡ · Tự kiểm tra
@@ -97,8 +98,9 @@ r1-tables:
   label: Khoảng, mm · Tần số · Trung điểm, mm · Tần số tích lũy
   row_header: true
 - id: r2g01-table-27
-  label: Số cần tìm · Mức tần số tích lũy $r$ · Nhóm, mm · $F$ · $f$ · Kết quả, mm
+  label: Số cần tìm · Mức $r$ · Khoảng (mm) · Trước nhóm $F$ · Trong nhóm $f$ · Kết quả (mm)
   row_header: true
+  min_width: 38em
 - id: r2g01-table-28
   label: Số cần tìm · $r$ · Nhóm, mm · $a$ · $F$ · $f$ · Kết quả, mm
   row_header: true
@@ -106,38 +108,40 @@ r1-tables:
   label: Lượt ôn · Cách tính · Ngày em hẹn
   row_header: true
 - id: r2g01-table-30
-  label: Chiều dài cánh bơi, mm · Số cá thể
+  label: Khoảng (mm) · Số cá thể
   row_header: true
 - id: r2g01-table-31
-  label: Ngày · Lượng giáng thủy được ghi, mm
+  label: Ngày · Giáng thủy (mm)
   row_header: true
 - id: r2g01-table-32
   label: Nhóm ngày · Số ngày · Tổng lượt thuê
   row_header: true
 - id: r2g01-table-33
-  label: Chiều dài cánh bơi, mm · Số cá thể
+  label: Khoảng (mm) · Số cá thể
   row_header: true
 - id: r2g01-table-34
-  label: Ngày · Lượng giáng thủy được ghi, mm · Ghi chú
+  label: Ngày · Giáng thủy (mm) · Ghi chú
   row_header: true
 - id: r2g01-table-35
-  label: Số cần tìm · Mức tần số tích lũy cần đạt · Khoảng, mm · Số quan sát trước khoảng · Tần số của khoảng
+  label: Số cần tìm · Mức $r$ · Khoảng (mm) · Trước nhóm $F$ · Trong nhóm $f$
   row_header: true
+  min_width: 32em
 - id: r2g01-table-36
-  label: Mẫu gốc · Số giá trị trong hai khoảng · Trung bình · Trung vị
+  label: Mẫu gốc · Trong $[0;10)$ · Trong $[10;20)$ · Trung bình · Trung vị
   row_header: true
+  min_width: 32em
 - id: r2g01-table-37
-  label: Khoảng chiều dài cánh bơi, mm · Tần số
+  label: Khoảng (mm) · Tần số
   row_header: true
 
 r1-download-files:
 - href: index_hoc_sinh.pdf
-  download: R2_G01_hoc_va_bai_tap_v0.4.pdf
-  title: Bản học và bài tập
-  description: Dùng để tự học và làm bài; không có phần lời giải.
+  download: R2-G01_ban_hoc_sinh_v0.4.pdf
+  title: Bản học sinh
+  description: Bài học và bài tập để tự làm. Mở lời giải của các nhiệm vụ chính trên trang học liệu.
   pages: 64
 - href: index.pdf
-  download: R2_G01_day_du_v0.4.pdf
+  download: R2-G01_ban_day_du_v0.4.pdf
   title: Bản đầy đủ
   description: Toàn bộ bài học, nhiệm vụ, ôn lại, hỗ trợ và lời giải.
   pages: 81
@@ -145,7 +149,7 @@ r1-section-download-files:
 - variant: bai_hoc
   href: index_bai_hoc.pdf
   pages: 33
-  download: R2_G01_bai_hoc_v0.4.pdf
+  download: R2-G01_bai_hoc_v0.4.pdf
   title: Bài học
   description: Kiến thức, ví dụ và câu hỏi tự kiểm tra.
   start: bai-hoc
@@ -154,7 +158,7 @@ r1-section-download-files:
 - variant: luyen_tap
   href: index_luyen_tap.pdf
   pages: 14
-  download: R2_G01_luyen_tap_v0.4.pdf
+  download: R2-G01_luyen_tap_v0.4.pdf
   title: Luyện tập
   description: Các nhiệm vụ luyện tập, không kèm lời giải.
   start: phieu-luyen
@@ -163,7 +167,7 @@ r1-section-download-files:
 - variant: kiem_tra
   href: index_kiem_tra.pdf
   pages: 11
-  download: R2_G01_kiem_tra_v0.4.pdf
+  download: R2-G01_kiem_tra_v0.4.pdf
   title: Kiểm tra
   description: Nhiệm vụ kiểm tra và tiêu chí tự đánh giá; không kèm đáp án.
   start: tu-kiem-tra
@@ -172,7 +176,7 @@ r1-section-download-files:
 - variant: on_lai
   href: index_on_lai.pdf
   pages: 17
-  download: R2_G01_on_lai_v0.4.pdf
+  download: R2-G01_on_lai_v0.4.pdf
   title: Ôn lại
   description: Các lượt ôn lại và nhiệm vụ tự kiểm tra; Ôn nền được gọi riêng trên
     trang học liệu.
@@ -182,7 +186,7 @@ r1-section-download-files:
 - variant: sua_loi
   href: index_sua_loi.pdf
   pages: 14
-  download: R2_G01_sua_loi_v0.4.pdf
+  download: R2-G01_sua_loi_v0.4.pdf
   title: Sửa lỗi
   description: Danh mục nút thắt nhận thức và các nhiệm vụ sửa lỗi.
   start: sua-loi
@@ -191,7 +195,7 @@ r1-section-download-files:
 - variant: loi_giai
   href: index_loi_giai.pdf
   pages: 25
-  download: R2_G01_loi_giai_v0.4.pdf
+  download: R2-G01_loi_giai_v0.4.pdf
   title: Lời giải
   description: Lời giải, đáp án và hướng dẫn đối chiếu.
   start: loi-giai
@@ -199,75 +203,81 @@ r1-section-download-files:
   view: loi-giai
 ---
 
-:::::::::::: {.zo-on-thi-package data-r1-title="Đọc dữ liệu và đo xu thế trung tâm" data-r1-code="R2-G01" data-r1-support-context="semantic" data-r1-lesson-count="5" data-r1-page-navigation="true"}
+:::::::::::: {.zo-on-thi-package data-r1-title="Đọc dữ liệu và đo xu thế trung tâm" data-r1-code="R2-G01" data-zo-omit-context-labels="true" data-r1-support-context="semantic" data-r1-lesson-count="5" data-r1-page-navigation="true"}
 
 ## Bắt đầu {#bat-dau}
 
-Khi xem thời gian chờ của một nhóm người, ta có thể đặt hai câu hỏi: tổng thời gian chờ chia đều cho mỗi người là bao nhiêu, và phần lớn mọi người phải chờ khoảng bao lâu? Hai câu hỏi này không phải lúc nào cũng được trả lời tốt bằng cùng một con số. Chẳng hạn, một người chờ rất lâu có thể làm số trung bình tăng nhiều, dù những người còn lại chỉ chờ ít phút.
+<!-- zo-section tong-quan overview -->
 
-Ta sẽ tìm hiểu số trung bình, trung vị, tứ phân vị và mốt để biết mỗi số trả lời được câu hỏi nào. Các mẫu giả định nhỏ giúp theo dõi từng phép tính và lập luận. Các số liệu thực tế về chim cánh cụt, xe đạp dùng chung và giáng thủy giúp vận dụng những kiến thức ấy. Mẫu giả định được ghi rõ; số liệu quan trắc giữ nguyên giá trị, đơn vị và nguồn.
+**Khi có từng giá trị của mẫu, em chọn trung bình, trung vị hay mốt để trả lời câu hỏi về dữ liệu?**\
+**Khi chỉ có bảng ghép nhóm, em ước lượng các số đặc trưng bằng cách nào và kết quả cho biết được đến đâu?**
+
+Em sẽ làm việc với các mẫu giả định và số liệu thực tế về chiều dài cánh bơi của chim cánh cụt, lượt thuê xe đạp và lượng giáng thủy. Chẳng hạn, khi báo cáo lượt thuê trong một tháng, em sẽ phân biệt mức chia đều cho mỗi ngày với giá trị ở giữa dãy số lượt thuê đã sắp.
+
+**Chọn phần học**
+
+- [Bài học](#bai-hoc) — Cách tính và đọc ý nghĩa của các số đặc trưng qua ví dụ.
+- [Luyện tập](#phieu-luyen) — Bài tập tính trên mẫu gốc, ghép nhóm và chọn số đại diện.
+- [Kiểm tra](#tu-kiem-tra) — Bài tự kiểm về cách tính và kết luận từ mẫu gốc hoặc bảng ghép nhóm.
+- [Ôn lại](#on-lai) — Ba lượt ôn sau 2, 7 và 28 ngày, tính từ ngày hoàn tất lượt học chính.
 
 [**Học xong, em cần làm được gì?**]{#muc-tieu .r1-orientation-label}
 
 ::: {#r2g01-table-01 .table-scroll}
 | Mục tiêu | Việc em cần làm được |
 |---|---|
-| Đọc đúng dữ liệu | Nêu đối tượng, đại lượng, đơn vị và thời gian được ghi nhận; phân biệt số dòng với số giá trị dùng được; nhận ra ô thiếu. |
-| Tính trên mẫu gốc | Tính trung bình, trung vị, tứ phân vị và mốt; giải thích vì sao một giá trị rất lớn có thể kéo trung bình lên, cách tìm các giá trị giữa sau sắp xếp và cách xác định giá trị xuất hiện nhiều nhất. |
-| Ghép nhóm | Xếp mỗi giá trị vào đúng khoảng; lập tần số, trung điểm và tần số tích lũy; chỉ ra thông tin bị mất khi ghép nhóm. |
-| Tính từ bảng nhóm | Giải thích số liệu nào đã được thay bằng trung điểm; nêu giả thiết dùng để ước lượng trung vị và tứ phân vị; tính đúng và phân biệt kết quả ước lượng với kết quả từ mẫu gốc. |
-| Chọn số đại diện | Dựa vào câu hỏi và đặc điểm dữ liệu để chọn trung bình, trung vị hoặc mốt; giải thích lựa chọn và nhận ra lúc cần mô tả riêng từng nhóm. |
-| Giữ đúng giới hạn kết luận | Dùng đúng đơn vị, hiểu số 0 và ký hiệu đi kèm; không suy rộng kết luận vượt quá dữ liệu. |
+| Đọc đúng dữ liệu | Xác định đối tượng, đại lượng, đơn vị và thời gian quan sát. Nhận ra ô thiếu và đếm số giá trị dùng được. |
+| Tính trên mẫu gốc | Tính số trung bình, trung vị, tứ phân vị và mốt. Giải thích vì sao một giá trị rất lớn có thể kéo số trung bình lên. |
+| Ghép nhóm | Xếp mỗi giá trị vào đúng khoảng, xác định trung điểm, tần số và tần số tích lũy. Nêu thông tin bị mất khi chỉ giữ bảng nhóm. |
+| Tính từ bảng nhóm | Dùng trung điểm nhóm để ước lượng số trung bình. Chọn nhóm để ước lượng trung vị, tứ phân vị hoặc mốt. Nêu giả thiết khi nội suy trung vị, tứ phân vị và điều kiện tính mốt. |
+| Chọn số đại diện | Chọn số trung bình, trung vị hoặc mốt theo câu hỏi và đặc điểm của mẫu. Giải thích khi nào cần mô tả riêng từng nhóm. |
+| Giữ đúng giới hạn kết luận | Đọc số 0 và kí hiệu theo quy ước của nguồn. Nêu rõ kết luận áp dụng cho nhóm đối tượng hoặc thời gian nào đã được quan sát. |
 :::
 
-**Kiến thức cần có.** Biết sắp thứ tự các số, tính trung bình cộng và tỉ lệ, đọc khoảng. Nếu còn vướng thao tác nào, xem phần [Ôn nền](#on-nen) rồi trở lại bài đang làm.
+**Kiến thức cần dùng.** Em cần biết sắp xếp các số, tính trung bình cộng và tỉ lệ, xác định một số có thuộc một khoảng hay không. Nếu còn vướng một thao tác, xem [Ôn nền](#on-nen).
 
-**Nội dung học.** Số trung bình, trung vị, mốt và tứ phân vị giúp tóm tắt dữ liệu theo những cách khác nhau. Khoảng biến thiên, khoảng tứ phân vị, phương sai và độ lệch chuẩn sẽ được học riêng. Khi diễn giải số liệu thực tế, cần giữ đúng đối tượng, địa điểm và thời gian quan sát. Một bảng cho thấy hai nhóm khác nhau chưa đủ chứng minh yếu tố nào đã gây ra sự khác nhau ấy.
+<!-- /zo-section -->
 
-### Chọn nơi bắt đầu
+### Cách học {#chọn-nơi-bắt-đầu}
 
-- Cần học hoặc học lại kiến thức: vào [Bài học](#bai-hoc).
-- Đã hiểu kiến thức và muốn vận dụng: vào [Luyện tập](#luyen-tap).
-- Muốn xác định mình đã làm được gì: vào [Kiểm tra](#kiem-tra).
-- Đã hoàn tất lượt học chính và đến ngày hẹn: vào [Ôn lại](#on-lai).
+::: {#huong-dan-cach-hoc}
+<!-- zo-section huong-dan-cach-hoc lesson-intro -->
 
-Tiến trình khuyến nghị là [Bài học](#bai-hoc) → [Luyện tập](#luyen-tap) → [Kiểm tra](#kiem-tra) → [Ôn lại](#on-lai). Em có thể bắt đầu ở phần phù hợp, nhưng việc bỏ qua một phần chưa cho biết em đã nắm được kiến thức của phần đó.
+Khi cần ôn một bước, sửa lỗi hoặc đối chiếu bài làm, chọn phần hỗ trợ trong bảng dưới đây.
+
+<!-- /zo-section -->
+:::
 
 ::: {#r2g01-table-02 .table-scroll}
 | Cần gì? | Ở đâu? | Làm gì? |
 |---|---|---|
-| Hiểu một khái niệm | [Bài học](#bai-hoc) | Đọc giải thích và ví dụ, rồi trở lại bài đang làm. |
-| Ôn thao tác tính hoặc đọc khoảng | [Ôn nền](#on-nen) | Xem hướng dẫn, tự làm bài ngắn rồi trở lại bài đang làm. |
-| Đối chiếu bài làm | [Lời giải](#loi-giai) | So sánh cách làm và kết quả; đánh dấu chỗ chưa đúng. |
-| Khắc phục lỗi trong bài làm | [Sửa lỗi](#sua-loi) | Tìm nguyên nhân, sửa bài rồi tự làm câu kiểm tra tương ứng. |
-| Ghi kết quả và chỗ cần học tiếp | [Nhật kí](#nhat-ki) | Ghi ngày học, kết quả và việc cần làm tiếp. |
+| Ôn phép tính hoặc cách đọc khoảng | [Ôn nền](#on-nen) | Xem hướng dẫn, tự làm bài ngắn rồi quay lại bài đang làm. |
+| Đối chiếu bài làm | [Lời giải](#loi-giai) | So sánh cách làm và kết quả. |
+| Sửa một lỗi đã phát hiện | [Sửa lỗi](#sua-loi) | Sửa bước sai rồi tự làm một câu khác về cùng lỗi. |
+| Ghi kết quả và hẹn kiểm lại | [Nhật kí](#nhat-ky) | Ghi bước đã sửa, kết quả tự làm và ngày hẹn nếu cần. |
 :::
 
-Khi làm Kiểm tra, em tự làm trong một lượt trước khi mở tài liệu hoặc lời giải. Nếu cần trợ giúp, đánh dấu chỗ đã dừng; giữ phần tự làm để phân biệt với phần làm sau khi được hỗ trợ.
+### Thời gian và điều kiện hoàn tất {#thời-gian-và-điều-kiện-hoàn-tất}
 
-### Thời gian và điều kiện hoàn tất
+Lượt học chính dự kiến khoảng 5 giờ 05 phút, gồm 10 phút Khởi động, 140 phút Bài học, 85 phút Luyện tập, 50 phút Kiểm tra và 20 phút đối chiếu, ghi nhận. Em có thể chia việc học thành nhiều buổi.
 
-Lượt học chính dự kiến khoảng 5 giờ 05 phút: Khởi động 10 phút, Bài học 140 phút, Luyện tập 85 phút, Kiểm tra 50 phút, đối chiếu và ghi nhận 20 phút. Có thể chia việc học thành nhiều buổi; riêng một lượt Kiểm tra cần làm liền mạch. Thời gian trên giúp em lập kế hoạch; em có thể cần thêm thời gian ở những phần chưa hiểu.
-
-Em hoàn tất lượt học chính khi đã học và luyện những phần cần thiết, làm bài Kiểm tra, đối chiếu và sửa những lỗi cản trở việc hiểu nội dung cốt lõi. Một đáp số đúng chưa đủ nếu em chưa giải thích được cách làm. Đối chiếu bài làm với các tiêu chí ở [Điểm dừng 04](#dung04). Nếu còn chưa hiểu cách chọn mẫu, tìm vị trí, chọn nhóm hoặc giải thích kết quả, hãy học và tự kiểm tra lại phần đó trước khi ghi hoàn tất lượt chính. Nếu chỉ sai một phép tính, sửa phép tính rồi kiểm xem kết luận có thay đổi không.
-
-Mỗi lượt Ôn lại dự kiến 30–35 phút. Nếu cần sửa lỗi, dành thêm khoảng 5–10 phút cho mỗi nhánh tự kiểm tra tương ứng. Đây là thời gian để lập kế hoạch học, không phải hạn chót. Thời gian thực tế phụ thuộc những phần em cần học và những chỗ cần sửa. Nếu cần đọc lại lời giải, sửa lỗi hoặc làm thêm câu tự kiểm tra, buổi học có thể dài hơn dự kiến.
+Sau khi làm Kiểm tra, dùng [Điểm dừng 04](#dung04) để đối chiếu bài làm với mục tiêu. Khi đã tự giải thích được cách chọn số đại diện, tìm đúng vị trí hoặc nhóm và đọc được ý nghĩa của kết quả, ghi ngày hoàn tất vào [Nhật kí](#nhat-ky). Nếu còn vướng một bước, ôn bước đó rồi tự làm một câu phù hợp để kiểm lại.
 
 ### Ghi lịch ôn {#lich-on}
+
+Tính ngày hẹn từ ngày hoàn tất lượt học chính. Mỗi lượt dự kiến 30–35 phút. Nếu cần kiểm lại một lỗi, có thể dành thêm 5–10 phút.
 
 Ngày hoàn tất lượt học chính: … / … / …
 
 ::: {#r2g01-table-29 .table-scroll}
 | Lượt ôn | Cách tính | Ngày em hẹn |
 |---|---|---|
-| [Ôn lần 1](#luot1) | Sau 2 ngày kể từ ngày hoàn tất lượt học chính | … / … / … |
-| [Ôn lần 2](#luot2) | Sau 7 ngày kể từ ngày hoàn tất lượt học chính | … / … / … |
-| [Ôn lần 3](#luot3) | Sau 28 ngày kể từ ngày hoàn tất lượt học chính | … / … / … |
+| [Ôn lần 1](#luot1) | Sau 2 ngày | … / … / … |
+| [Ôn lần 2](#luot2) | Sau 7 ngày | … / … / … |
+| [Ôn lần 3](#luot3) | Sau 28 ngày | … / … / … |
 :::
 
-**Cả ba mốc đều tính từ cùng ngày hoàn tất lượt học chính, không tính nối tiếp từ lượt ôn trước.**
-
-Nếu lỡ hẹn, thực hiện lượt ôn khi có thể và ghi ngày thực tế. Không làm dồn cả ba lượt trong cùng một ngày để bù lịch. Nếu phát hiện một chỗ chưa hiểu, sửa và tự kiểm tra lại sớm; không chờ đến lượt ôn kế tiếp. Em có thể học gói tiếp theo phù hợp với kiến thức đang có trong thời gian chờ ôn.
+Nếu lỡ hẹn, ghi ngày làm thực tế vào [Nhật kí](#nhat-ky). Có thể hẹn kiểm lại một lỗi riêng trước lượt Ôn lại kế tiếp.
 
 ## Bài học {#bai-hoc}
 
@@ -275,13 +285,15 @@ Nếu lỡ hẹn, thực hiện lượt ôn khi có thể và ghi ngày thực t
 
 ::: {#dinh-huong .zo-lesson-intro}
 
-Chọn số nào để mô tả một mẫu số liệu, và có thể kết luận gì từ số ấy?
+Em sẽ dựa vào đâu để chọn số trung bình, trung vị hay mốt khi báo cáo về một mẫu?
 
-Mỗi số đặc trưng cho biết một khía cạnh của dữ liệu. Hiểu ý nghĩa và giới hạn của từng số giúp ta lựa chọn phù hợp, kể cả khi chỉ còn bảng ghép nhóm.
+Ta sẽ tính từ danh sách số đo trước, rồi dùng bảng ghép nhóm để xem khi nào chỉ có thể ước lượng.
 
 :::
 
 ### Khởi động {#khoi-dong}
+
+Tự làm ba ý của Nhiệm vụ 01 để kiểm lại cách tính trung bình, tính tỉ lệ và đọc khoảng.
 
 :::: {#nv01 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-NV01" data-zo-function="function.warmup" data-zo-number="1" .zo-lesson-activity}
 
@@ -306,7 +318,7 @@ c) Với các khoảng $[180;185)$, $[185;190)$, $[190;195)$, số đo chiều d
 
 ::::
 
-Sau khi đối chiếu lời giải, nếu còn câu chưa làm được hoặc chưa hiểu cách làm, em chọn phần ôn tương ứng dưới đây. Ôn xong, hãy tự làm lại câu đó. Nếu đã làm đúng và hiểu cả ba ý, em học tiếp.
+Nếu còn vướng sau khi đối chiếu, chọn phần ôn dưới đây rồi tự làm lại ý tương ứng.
 
 ::: {#r2g01-table-03 .table-scroll}
 | Em còn vướng ở đâu? | Mở phần ôn nào? | Ôn xong, làm lại |
@@ -315,19 +327,16 @@ Sau khi đối chiếu lời giải, nếu còn câu chưa làm được hoặc 
 | Xác định một số thuộc khoảng nào | [Đọc khoảng và giữ thứ tự](#nen-khoang) | Ý c của [Nhiệm vụ 01](#nv01) |
 :::
 
-Làm đúng Khởi động cho thấy em đã làm được những thao tác mở đầu này. Các kiến thức còn lại sẽ được học và tự kiểm tra ở những phần sau.
-
 ### 1. Mỗi dòng dữ liệu đang nói về điều gì? {#hoc-doc data-zo-lesson="true"}
 
-:::: {#gm01 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-GM01" data-zo-function="function.guided_thinking" data-zo-number="1" .zo-lesson-activity}
+:::: {#gm01 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-GM01" data-zo-function="function.guided_thinking" data-zo-number="1" .zo-lesson-activity data-zo-lead="true"}
 
-[]{#gợi-mở-01-chỗ-trống-có-phải-là-số-0}**[Gợi mở 01]{.zo-activity-kind} — Chỗ trống có phải là số 0?**
-
-Đây là năm dòng đầu của bảng số đo chim cánh cụt Adélie năm 2007 trong bộ Palmer Penguins vừa dùng ở Khởi động. Mỗi dòng ghi thông tin của một cá thể; cột cuối ghi chiều dài cánh bơi của cá thể ấy. Một ô chưa có số đo được ghi là “Thiếu”:
+<!-- zo-section gm01 lesson-lead -->
+[]{#gợi-mở-01-chỗ-trống-có-phải-là-số-0}Đây là năm dòng đầu của bảng số đo chim cánh cụt Adélie năm 2007 trong bộ Palmer Penguins vừa dùng ở Khởi động. Cột cuối ghi chiều dài cánh bơi. Ô chưa có số đo được ghi là “Thiếu”.
 
 ::: {#r2g01-table-04 .table-scroll}
-| Dòng trong bảng gốc | Loài | Năm | Chiều dài cánh bơi, mm |
-|---:|---|---:|---:|
+| Dòng | Loài | Năm | Chiều dài (mm) |
+|:---:|:---:|:---:|---:|
 | 1 | Adélie | 2007 | $181$ |
 | 2 | Adélie | 2007 | $186$ |
 | 3 | Adélie | 2007 | $195$ |
@@ -335,11 +344,12 @@ Làm đúng Khởi động cho thấy em đã làm được những thao tác m�
 | 5 | Adélie | 2007 | $193$ |
 :::
 
-Một bạn muốn thay ô “Thiếu” ở dòng 4 bằng $0$ để tính trung bình. Khi ấy, bảng sẽ nói gì về chiều dài cánh bơi của cá thể ở dòng 4? Điều đó có giống với “chưa có số đo” không?
+Một bạn thay ô “Thiếu” ở dòng 4 bằng $0$ để tính trung bình. Lúc ấy, bảng sẽ ghi nhận điều gì về chiều dài cánh bơi của cá thể ở dòng 4?
+<!-- /zo-section -->
 
 ::::
 
-Số $0$ sẽ nói rằng chiều dài được ghi là $0$ mm. Trong khi đó, ô thiếu cho biết chưa có số đo chiều dài ở dòng ấy. Hai điều này khác nhau. Khi tính trung bình chiều dài, ta vẫn ghi nhận có một ô thiếu, nhưng chỉ cộng các số đo có sẵn và chia cho số giá trị đã cộng.
+Điền $0$ sẽ biến một ô chưa có số đo thành một số đo $0$ mm. Khi tính trung bình, giữ ghi chú về ô thiếu và chia tổng các số đo đã ghi cho số giá trị có mặt trong tổng.
 
 Mỗi dòng trong bảng này ghi thông tin của một cá thể chim. Cá thể ấy là **đơn vị quan sát**. Đại lượng được ghi là chiều dài cánh bơi; trong thống kê, đại lượng này gọi là **biến**, có đơn vị đo là mm. Số thứ tự dòng giúp tìm lại thông tin trong bảng gốc; nó không phải số đo hoặc mã nhận diện cá thể do nhà nghiên cứu cấp.
 
@@ -350,6 +360,20 @@ Dữ liệu được thu thập ở khu vực quần đảo Palmer, Nam Cực. V
 ::: {.zo-source-note}
 Nguồn dữ liệu: Allison Horst, Alison Hill và Kristen Gorman, Palmer Penguins, cột flipper_length_mm ghi chiều dài cánh bơi theo mm; dữ liệu gốc do Kristen Gorman và chương trình nghiên cứu sinh thái dài hạn tại trạm Palmer cung cấp. Phần trích trong mục này là Adélie năm 2007; truy cập ngày 22/10/2026.
 :::
+
+
+<!-- zo-section video-h01 video-card -->
+::: {.content-visible when-format="html"}
+
+```{=html}
+<details class="zo-block zo-block-gray zo-learning-video" id="video-h01" data-youtube-id="-Ha4LnxRYLk" data-scheduled-at="2026-11-27T19:00:00+07:00" data-public-playback="pending">
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>50 dòng, vì sao tính trung bình chia 49?</summary>
+<div class="zo-block-body"><div class="zo-video-player"></div></div>
+</details>
+```
+
+:::
+<!-- /zo-section -->
 
 :::: {#nv02 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-NV02" data-zo-function="function.self_check" data-zo-number="2" .zo-lesson-activity}
 
@@ -369,31 +393,27 @@ c) Sửa câu: “Cá thể ở dòng 4 có chiều dài cánh bơi bằng $0$.�
 
 ### 2. Những cách khác nhau để nói về vị trí trung tâm {#hoc-goc data-zo-lesson="true"}
 
-Một số được tính đúng vẫn có thể khiến người đọc hình dung sai về mẫu. Để thấy rõ điều này, ta tạm dùng một tình huống nhỏ, trong đó chỉ một giá trị thay đổi.
-
 :::::: {#số-trung-bình-và-trung-vị .zo-knowledge-section}
 
 #### 2.1. Số trung bình và trung vị {#số-trung-bình-và-trung-vị-tieu-de}
 
-:::: {#gm02 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-GM02" data-zo-function="function.guided_thinking" data-zo-number="2" .zo-lesson-activity}
+:::: {#gm02 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-GM02" data-zo-function="function.guided_thinking" data-zo-number="2" .zo-lesson-activity data-zo-lead="true"}
 
-[]{#gợi-mở-02-ở-giữa-và-chia-đều-có-cùng-nghĩa-không}**[Gợi mở 02]{.zo-activity-kind} — “Ở giữa” và “chia đều” có cùng nghĩa không?**
-
-**Tình huống giả định.** Thời gian chờ của năm người, tính bằng phút, lần lượt là
+<!-- zo-section gm02 lesson-lead -->
+[]{#gợi-mở-02-ở-giữa-và-chia-đều-có-cùng-nghĩa-không}**Tình huống giả định.** Thời gian chờ của năm người, tính bằng phút, lần lượt là
 
 $$2;\ 3;\ 3;\ 4;\ 8.$$
 
-Nếu dùng cùng một thời gian để thay cho thời gian chờ của cả năm người mà tổng vẫn như cũ, thời gian ấy phải bằng bao nhiêu? Đây là cách tìm một con số tóm tắt, không phải thay đổi thời gian mà từng người thực sự đã chờ. Sau khi xếp năm thời gian từ nhỏ đến lớn, giá trị đứng giữa bằng bao nhiêu?
+Nếu chia đều tổng thời gian chờ cho năm người, mỗi người ứng với bao nhiêu phút? Trong dãy đã sắp, giá trị nào nằm ở giữa?
 
 Bây giờ thay thời gian $8$ phút bằng $28$ phút, giữ nguyên bốn giá trị còn lại. Hãy dự đoán hai câu trả lời trên thay đổi thế nào. Nếu thông báo “thời gian chờ đại diện là $8$ phút”, người đọc có hình dung đúng trải nghiệm của phần lớn năm người ấy không?
+<!-- /zo-section -->
 
 ::::
 
 []{#y-nghia-trung-binh}
 
-**Số trung bình cho biết tổng chia đều cho mỗi quan sát là bao nhiêu.** Năm người có thời gian chờ $2;3;3;4;8$ phút. Tổng thời gian chờ là $20$ phút. Nếu tổng ấy được chia đều cho năm người thì mỗi người ứng với $\frac{20}{5}=4$ phút. Đó là **thời gian chờ trung bình**.
-
-Có thể kiểm lại bằng cách thay năm thời gian bằng $4;4;4;4;4$: tổng vẫn là $20$ phút. Phép thay này giúp hiểu ý nghĩa của số trung bình; thời gian chờ thực tế vẫn là $2;3;3;4;8$ phút, không phải ai cũng đã chờ $4$ phút.
+**Số trung bình** cho biết mỗi quan sát sẽ nhận bao nhiêu nếu chia đều tổng. Ở đây, năm thời gian chờ cộng lại được $20$ phút, nên trung bình là $\frac{20}{5}=4$ phút. Có thể kiểm lại bằng cách cộng năm số $4$: tổng vẫn bằng $20$ phút. Đây là phép chia giả định để tóm tắt các thời gian chờ thực tế.
 
 Với một mẫu gồm $n$ giá trị, $n\geq1$, gọi các giá trị là $x_1,x_2,\ldots,x_n$ và số trung bình là $\overline{x}$. Nếu thay mỗi giá trị bằng $\overline{x}$ thì tổng mới là $n\overline{x}$. Muốn tổng mới bằng tổng ban đầu, ta cần
 
@@ -409,9 +429,9 @@ Gọi $x_i-\overline{x}$ là độ lệch của giá trị thứ $i$ so với tr
 
 $$\sum_{i=1}^{n}(x_i-\overline{x})=(x_1+\cdots+x_n)-n\overline{x}=0.$$
 
-**Một giá trị thay đổi làm trung bình thay đổi thế nào?** Nếu chỉ thay thời gian $8$ phút bằng $28$ phút, tổng tăng từ $20$ lên $40$ phút, còn số người vẫn là $5$. Trung bình tăng từ $\frac{20}{5}=4$ lên $\frac{40}{5}=8$ phút. Bốn người còn lại không đổi thời gian chờ, nhưng trung bình vẫn tăng vì tổng đã tăng.
+**Một giá trị thay đổi làm trung bình thay đổi thế nào?** Nếu chỉ thay thời gian $8$ phút bằng $28$ phút, tổng tăng từ $20$ lên $40$ phút, còn số người vẫn là $5$. Trung bình tăng từ $\frac{20}{5}=4$ lên $\frac{40}{5}=8$ phút.
 
-Tổng quát, khi chỉ một giá trị tăng thêm $\Delta$ và số giá trị vẫn là $n$, tổng tăng thêm $\Delta$, nên trung bình tăng thêm $\frac{\Delta}{n}$. Nếu $\Delta<0$, giá trị đó giảm và trung bình giảm tương ứng. Kết luận này xét việc thay một giá trị, không phải thêm một quan sát mới.
+Nếu chỉ thay một giá trị và hiệu giữa giá trị mới với giá trị cũ là $\Delta$, tổng thay đổi đúng $\Delta$. Cỡ mẫu vẫn là $n$, nên hiệu giữa trung bình mới và trung bình cũ bằng $\frac{\Delta}{n}$. Hiệu này âm khi giá trị được thay giảm.
 
 []{#y-nghia-trung-vi}
 
@@ -426,23 +446,35 @@ Trong mẫu $2;3;3;4;8$, ta có thể thực hiện hai phép đếm riêng:
 - Các quan sát có giá trị không lớn hơn trung vị $3$ là $2;3;3$: có ba quan sát.
 - Các quan sát có giá trị không nhỏ hơn $3$ là $3;3;4;8$: có bốn quan sát.
 
-Hai quan sát bằng $3$ thỏa cả hai điều kiện so sánh, nên xuất hiện trong cả hai phép đếm. Ta đang kiểm tra hai điều kiện, không chia mẫu thành hai nhóm tách biệt. Vì vậy, hai số đếm có thể cùng lớn hơn một nửa cỡ mẫu.
+Hai quan sát bằng $3$ được tính ở cả hai phía vì cả hai điều kiện đều nhận dấu bằng. Do đó, hai phép đếm có thể cùng cho kết quả lớn hơn một nửa cỡ mẫu.
 
 Tổng quát, có **ít nhất một nửa** số quan sát không lớn hơn trung vị và ít nhất một nửa không nhỏ hơn trung vị. Điều này không có nghĩa đúng một nửa nhỏ hơn và đúng một nửa lớn hơn trung vị.
 
 <figure id="r2g01-draft-trung-binh-trung-vi" class="zo-statistical-figure" data-zo-role="context-illustration"><div class="zo-statistical-scroll" tabindex="0" role="region" aria-label="Mẫu ban đầu: 2; 3; 3; 4; 8 phút. Trung bình 4, trung vị 3.; cuộn ngang khi cần"><img src="hinh/y_tuong_v01/trung_binh_trung_vi_a.svg" alt="Mẫu ban đầu: 2; 3; 3; 4; 8 phút. Trung bình 4, trung vị 3." width="632" height="180" loading="lazy"></div><div class="zo-statistical-scroll" tabindex="0" role="region" aria-label="Thay 8 bằng 28: 2; 3; 3; 4; 28 phút. Trung bình 8, trung vị 3.; cuộn ngang khi cần"><img src="hinh/y_tuong_v01/trung_binh_trung_vi_b.svg" alt="Thay 8 bằng 28: 2; 3; 3; 4; 28 phút. Trung bình 8, trung vị 3." width="632" height="180" loading="lazy"></div><figcaption>Khi thay thời gian chờ 8 phút bằng 28 phút, trung bình tăng từ 4 lên 8 phút, còn trung vị vẫn bằng 3 phút.</figcaption></figure>
 
-Trong hình, mỗi chấm là một người với thời gian chờ tương ứng; các chấm trùng thời gian được xếp cao lên để vẫn nhìn thấy đủ. Hai hàng dùng cùng một trục thời gian. Đường nét đứt đỏ chỉ trung bình: từ $4$ chuyển sang $8$ phút. Đường liền xám chỉ trung vị: vẫn ở $3$ phút. Nhãn bên cạnh mỗi đường ghi rõ số đặc trưng tương ứng.
+Mỗi chấm là thời gian chờ của một người. Các chấm trùng thời gian được xếp chồng để thấy đủ số người. Hai hình dùng cùng thang đo, với nét đứt đỏ chỉ trung bình và nét liền xám chỉ trung vị.
 
 []{#khi-trung-binh-khong-dien-hinh}
 
 **Vì sao có lúc trung bình chưa mô tả tốt thời gian chờ của phần lớn nhóm?** Trong mẫu thứ hai, bốn trong năm người chỉ chờ từ $2$ đến $4$ phút. Nếu chỉ thông báo “thời gian chờ đại diện là $8$ phút”, người đọc có thể tưởng thời gian chờ của phần lớn nhóm gần $8$ phút. Số trung bình cao hơn khoảng thời gian của bốn người ấy vì thời gian $28$ phút chiếm phần lớn tổng $40$ phút.
 
-Nếu muốn mô tả người ở giữa khi xếp theo thời gian chờ, trung vị $3$ phút phù hợp hơn. Một báo cáo rõ hơn có thể viết: “Trung vị thời gian chờ là $3$ phút; bốn trong năm người chờ từ $2$ đến $4$ phút, còn một người chờ $28$ phút.” Người chờ lâu vẫn được ghi nhận. Nếu quan tâm tổng thời gian chờ, trung bình $8$ phút vẫn hữu ích vì $5\cdot8=40$ phút.
+Nếu muốn mô tả người ở giữa khi xếp theo thời gian chờ, trung vị $3$ phút phù hợp hơn. Một báo cáo rõ hơn có thể viết: “Trung vị thời gian chờ là $3$ phút; bốn trong năm người chờ từ $2$ đến $4$ phút, còn một người chờ $28$ phút.” Nếu quan tâm tổng thời gian chờ, trung bình $8$ phút vẫn hữu ích vì $5\cdot8=40$ phút.
 
 Trung vị không phải lúc nào cũng giữ nguyên. Nếu thay $2$ bằng $30$ trong mẫu $2;3;3;4;28$, ta phải sắp lại thành $3;3;4;28;30$; giá trị giữa lúc này bằng $4$. Khi một giá trị thay đổi, cần xem nó có làm thay đổi giá trị ở giữa sau sắp xếp hay không.
 
-Vì thế, không có quy tắc “hễ có một giá trị rất lớn thì bỏ trung bình”. Cần xác định câu hỏi: muốn biết tổng chia đều cho mỗi người, thời gian của người ở giữa, hay muốn mô tả cả những người chờ lâu khác biệt?
+
+<!-- zo-section video-h02 video-card -->
+::: {.content-visible when-format="html"}
+
+```{=html}
+<details class="zo-block zo-block-gray zo-learning-video" id="video-h02" data-youtube-id="9I-KxsAGmcM" data-scheduled-at="2026-11-28T19:00:00+07:00" data-public-playback="pending">
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Đa số chờ 2–4 phút, sao trung bình là 8 phút?</summary>
+<div class="zo-block-body"><div class="zo-video-player"></div></div>
+</details>
+```
+
+:::
+<!-- /zo-section -->
 
 []{#trung-binh-co-trong-so}
 
@@ -510,7 +542,7 @@ $$
 M_e=\frac{190+190}{2}=190\ \text{mm}.
 $$
 
-Con số $188{,}8125$ là mức chia đều tổng chiều dài $3021$ mm cho $16$ số đo. Trung vị $190$ mm là trung bình cộng của hai số đo ở vị trí thứ $8$ và thứ $9$ trong dãy đã sắp. Hai số tương đối gần nhau trong mẫu này; sự gần nhau ấy không phải định lí đúng với mọi mẫu. Ta vừa thấy một đối chứng ở Gợi mở 02.
+Con số $188{,}8125$ là mức chia đều tổng chiều dài $3021$ mm cho $16$ số đo. Trung vị $190$ mm là trung bình cộng của hai số đo ở vị trí thứ $8$ và thứ $9$ trong dãy đã sắp. Trong mẫu này hai số khá gần nhau. Ở tình huống thời gian chờ phía trên, chỉ một thời gian tăng cũng có thể làm số trung bình cách xa trung vị.
 
 Các số đo trong danh sách được ghi bằng số nguyên mm, nhưng phép chia $\frac{3021}{16}$ cho kết quả $188{,}8125$. Bốn chữ số sau dấu phẩy phát sinh từ phép chia; chúng không cho biết dụng cụ đã đo từng cá thể chính xác đến một phần mười nghìn mm. Muốn biết độ chính xác của phép đo, ta cần thông tin về dụng cụ và cách đo. Vì vậy, không thể suy độ chính xác ấy chỉ từ số chữ số thập phân của trung bình.
 
@@ -537,7 +569,21 @@ Ta xét thêm từng nửa của dãy đã sắp. Nửa dưới của A là $1;2
 
 Nửa trên của A là $5;6;7;8$, có trung vị $\frac{6+7}{2}=6{,}5$. Nửa trên của B là $5;5;5;8$, có trung vị $5$. Đây là **tứ phân vị thứ ba**, kí hiệu $Q_3$. Cùng với trung vị của toàn mẫu, gọi là **tứ phân vị thứ hai** $Q_2$, ta có ba mốc $Q_1,Q_2,Q_3$.
 
-Như vậy, $Q_1$ và $Q_3$ bổ sung thông tin về các giá trị ở nửa dưới và nửa trên của mẫu. Chúng giúp thấy một sự khác nhau mà trung vị chung $4{,}5$ chưa cho thấy. Ta xác định các tứ phân vị bằng cách xét các quan sát trong dãy đã sắp, rồi tìm trung vị của toàn dãy và của từng nửa. Ta không chia đoạn từ giá trị nhỏ nhất đến lớn nhất thành bốn đoạn dài bằng nhau. Hai mẫu đều có hai đầu là $1$ và $8$ nhưng có $Q_1,Q_3$ khác nhau.
+Hai mẫu có cùng giá trị nhỏ nhất, lớn nhất và trung vị. Tuy vậy, $Q_1$ của B cao hơn và $Q_3$ của B thấp hơn so với A. Hai mốc này giúp thấy các giá trị ở giữa của B tập trung hơn. Khi chia mẫu để tìm tứ phân vị, ta chia danh sách theo vị trí. Vì thế, khoảng cách giữa các mốc trên trục số có thể khác nhau.
+
+
+<!-- zo-section video-h03 video-card -->
+::: {.content-visible when-format="html"}
+
+```{=html}
+<details class="zo-block zo-block-gray zo-learning-video" id="video-h03" data-youtube-id="BB4G0YU2Bm4" data-scheduled-at="2026-11-29T19:00:00+07:00" data-public-playback="pending">
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Cùng trung bình và trung vị, độ phân tán có khác?</summary>
+<div class="zo-block-body"><div class="zo-video-player"></div></div>
+</details>
+```
+
+:::
+<!-- /zo-section -->
 
 **Cách xác định tứ phân vị bằng trung vị của hai nửa**, theo Toán 10, Tập một, bộ Kết nối tri thức với cuộc sống, trang 80–81, được thực hiện như sau:
 
@@ -545,11 +591,11 @@ Như vậy, $Q_1$ và $Q_3$ bổ sung thông tin về các giá trị ở nửa 
 2. Tìm trung vị $Q_2$. Nếu cỡ mẫu chẵn, chia dãy thành hai nửa có số giá trị bằng nhau. Nếu cỡ mẫu lẻ, nửa dưới gồm các quan sát đứng trước vị trí chính giữa; nửa trên gồm các quan sát đứng sau vị trí ấy.
 3. Tìm trung vị của nửa dưới để được $Q_1$ và trung vị của nửa trên để được $Q_3$.
 
-Chẳng hạn, với năm giá trị đã sắp $1;2;3;4;5$, quan sát thứ ba xác định $Q_2=3$; hai nửa dùng tiếp là $1;2$ và $4;5$. Ta chỉ không đưa **quan sát ở vị trí chính giữa** vào hai nửa ấy, không xóa tất cả các giá trị bằng trung vị. Quan sát đó vẫn thuộc mẫu ban đầu.
+Chẳng hạn, với năm giá trị đã sắp $1;2;3;4;5$, quan sát thứ ba xác định $Q_2=3$; hai nửa dùng tiếp là $1;2$ và $4;5$. Khi chia hai nửa, chỉ bỏ qua vị trí chính giữa. Nếu một vị trí khác cũng mang giá trị bằng trung vị, vẫn giữ nó ở nửa tương ứng.
 
 Trong mẫu B, $Q_1=4$. Tuy nhiên, chỉ có một trong tám quan sát nhỏ hơn $4$, còn có bốn trong tám quan sát không lớn hơn $4$. Hai tỉ lệ lần lượt là $\frac{1}{8}$ và $\frac{4}{8}$; không tỉ lệ nào bằng $25\%$.
 
-Nguyên nhân là ba quan sát cùng mang giá trị $4$: nếu đếm các giá trị nhỏ hơn $4$ thì không tính cả ba; nếu đếm các giá trị không lớn hơn $4$ thì tính cả ba. Vì thế, không thể hiểu ba tứ phân vị là những mốc luôn chia các giá trị của mẫu thành bốn nhóm, mỗi nhóm có đúng $25\%$ số quan sát. Khi tìm $Q_1,Q_2,Q_3$, ta cần thực hiện cách xác định bằng trung vị của hai nửa đã nêu; đổi dấu “nhỏ hơn” thành “không lớn hơn” không khắc phục được sự khác nhau về số đếm này.
+Ba quan sát mang giá trị $4$ cùng nằm trên mốc $Q_1$. Cả ba đều được tính khi dùng “không lớn hơn” và đều bị loại khi dùng “nhỏ hơn”. Vì vậy, tứ phân vị không phải lúc nào cũng tách mẫu thành bốn nhóm có đúng $25\%$ số quan sát.
 
 Trong Ví dụ 01, nửa dưới gồm các vị trí từ $1$ đến $8$, nửa trên từ $9$ đến $16$. Vì thế
 
@@ -625,21 +671,39 @@ Ví dụ, mẫu $1;1;2;2;3;3$ không có giá trị nào xuất hiện nhiều h
 
 Nếu muốn biết chiều dài nào được ghi nhận nhiều lần nhất trong nhóm chim này, mốt trả lời câu hỏi ấy. Nó không khẳng định phần lớn cá thể đều có chiều dài đó.
 
+
+<!-- zo-section video-h04 video-card -->
+::: {.content-visible when-format="html"}
+
+```{=html}
+<details class="zo-block zo-block-gray zo-learning-video" id="video-h04" data-youtube-id="TWcZ98HzUwg" data-scheduled-at="2026-11-30T19:00:00+07:00" data-public-playback="pending">
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Có số lặp, đã chắc có mốt?</summary>
+<div class="zo-block-body"><div class="zo-video-player"></div></div>
+</details>
+```
+
+:::
+<!-- /zo-section -->
+
 Không thể mang mốt của một phần trích sang mẫu lớn hơn mà không đếm lại.
 
-::: {.zo-source-note}
-Căn cứ toán học: Toán 10, Tập một, Kết nối tri thức với cuộc sống, Bài 13, trang 81, gồm định nghĩa và hai nhận xét về nhiều mốt, không có mốt; đối chiếu thêm Sách giáo viên Toán 10, trang 144–145. Xem [lưu ý về định nghĩa và quy ước mốt](#chu-thich-mot) khi mẫu chỉ có một giá trị khác nhau. Các tần số Penguins ở trên được tính từ dữ liệu Adélie 2007.
+::: {#can-cu-quy-uoc-mot .zo-source-note}
+<!-- zo-section can-cu-quy-uoc-mot -->
+
+Căn cứ toán học: Toán 10, Tập một, Kết nối tri thức với cuộc sống, Bài 13, trang 81, nêu định nghĩa mốt, trường hợp có nhiều mốt và quy ước không có mốt. Xem thêm Sách giáo viên Toán 10, trang 144–145. Khi tất cả các quan sát đều bằng nhau, xem [lưu ý về quy ước mốt](#chu-thich-mot). Các tần số ở trên được tính từ số đo của chim Adélie năm 2007.
+
+<!-- /zo-section -->
 :::
 
 ::::::
 
 ### 3. Từ từng giá trị đến các khoảng {#hoc-ghep data-zo-lesson="true"}
 
-:::: {#gm03 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-GM03" data-zo-function="function.guided_thinking" data-zo-number="3" .zo-lesson-activity}
+:::: {#gm03 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-GM03" data-zo-function="function.guided_thinking" data-zo-number="3" .zo-lesson-activity data-zo-lead="true"}
 
-[]{#gợi-mở-03-biết-khoảng-có-đủ-để-khôi-phục-giá-trị-không}**[Gợi mở 03]{.zo-activity-kind} — Biết khoảng có đủ để khôi phục giá trị không?**
-
-Một bản tóm tắt chỉ ghi rằng chiều dài cánh bơi của một cá thể thuộc khoảng $[190;195)$ mm. Em còn biết được những giới hạn nào của số đo? Em có thể tìm lại chính xác chiều dài của cá thể ấy không?
+<!-- zo-section gm03 lesson-lead -->
+[]{#gợi-mở-03-biết-khoảng-có-đủ-để-khôi-phục-giá-trị-không}Bản tóm tắt chỉ cho biết chiều dài cánh bơi của một cá thể nằm trong khoảng $[190;195)$ mm. Em còn biết được những giới hạn nào của số đo? Em có thể tìm lại chính xác chiều dài của cá thể ấy không?
+<!-- /zo-section -->
 
 ::::
 
@@ -649,14 +713,18 @@ Thông tin trên cho biết số đo không nhỏ hơn $190$ mm và nhỏ hơn $
 
 Xét hai mẫu **giả định**, cùng đơn vị: A gồm $1;1;11;11$, còn B gồm $9;9;19;19$. Cả hai được ghép theo hai khoảng $[0;10)$ và $[10;20)$:
 
+<!-- zo-section r2g01-table-36 block-table -->
 ::: {#r2g01-table-36 .table-scroll}
-| Mẫu gốc | Số giá trị trong $[0;10)$ | Số giá trị trong $[10;20)$ | Trung bình | Trung vị |
+Hai cột khoảng ghi số quan sát của mỗi mẫu.
+
+| Mẫu gốc | Trong $[0;10)$ | Trong $[10;20)$ | Trung bình | Trung vị |
 |---|---:|---:|---:|---:|
 | A: $1;1;11;11$ | $2$ | $2$ | $6$ | $6$ |
 | B: $9;9;19;19$ | $2$ | $2$ | $14$ | $14$ |
 :::
+<!-- /zo-section -->
 
-Với A, trung bình là $\frac{1+1+11+11}{4}=6$ và trung vị là $\frac{1+11}{2}=6$. Với B, hai phép tính tương ứng cho $14$. Người chỉ giữ bảng tần số $2;2$ không phân biệt được mình đã bắt đầu từ A hay B. Vì vậy, một phép tính chỉ dùng bảng ấy sẽ cho cùng một kết quả, trong khi hai mẫu gốc có kết quả khác nhau. Điều này chứng tỏ không thể luôn khôi phục chính xác trung bình hoặc trung vị của mẫu gốc từ bảng ghép nhóm.
+Với A, trung bình là $\frac{1+1+11+11}{4}=6$ và trung vị là $\frac{1+11}{2}=6$. Với B, hai phép tính tương ứng cho $14$. Cùng một bảng tần số $2;2$ có thể được lập từ A hoặc B. Tính riêng từ bảng luôn cho một kết quả như nhau, nên không thể biết kết quả đúng của mẫu gốc là $6$ hay $14$.
 
 <figure id="r2g01-draft-cung-bang-khac-mau" class="zo-statistical-figure" data-zo-role="context-illustration"><div class="zo-statistical-scroll" tabindex="0" role="region" aria-label="Mẫu A: 1; 1; 11; 11. Trung bình và trung vị bằng 6; mỗi nhóm có hai quan sát.; cuộn ngang khi cần"><img src="hinh/y_tuong_v01/cung_bang_khac_mau_a.svg" alt="Mẫu A: 1; 1; 11; 11. Trung bình và trung vị bằng 6; mỗi nhóm có hai quan sát." width="632" height="183" loading="lazy"></div><div class="zo-statistical-scroll" tabindex="0" role="region" aria-label="Mẫu B: 9; 9; 19; 19. Trung bình và trung vị bằng 14; mỗi nhóm có hai quan sát.; cuộn ngang khi cần"><img src="hinh/y_tuong_v01/cung_bang_khac_mau_b.svg" alt="Mẫu B: 9; 9; 19; 19. Trung bình và trung vị bằng 14; mỗi nhóm có hai quan sát." width="632" height="183" loading="lazy"></div><figcaption>Cùng có hai quan sát trong mỗi nhóm, nhưng mẫu A có trung bình và trung vị bằng 6, còn mẫu B có cả hai số bằng 14.</figcaption></figure>
 
@@ -713,17 +781,15 @@ c) Nếu đếm $195$ vào cả hai nhóm kề nhau, phép kiểm nào giúp em 
 
 ### 4. Ước lượng các số đặc trưng từ bảng nhóm {#hoc-uoc-luong data-zo-lesson="true"}
 
-:::: {#gm04 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-GM04" data-zo-function="function.guided_thinking" data-zo-number="4" .zo-lesson-activity}
+:::: {#gm04 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-GM04" data-zo-function="function.guided_thinking" data-zo-number="4" .zo-lesson-activity data-zo-lead="true"}
 
-[]{#gợi-mở-04-làm-thế-nào-khi-không-còn-từng-giá-trị}**[Gợi mở 04]{.zo-activity-kind} — Làm thế nào khi không còn từng giá trị?**
-
-Giả sử báo cáo chỉ còn bảng số cá thể theo từng khoảng chiều dài cánh bơi, không còn danh sách các số đo. Em có tính lại chính xác số trung bình và trung vị của mẫu gốc không? Nếu chỉ cần một kết quả gần đúng, em có thể dùng thông tin nào trong bảng?
+<!-- zo-section gm04 lesson-lead -->
+[]{#gợi-mở-04-làm-thế-nào-khi-không-còn-từng-giá-trị}Giả sử báo cáo chỉ còn bảng số cá thể theo từng khoảng chiều dài cánh bơi, không còn danh sách các số đo. Em có tính lại chính xác số trung bình và trung vị của mẫu gốc không? Nếu chỉ cần một kết quả gần đúng, em có thể dùng thông tin nào trong bảng?
+<!-- /zo-section -->
 
 ::::
 
-Hai mẫu A và B ở mục trước có cùng bảng nhóm nhưng trung bình và trung vị khác nhau. Khi không còn từng giá trị, muốn đưa ra một kết quả gần đúng, ta phải nói rõ mình đã thay thế hoặc giả sử điều gì.
-
-Để ước lượng **trung bình**, ta dùng trung điểm thay cho mỗi giá trị chưa biết trong nhóm. Để ước lượng **trung vị và tứ phân vị**, ta giả sử tần số được phân bố đều theo độ rộng của nhóm. Các ví dụ dưới đây sẽ giải thích từng cách ước lượng và chỉ rõ những thông tin về dữ liệu gốc mà bảng nhóm chưa cho biết.
+Để ước lượng **trung bình**, ta dùng trung điểm thay cho từng giá trị trong nhóm. Với **trung vị và tứ phân vị**, ta giả sử tần số tích lũy tăng đều từ biên trái đến biên phải. Để ước lượng **mốt**, ta còn dùng tần số của các nhóm kề.
 
 Bảng sau mở rộng từ mẫu nhỏ $16$ số đo sang **toàn bộ $49$ số đo cánh bơi có sẵn của loài Adélie năm 2007** trong phần dữ liệu đang học. Các số đo đều có đơn vị mm:
 
@@ -806,6 +872,20 @@ Căn cứ công thức: Toán 11, Tập một, Kết nối tri thức với cu�
 
 ::::::
 
+
+<!-- zo-section video-h06 video-card -->
+::: {.content-visible when-format="html"}
+
+```{=html}
+<details class="zo-block zo-block-gray zo-learning-video" id="video-h06" data-youtube-id="WOVaiQ2lz9A" data-scheduled-at="2026-12-02T19:00:00+07:00" data-public-playback="pending">
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Cùng bảng ghép nhóm, trung bình mẫu gốc có thể khác?</summary>
+<div class="zo-block-body"><div class="zo-video-player"></div></div>
+</details>
+```
+
+:::
+<!-- /zo-section -->
+
 :::::: {#trung-vị-và-tứ-phân-vị-của-mẫu-ghép-nhóm .zo-knowledge-section}
 
 #### 4.2. Trung vị và tứ phân vị của mẫu ghép nhóm {#trung-vị-và-tứ-phân-vị-của-mẫu-ghép-nhóm-tieu-de}
@@ -828,8 +908,6 @@ Bảng chưa cho biết mười giá trị trong nhóm tập trung gần $20$, g
 - Nửa khoảng đầu $[20;25)$, từ $20$ đến dưới $25$, được tính là chứa một nửa tần số của nhóm, tức $5$.
 - Nửa khoảng sau $[25;30)$, từ $25$ đến dưới $30$, được tính là chứa tần số $5$ còn lại.
 
-Hai phần không chồng lấn: giá trị bằng $25$ thuộc phần sau.
-
 Khi đó, tần số phía dưới mốc $25$ được ước tính là $8+5=13$: $8$ ở các nhóm trước và $5$ trong nửa đầu nhóm đang xét. Vì vậy, theo cách ước lượng này, ta chọn $25$.
 
 Có thể viết lại cách tính ấy thành công thức. Sau $8$ giá trị ở các nhóm trước, ta còn cần thêm $13-8=5$. Phần cần thêm chiếm
@@ -849,7 +927,7 @@ M_{e,\text{nhóm}}
 \end{aligned}
 $$
 
-Trong công thức, số $10$ dưới mẫu là **tần số của nhóm**; còn $30-20=10$ là **độ rộng của nhóm**. Tỉ số cho biết cần lấy bao nhiêu phần tần số; nhân với độ rộng cho biết cần đi thêm bao xa từ đầu trái.
+Hai số $10$ trong phép tính có vai trò khác nhau: mẫu số đếm số quan sát trong nhóm, còn $30-20=10$ đo độ rộng của nhóm. Tỉ số $\frac{13-8}{10}$ không có đơn vị. Khi nhân nó với độ rộng, ta được khoảng cách từ đầu trái, có cùng đơn vị với dữ liệu.
 
 **Kết quả $25$ là trung vị ước lượng từ bảng nhóm.** Trung vị chính xác của mẫu gốc vẫn là
 
@@ -859,7 +937,7 @@ $$
 
 nhưng hai giá trị $x_{13}$ và $x_{14}$ chưa được biết. Mức $13$ trong phép ước lượng biểu thị một nửa tổng tần số; ta không lấy riêng giá trị thứ $13$ làm trung vị.
 
-Bước chuyển từ **tỉ lệ tần số** sang **tỉ lệ độ rộng** dựa vào giả thiết phân bố đều. Bảng không tự bảo đảm giả thiết ấy đúng, cũng không bảo đảm có đúng năm giá trị thật nhỏ hơn $25$ trong nhóm đang xét. Vì thế, kết quả tính từ bảng có thể khác trung vị tính trực tiếp từ dữ liệu gốc.
+Theo giả thiết phân bố đều, ta ước tính có năm quan sát trong nhóm nằm dưới $25$. Nếu số đo thực tế dồn về một đầu của nhóm, số quan sát dưới $25$ và trung vị của mẫu gốc có thể khác kết quả ước lượng.
 
 Cách ước lượng vừa dùng được gọi là **nội suy tuyến tính**: biết tần số tích lũy tại hai biên nhóm, ta tạm coi tần số ấy tăng đều giữa hai biên để tìm mốc cần đạt. Với trung vị, mốc cần đạt là $50\%$ tổng tần số; với tứ phân vị thứ nhất và thứ ba, các mốc tương ứng là $25\%$ và $75\%$. Ta sẽ viết công thức chung cho cách tính này rồi áp dụng vào bảng số đo cánh bơi.
 
@@ -919,13 +997,27 @@ Q_{1,\text{nhóm}}&=180+\frac{12{,}25-5}{15}\cdot5 \\
 \end{aligned}
 $$
 
-Nếu nhầm $F$ thành tần số tích lũy đến hết nhóm đang xét, phần đi thêm sẽ âm. Việc hiểu $F$ giúp kiểm phép tính trước khi bấm máy.
+Có thể kiểm nhanh cách chọn $F$: với $Q_1$ ở ví dụ này, nếu lấy tần số tích lũy đến hết nhóm là $20$, ta được $r-F=12{,}25-20<0$. Kết quả âm báo rằng đã lấy nhầm mốc tích lũy.
 
 ::: {.zo-source-note}
 Căn cứ toán học: Toán 11, Tập một, Kết nối tri thức với cuộc sống, Bài 9, trung vị ở trang 64 và tứ phân vị ở trang 64–65.
 :::
 
 :::::
+
+
+<!-- zo-section video-h07 video-card -->
+::: {.content-visible when-format="html"}
+
+```{=html}
+<details class="zo-block zo-block-gray zo-learning-video" id="video-h07" data-youtube-id="2jiUBMJNUCU" data-scheduled-at="2026-12-03T19:00:00+07:00" data-public-playback="pending">
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Trung vị ghép nhóm: 49 số đo, sao dùng 24,5?</summary>
+<div class="zo-block-body"><div class="zo-video-player"></div></div>
+</details>
+```
+
+:::
+<!-- /zo-section -->
 
 :::: {#nv05 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-NV05" data-zo-function="function.self_check" data-zo-number="5" .zo-lesson-activity}
 
@@ -953,15 +1045,17 @@ Khi còn danh sách từng số đo, ta tìm mốt bằng cách đếm xem giá 
 
 Trở lại bảng $49$ số đo chiều dài cánh bơi của chim Adélie năm 2007. Nhóm $[180;185)$ mm có tần số lớn nhất là $15$. Hai nhóm liền trước và liền sau có tần số như sau:
 
+<!-- zo-section r2g01-table-37 block-table -->
 ::: {#r2g01-table-37 .table-scroll}
-| Khoảng chiều dài cánh bơi, mm | Tần số |
+| Khoảng (mm) | Tần số |
 |---|---:|
 | $[175;180)$ | $3$ |
 | $[180;185)$ | $15$ |
 | $[185;190)$ | $10$ |
 :::
+<!-- /zo-section -->
 
-Bảng cho biết có $15$ cá thể mang số đo từ $180$ mm đến dưới $185$ mm. Tuy nhiên, ta chưa biết các số đo ấy là bao nhiêu và số đo nào lặp lại nhiều nhất. Vì vậy, **biết nhóm đông nhất chưa đủ để tìm lại mốt của mẫu gốc**.
+Nhóm $[180;185)$ có $15$ số đo, nhiều nhất trong bảng. Con số $15$ đếm tất cả số đo trong khoảng ấy, nên chưa cho biết số đo cụ thể nào lặp nhiều nhất.
 
 Để tính mốt của mẫu ghép nhóm, trước hết ta chọn nhóm có tần số lớn nhất. Nhóm này được gọi là **nhóm chứa mốt**. Sau đó, ta dùng một quy tắc ước lượng để chọn một giá trị từ nhóm ấy, có xét thêm tần số của hai nhóm liền kề.
 
@@ -1103,7 +1197,7 @@ $$
 180\ \text{mm},\qquad190\ \text{mm},\qquad195\ \text{mm}.
 $$
 
-Hai kết quả được xác định từ hai dạng thông tin khác nhau. Với mẫu gốc, ta đếm số lần xuất hiện của từng số đo. Với mẫu ghép nhóm, ta chỉ biết số quan sát trong từng khoảng và dùng công thức để ước lượng. Do đó, mốt tính từ bảng nhóm có thể khác các mốt tìm được từ danh sách ban đầu.
+Ví dụ này cho một mốt ước lượng từ bảng nhóm và ba mốt khi đếm trực tiếp trong mẫu gốc. Khi báo cáo, cần nói rõ kết quả được tính từ bảng hay từ danh sách số đo.
 
 ::: {.zo-source-note}
 Căn cứ công thức: Toán 11, Tập một, Kết nối tri thức với cuộc sống, Bài 9, trang 66; Bài tập Toán 11, Tập một, trang 48, bài 3.15 ở trang 51 và đáp án trang 129. Cách dựng giao điểm hai đoạn thẳng được đối chiếu với [SCERT Kerala, Statistics, Class XI (2016), mục 5.3.1, trang 129](https://samagra.kite.kerala.gov.in/files/samagra-resource/uploads/tbookscmq/Class_XI/Statistics/Statistics.pdf#page=137). Hình và phép biến đổi trên được ZO Math dựng lại cho bảng Adélie. Xem thêm [lưu ý về định nghĩa và quy ước](#chu-thich-mot).
@@ -1113,15 +1207,26 @@ Căn cứ công thức: Toán 11, Tập một, Kết nối tri thức với cu�
 
 ::::::
 
+
+<!-- zo-section video-h08 video-card -->
+::: {.content-visible when-format="html"}
+
+```{=html}
+<details class="zo-block zo-block-gray zo-learning-video" id="video-h08" data-youtube-id="CXMytks9Cx8" data-scheduled-at="2026-12-04T19:00:00+07:00" data-public-playback="pending">
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Tìm mốt ghép nhóm, sao cần hai nhóm kề?</summary>
+<div class="zo-block-body"><div class="zo-video-player"></div></div>
+</details>
+```
+
+:::
+<!-- /zo-section -->
+
 ### 5. Chọn số đại diện theo câu hỏi {#hoc-chon data-zo-lesson="true"}
 
-Các phần trước đã giải thích cách tính và ý nghĩa của trung bình, trung vị, tứ phân vị và mốt. Bây giờ, ta dùng những hiểu biết ấy để quyết định nên báo cáo số nào trước một câu hỏi cụ thể.
+:::: {#gm05 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-GM05" data-zo-function="function.guided_thinking" data-zo-number="5" .zo-lesson-activity data-zo-lead="true"}
 
-:::: {#gm05 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-GM05" data-zo-function="function.guided_thinking" data-zo-number="5" .zo-lesson-activity}
-
-[]{#gợi-mở-05-đại-diện-cho-dữ-liệu-nào-và-trả-lời-câu-hỏi-gì}**[Gợi mở 05]{.zo-activity-kind} — Đại diện cho dữ liệu nào và trả lời câu hỏi gì?**
-
-Một mẫu **giả định** gồm tám giá trị:
+<!-- zo-section gm05 lesson-lead -->
+[]{#gợi-mở-05-đại-diện-cho-dữ-liệu-nào-và-trả-lời-câu-hỏi-gì}Một mẫu **giả định** gồm tám giá trị:
 
 $$
 2;\ 2;\ 3;\ 3;\ 14;\ 14;\ 15;\ 15.
@@ -1130,6 +1235,7 @@ $$
 Hãy tính trung bình và trung vị của mẫu. Nếu chỉ được biết hai kết quả ấy, người đọc có nhận ra rằng các giá trị tập trung thành hai cụm tách biệt không?
 
 Tiếp theo, một báo cáo muốn so sánh chiều dài cánh bơi của hai loài chim cánh cụt, nhưng chỉ đưa ra số trung bình tính chung cho cả hai loài. Con số ấy đã đủ để thực hiện việc so sánh chưa? Em cần thêm thông tin gì?
+<!-- /zo-section -->
 
 ::::
 
@@ -1143,7 +1249,7 @@ $$
 =8{,}5.
 $$
 
-Dãy đã được sắp theo thứ tự tăng dần. Hai giá trị ở giữa là $3$ và $14$, nên
+Dãy đã được sắp theo thứ tự không giảm. Hai giá trị ở giữa là $3$ và $14$, nên
 
 $$
 M_e=\frac{3+14}{2}=8{,}5.
@@ -1151,17 +1257,13 @@ $$
 
 Hai phép tính đều đúng. Tuy nhiên, số $8{,}5$ chưa cho thấy một đặc điểm đáng chú ý: bốn giá trị nằm ở $2$ hoặc $3$, còn bốn giá trị nằm ở $14$ hoặc $15$. Không có giá trị nào nằm trong khoảng giữa $3$ và $14$.
 
-Trung bình và trung vị không bắt buộc phải trùng với một giá trị của mẫu. Điều cần xét ở đây là **ta muốn người đọc biết gì về dữ liệu**. Nếu muốn mô tả hai cụm giá trị, chỉ báo cáo $8{,}5$ là chưa đủ. Đổi từ trung bình sang trung vị cũng không giúp người đọc nhận ra hai cụm, vì hai kết quả bằng nhau. Ta cần giữ thêm danh sách, bảng, hình biểu diễn hoặc một câu mô tả rõ hai cụm ấy.
-
-Vì vậy, trước khi chọn số đại diện, cần xác định câu hỏi đang đặt ra.
+Cả trung bình lẫn trung vị đều có thể nằm ngoài danh sách các giá trị đã ghi. Ở đây, đổi từ trung bình sang trung vị vẫn cho $8{,}5$. Nếu muốn người đọc nhận ra hai cụm, hãy bổ sung dãy số, bảng, hình hoặc một câu mô tả hai cụm.
 
 Nếu hỏi “Tổng số lượt thuê xe trong tháng chia đều cho mỗi ngày là bao nhiêu?”, ta dùng **trung bình**. Trung bình được tính bằng tổng chia cho số ngày; nhân kết quả chưa làm tròn với số ngày sẽ thu lại tổng.
 
 Nếu hỏi “Khi xếp các ngày từ ít đến nhiều lượt thuê, mức ở giữa là bao nhiêu?”, ta dùng **trung vị**. Cách tính này dựa vào vị trí trong dãy đã sắp. Nó không dùng tổng số lượt thuê, nên không thể lấy trung vị thay cho trung bình khi cần tính lại tổng.
 
 Những câu hỏi khác có thể cần thông tin khác. Muốn biết giá trị nào xuất hiện nhiều nhất, ta xét **mốt và bảng tần số**. Muốn biết thêm các mốc ở nửa dưới và nửa trên của dãy đã sắp, ta xét **tứ phân vị**. Muốn so sánh hai loài chim, ta cần các kết quả tính riêng theo loài. Muốn biết ngày nào đông khách nhất, ta phải tìm ngày có số lượt thuê lớn nhất.
-
-Như vậy, chọn số đại diện gồm hai việc gắn liền với nhau: **chọn số trả lời đúng câu hỏi và bổ sung thông tin mà con số ấy chưa thể hiện**.
 
 ::::: {#vd07 .zo-learning-example data-zo-type="example" data-zo-unit="R2G01-VD07" .zo-lesson-activity}
 
@@ -1191,9 +1293,7 @@ $$
 
 Nhưng nếu câu hỏi là “Chiều dài cánh bơi của hai loài khác nhau như thế nào trong những số liệu đã thu thập?”, số $198{,}28$ mm chưa trả lời được. Nó không cho biết trung bình của loài nào lớn hơn, cũng không cho biết hai trung bình cách nhau bao nhiêu.
 
-Lúc này, cần đọc kết quả theo từng loài. Trung bình của Adélie khoảng $186{,}59$ mm, còn của Gentoo khoảng $215{,}12$ mm. Các trung vị tương ứng là $186$ mm và $215$ mm. Những kết quả riêng ấy thể hiện sự khác biệt mà số trung bình chung đã không thể hiện.
-
-Bảng cho phép so sánh các số trung bình và trung vị của hai phần dữ liệu. Bảng chưa cho biết nguyên nhân sinh học của sự khác biệt, cũng không chứng minh rằng mọi cá thể Gentoo đều có cánh bơi dài hơn mọi cá thể Adélie.
+Lúc này, cần đọc kết quả theo từng loài. Trung bình của Adélie khoảng $186{,}59$ mm, còn của Gentoo khoảng $215{,}12$ mm. Các trung vị tương ứng là $186$ mm và $215$ mm. Trong hai mẫu, cả trung bình và trung vị của Gentoo đều cao hơn. Muốn biết khoảng giá trị của hai loài có chồng lên nhau không, cần xem từng số đo hoặc hình biểu diễn. Bảng này cũng chưa cho biết nguyên nhân sinh học của sự khác biệt.
 
 :::::
 
@@ -1259,8 +1359,9 @@ Một trạm khí tượng tại sân bay Seattle–Tacoma, bang Washington, Hoa
 
 Bảy ngày đầu tháng 01/2023 được ghi như sau:
 
+<!-- zo-section r2g01-table-10 block-table -->
 ::: {#r2g01-table-10 .table-scroll}
-| Ngày | Lượng giáng thủy được ghi, mm | Ký hiệu vết giáng thủy |
+| Ngày | Giáng thủy (mm) | Ký hiệu T |
 |---|---:|---|
 | 01/01/2023 | $0{,}3$ | Không có ký hiệu T |
 | 02/01/2023 | $0{,}0$ | Không có ký hiệu T |
@@ -1270,6 +1371,7 @@ Bảy ngày đầu tháng 01/2023 được ghi như sau:
 | 06/01/2023 | $3{,}0$ | Không có ký hiệu T |
 | 07/01/2023 | $7{,}1$ | Không có ký hiệu T |
 :::
+<!-- /zo-section -->
 
 Ngày 03 và ngày 05 đều có giá trị số là $0{,}0$, nhưng còn kèm ký hiệu **T**. Ký hiệu này chỉ **vết giáng thủy**: đã ghi nhận một lượng giáng thủy rất nhỏ. Do đó, đọc riêng số $0{,}0$ rồi kết luận hai ngày ấy hoàn toàn không có giáng thủy sẽ bỏ qua thông tin của ký hiệu đi kèm.
 
@@ -1281,14 +1383,13 @@ $$
 \approx2{,}53\ \text{mm mỗi ngày}.
 $$
 
-Con số này trả lời câu hỏi: “Nếu chia đều tổng lượng giáng thủy được ghi trong tháng cho $31$ ngày, mỗi ngày được bao nhiêu?”
-
-Nếu xếp $31$ giá trị từ nhỏ đến lớn, giá trị ở vị trí thứ $16$ là $0{,}8$ mm. Vì vậy, trung vị bằng $0{,}8$ mm. Con số này cho biết mức ở giữa dãy đã sắp.
+Xếp $31$ giá trị từ nhỏ đến lớn, ta đọc được trung vị $0{,}8$ mm ở vị trí thứ $16$.
 
 Để hiểu vì sao trung bình lớn hơn trung vị, ta xem thêm bảng tần số:
 
+<!-- zo-section r2g01-table-11 block-table -->
 ::: {#r2g01-table-11 .table-scroll}
-| Lượng giáng thủy được ghi, mm | Số ngày |
+| Giáng thủy (mm) | Số ngày |
 |---|---:|
 | $\{0\}$ | $13$, trong đó $6$ ngày có ký hiệu T |
 | $(0;1)$ | $4$ |
@@ -1297,10 +1398,9 @@ Nếu xếp $31$ giá trị từ nhỏ đến lớn, giá trị ở vị trí th
 | $[10;20)$ | $3$ |
 | $[20;40)$ | $0$ |
 :::
+<!-- /zo-section -->
 
 Có $17$ ngày ghi lượng giáng thủy dưới $1$ mm, nhưng cũng có $6$ ngày ghi từ $5$ mm trở lên. Những ngày có lượng giáng thủy lớn đóng góp nhiều vào tổng của tháng, từ đó làm tăng trung bình. Trung vị được xác định bằng vị trí thứ $16$, nên vẫn nằm trong các giá trị dưới $1$ mm.
-
-Hai kết quả mô tả hai khía cạnh khác nhau. Trung bình gắn với tổng lượng được ghi trong tháng; trung vị cho biết mức ở giữa khi xếp các ngày theo lượng giáng thủy. Muốn thấy được cả những ngày ghi ít và những ngày ghi nhiều, cần đọc thêm bảng tần số.
 
 Ký hiệu T vẫn cần được giữ khi diễn giải kết quả. Trong $13$ ngày có giá trị số bằng $0$, có $6$ ngày được ghi nhận vết giáng thủy. Vì vậy, “có $13$ ngày được ghi bằng $0$” và “có $13$ ngày hoàn toàn không có giáng thủy” là hai phát biểu khác nhau. Tổng $78{,}5$ mm và trung bình khoảng $2{,}53$ mm mỗi ngày đều được tính từ các giá trị số đã ghi; ta không tự gán thêm một lượng nước cho những ngày có ký hiệu T.
 
@@ -1311,6 +1411,20 @@ Nguồn: NOAA (Cơ quan Quản lý Khí quyển và Đại dương Quốc gia Ho
 :::
 
 :::::
+
+
+<!-- zo-section video-h09 video-card -->
+::: {.content-visible when-format="html"}
+
+```{=html}
+<details class="zo-block zo-block-gray zo-learning-video" id="video-h09" data-youtube-id="iyMwVDK6olU" data-scheduled-at="2026-12-05T19:00:00+07:00" data-public-playback="pending">
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Ghi 0 mm, vẫn có giáng thủy?</summary>
+<div class="zo-block-body"><div class="zo-video-player"></div></div>
+</details>
+```
+
+:::
+<!-- /zo-section -->
 
 :::: {#nv06 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-NV06" data-zo-function="function.self_check" data-zo-number="6" .zo-lesson-activity}
 
@@ -1333,18 +1447,15 @@ c) Từ dữ liệu của một tháng tại một trạm, có thể kết luậ
 
 ### Khép lại Bài học
 
-Qua các ví dụ vừa học, ta thấy một phép tính đúng chỉ trở thành lời mô tả có ích khi kết quả được gắn với đúng câu hỏi và đúng dữ liệu. Trước khi báo cáo, hãy nói rõ các quan sát ghi điều gì, thuộc những đối tượng nào và kết quả có đơn vị gì. Sau đó giải thích vì sao số đã chọn trả lời được câu hỏi, đồng thời nêu thêm thông tin cần thiết mà số ấy chưa thể hiện.
+Khi báo cáo, hãy ghi rõ đại lượng, đơn vị và phạm vi của mẫu. Giải thích vì sao số đã chọn trả lời được câu hỏi và nêu thêm thông tin nếu một số chưa đủ.
 
-Nếu vẫn nhầm vị trí với giá trị, dữ liệu thiếu với số $0$, hoặc ước lượng từ bảng với kết quả từ mẫu gốc, hãy trở lại đúng mục ấy.
-
-Trước khi sang Luyện tập, thử trả lời các câu hỏi sau bằng lập luận của mình:
+Trước khi sang Luyện tập, hãy tự trả lời các câu hỏi sau và nêu dữ kiện làm căn cứ:
 
 - Vì sao chỉ một thời gian chờ tăng mà trung bình của cả nhóm tăng?
 - Xét lại mẫu thời gian chờ $2;3;3;4;8$ phút. Nếu chỉ thay $8$ bằng $28$, vì sao trung vị không đổi? Trở lại mẫu ban đầu, nếu chỉ thay $2$ bằng $30$, trung vị thay đổi thế nào và vì sao?
 - Vì sao hai mẫu cùng trung bình và trung vị vẫn có thể có tứ phân vị khác nhau?
 - Vì sao hai mẫu cùng cho một bảng ghép nhóm mà có thể có trung bình khác nhau?
 
-Khi trả lời, nêu bước nối giữa dữ kiện và kết luận. Các nhiệm vụ ở phần Luyện tập sẽ yêu cầu em vận dụng những lập luận ấy vào các mẫu mới.
 
 
 
@@ -1352,19 +1463,17 @@ Khi trả lời, nêu bước nối giữa dữ kiện và kết luận. Các nh
 
 []{#luyen-tap}
 
-Ba chặng dưới đây giúp em tính toán, thử các ý tưởng đã học và viết kết luận đúng với dữ liệu. Những số đo về chim cánh cụt, xe đạp dùng chung và giáng thủy được giữ trong các nhiệm vụ vận dụng. Một số ý dùng tình huống giả định riêng để em chủ động thay đổi một điều kiện rồi giải thích điều gì còn giữ được.
+::: {#dinh-huong-luyen-tap}
+<!-- zo-section dinh-huong-luyen-tap lesson-intro -->
 
-Tự làm từng chặng trước khi mở lời giải, rồi dùng Điểm dừng cuối chặng để chọn chỗ cần xem lại. Các số liệu được trích từ những cá thể hoặc những ngày khác với Bài học; một vài giá trị vẫn có thể trùng nhau. Khi đề yêu cầu dùng lại mẫu ở nhiệm vụ trước, em đang xem cùng dữ liệu dưới một cách trình bày khác, không phải làm với một mẫu mới.
+Giữ bài tự làm để đối chiếu ở cuối mỗi chặng.
 
-Giữ nguyên số liệu đề cho. Nếu cần kết quả gần đúng, chỉ làm tròn ở bước cuối đến hai chữ số thập phân. Với câu hỏi giải thích, nói rõ kết quả mô tả những cá thể hoặc những ngày nào, thay vì chỉ ghi đáp số.
+Chỉ làm tròn kết quả gần đúng đến hai chữ số thập phân ở bước cuối. Khi kết luận, nêu rõ kết quả mô tả nhóm cá thể hoặc khoảng thời gian nào.
 
-::: {#r2g01-table-12 .table-scroll}
-| Chặng | Trọng tâm luyện tập | Nhiệm vụ và Điểm dừng |
-|---|---|---|
-| Chặng 1 — Đọc và tính trên mẫu gốc | Cỡ mẫu, thứ tự, các số đặc trưng | [Nhiệm vụ 07–08](#nv07); [Điểm dừng 01](#dung01) |
-| Chặng 2 — Từ danh sách số sang bảng nhóm | Đếm số giá trị, cộng dồn tần số, tính gần đúng và thay độ rộng nhóm | [Nhiệm vụ 09–11](#nv09); [Điểm dừng 02](#dung02) |
-| Chặng 3 — Chọn và giải thích | Chọn số theo câu hỏi, tính trung bình các nhóm và nêu giới hạn kết luận | [Nhiệm vụ 12–14](#nv12); [Điểm dừng 03](#dung03) |
+<!-- /zo-section -->
 :::
+
+[]{#r2g01-table-12}
 
 ### Chặng 1 — Đọc và tính trên mẫu gốc {#chang1 data-zo-context="stage:1"}
 
@@ -1374,7 +1483,7 @@ Giữ nguyên số liệu đề cho. Nếu cần kết quả gần đúng, chỉ
 
 Adélie là tên một loài chim cánh cụt. Cánh của chúng có dạng mái chèo để bơi; trong bài này, ta gọi là **cánh bơi**. Bộ dữ liệu **Palmer Penguins** tập hợp các số đo cơ thể chim cánh cụt được nghiên cứu ở khu vực quần đảo Palmer, Nam Cực.
 
-Dưới đây là $12$ số đo chiều dài cánh bơi đầu tiên của phần dữ liệu Adélie được ghi nhận năm 2008. Mỗi số ứng với một cá thể; đơn vị là milimét, viết tắt là mm. Em cần mô tả kích thước cánh bơi của nhóm chim này:
+Dưới đây là $12$ số đo chiều dài cánh bơi đầu tiên của phần dữ liệu Adélie được ghi nhận năm 2008. Mỗi số ứng với một cá thể và được đo bằng milimét (mm).
 
 $$
 \begin{array}{l}
@@ -1399,11 +1508,11 @@ c) Cá thể tiếp theo trong phần dữ liệu có chiều dài cánh bơi $1
 
 #### Nhiệm vụ 08 — Tứ phân vị khi số quan sát thay đổi
 
-Một người mô tả nhóm chim ở [Nhiệm vụ 07](#nv07) bằng các tứ phân vị. Em hãy so sánh kết quả khi dùng đủ $12$ số đo cánh bơi ban đầu và khi chỉ dùng $11$ số đo đầu. Không dùng mẫu $13$ số đo đã bổ sung ở ý c của nhiệm vụ ấy.
+Dùng danh sách $12$ số đo ban đầu ở [Nhiệm vụ 07](#nv07) để xét tứ phân vị khi cỡ mẫu thay đổi.
 
 a) Tìm $Q_1,Q_2,Q_3$ của mẫu 12 giá trị ở Nhiệm vụ 07. Chỉ rõ các vị trí đã dùng.
 
-b) Xét riêng 11 giá trị đầu trong danh sách ban đầu, tức chưa đưa giá trị cuối $195$ vào mẫu. Tìm lại ba tứ phân vị theo quy ước đã học.
+b) Xét riêng 11 giá trị đầu trong danh sách ban đầu, tức bỏ giá trị cuối $195$. Tìm lại ba tứ phân vị theo quy ước đã học.
 
 c) Nếu bản mô tả nói về đủ $12$ cá thể ban đầu, vì sao không được lấy kết quả ở ý b thay cho kết quả ở ý a?
 
@@ -1418,14 +1527,14 @@ d) Xét hai mẫu **giả định riêng**, đã sắp: $A:2;4;6;8;10;12;14;16$ 
 ::: {#r2g01-table-13 .table-scroll}
 | Việc cần xác nhận | Bài làm cần đối chiếu | Nếu chưa đúng |
 |---|---|---|
-| Dùng đúng cỡ mẫu và giữ đủ số quan sát | [Nhiệm vụ 07a–b](#nv07) | Xem [đọc dữ liệu](#hoc-doc); tự kiểm tra thêm bằng Nhiệm vụ 26a hoặc 26a nếu chưa làm và chưa xem lời giải |
-| Sắp trước khi tìm trung vị, chọn đúng hai vị trí ở giữa | [Nhiệm vụ 07b](#nv07) | Xem [mẫu gốc](#hoc-goc), rồi tự làm Nhiệm vụ 26b nếu chưa làm và chưa xem lời giải |
-| Chia hai nửa đúng khi cỡ mẫu chẵn và lẻ | [Nhiệm vụ 08a–b](#nv08) | Xem [Ví dụ 01–02](#vd01), rồi tự làm [Nhiệm vụ 26b–c](#nv24) nếu chưa làm và chưa xem lời giải |
-| Giải thích thông tin tứ phân vị bổ sung | [Nhiệm vụ 08d](#nv08) | Xem [vì sao cần thêm mốc](#vi-sao-can-tu-phan-vi), rồi tự làm [Nhiệm vụ 26d](#nv24) nếu chưa gặp |
-| Nêu đúng một mốt hoặc nhiều mốt và phạm vi mẫu | [Nhiệm vụ 07b–c](#nv07) | Đếm lại tần số; tự làm [Nhiệm vụ 26b](#nv24) về một mốt hoặc [27a](#nv25) về nhiều mốt nếu chưa làm và chưa xem lời giải |
+| Dùng đúng cỡ mẫu và giữ đủ số quan sát | [Nhiệm vụ 07a–b](#nv07) | Xem [đọc dữ liệu](#hoc-doc); tự kiểm tra thêm bằng [Nhiệm vụ 26a](#nv26-y-a) |
+| Sắp trước khi tìm trung vị, chọn đúng hai vị trí ở giữa | [Nhiệm vụ 07b](#nv07) | Xem [mẫu gốc](#hoc-goc), rồi tự làm [Nhiệm vụ 26b](#nv24) |
+| Chia hai nửa đúng khi cỡ mẫu chẵn và lẻ | [Nhiệm vụ 08a–b](#nv08) | Xem [Ví dụ 01–02](#vd01), rồi tự làm [Nhiệm vụ 26b–c](#nv24) |
+| Giải thích thông tin tứ phân vị bổ sung | [Nhiệm vụ 08d](#nv08) | Xem [vì sao cần thêm mốc](#vi-sao-can-tu-phan-vi), rồi tự làm [Nhiệm vụ 26d](#nv24) |
+| Nêu đúng một mốt hoặc nhiều mốt và phạm vi mẫu | [Nhiệm vụ 07b–c](#nv07) | Đếm lại tần số; tự làm [Nhiệm vụ 26b](#nv24) về một mốt hoặc [27a](#nv25) về nhiều mốt |
 :::
 
-Nếu đã giải thích được các bước, tiếp tục chặng 2. Không cần làm tất cả bài Sửa lỗi.
+Nếu còn vướng, chọn một bài Sửa lỗi về đúng bước đó. Chỉ dùng bài em chưa làm và chưa xem lời giải.
 
 ### Chặng 2 — Từ danh sách số sang bảng nhóm {#chang2 data-zo-context="stage:2"}
 
@@ -1453,7 +1562,7 @@ d) Với bảng **giả định riêng** có tần số $2;2$ trên hai khoảng
 
 Bây giờ xét toàn bộ $50$ số đo cánh bơi có sẵn của loài chim cánh cụt Adélie năm 2008 trong phần dữ liệu Palmer Penguins dùng cho Luyện tập. Mẫu này gồm cả $12$ số đo ban đầu ở Nhiệm vụ 07.
 
-Một báo cáo tóm tắt các số đo thành bảng dưới đây; tần số là số cá thể có chiều dài cánh bơi thuộc khoảng tương ứng. Đơn vị chiều dài là mm. Em cần mô tả mẫu lớn hơn từ bảng và nhận biết giới hạn của các kết quả ước lượng:
+Bảng dưới đây ghi số cá thể trong từng khoảng chiều dài cánh bơi, tính bằng mm.
 
 ::: {#r2g01-table-14 .table-scroll}
 | Khoảng, mm | Tần số |
@@ -1485,7 +1594,7 @@ d) Tính trực tiếp trên mẫu gốc cho trung bình $191{,}04$ mm và trung
 
 #### Nhiệm vụ 11 — Độ rộng nhóm có quyết định mọi sai khác không?
 
-Một người muốn biết việc chọn khoảng rộng hơn có làm kết quả ước lượng kém gần số trung bình gốc hơn hay không. Họ lấy đúng $50$ số đo cánh bơi Adélie năm 2008 ở [Nhiệm vụ 10](#nv10), nhưng đổi từ các khoảng rộng $5$ mm sang các khoảng rộng $10$ mm. Các cá thể và số đo vẫn giữ nguyên:
+Để xem độ rộng nhóm ảnh hưởng thế nào đến số trung bình tính từ bảng, hãy ghép lại đúng $50$ số đo ở [Nhiệm vụ 10](#nv10) theo các khoảng rộng $10$ mm thay cho $5$ mm.
 
 ::: {#r2g01-table-15 .table-scroll}
 | Khoảng, mm | Tần số |
@@ -1500,7 +1609,7 @@ a) Tính số trung bình của mẫu ghép nhóm mới.
 
 b) So với trung bình gốc $191{,}04$ mm, kết quả của bảng rộng $5$ mm hay $10$ mm gần hơn trong trường hợp này?
 
-c) Đánh giá phát biểu: “Cứ chia nhóm nhỏ hơn thì mọi số đặc trưng tính từ bảng chắc chắn gần số gốc hơn.” Hãy dùng kết quả vừa tính để lập luận. Với một phát biểu nói “mọi”, chỉ cần tìm một trường hợp không đúng là đủ bác bỏ; không cần kiểm tất cả các số đặc trưng.
+c) Đánh giá phát biểu: “Cứ chia nhóm nhỏ hơn thì mọi số đặc trưng tính từ bảng chắc chắn gần số gốc hơn.” Hãy dùng kết quả vừa tính để lập luận. Một phản ví dụ là đủ để bác bỏ phát biểu.
 
 [Xem lời giải](#giai11).
 
@@ -1511,14 +1620,14 @@ c) Đánh giá phát biểu: “Cứ chia nhóm nhỏ hơn thì mọi số đặ
 ::: {#r2g01-table-16 .table-scroll}
 | Việc cần xác nhận | Bài làm cần đối chiếu | Nếu chưa đúng |
 |---|---|---|
-| Không bỏ sót hoặc đếm hai lần ở biên | [Nhiệm vụ 09a–b](#nv09) | Xem [ghép nhóm](#hoc-ghep); tự làm Nhiệm vụ 27a nếu chưa làm và chưa xem lời giải |
-| Nhân từng trung điểm với tần số rồi chia tổng các tích cho tổng tần số | [Nhiệm vụ 10a](#nv10) | Xem [Ví dụ 04](#vd04); tự làm [Nhiệm vụ 27c](#nv25) nếu chưa làm và chưa xem lời giải |
-| Chọn đúng nhóm, đúng $F$, đúng $f$ | [Nhiệm vụ 10b](#nv10) | Xem [Ví dụ 05](#vd05); tự làm [Nhiệm vụ 27c](#nv25) nếu chưa làm và chưa xem lời giải |
-| Dùng mốt trong điều kiện nhóm rộng bằng nhau | [Nhiệm vụ 10c](#nv10) | Xem [Ví dụ 06](#vd06); tự làm [Nhiệm vụ 27d](#nv25) nếu chưa làm và chưa xem lời giải |
-| Phân biệt phép ước lượng với dữ liệu gốc | [Nhiệm vụ 10d](#nv10), [11b–c](#nv11) | Xem mục 4; đối chiếu lại lý do, không chỉ đáp số |
+| Không bỏ sót hoặc đếm hai lần ở biên | [Nhiệm vụ 09a–b](#nv09) | Xem [ghép nhóm](#hoc-ghep); tự làm [Nhiệm vụ 27a](#nv25) |
+| Nhân từng trung điểm với tần số rồi chia tổng các tích cho tổng tần số | [Nhiệm vụ 10a](#nv10) | Xem [Ví dụ 04](#vd04); tự làm [Nhiệm vụ 27c](#nv25) |
+| Chọn đúng nhóm và phân biệt $F$ (tần số tích lũy trước nhóm) với $f$ (tần số của nhóm) | [Nhiệm vụ 10b](#nv10) | Xem [Ví dụ 05](#vd05); tự làm [Nhiệm vụ 27c](#nv25) |
+| Dùng mốt trong điều kiện nhóm rộng bằng nhau | [Nhiệm vụ 10c](#nv10) | Xem [Ví dụ 06](#vd06); tự làm [Nhiệm vụ 27d](#nv25) |
+| Phân biệt phép ước lượng với dữ liệu gốc | [Nhiệm vụ 10d](#nv10), [11b–c](#nv11) | Xem [Cách tính từ bảng ghép nhóm](#hoc-uoc-luong) và giải thích vì sao đáp số có thể khác kết quả từ mẫu gốc |
 :::
 
-Nếu còn một phép tính sai, sửa đúng phép tính đó và kiểm xem nó có làm đổi kết luận không. Nếu đã xem lời giải, bài làm sau đó giúp em luyện lại cách giải, nhưng chưa cho biết em có tự giải được khi không có hướng dẫn hay không.
+Sau khi sửa bước tính sai, kiểm tra xem kết luận có đổi không. Nếu đã xem lời giải, chọn một bài em chưa làm và chưa xem lời giải để tự kiểm.
 
 ### Chặng 3 — Chọn và giải thích {#chang3 data-zo-context="stage:3"}
 
@@ -1528,7 +1637,7 @@ Nếu còn một phép tính sai, sửa đúng phép tính đó và kiểm xem n
 
 **Capital Bikeshare** là một hệ thống xe đạp dùng chung ở Hoa Kỳ. Bộ dữ liệu **Bike Sharing** ghi số lượt thuê xe của hệ thống theo ngày. Một lượt thuê là một lần sử dụng dịch vụ; một người có thể thuê nhiều lượt.
 
-Trong tháng 02/2012, bảng có $29$ giá trị, mỗi giá trị là số lượt thuê của một ngày. Tổng cả tháng là $103137$ lượt thuê, trung vị là $3777$ lượt/ngày. Các giá trị theo ngày đều khác nhau. Em cần chọn thông tin phù hợp để viết bản tóm tắt hoạt động của hệ thống trong tháng ấy.
+Trong tháng 02/2012, bảng có $29$ giá trị, mỗi giá trị là số lượt thuê của một ngày. Tổng cả tháng là $103137$ lượt thuê, trung vị là $3777$ lượt/ngày. Số lượt thuê ở các ngày đôi một khác nhau.
 
 a) Tính số trung bình. Nếu báo cáo cần cho biết tổng lượt thuê trong tháng chia đều cho mỗi ngày là bao nhiêu, em chọn số nào?
 
@@ -1550,12 +1659,10 @@ d) Xét một tình huống **giả định riêng**, không phải số liệu 
 
 Số lượt thuê xe của Capital Bikeshare trong cùng tháng 02/2012 ở [Nhiệm vụ 12](#nv12) được tổng hợp thành hai nhóm ngày dưới đây. “Ngày làm việc” theo nguồn là ngày không thuộc cuối tuần hoặc ngày nghỉ lễ; “những ngày còn lại” gồm cuối tuần và ngày nghỉ lễ.
 
-Em cần kiểm tra cách gộp hai bản tổng hợp để tính trung bình cả tháng, rồi xem bảng cho phép kết luận gì về sự khác nhau giữa hai nhóm:
-
 ::: {#r2g01-table-17 .table-scroll}
 | Nhóm ngày | Số ngày | Tổng lượt thuê |
 |---|---:|---:|
-| Ngày làm việc, không phải cuối tuần hoặc ngày nghỉ lễ theo dữ liệu nguồn | $20$ | $77403$ |
+| Ngày làm việc | $20$ | $77403$ |
 | Những ngày còn lại | $9$ | $25734$ |
 :::
 
@@ -1582,8 +1689,6 @@ Một trạm khí tượng tại sân bay Seattle–Tacoma, bang Washington, Hoa
 
 Trong tháng 07/2023, trạm có đủ $31$ giá trị: $30$ ngày ghi $0$ mm, riêng ngày 24/07 ghi $2{,}3$ mm. Không ngày nào trong phần dữ liệu này có ký hiệu T. Ký hiệu ấy, khi xuất hiện, cho biết có một lượng giáng thủy rất nhỏ, gọi là vết giáng thủy.
 
-Em cần viết nhận xét về tháng này sao cho vừa cho biết phần lớn các ngày được ghi thế nào, vừa không bỏ qua ngày có số đo khác $0$.
-
 a) Tính trung bình và trung vị của các giá trị đã ghi.
 
 b) Sửa câu: “Trung vị bằng $0$ nên tổng lượng giáng thủy ghi nhận trong tháng bằng $0$.”
@@ -1598,27 +1703,37 @@ c) Em sẽ giữ lại những thông tin nào nếu phải viết một câu m�
 
 #### Điểm dừng 03 — Một số đúng đã trả lời đúng câu hỏi chưa? {#dung03 .r1-checkpoint data-zo-type="checkpoint"}
 
-Đối chiếu Nhiệm vụ 12a–b và 12d: lý do chọn số phải gắn với việc chia đều tổng lượt thuê hoặc tìm số lượt thuê ở giữa dãy đã sắp, không chỉ nói “số này tốt hơn”. Ở ý d, cần giữ thông tin về ngày khác biệt khi nó có ý nghĩa với câu hỏi. Ở Nhiệm vụ 13, cần tính trung bình theo đúng số ngày của mỗi nhóm. Số liệu cho thấy hai nhóm khác nhau, nhưng chưa giải thích được nguyên nhân của sự khác nhau ấy. Ở Nhiệm vụ 14, cần phân biệt trung vị, tổng và tần số của số $0$.
+- [Nhiệm vụ 12](#nv12). Dùng số trung bình để nói về mức chia đều, dùng trung vị để nói về vị trí giữa. Ở ý d, giữ thông tin về ngày có nhiều lượt nhất nếu câu hỏi cần đến ngày đó.
+- [Nhiệm vụ 13](#nv13). Khi tính trung bình chung, lấy số ngày của mỗi nhóm làm trọng số. Từ bảng, em so sánh được hai số trung bình nhóm.
+- [Nhiệm vụ 14](#nv14). Phân biệt trung vị, tổng lượng giáng thủy và số ngày ghi $0$ mm.
 
-Nếu còn vướng, xem [chọn số đại diện](#hoc-chon). Nhiệm vụ 28 giúp em tự kiểm tra cách tính trung bình khi gộp hai nhóm và cách kết luận đúng với phần dữ liệu đã xét; Nhiệm vụ 29 giúp kiểm cách đọc số $0$ và ký hiệu T. Chọn ý đúng với điều cần sửa, chưa làm và chưa xem lời giải. Khi đã sẵn sàng, em có thể thực hiện Kiểm tra.
+Nếu còn vướng, xem [chọn số đại diện](#hoc-chon). Chọn [Nhiệm vụ 28](#nv26) để kiểm lại cách tính trung bình chung hoặc [Nhiệm vụ 29](#nv27) để kiểm cách đọc số $0$ và ký hiệu T. Ưu tiên ý em chưa làm và chưa xem lời giải.
 
 ## Kiểm tra {#tu-kiem-tra}
 
 []{#kiem-tra}
 
-**Thời gian dự kiến: 50 phút, trong một lượt.** Có thể bắt đầu khi đã chuẩn bị kĩ lưỡng hoặc đủ tự tin. Không chia một lượt thành nhiều buổi.
+::: {#kiem-tra-huong-dan}
+<!-- zo-section kiem-tra-huong-dan lesson-intro -->
 
-Được dùng máy tính cho phép tính số học; cần ghi các vị trí, nhóm và lập luận được yêu cầu. Không dùng chức năng thống kê tự động thay cho việc xác định tứ phân vị bằng trung vị của hai nửa. Trong lượt, không mở Bài học, Ôn nền, Lời giải hoặc Sửa lỗi. Nếu cần trợ giúp, kết thúc lượt trước và giữ bài làm ban đầu.
+**Thời gian đề xuất: 50 phút · 20 điểm**
 
-Làm tròn các số gần đúng đến hai chữ số thập phân; giữ đủ chữ số ở bước trung gian. Bốn nhiệm vụ dưới đây dùng những phần trích chưa xuất hiện trong Bài học và Luyện tập.
+Tự làm cả bốn nhiệm vụ trong một lượt. Em có thể dùng máy tính để tính số, rồi ghi rõ căn cứ chọn vị trí hoặc nhóm khi đề yêu cầu.
+
+Làm tròn kết quả gần đúng đến hai chữ số thập phân ở bước cuối. Nếu cần trợ giúp, hãy kết thúc lượt tự làm và giữ lại phần đã làm.
+
+<!-- /zo-section -->
+:::
+
+### Đề bài {#de-kiem-tra}
 
 :::: {#nv15 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-NV15" data-zo-function="function.test" data-zo-number="15"}
 
 #### Nhiệm vụ 15 — Đọc, tính và ghép nhóm một mẫu mới
 
-Adélie là tên một loài chim cánh cụt. Cánh của chúng có dạng mái chèo để bơi; trong bài này, ta gọi là **cánh bơi**. Bộ dữ liệu **Palmer Penguins** tập hợp các số đo cơ thể chim cánh cụt được nghiên cứu ở khu vực quần đảo Palmer, Nam Cực.
+**5 điểm.**
 
-Dưới đây là mười hai số đo chiều dài cánh bơi đầu tiên trong phần dữ liệu Adélie năm 2009 dùng cho Kiểm tra. Mỗi số ứng với một cá thể; đơn vị là milimét, viết tắt là mm. Em cần mô tả kích thước cánh bơi của nhóm chim này bằng các số đặc trưng và một bảng ghép nhóm:
+Dưới đây là 12 số đo chiều dài cánh bơi đầu tiên của loài chim cánh cụt Adélie năm 2009 trong phần trích từ bộ dữ liệu Palmer Penguins. Mỗi số đo ứng với một cá thể, tính bằng milimét (mm).
 
 $$
 \begin{array}{l}
@@ -1629,13 +1744,11 @@ $$
 
 a) Nêu đơn vị quan sát, biến, đơn vị đo và cỡ mẫu.
 
-b) Sắp mẫu; tính trung bình, trung vị, $Q_1,Q_3$ và mốt. Chỉ rõ các vị trí dùng để tìm tứ phân vị.
+b) Sắp các số đo từ nhỏ đến lớn. Tính trung bình, trung vị, $Q_1,Q_3$ và mốt. Chỉ rõ các vị trí dùng để tìm trung vị và hai tứ phân vị còn lại.
 
 c) Lập tần số theo các khoảng rộng $5$ mm từ $[180;185)$ đến $[200;205)$. Giữ cả khoảng có tần số $0$.
 
 *Nguồn dữ liệu: Palmer Penguins; phần trích số đo loài Adélie năm 2009.*
-
-[Xem lời giải](#giai15).
 
 ::::
 
@@ -1643,9 +1756,9 @@ c) Lập tần số theo các khoảng rộng $5$ mm từ $[180;185)$ đến $[2
 
 #### Nhiệm vụ 16 — Bảng ghép nhóm Adélie 2009
 
-Một báo cáo tổng hợp toàn bộ $52$ số đo chiều dài cánh bơi của loài chim cánh cụt Adélie năm 2009 trong phần dữ liệu Palmer Penguins dùng cho Kiểm tra. Mẫu này gồm cả mười hai số đo ở [Nhiệm vụ 15](#nv15).
+**7 điểm.**
 
-Bảng dưới đây ghi số cá thể có chiều dài cánh bơi thuộc từng khoảng; đơn vị chiều dài là mm. Em cần tính các số đặc trưng từ bảng và kiểm tra hai nhận định về cách đọc bảng:
+Bảng dưới đây ghép nhóm cả $52$ số đo chiều dài cánh bơi Adélie năm 2009 trong phần dữ liệu dùng cho bài Kiểm tra. Mẫu này gồm cả các số đo ở [Nhiệm vụ 15](#nv15).
 
 ::: {#r2g01-table-18 .table-scroll}
 | Khoảng, mm | Tần số |
@@ -1661,15 +1774,13 @@ Bảng dưới đây ghi số cá thể có chiều dài cánh bơi thuộc từ
 | $[210;215)$ | $1$ |
 :::
 
-a) Lập tần số tích lũy; tính trung bình của mẫu ghép nhóm.
+a) Tính tần số tích lũy đến hết mỗi nhóm và số trung bình của mẫu ghép nhóm.
 
-b) Tính trung vị, $Q_1,Q_3$ của mẫu ghép nhóm; nêu khoảng được chọn và các đại lượng dùng trong mỗi lần nội suy.
+b) Tính trung vị, $Q_1,Q_3$ của mẫu ghép nhóm. Với mỗi kết quả, ghi mức tần số tích lũy cần đạt, nhóm được chọn và các đại lượng dùng để nội suy.
 
 c) Tính mốt của mẫu ghép nhóm. Nêu điều kiện về độ rộng các nhóm.
 
 d) Một bạn cho rằng giá trị $210$ phải thuộc $[205;210)$ và trung vị tính ở ý b là trung vị chính xác của mẫu gốc. Sửa hai nhận định đó.
-
-[Xem lời giải](#giai16).
 
 ::::
 
@@ -1677,21 +1788,21 @@ d) Một bạn cho rằng giá trị $210$ phải thuộc $[205;210)$ và trung 
 
 #### Nhiệm vụ 17 — Số nào phù hợp với báo cáo?
 
+**5 điểm.**
+
 **Capital Bikeshare** là một hệ thống xe đạp dùng chung ở Hoa Kỳ. Bộ dữ liệu **Bike Sharing** ghi số lượt thuê xe của hệ thống theo ngày. Một lượt thuê là một lần sử dụng dịch vụ.
 
-Trong tháng 03/2012, bảng có $31$ giá trị, mỗi giá trị là số lượt thuê của một ngày. Tổng cả tháng là $164875$ lượt thuê, trung vị là $5382$ lượt/ngày. Các giá trị theo ngày đều khác nhau. Em cần chọn thông tin phù hợp để viết báo cáo về hoạt động của hệ thống trong tháng ấy.
+Trong tháng 03/2012, hệ thống ghi $164875$ lượt thuê trong $31$ ngày. Số lượt thuê ở các ngày đôi một khác nhau và trung vị là $5382$ lượt/ngày.
 
-a) Tính trung bình và chọn số cho biết tổng lượt thuê trong tháng chia đều cho mỗi ngày là bao nhiêu.
+a) Tính số trung bình. Nếu muốn báo cáo mức chia đều tổng lượt thuê cho 31 ngày, em chọn số đặc trưng nào?
 
-b) Sau khi xếp số lượt thuê của 31 ngày từ nhỏ đến lớn, số lượt thuê ở vị trí chính giữa bằng bao nhiêu? Chọn số đặc trưng để trả lời và giải thích câu trả lời này khác ý a ở điểm nào.
+b) Sau khi xếp số lượt thuê của 31 ngày từ nhỏ đến lớn, số lượt thuê ở vị trí chính giữa bằng bao nhiêu? Chọn số đặc trưng để trả lời và giải thích vì sao số này trả lời câu hỏi khác với số ở ý a.
 
-c) Cho biết mẫu có mốt hay không và nêu một kết luận mà dữ liệu này chưa cho phép về người sử dụng hoặc tương lai.
+c) Giải thích vì sao mẫu có hoặc không có mốt. Nêu một điều chưa thể kết luận về người sử dụng hoặc về số lượt thuê trong tương lai và giải thích vì sao.
 
-d) Xét thêm một mẫu thời gian chờ **giả định riêng**: $3;4;4;5;9;10$ phút. Thay riêng $10$ bằng $40$. Không cần cộng lại toàn bộ dãy, hãy tính mức thay đổi của trung bình; tìm trung vị trước và sau. Giải thích vì sao trung bình thay đổi còn trung vị giữ nguyên trong phép thay này. Nếu cần mô tả tổng thời gian chờ, việc trung vị không đổi có cho phép bỏ qua thay đổi ấy không?
+d) Xét thêm một mẫu thời gian chờ **giả định riêng**: $3;4;4;5;9;10$ phút. Thay riêng $10$ bằng $40$. Tính mức thay đổi của trung bình mà không cộng lại cả dãy. Tìm trung vị trước và sau khi thay rồi giải thích vì sao trung vị giữ nguyên. Nếu cần mô tả tổng thời gian chờ, việc trung vị không đổi có cho phép bỏ qua thay đổi ấy không?
 
 *Nguồn dữ liệu: Bike Sharing, kho dữ liệu học máy UCI; số lượt thuê xe của Capital Bikeshare theo ngày trong tháng 03/2012.*
-
-[Xem lời giải](#giai17).
 
 ::::
 
@@ -1699,11 +1810,11 @@ d) Xét thêm một mẫu thời gian chờ **giả định riêng**: $3;4;4;5;9
 
 #### Nhiệm vụ 18 — Đọc một tháng quan trắc
 
+**3 điểm.**
+
 Một trạm khí tượng tại sân bay Seattle–Tacoma, bang Washington, Hoa Kỳ, ghi lượng giáng thủy theo ngày. **Giáng thủy** là nước từ mưa, tuyết… rơi xuống; lượng ghi ở đây được quy đổi thành lượng nước tương đương, đo bằng mm. Ký hiệu **T** trong nguồn chỉ một lượng giáng thủy rất nhỏ, gọi là vết giáng thủy, không thể hiện bằng một số đo dương ở độ chính xác đang dùng.
 
 Tháng 11/2023 có đủ $30$ giá trị theo ngày; tổng các giá trị số được ghi là $147$ mm. Có $15$ giá trị bằng $0$; trong số đó, ngày 07/11 có ký hiệu T. Giá trị dương nhỏ nhất là $1{,}3$ mm.
-
-Em cần tóm tắt lượng giáng thủy của tháng này và kiểm tra xem các kết luận có phù hợp với số liệu cùng ký hiệu đi kèm hay không.
 
 a) Tính trung bình và trung vị của mẫu. Giải thích hai giá trị ở giữa đã dùng.
 
@@ -1713,13 +1824,20 @@ c) Vì sao không thể dùng riêng tháng này để kết luận một xu th�
 
 *Nguồn dữ liệu: NOAA, Cơ quan Quản lý Khí quyển và Đại dương Quốc gia Hoa Kỳ; lượng giáng thủy theo ngày của trạm Seattle–Tacoma tháng 11/2023. Trong nguồn, trạm có mã USW00024233 và cột lượng giáng thủy có mã PRCP.*
 
-[Xem lời giải](#giai18).
-
 ::::
 
-### Điểm dừng 04 — Đọc kết quả theo mục tiêu {#dung04 .r1-checkpoint data-zo-type="checkpoint"}
+### Sau khi hoàn thành bài kiểm tra {#sau-khi-hoan-thanh-kiem-tra}
 
-Chỉ mở lời giải sau khi đã kết thúc lượt. Giữ riêng bài làm ban đầu; ghi kết quả sau hỗ trợ ở phần khác.
+Khi đã làm xong cả đề, bấm [Xem lời giải](#lg-kiem-tra) để đối chiếu từng nhiệm vụ.
+
+#### Điểm dừng 04 — Đọc kết quả theo mục tiêu {#dung04 .r1-checkpoint data-zo-type="checkpoint"}
+
+Giữ bài làm ban đầu và đánh dấu phần bỏ trống. Dùng **Căn cứ cho điểm** trong lời giải để tự chấm từng ý. Trong [Nhật kí](#nhat-ky), ghi điểm bài tự làm riêng với kết quả sau khi sửa.
+
+::: {.zo-post-test-review}
+
+<details class="zo-block zo-learning-guidance">
+<summary class="zo-block-title">Xem lại những ý em còn vướng</summary>
 
 ::: {#r2g01-table-19 .table-scroll}
 | Mục tiêu cần kiểm | Bài làm cần đối chiếu | Biểu hiện cần có |
@@ -1727,49 +1845,44 @@ Chỉ mở lời giải sau khi đã kết thúc lượt. Giữ riêng bài làm
 | Đọc đúng mẫu | [Nhiệm vụ 15a](#nv15), [16a](#nv16), [18](#nv18) | Nêu đúng đối tượng, đại lượng và đơn vị đo; đếm đúng số giá trị dùng để tính |
 | Tính trên mẫu gốc | [Nhiệm vụ 15b](#nv15), [17c](#nv17), [18a](#nv18) | Sắp đúng; dùng đúng vị trí; các số đặc trưng và lý do đúng; không ép mẫu phải có mốt |
 | Ghép nhóm | [Nhiệm vụ 15c](#nv15), [16a](#nv16) và [16d](#nv16) | Xếp mỗi giá trị vào đúng một nhóm; đếm đủ, giữ nhóm có tần số bằng không và cộng dồn đúng |
-| Ước lượng từ bảng | [Nhiệm vụ 16a–c](#nv16) | Nhân trung điểm với tần số; chọn đúng nhóm, $F,f,h$; dùng công thức mốt đúng điều kiện |
+| Ước lượng từ bảng | [Nhiệm vụ 16a–c](#nv16) | Tính trung bình từ trung điểm và tần số. Khi nội suy, xác định đúng nhóm, tần số tích lũy trước nhóm, tần số và độ rộng nhóm. Kiểm tra độ rộng các nhóm trước khi tính mốt. |
 | Chọn số đại diện | [Nhiệm vụ 17a–b](#nv17) | Phân biệt câu hỏi về tổng lượt thuê chia đều cho mỗi ngày với câu hỏi về số lượt thuê ở giữa dãy đã sắp |
-| Giải thích một giá trị thay đổi | [Nhiệm vụ 17d](#nv17) | Dùng mức tăng của tổng và vị trí giữa; không suy trung vị luôn bất biến hoặc cho phép bỏ qua giá trị lớn |
-| Giữ đúng giới hạn kết luận | [Nhiệm vụ 16d](#nv16), [17c](#nv17), [18b–c](#nv18) | Không gọi ước lượng là số gốc; giữ ý nghĩa lượt thuê, ký hiệu T và phạm vi thời gian |
+| Giải thích một giá trị thay đổi | [Nhiệm vụ 17d](#nv17) | Giải thích vì sao trung bình tăng khi tổng tăng và vì sao trung vị giữ nguyên khi hai giá trị ở giữa vẫn như cũ. |
+| Giữ đúng giới hạn kết luận | [Nhiệm vụ 16d](#nv16), [17c](#nv17), [18b–c](#nv18) | Phân biệt số ước lượng với kết quả từ mẫu gốc. Đọc đúng lượt thuê, ký hiệu T và phạm vi thời gian của dữ liệu. |
 :::
 
-Bài Kiểm tra này hỏi tứ phân vị khi mẫu gốc có số giá trị chẵn, chưa hỏi lại trường hợp lẻ. Em đã gặp trường hợp lẻ ở Nhiệm vụ 08b, nhiều mốt ở Nhiệm vụ 07c và sẽ gặp lại khi Ôn lại; dữ liệu thiếu đã được học ở Nhiệm vụ 02. Khi ghi kết quả của những bài ấy, hãy nói rõ em đã tự làm hay cần xem hướng dẫn. Kết quả của chúng được giữ riêng với bài Kiểm tra này.
+</details>
 
-Nếu cần sửa, dùng [bảng Sửa lỗi](#sua-loi) để chọn đúng ý. Nhiệm vụ 26–27 giúp em tự kiểm tra từng chỗ còn vướng; làm đúng một ý chưa có nghĩa là đã làm được toàn bộ bài Kiểm tra. Nếu ý phù hợp đã được làm hoặc xem lời giải, ghi lại chỗ còn cần tự kiểm tra bằng bài khác. Giữ các bài Ôn lại cho đúng ngày đã hẹn.
+:::
+
+Nếu muốn kiểm lại kiến thức ngoài đề, xem [Nhiệm vụ 08b](#nv08) về tứ phân vị khi cỡ mẫu lẻ, [Nhiệm vụ 07c](#nv07) về mẫu có nhiều mốt hoặc [Nhiệm vụ 02](#nv02) về ô thiếu. Ghi kết quả các bài này riêng với điểm Kiểm tra.
+
+Nếu vướng phép tính nền hoặc cách chọn nhóm, mở [Ôn nền](#on-nen). Nếu đã xác định được lỗi, dùng [bảng Tra lỗi](#tra-loi) để chọn một ý chưa làm và chưa xem lời giải. Khi đã đối chiếu đủ [mục tiêu](#muc-tieu) và kiểm lại bước còn vướng, ghi ngày hoàn tất vào [Nhật kí](#nhat-ky) rồi hẹn các lượt [Ôn lại](#on-lai).
 
 ## Ôn lại {#on-lai}
 
-Sau một thời gian, em còn tự đọc, xử lí và giải thích được những bảng số đã học đến đâu? Ba lượt ôn dưới đây giúp em kiểm tra điều đó qua các tình huống mới.
+::: {#cach-thuc-hien-on-lai}
+<!-- zo-section cach-thuc-hien-on-lai lesson-intro -->
 
-Thực hiện **Ôn lần 1 sau 2 ngày, Ôn lần 2 sau 7 ngày và Ôn lần 3 sau 28 ngày**, cùng tính từ ngày hoàn tất lượt học chính. Mỗi lượt dự kiến 30–35 phút cho phần tự làm; đối chiếu và sửa lỗi có thể cần thêm thời gian.
+Sau khi đối chiếu ở [Điểm dừng 04](#dung04), tính ba ngày hẹn từ ngày hoàn tất lượt học chính. Ghi ngày hẹn và ngày thực tế của từng lượt vào [Nhật kí](#nhat-ky).
 
-Chuẩn bị giấy, bút và máy tính. Tự làm trước khi mở Bài học hoặc Lời giải. Nếu gặp chỗ chưa làm được, ghi lại điều đang vướng rồi tiếp tục phần có thể làm. Khi đối chiếu, giữ bài ban đầu để phân biệt điều em đã tự làm được với điều làm được sau khi xem hướng dẫn.
+Mỗi lượt dự kiến 30–35 phút. Tự làm trước khi mở lời giải và giữ bài ban đầu để đối chiếu. Làm tròn kết quả gần đúng đến hai chữ số thập phân ở bước cuối.
 
-Mỗi lượt đã có đủ dữ liệu và thông tin cần để hiểu đề. Tên bộ dữ liệu, cơ quan cung cấp và mã trạm được ghi để em có thể tra nguồn; em không cần học thuộc những tên và mã này.
-
-Nếu kết quả cần làm tròn, làm tròn ở bước cuối đến hai chữ số thập phân. Với câu hỏi yêu cầu giải thích, hãy viết thành câu và nói rõ kết luận của em áp dụng cho những số liệu nào.
-
-::: {#r2g01-table-20 .table-scroll}
-| Lượt ôn | Thời điểm | Trọng tâm |
-|---|---|---|
-| [Ôn lần 1](#luot1) | Sau 2 ngày | Đọc số đo, mô tả một mẫu và phân biệt số 0 với ô mất dữ liệu; [Điểm dừng 05](#dung05) |
-| [Ôn lần 2](#luot2) | Sau 7 ngày | Làm việc với bảng nhóm và dữ liệu được tổng hợp từ các nhóm khác nhau; [Điểm dừng 06](#dung06) |
-| [Ôn lần 3](#luot3) | Sau 28 ngày | Chọn số đại diện và xem xét một kết luận có phù hợp với dữ liệu hay không; [Điểm dừng 07](#dung07) |
+<!-- /zo-section -->
 :::
 
-Sau khi đối chiếu, chọn câu tự kiểm tra phù hợp với chỗ vừa sai. Nếu không có lỗi, chọn một câu để kiểm tra thêm. Các câu tự kiểm tra dùng **dữ liệu giả định**, được tạo để luyện tập.
+[]{#r2g01-table-20}
 
+### Ôn lần 1 — Sau 2 ngày {#luot1 data-zo-context="round:1" data-zo-review-disclosure="closed"}
 
-:::::::: {#luot1 data-zo-context="round:1"}
+[]{#ôn-lần-1-sau-2-ngày}
+[]{#on-lai-1}
 
-### Ôn lần 1 — Sau 2 ngày
-
-Ngày hẹn: … / … / …
-Ngày thực hiện: … / … / …
+Đọc số đo gốc và phân biệt số đo bằng 0 với ô thiếu dữ liệu.
 
 :::: {#nv19 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-NV19" data-zo-function="function.review" data-zo-number="19"}
 
-**Nhiệm vụ 19 — Những con số đang mô tả điều gì?**
+#### Nhiệm vụ 19 — Những con số đang mô tả điều gì?
 
 **Câu 1 — Mô tả kích thước cánh bơi của một nhóm chim**
 
@@ -1791,24 +1904,23 @@ $$
 \end{array}
 $$
 
-Em cần viết một mô tả ngắn về kích thước cánh bơi của nhóm chim này.
-
 a) Mẫu gồm bao nhiêu số đo? Sắp các số đo theo thứ tự không giảm.
 
 b) Tính số trung bình, trung vị, $Q_1$ và $Q_3$.
 
 c) Tìm tất cả các mốt. Nếu bản mô tả chỉ ghi một trong những mốt ấy, thông tin nào sẽ bị bỏ sót?
 
-d) Dùng kết quả trung vị để viết một câu cho biết hai số đo ở giữa dãy đã sắp có trung bình cộng bằng bao nhiêu. Câu viết cần cho người đọc biết em đang nói về nhóm chim nào.
+d) Dùng trung vị để viết một câu về hai số đo ở giữa dãy đã sắp. Nêu rõ nhóm chim, giá trị trung bình cộng của hai số đo và đơn vị.
 
 *Nguồn dữ liệu: Palmer Penguins; phần trích các quan sát Chinstrap năm 2007.*
 
 **Câu 2 — Khi danh sách số đo được rút gọn thành bảng**
 
-Để trình bày gọn hơn, người viết báo cáo xếp chính 12 số đo ở Câu 1 vào các khoảng sau:
+Bảng dưới đây ghép nhóm 12 số đo ở Câu 1.
 
+<!-- zo-section r2g01-table-30 block-table -->
 ::: {#r2g01-table-30 .table-scroll}
-| Chiều dài cánh bơi, mm | Số cá thể |
+| Khoảng (mm) | Số cá thể |
 |---|---:|
 | $[175;180)$ | 1 |
 | $[180;185)$ | 0 |
@@ -1816,54 +1928,51 @@ d) Dùng kết quả trung vị để viết một câu cho biết hai số đo 
 | $[190;195)$ | 4 |
 | $[195;200)$ | 6 |
 :::
-
-Đây là cách trình bày khác của cùng một mẫu, không phải số đo của một nhóm chim mới.
+<!-- /zo-section -->
 
 a) Số đo 195 mm thuộc khoảng nào? Trung điểm của khoảng $[190;195)$ bằng bao nhiêu?
 
-b) Có bao nhiêu cá thể có số đo thuộc các khoảng đứng trước khoảng $[190;195)$?
+b) Có bao nhiêu cá thể có số đo nhỏ hơn 190 mm? Dùng các khoảng đứng trước $[190;195)$ để đếm.
 
 c) Tính số trung bình của mẫu ghép nhóm. So sánh với số trung bình tính từ 12 số đo ở Câu 1. Nếu hai kết quả khác nhau, sự khác nhau ấy có đủ để kết luận bảng đã được lập sai không? Giải thích.
 
-d) Nếu chỉ giữ bảng này và bỏ danh sách ban đầu, người đọc còn biết chính xác chiều dài cánh bơi của từng cá thể không? Nêu một ví dụ về thông tin không thể đọc lại chính xác từ bảng.
+d) Chỉ từ bảng, em có đọc được từng số đo ban đầu không? Cho một ví dụ về thông tin bị mất khi ghép nhóm.
 
 **Câu 3 — Một ngày được ghi 0 và một ngày bị mất số liệu**
 
-Một trạm khí tượng tại sân bay Seattle–Tacoma, bang Washington, Hoa Kỳ, ghi lượng giáng thủy theo ngày. **Giáng thủy** là nước từ mưa, tuyết… rơi xuống; lượng ghi ở đây được quy đổi thành lượng nước tương đương, đo bằng mm.
+Bảng ghi lượng giáng thủy trong ba ngày tại trạm sân bay Seattle–Tacoma, Hoa Kỳ. Giáng thủy gồm mưa, tuyết và các dạng nước rơi từ khí quyển. Số đo đã quy đổi ra lượng nước tương đương, tính bằng mm.
 
-Ba ngày được trích từ bảng ghi của trạm như sau:
-
+<!-- zo-section r2g01-table-31 block-table -->
 ::: {#r2g01-table-31 .table-scroll}
-| Ngày | Lượng giáng thủy được ghi, mm |
+| Ngày | Giáng thủy (mm) |
 |---|---:|
 | 09/03/2023 | 0,0 |
 | 10/03/2023 | 4,1 |
 | 11/03/2023 | 0,8 |
 :::
+<!-- /zo-section -->
 
 a) Tính lượng giáng thủy trung bình mỗi ngày theo ba giá trị được ghi. Viết kết quả thành một câu, nêu rõ địa điểm và khoảng thời gian đang xét.
 
-b) Giả sử khi chép bảng, người chép làm mất giá trị ngày 10/03. Tính trung bình của hai giá trị còn biết. Kết quả này mô tả hai ngày nào? Có thể gọi đó là trung bình của cả ba ngày không?
+b) Giả sử bản chép thiếu số đo ngày 10/03. Tính trung bình của hai số đo còn lại. Kết quả này mô tả hai ngày nào? Có thể dùng kết quả ấy làm trung bình của cả ba ngày không?
 
 c) Người chép định điền 0 vào ô mất để bảng đủ ba số. Em có đồng ý không? Giải thích sự khác nhau giữa “ngày được ghi 0 mm” và “ngày không còn biết số liệu”.
-
-Tình huống mất số liệu ở câu b là giả định; bảng nguồn vẫn có giá trị ngày 10/03.
 
 *Nguồn dữ liệu: NOAA, Cơ quan Quản lý Khí quyển và Đại dương Quốc gia Hoa Kỳ. Trong nguồn, cột lượng giáng thủy có mã PRCP; trạm Seattle–Tacoma có mã USW00024233.*
 
 **Câu 4 — Đổi đơn vị có làm đổi cách hiểu?**
 
-Mẫu thời gian chờ **giả định riêng** là $3;5;5;7;10$ phút. Tính trung bình và trung vị. Nếu đổi cả mẫu sang giây, hãy dự đoán hai số ấy rồi giải thích mà không tính lại từ đầu. Viết rõ đơn vị trong kết quả.
+Trong một mẫu giả định, thời gian chờ lần lượt là $3;5;5;7;10$ phút. Tính trung bình và trung vị. Nếu đổi cả mẫu sang giây, hãy dự đoán hai số ấy rồi giải thích mà không tính lại từ đầu. Viết rõ đơn vị trong kết quả.
 
-**Sau khi tự làm**
+[Xem lời giải](#giai19).
 
-[Xem lời giải](#giai19). Đối chiếu cả phép tính và câu giải thích, rồi chọn câu tự kiểm tra phù hợp dưới đây.
+Sau khi đối chiếu, nếu cần luyện thêm, chọn một câu ứng với chỗ em còn vướng. Các câu tự kiểm dùng dữ liệu giả định.
 
 ::::: {#cau-tu-kiem-on1-1 .zo-learning-guidance}
 ::: {.zo-learning-summary}
 Câu tự kiểm 1 — Nếu nhầm vị trí hoặc tần số
 :::
-Với mẫu giả định $2;4;4;7;8;9$, tìm số trung bình, trung vị, $Q_1,Q_3$ và tất cả các mốt.
+Với mẫu $2;4;4;7;8;9$, tìm số trung bình, trung vị, $Q_1,Q_3$ và tất cả các mốt.
 
 [Đối chiếu riêng câu này](#tu-kiem-on1-1).
 :::::
@@ -1879,7 +1988,7 @@ Ba khoảng $[0;10)$, $[10;20)$, $[20;30)$ có tần số lần lượt là 2, 3
 ::: {.zo-learning-summary}
 Câu tự kiểm 3 — Nếu nhầm ô thiếu với số 0
 :::
-Một bảng giả định có ba ô ghi 0, “thiếu”, 6. Có bao nhiêu giá trị dùng được? Trung bình của các giá trị đó bằng bao nhiêu? Giải thích cách em xử lí ô thiếu.
+Ba ô trong một bảng ghi 0, “thiếu” và 6. Có bao nhiêu giá trị dùng được? Trung bình của các giá trị đó bằng bao nhiêu? Giải thích cách em xử lí ô thiếu.
 
 [Đối chiếu riêng câu này](#tu-kiem-on1-3).
 :::::
@@ -1890,28 +1999,23 @@ Chỉ mở [đáp án tự kiểm tra](#tu-kiem-on1) sau khi đã làm.
 
 #### Điểm dừng 05 {#dung05 .r1-checkpoint data-zo-type="checkpoint"}
 
-Ghi vào [Nhật kí](#nhat-ki) việc đã tự làm được và chỗ còn vướng. Nếu cần, xem đúng mục trong [Bài học](#bai-hoc) hoặc [Ôn nền](#on-nen), rồi trở lại câu đang sửa. Giữ ngày hẹn Ôn lần 2.
+Kiểm xem em đã dùng đúng số quan sát khi tính trung bình ở Câu 3 và đã giữ đủ các mốt ở Câu 1 chưa. Ghi phần tự làm và chỗ còn vướng vào [Nhật kí](#nhat-ki). Nếu nhầm ô thiếu với số 0, xem [Tính với đủ số quan sát](#nen-tinh), rồi trở lại Câu 3.
 
-::::::::
 
-:::::::: {#luot2 data-zo-context="round:2"}
+### Ôn lần 2 — Sau 7 ngày {#luot2 data-zo-context="round:2" data-zo-review-disclosure="closed"}
 
-### Ôn lần 2 — Sau 7 ngày
+[]{#ôn-lần-2-sau-7-ngày}
+[]{#on-lai-2}
 
-Ngày hẹn: … / … / …
-Ngày thực hiện: … / … / …
+Làm việc với bảng ghép nhóm và tính trung bình khi gộp hai nhóm.
 
 :::: {#nv20 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-NV20" data-zo-function="function.review" data-zo-number="20"}
 
-**Nhiệm vụ 20 — Đọc dữ liệu khi cách trình bày thay đổi**
+#### Nhiệm vụ 20 — Đọc dữ liệu khi cách trình bày thay đổi
 
 **Câu 1 — Những số đo bằng nhau có cùng vị trí trong mẫu không?**
 
-Chim cánh cụt dùng hai cánh có dạng mái chèo để bơi. Trong bài này, ta gọi bộ phận ấy là **cánh bơi**.
-
-Chinstrap là tên một loài chim cánh cụt có dải lông đen mảnh dưới cằm. Bộ dữ liệu **Palmer Penguins** tập hợp các số đo cơ thể chim cánh cụt được nghiên cứu ở khu vực quần đảo Palmer, Nam Cực.
-
-Dưới đây là chiều dài cánh bơi của bảy cá thể Chinstrap được ghi nhận năm 2008. Mỗi số ứng với một cá thể; đơn vị là milimét, viết tắt là mm.
+Dưới đây là chiều dài cánh bơi, tính bằng mm, của bảy cá thể chim cánh cụt Chinstrap được ghi nhận năm 2008.
 
 $$
 \begin{array}{l}
@@ -1919,8 +2023,6 @@ $$
 187;\ 201;\ 187.
 \end{array}
 $$
-
-Em cần tìm chiều dài ở giữa dãy số đo đã sắp và những chiều dài xuất hiện nhiều nhất trong nhóm này.
 
 a) Sắp các số đo theo thứ tự không giảm. Tìm trung vị, $Q_1$, $Q_3$ và tất cả các mốt. Ghi rõ các quan sát em dùng để tìm $Q_1$ và $Q_3$.
 
@@ -1930,12 +2032,11 @@ c) Viết một câu mô tả trung vị của nhóm chim này. Một người c
 
 **Câu 2 — Một báo cáo không còn danh sách từng số đo**
 
-Phần dữ liệu Chinstrap năm 2008 dành cho lượt ôn này có tổng cộng 18 số đo, gồm cả bảy số ở Câu 1.
+Bảng dưới đây ghép nhóm 18 số đo chiều dài cánh bơi Chinstrap năm 2008, gồm cả bảy số đo ở Câu 1.
 
-Người viết báo cáo không trình bày từng số đo mà dùng bảng sau:
-
+<!-- zo-section r2g01-table-21 block-table -->
 ::: {#r2g01-table-21 .table-scroll}
-| Chiều dài cánh bơi, mm | Số cá thể |
+| Khoảng (mm) | Số cá thể |
 |---|---:|
 | $[175;180)$ | 0 |
 | $[180;185)$ | 0 |
@@ -1946,8 +2047,7 @@ Người viết báo cáo không trình bày từng số đo mà dùng bảng sa
 | $[205;210)$ | 2 |
 | $[210;215)$ | 2 |
 :::
-
-Em cần dùng bảng để mô tả kích thước cánh bơi của nhóm chim, đồng thời nói rõ điều bảng chưa cho biết.
+<!-- /zo-section -->
 
 a) Lập tần số tích lũy và tính số trung bình của mẫu ghép nhóm.
 
@@ -1984,11 +2084,11 @@ c) Bản tin còn có câu: “Trong bảy ngày này, có 44959 người khác 
 
 **Câu 4 — Giải thích phép ước lượng trung vị**
 
-Một bảng **giả định riêng** có $24$ quan sát. Trước nhóm $[12;24)$ có $8$ quan sát, riêng nhóm này có $8$. Ước lượng trung vị từ bảng. Giải thích vì sao từ tần số của nhóm có thể tính được phần độ rộng dùng trong phép ước lượng, và giả thiết nào đã được dùng. Kết quả có cho biết chính xác bao nhiêu quan sát gốc trong nhóm nhỏ hơn giá trị vừa tìm không?
+Một bảng giả định có $24$ quan sát. Có $8$ quan sát ở các nhóm đứng trước $[12;24)$ và $8$ quan sát trong chính nhóm này. Hãy ước lượng trung vị. Nêu giả thiết cho phép dùng phần tần số cần thêm để tính quãng đi từ đầu mút trái của nhóm. Kết quả có cho biết chính xác bao nhiêu quan sát gốc trong nhóm nhỏ hơn giá trị vừa tìm không?
 
-**Sau khi tự làm**
+[Xem lời giải](#giai20).
 
-[Xem lời giải](#giai20). Đối chiếu phép tính và lời giải thích, rồi chọn câu tự kiểm tra phù hợp với chỗ vừa sai. Các dữ liệu dưới đây là giả định.
+Sau khi đối chiếu, nếu cần luyện thêm, chọn một câu ứng với chỗ em còn vướng. Các câu tự kiểm dùng dữ liệu giả định.
 
 ::::: {#cau-tu-kiem-on2-1 .zo-learning-guidance}
 ::: {.zo-learning-summary}
@@ -2021,28 +2121,23 @@ Chỉ mở [đáp án tự kiểm tra](#tu-kiem-on2) sau khi đã làm.
 
 #### Điểm dừng 06 {#dung06 .r1-checkpoint data-zo-type="checkpoint"}
 
-Kiểm lại cách chọn nhóm và cách gộp dữ liệu, không chỉ đáp số. Ghi vào [Nhật kí](#nhat-ki) điều đã tự làm được và chỗ còn cần hướng dẫn.
+Kiểm lại cách chọn nhóm để nội suy ở Câu 2 và cách tính trung bình chung ở Câu 3. Nếu vướng, xem [Đi từng bước nội suy](#nen-noi-suy) hoặc [Tính trung bình chung](#nen-trong-so). Ghi vào [Nhật kí](#nhat-ki) phần em đã tự làm và phần còn cần hướng dẫn.
 
-Giữ ngày hẹn Ôn lần 3, tính từ ngày hoàn tất lượt học chính.
 
-::::::::
+### Ôn lần 3 — Sau 28 ngày {#luot3 data-zo-context="round:3" data-zo-review-disclosure="closed"}
 
-:::::::: {#luot3 data-zo-context="round:3"}
+[]{#ôn-lần-3-sau-28-ngày}
+[]{#on-lai-3}
 
-### Ôn lần 3 — Sau 28 ngày
-
-Ngày hẹn: … / … / …
-Ngày thực hiện: … / … / …
+Chọn số đại diện và kiểm xem dữ liệu có đủ để kết luận không.
 
 :::: {#nv21 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-NV21" data-zo-function="function.review" data-zo-number="21"}
 
-**Nhiệm vụ 21 — Một kết luận có nói đúng điều dữ liệu cho biết không?**
+#### Nhiệm vụ 21 — Một kết luận có nói đúng điều dữ liệu cho biết không?
 
 **Câu 1 — Chọn thông tin để viết nhận xét**
 
-Chinstrap là một loài chim cánh cụt có dải lông đen mảnh dưới cằm. Cánh của chúng có dạng mái chèo để bơi; trong bài này, ta gọi là **cánh bơi**.
-
-Bộ dữ liệu **Palmer Penguins** tập hợp các số đo cơ thể chim cánh cụt ở khu vực quần đảo Palmer, Nam Cực. Dưới đây là chiều dài cánh bơi của 24 cá thể Chinstrap được ghi nhận năm 2009, đã sắp theo thứ tự không giảm. Mỗi số ứng với một cá thể; đơn vị là mm.
+Dưới đây là 24 số đo chiều dài cánh bơi, tính bằng mm, của các cá thể chim cánh cụt Chinstrap được ghi nhận năm 2009. Các số đo đã được sắp từ nhỏ đến lớn.
 
 $$
 \begin{array}{l}
@@ -2055,11 +2150,9 @@ $$
 
 Tổng các số đo là 4754 mm.
 
-Người viết báo cáo muốn mô tả nhóm chim bằng vài con số, nhưng không muốn làm người đọc hiểu sai.
-
 a) Tính số trung bình, trung vị và tìm tất cả các mốt.
 
-b) Em được viết tối đa hai câu để giới thiệu kích thước cánh bơi của nhóm 24 cá thể này cho một người chưa xem danh sách. Hãy viết bản giới thiệu ấy. Sau đó, giải thích vì sao em chọn những thông tin đó và nêu một điều bản giới thiệu chưa cho biết.
+b) Viết tối đa hai câu mô tả chiều dài cánh bơi của 24 cá thể này cho người chưa xem danh sách. Giải thích cách chọn thông tin và nêu một điều mà đoạn mô tả chưa cho biết.
 
 c) Người viết muốn kiểm lại tổng bằng cách lấy một số đặc trưng nhân với 24. Nên dùng số nào? Có nên làm tròn số đó trước khi nhân không?
 
@@ -2071,8 +2164,9 @@ d) Bản báo cáo có câu: “Mọi chim Chinstrap trên thế giới đều c
 
 Để báo cáo ngắn hơn, người viết thay danh sách 24 số đo ở Câu 1 bằng bảng sau:
 
+<!-- zo-section r2g01-table-33 block-table -->
 ::: {#r2g01-table-33 .table-scroll}
-| Chiều dài cánh bơi, mm | Số cá thể |
+| Khoảng (mm) | Số cá thể |
 |---|---:|
 | $[185;190)$ | 3 |
 | $[190;195)$ | 5 |
@@ -2081,8 +2175,7 @@ d) Bản báo cáo có câu: “Mọi chim Chinstrap trên thế giới đều c
 | $[205;210)$ | 2 |
 | $[210;215)$ | 2 |
 :::
-
-Em cần xem việc rút gọn ấy có làm thay đổi cách đọc và mô tả mẫu hay không.
+<!-- /zo-section -->
 
 a) Tính số trung bình và trung vị của mẫu ghép nhóm. So sánh với các kết quả tính trực tiếp từ danh sách ở Câu 1.
 
@@ -2096,8 +2189,9 @@ Câu này không yêu cầu tính mốt của mẫu ghép nhóm.
 
 Một trạm khí tượng tại sân bay Seattle–Tacoma, bang Washington, Hoa Kỳ, ghi lượng giáng thủy theo ngày. **Giáng thủy** là nước từ mưa, tuyết… rơi xuống; các số trong bảng biểu diễn lượng nước tương đương, đơn vị mm.
 
+<!-- zo-section r2g01-table-34 block-table -->
 ::: {#r2g01-table-34 .table-scroll}
-| Ngày | Lượng giáng thủy được ghi, mm | Ghi chú |
+| Ngày | Giáng thủy (mm) | Ghi chú |
 |---|---:|---|
 | 19/03/2023 | 0,0 | T |
 | 20/03/2023 | 3,6 | — |
@@ -2106,10 +2200,9 @@ Một trạm khí tượng tại sân bay Seattle–Tacoma, bang Washington, Hoa
 | 23/03/2023 | 1,0 | — |
 | 24/03/2023 | 0,0 | T |
 :::
+<!-- /zo-section -->
 
 Trong bảng nguồn, **T** nghĩa là có ghi nhận một lượng giáng thủy rất nhỏ, gọi là *vết giáng thủy*, nhưng chưa đủ để ghi thành số dương theo độ chính xác của dữ liệu. Dấu “—” trong cột ghi chú nghĩa là không có ký hiệu T, không phải thiếu số đo.
-
-Người viết một bản tin thời tiết chỉ dùng cột số và bỏ qua cột ghi chú.
 
 a) Tính trung bình và trung vị của sáu số trong cột lượng giáng thủy.
 
@@ -2123,9 +2216,9 @@ c) Viết một câu báo cáo số trung bình ở câu a, nêu rõ địa đi�
 
 Mẫu **giả định riêng** là $1;1;2;2;10;10;11;11$. Tìm trung bình và trung vị. Một bạn nói: “Nếu trung bình nằm xa các quan sát thì cứ thay bằng trung vị là có số đại diện tốt.” Dùng mẫu này để đánh giá phát biểu, rồi viết một câu mô tả giữ được đặc điểm nổi bật của mẫu.
 
-**Sau khi tự làm**
+[Xem lời giải](#giai21).
 
-[Xem lời giải](#giai21). Đối chiếu cả kết quả lẫn nhận xét, rồi chọn câu tự kiểm tra phù hợp. Các dữ liệu dưới đây là giả định.
+Sau khi đối chiếu, nếu cần luyện thêm, chọn một câu ứng với chỗ em còn vướng. Các câu tự kiểm dùng dữ liệu giả định.
 
 ::::: {#cau-tu-kiem-on3-1 .zo-learning-guidance}
 ::: {.zo-learning-summary}
@@ -2147,7 +2240,7 @@ Các khoảng $[0;10)$, $[10;20)$, $[20;30)$, $[30;40)$ có tần số 2, 4, 4, 
 ::: {.zo-learning-summary}
 Câu tự kiểm 3 — Nếu bỏ sót ghi chú đi kèm số đo
 :::
-Ba ngày giả định được ghi 0 mm kèm T, 0 mm không kèm T và 2,4 mm. Tính trung bình của ba số được ghi. Có thể gọi cả hai ngày ghi 0 mm là ngày hoàn toàn không có giáng thủy không? Giải thích.
+Bảng ghi ba ngày lần lượt là 0 mm kèm T, 0 mm không kèm T và 2,4 mm. Tính trung bình của ba số được ghi. Có thể gọi cả hai ngày ghi 0 mm là ngày hoàn toàn không có giáng thủy không? Giải thích.
 
 [Đối chiếu riêng câu này](#tu-kiem-on3-3).
 :::::
@@ -2158,7 +2251,7 @@ Chỉ mở [đáp án tự kiểm tra](#tu-kiem-on3) sau khi đã làm.
 
 #### Điểm dừng 07 {#dung07 .r1-checkpoint data-zo-type="checkpoint"}
 
-Đối chiếu bản giới thiệu ở Câu 1b: thông tin có đúng không, đã rõ nhóm chim và đơn vị chưa, lý do chọn có phù hợp không, và đã nêu điều bản giới thiệu chưa cho biết chưa? Không cần viết giống lời giải tham khảo.
+Đọc lại đoạn mô tả ở Câu 1b. Kiểm xem các số liệu, nhóm chim và đơn vị đã rõ chưa. Nêu vì sao các số em chọn phù hợp và thông tin nào cần thêm nếu người đọc muốn biết nhiều hơn.
 
 Ghi vào [Nhật kí](#nhat-ki):
 
@@ -2166,55 +2259,80 @@ Ghi vào [Nhật kí](#nhat-ki):
 - Việc em làm được sau khi xem hướng dẫn.
 - Việc em còn cần luyện hoặc cần hỏi.
 
-Nếu còn vướng, trở lại đúng nội dung cần học và hẹn tự kiểm tra lại. Hoàn tất lượt ôn cuối không tự cho biết em đã hiểu mọi tình huống của chủ đề.
+Nếu còn vướng, chọn đúng bước cần ôn và hẹn ngày tự kiểm tra lại.
 
-::::::::
 
 ## Ôn nền {#on-nen}
 
-Phần này giúp em ôn những thao tác cần dùng khi đọc và tính với dữ liệu. Nếu còn vướng cách tính trung bình, tỉ lệ hoặc xử lí ô thiếu, xem [Tính với đủ số quan sát](#nen-tinh). Nếu còn vướng cách xếp số vào khoảng hoặc sắp thứ tự, xem [Đọc khoảng và giữ thứ tự](#nen-khoang).
+::: {#huong-dan-on-nen}
+<!-- zo-section huong-dan-on-nen lesson-intro -->
 
-Nếu đã tính được trung bình từng nhóm nhưng chưa biết gộp các nhóm khác cỡ, xem [Tính trung bình chung](#nen-trong-so). Nếu biết đọc khoảng nhưng chưa hiểu cách đổi tần số tích lũy thành một giá trị ước lượng, xem [Đi từng bước nội suy](#nen-noi-suy).
+Chọn thẻ theo bước em đang vướng. Đọc ví dụ và thử bước tiếp theo trước khi mở phần đối chiếu.
 
-Chỉ đọc mục phù hợp, tự làm bài ngắn rồi đối chiếu lời giải trước khi trở lại bài đang làm. Các số liệu ở đây là giả định để luyện thao tác, không phải dữ liệu thu thập ngoài thực tế. Hai mục đầu dùng dãy số không gắn đơn vị; hai mục sau dùng thời gian chờ, tính bằng phút.
+Khi làm Nhiệm vụ, tự làm trước khi xem lại ví dụ hoặc mở lời giải. Các số liệu trong thẻ Ôn nền đều là giả định.
 
-### Tính với đủ số quan sát {#nen-tinh data-zo-foundation="local"}
+<!-- /zo-section -->
+:::
 
-Khi tính trung bình cộng, cần xác định rõ những giá trị nào có mặt trong phép tính: cộng các giá trị ấy rồi chia cho số lượng của chúng. Với dãy minh họa $2;4;6$, ta có $\overline{x}=4$.
+### Tính với đủ số quan sát {#nen-tinh data-zo-foundation="local" data-zo-outline-group="true"}
 
-Bây giờ xét một bảng khác có ba ô: hai ô đầu ghi $2;4$, ô cuối để trống vì chưa có giá trị. Nếu chỉ tính trung bình của các giá trị đã ghi, ta dùng hai số và được trung bình $3$. Kết quả này mô tả hai giá trị đã biết, chưa phải trung bình của đủ ba giá trị. Ô trống có nghĩa là chưa biết; điền $0$ vào đó là tự thêm một giá trị mà bảng chưa cung cấp.
+**Dùng thẻ này khi** em chưa biết phải đếm những giá trị nào để tính trung bình hoặc tỉ lệ.
 
-Khi tính tỉ lệ, cần xác định đang so một phần với toàn bộ nào. Nếu trong $12$ giá trị đang xét có $3$ giá trị thỏa điều kiện của câu hỏi, tỉ lệ là $\frac{3}{12}=0{,}25=25\%$. Tử số đếm những giá trị thỏa điều kiện; mẫu số đếm tất cả giá trị trong nhóm đang xét.
+Để tính trung bình, cộng các giá trị đã ghi rồi chia cho số giá trị đã dùng. Với dãy $2;4;6$, ta có $\overline{x}=4$.
+
+Nếu bảng có hai ô ghi $2;4$ và một ô trống, trung bình của hai giá trị đã biết là $3$. Ta chưa tính được trung bình của cả ba vì chưa biết giá trị trong ô trống. Điền $0$ sẽ thêm một giá trị mà bảng chưa ghi.
+
+Khi tính tỉ lệ, tử số đếm các giá trị thỏa điều kiện, còn mẫu số đếm toàn bộ giá trị thuộc nhóm đang xét. Chẳng hạn, có $3$ trong $12$ giá trị thỏa điều kiện thì tỉ lệ là $\frac{3}{12}=0{,}25=25\%$.
+
+**Làm tiếp một bước.** Một bảng có hai số đã ghi là 3 và 9, ô thứ ba chưa có số. Nếu chỉ tính trung bình của các giá trị đã ghi, em chia tổng cho bao nhiêu và được kết quả nào?
+
+<details class="zo-block zo-learning-guidance">
+<summary class="zo-block-title">Đối chiếu bước vừa làm</summary>
+
+Chia $3+9$ cho $2$ được $6$. Số $2$ đếm hai giá trị có mặt trong phép tính. Nếu lấy $3$ làm mẫu số, em đã tính cả ô chưa có số.
+
+</details>
 
 :::: {#nv22 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-NV22" data-zo-function="function.foundation_confirmation" data-zo-number="22"}
 
 #### Nhiệm vụ 22 — Tự kiểm tra phép tính cơ bản
 
-Một bảng minh họa có bốn ô, lần lượt ghi $4;6;8;10$. Em cần tính trung bình, tỉ lệ và phân biệt kết quả khi bảng có đủ số với khi một ô chưa có giá trị:
+Một bảng có bốn ô lần lượt ghi $4;6;8;10$.
 
 a) Tính tổng và trung bình.
 
 b) Có bao nhiêu phần trăm giá trị lớn hơn $7$?
 
-c) Xét riêng trường hợp chỉ ba ô đầu có số, ô cuối chưa có giá trị. Nếu chỉ dùng các giá trị đã ghi để tính trung bình, em dùng bao nhiêu giá trị và được kết quả bao nhiêu? Không điền $0$ vào ô trống.
+c) Giả sử chỉ ba ô đầu có số, còn ô cuối để trống. Khi tính trung bình của các giá trị đã ghi, em dùng bao nhiêu giá trị và được kết quả bao nhiêu?
 
 [Xem lời giải](#giai22).
 
 ::::
 
-**Đọc kết quả và học tiếp.** Kiểm lại xem em đã chia cho đúng số giá trị, tính tỉ lệ với đúng mẫu số và phân biệt ô thiếu với $0$ chưa. Nếu đã làm đúng, trở lại ý còn vướng ở Nhiệm vụ 01 hoặc bài đang làm. Bài ngắn này chỉ hỏi những phép tính cơ bản vừa ôn; các số đặc trưng khác còn cần tự kiểm tra ở bài tương ứng.
+**Đọc kết quả và học tiếp.** So mẫu số ở ý a với mẫu số ở ý c. Ở ý b, kiểm xem em đã chia cho số giá trị của cả nhóm chưa. Sau đó quay lại [Nhiệm vụ 01](#nv01) hoặc bài đang làm.
 
-### Đọc khoảng và giữ thứ tự {#nen-khoang data-zo-foundation="local"}
+### Đọc khoảng và giữ thứ tự {#nen-khoang data-zo-foundation="local" data-zo-outline-group="true"}
 
-Khi lập bảng ghép nhóm, cần biết các số ở ranh giới được xếp vào nhóm nào. Khoảng $[a;b)$ gồm những số $x$ thỏa $a\leq x<b$: nhận đầu mút trái $a$, không nhận đầu mút phải $b$. Vì thế, với hai khoảng kề $[10;15)$ và $[15;20)$, số $15$ chỉ thuộc khoảng sau; nó không bị đếm vào cả hai nhóm.
+**Dùng thẻ này khi** em bỏ mất số trùng lúc sắp dãy hoặc chưa biết xếp một số ở đầu mút vào nhóm nào.
 
-Sắp thứ tự không giảm nghĩa là xếp từ nhỏ đến lớn, cho phép hai giá trị đứng cạnh nhau bằng nhau. Ta chỉ đổi vị trí, không bỏ bớt giá trị. Từ dãy minh họa $8;3;8;5$ ta được $3;5;8;8$, không phải $3;5;8$. Hai số $8$ là hai lần xuất hiện trong dãy, nên vẫn phải giữ cả hai khi sắp xếp và đếm tần số.
+Khoảng $[a;b)$ gồm các số $x$ thỏa $a\leq x<b$. Khi ghép nhóm, số ở ranh giới thuộc khoảng có đầu mút trái bằng số ấy. Chẳng hạn, trong hai khoảng $[10;15)$ và $[15;20)$, số $15$ thuộc $[15;20)$.
+
+Sắp thứ tự không giảm là xếp từ nhỏ đến lớn và giữ cả các giá trị trùng nhau. Dãy $8;3;8;5$ sau khi sắp là $3;5;8;8$. Cả hai số $8$ đều được tính khi đếm tần số.
+
+**Làm tiếp một bước.** Hai số 20 đứng cạnh nhau trong dãy đã sắp. Với hai khoảng $[15;20)$ và $[20;25)$, em tăng tần số của khoảng nào và tăng bao nhiêu?
+
+<details class="zo-block zo-learning-guidance">
+<summary class="zo-block-title">Đối chiếu bước vừa làm</summary>
+
+Tăng tần số của $[20;25)$ thêm $2$. Khoảng trước loại đầu mút $20$ và cả hai lần xuất hiện phải được đếm.
+
+</details>
 
 :::: {#nv23 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-NV23" data-zo-function="function.foundation_confirmation" data-zo-number="23"}
 
 #### Nhiệm vụ 23 — Tự kiểm tra cách đọc khoảng
 
-Em cần trình bày dãy minh họa $9;15;10;14;15$ theo hai cách: xếp từ nhỏ đến lớn và đếm số giá trị trong từng khoảng $[5;10)$, $[10;15)$, $[15;20)$. Cả hai cách đều phải giữ đủ các giá trị của dãy ban đầu.
+Cho dãy $9;15;10;14;15$ và ba khoảng $[5;10)$, $[10;15)$, $[15;20)$.
 
 a) Sắp dãy theo thứ tự không giảm.
 
@@ -2224,11 +2342,11 @@ b) Đếm tần số từng khoảng, tức là số giá trị được xếp v
 
 ::::
 
-**Đọc kết quả và học tiếp.** Kiểm lại xem em đã giữ cả hai giá trị $15$, xếp chúng vào đúng khoảng và có tổng tần số bằng số phần tử ban đầu chưa. Sau đó trở về ý đang vướng ở Nhiệm vụ 01, 09 hoặc bài em đang làm.
+**Đọc kết quả và học tiếp.** Kiểm xem em đã giữ cả hai số $15$ khi sắp và xếp chúng vào đúng khoảng chưa. Sau đó quay lại [Nhiệm vụ 01](#nv01), [Nhiệm vụ 09](#nv09) hoặc bài đang làm.
 
-### Tính trung bình chung {#nen-trong-so data-zo-foundation="local"}
+### Tính trung bình chung {#nen-trong-so data-zo-foundation="local" data-zo-outline-group="true"}
 
-Mục này dành cho lúc em biết trung bình từng nhóm nhưng chưa rõ phải chia cho số nào khi gộp nhóm. Mọi người trong ví dụ đều có một số đo thời gian chờ; trung bình từng nhóm được cho chính xác.
+**Dùng thẻ này khi** em biết số người và trung bình của từng nhóm, nhưng chưa biết cách tính trung bình chung. Trong ví dụ, mỗi khách có một số đo thời gian chờ và trung bình của từng nhóm được cho chính xác.
 
 **Theo dõi một bài mẫu.** Hai khách ở nhóm A chờ trung bình $4$ phút; ba khách ở nhóm B chờ trung bình $9$ phút. Tổng thời gian chờ của A là $2\cdot4=8$ phút; của B là $3\cdot9=27$ phút. Có tất cả $5$ khách, nên trung bình chung là
 
@@ -2236,26 +2354,36 @@ $$
 \overline{x}=\frac{2\cdot4+3\cdot9}{2+3}=7\text{ phút}.
 $$
 
-Lấy $\frac{4+9}{2}=6{,}5$ đã coi hai nhóm có vai trò ngang nhau. Nhưng câu hỏi cần trung bình của năm khách, mỗi khách được tính một lần. Vì vậy, hai trung bình nhóm phải có trọng số tương ứng $\frac{2}{5}$ và $\frac{3}{5}$.
+Cách tính $\frac{4+9}{2}=6{,}5$ cho hai nhóm trọng số bằng nhau. Bài này tính trung bình của năm khách, mỗi khách được tính một lần, nên trọng số của hai nhóm là $\frac{2}{5}$ và $\frac{3}{5}$.
 
-**Hoàn thành bước còn thiếu.** Đổi sang hai nhóm khác: ba khách chờ trung bình $6$ phút, hai khách chờ trung bình $11$ phút. Em đã biết tổng nhóm đầu là $18$ phút. Tự điền tổng nhóm sau, số khách và kết quả:
-
-$$
-\overline{x}=\frac{18+\ldots}{\ldots}=\ldots\text{ phút}.
-$$
+**Làm tiếp một bước.** Ba khách chờ trung bình $6$ phút, hai khách còn lại chờ trung bình $11$ phút. Tổng thời gian chờ của nhóm đầu là $18$ phút. Tính tổng của nhóm sau, rồi dùng tổng thời gian và tổng số khách để tính trung bình chung.
 
 ::::: {.zo-learning-guidance}
 ::: {.zo-learning-summary}
-Đối chiếu bước vừa điền
+Đối chiếu bước vừa làm
 :::
-Tổng nhóm sau là $2\cdot11=22$ phút; có $3+2=5$ khách; trung bình chung là $\frac{40}{5}=8$ phút. Mẫu số đếm khách, không đếm nhóm. Đây là bài có sẵn một phần cách làm.
+Tổng thời gian chờ của nhóm sau là $2\cdot11=22$ phút. Cả hai nhóm có $3+2=5$ khách và tổng thời gian chờ là $18+22=40$ phút. Vậy trung bình chung là $\frac{40}{5}=8$ phút.
 :::::
+
+
+<!-- zo-section video-h05 video-card -->
+::: {.content-visible when-format="html"}
+
+```{=html}
+<details class="zo-block zo-block-gray zo-learning-video" id="video-h05" data-youtube-id="ZFYjc_zEX-Y" data-scheduled-at="2026-12-01T19:00:00+07:00" data-public-playback="pending">
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Trung bình hai nhóm: Cứ cộng rồi chia đôi?</summary>
+<div class="zo-block-body"><div class="zo-video-player"></div></div>
+</details>
+```
+
+:::
+<!-- /zo-section -->
 
 :::: {#nen-trong-so-kiem .zo-learning-task data-zo-type="task" data-zo-task="R2G01-NV-N01" data-zo-function="function.foundation_confirmation" data-zo-number="24"}
 
 #### Nhiệm vụ 24 — Tự tính trung bình của hai nhóm
 
-Che bài mẫu và phần điền tiếp. Một nhóm gồm bốn khách có thời gian chờ trung bình $5$ phút; nhóm khác gồm sáu khách có thời gian chờ trung bình $10$ phút. Cả hai trung bình đều chính xác.
+Một nhóm gồm bốn khách có thời gian chờ trung bình $5$ phút; nhóm khác gồm sáu khách có thời gian chờ trung bình $10$ phút. Cả hai trung bình đều chính xác.
 
 a) Tính thời gian chờ trung bình của cả mười khách; giải thích tử số và mẫu số trong phép tính.
 
@@ -2265,92 +2393,92 @@ b) Một bạn lấy trung bình cộng của $5$ và $10$. Kết quả ấy có
 
 ::::
 
-**Đọc kết quả và học tiếp.** Chỉ ghi “tự làm sau khi ôn nền” nếu em đã che mẫu và không xem đáp án khi làm. Nếu vẫn cần nhìn mẫu, ghi đúng mức hỗ trợ. Bài ngay sau mẫu chưa cho biết em còn làm được sau nhiều ngày. Quay về [trung bình có trọng số](#trung-binh-co-trong-so), [Ví dụ 07](#vd07) hoặc ý vừa vướng; giữ câu xác nhận ở Sửa lỗi cho lần tự kiểm phù hợp.
+**Đọc kết quả và học tiếp.** Kiểm xem em đã chia tổng thời gian chờ cho tổng số khách chưa. Nếu cần xem lại mẫu khi làm, ghi rõ phần đã xem. Quay lại [Ví dụ 07](#vd07) hoặc ý đang vướng. Nếu muốn kiểm lại vào buổi sau, chọn một bài cùng bước mà em chưa làm.
 
-### Đi từng bước nội suy {#nen-noi-suy data-zo-foundation="local"}
+### Đi từng bước nội suy {#nen-noi-suy data-zo-foundation="local" data-zo-outline-group="true"}
 
-Mục này giúp em phân biệt số đếm với số đo trong công thức nội suy. Thời gian chờ của 20 khách được ghép vào các khoảng $[0;10)$, $[10;20)$, $[20;30)$ phút, với tần số lần lượt $4;12;4$.
+**Dùng thẻ này khi** em chưa biết cách chuyển mức tần số tích lũy thành số đo cần tìm. Thời gian chờ của 20 khách được ghép vào các khoảng $[0;10)$, $[10;20)$, $[20;30)$ phút, với tần số lần lượt $4;12;4$.
 
 **Theo dõi một bài mẫu.** Để ước lượng trung vị, mức tần số tích lũy cần đạt là $r=\frac{20}{2}=10$. Bốn khách ở nhóm đầu chưa đủ; cộng nhóm tiếp theo được $16$, nên chọn $[10;20)$. Trước nhóm này có $F=4$ khách; trong nhóm có $f=12$ khách.
 
-Ta cần thêm $r-F=6$, bằng $\frac{6}{12}$ tần số nhóm. Với giả thiết tần số tích lũy tăng đều trong khoảng, đi cùng tỉ lệ ấy trên độ rộng $10$ phút:
+Cần thêm $r-F=6$ quan sát để đạt mức tích lũy cần tìm. Theo giả thiết tần số tích lũy tăng đều trong nhóm, $\frac{6}{12}$ tần số tương ứng với $\frac{6}{12}$ độ rộng nhóm. Cộng phần độ rộng ấy vào đầu mút trái:
 
 $$
 M_e=10+\frac{10-4}{12}\cdot10=15\text{ phút}.
 $$
 
-Số $r=10$ là mức tích lũy, không phải thời gian chờ $10$ phút. Tỉ số $\frac{r-F}{f}$ không có đơn vị; nhân độ rộng mới cho số phút cần đi từ đầu trái. Kết quả $15$ phút là ước lượng theo bảng nhóm. Chẳng hạn, bốn khách chờ $1$ phút, mười hai khách chờ $11$ phút và bốn khách chờ $21$ phút vẫn cho đúng bảng ấy, nhưng trung vị mẫu gốc bằng $11$ phút.
+Trong phép tính, $r=10$ đếm số khách cần đạt, còn $10$ phút là đầu mút trái của nhóm. Tỉ số $\frac{r-F}{f}$ không có đơn vị. Kết quả $15$ phút là ước lượng. Chẳng hạn, bốn khách chờ $1$ phút, mười hai khách chờ $11$ phút và bốn khách chờ $21$ phút vẫn cho cùng bảng, còn trung vị mẫu gốc là $11$ phút.
 
-**Hoàn thành bước còn thiếu.** Vẫn dùng bảng này, ước lượng $Q_1$. Mức cần đạt đã cho là $r=\frac{20}{4}=5$; nhóm cần dùng vẫn là $[10;20)$. Em điền $F$, $f$, độ rộng và kết quả, rồi nói rõ số nào đếm khách, số nào đo bằng phút:
-
-$$
-Q_1=10+\frac{5-\ldots}{\ldots}\cdot\ldots.
-$$
+**Làm tiếp một bước.** Vẫn dùng bảng thời gian chờ ở trên, hãy ước lượng $Q_1$. Mức cần đạt là $r=5$, nên dùng nhóm $[10;20)$. Xác định $F$, $f$ và độ rộng nhóm rồi tính $Q_1$. Nêu đại lượng nào đếm số khách, đại lượng nào đo bằng phút.
 
 ::::: {.zo-learning-guidance}
 ::: {.zo-learning-summary}
-Đối chiếu bước nội suy vừa điền
+Đối chiếu bước vừa làm
 :::
-Ta có $F=4$, $f=12$, độ rộng $10$ phút. Vì vậy $Q_1=10+\frac{1}{12}\cdot10=\frac{65}{6}\approx10{,}83$ phút. Giữ phân số trong lúc tính; chỉ làm tròn kết quả cuối. Các số $r,F,f$ là các mức đếm; đầu mút và độ rộng mang đơn vị phút.
+Ta có $F=4$, $f=12$, độ rộng $10$ phút. Vì vậy $Q_1=10+\frac{1}{12}\cdot10=\frac{65}{6}\approx10{,}83$ phút. Giữ phân số đến bước cuối. Các số $r,F,f$ đếm khách, còn đầu mút và độ rộng được đo bằng phút.
 :::::
 
 :::: {#nen-noi-suy-kiem .zo-learning-task data-zo-type="task" data-zo-task="R2G01-NV-N02" data-zo-function="function.foundation_confirmation" data-zo-number="25"}
 
 #### Nhiệm vụ 25 — Tự chọn nhóm và nội suy
 
-Che bài mẫu và phần điền tiếp. Một nhóm 20 khách khác có thời gian chờ thuộc $[0;8)$, $[8;16)$, $[16;24)$ phút, với tần số tương ứng $3;10;7$.
+Một nhóm 20 khách khác có thời gian chờ thuộc $[0;8)$, $[8;16)$, $[16;24)$ phút, với tần số tương ứng $3;10;7$.
 
 a) Ước lượng trung vị và $Q_3$. Với mỗi số cần tìm, xác định mức tích lũy, nhóm được chọn, số khách ở các nhóm trước, tần số và độ rộng của nhóm được chọn. Nêu giả thiết dùng khi nội suy; làm tròn ở bước cuối đến hai chữ số thập phân khi cần.
 
-b) Có thể khẳng định trung vị em vừa tính bằng trung vị của 20 thời gian chờ ban đầu không? Giải thích từ thông tin bảng đã giữ lại và thông tin đã mất.
+b) Có thể khẳng định kết quả ước lượng bằng trung vị của 20 thời gian chờ ban đầu không? Giải thích điều bảng cho biết và điều bảng chưa cho biết.
 
 [Xem lời giải](#giai-nen-noi-suy).
 
 ::::
 
-**Đọc kết quả và học tiếp.** Nếu chọn sai nhóm, trở lại bước so mức cần đạt với tần số tích lũy. Nếu chọn đúng nhóm nhưng sai phép tính, kiểm riêng $F$, $f$ và đơn vị. Ghi kết quả ngay sau hỗ trợ riêng với kết quả tự làm ở buổi sau. Quay về [giải thích nội suy](#vi-sao-noi-suy), [Nhiệm vụ 05](#nv05) hoặc ý em đang làm.
+**Đọc kết quả và học tiếp.** Nếu chọn sai nhóm, so lại mức cần đạt với tần số tích lũy. Nếu sai ở bước thay số, kiểm lại $F$, $f$ và độ rộng nhóm. Ghi riêng kết quả sau hỗ trợ và kết quả tự làm ở buổi sau. Quay lại [Nhiệm vụ 05](#nv05) hoặc ý đang làm.
 
 ## Sửa lỗi {#sua-loi}
 
-Giữ lại bài làm ban đầu và tìm bước em chưa hiểu hoặc làm chưa đúng. Trong bảng dưới đây, “nút thắt nhận thức” là điều cần phân biệt để hiểu bước ấy; cột “Biểu hiện dễ nhầm” giúp em tìm đúng hàng. Đọc câu hỏi và phần giải thích được liên kết, rồi chọn ý ở cột “Tự kiểm tra” để tự làm trước khi mở lời giải.
+::: {#cach-thuc-hien-sua-loi}
+<!-- zo-section cach-thuc-hien-sua-loi lesson-intro -->
 
-Ưu tiên một ý em chưa từng xem đề hoặc lời giải để kiểm tra xem mình có tự giải được sau khi ôn hay không. Các bài dưới đây dùng số đo cánh bơi chim cánh cụt và lượng giáng thủy theo ngày, với ngữ cảnh được giải thích tại từng đề. Dữ liệu này được dành riêng cho Sửa lỗi.
+Giữ bài làm ban đầu. Tìm dấu hiệu em gặp trong cột **Biểu hiện dễ nhầm**, sửa bước sai theo hướng dẫn rồi chọn một ý ở cột **Tự kiểm tra** mà em chưa làm và chưa xem lời giải. Nếu đã làm hoặc đã xem lời giải của tất cả các ý phù hợp, xem lại dòng tương ứng trong bảng và ghi lỗi cần thử lại vào [Nhật kí](#nhat-ky). Sau khi tự kiểm, quay lại bài đang làm.
 
-Nếu đã làm hoặc xem lời giải của mọi bài phù hợp, em vẫn có thể làm lại để luyện cách giải và ghi đây là lần luyện lại. Muốn kiểm tra bằng bài chưa gặp, hãy gửi bài làm cùng chỗ còn vướng cho giáo viên hoặc người hỗ trợ, nhờ chọn một bài cùng mục tiêu.
+Nếu đang làm Kiểm tra, hãy kết thúc lượt tự làm trước khi tra lỗi.
 
-Nếu chưa có người hỗ trợ, ghi “chưa tự kiểm tra bằng bài mới” và tiếp tục luyện phần đang vướng. Em có thể học tiếp phần khác nếu việc đó không đòi hỏi kiến thức mình còn chưa hiểu. Giữ các bài Ôn lại cho đúng ngày đã hẹn.
+<!-- /zo-section -->
+:::
 
-Mỗi nhiệm vụ dưới bảng được đóng riêng. Chọn từ bảng rồi mới mở đề. Khi đã mở một nhiệm vụ, các ý trong nhiệm vụ ấy đều có thể đã được nhìn thấy: ghi đúng những ý đã xem, không gọi chúng là bài chưa từng gặp. Làm lại sau khi xem vẫn có ích để luyện, nhưng không thay bằng chứng từ một bài mới.
+### Tra lỗi {#tra-loi data-zo-remediation-chooser="true"}
 
 ::: {#r2g01-table-22 .table-scroll data-zo-remediation="bottlenecks-v1" data-zo-contexts="Sau Luyện tập; Sau Kiểm tra; Sau Ôn lại"}
 | Nút thắt nhận thức | Biểu hiện dễ nhầm | Câu hỏi và cách tháo gỡ | Tự kiểm tra |
 |---|---|---|---|
-| Số dòng và số giá trị dùng được | Đếm cả ô thiếu hoặc thay ô thiếu bằng $0$ | Ô đó ghi một số đo hay đang thiếu thông tin? Số dòng đếm đối tượng được ghi, còn mẫu số khi tính trung bình phải đếm những số đo dùng được. Xem [đọc dữ liệu](#hoc-doc) | [Nhiệm vụ 28a](#nv26) |
-| Trung bình và thời gian của người ở giữa | Cho rằng trung bình luôn gần thời gian của phần lớn người, hoặc trung vị luôn tốt hơn | Trong mẫu $2;3;3;4;28$, bốn người chờ $2$–$4$ phút nhưng trung bình là $8$ phút. Số $28$ làm tổng tăng; giá trị thứ ba vẫn là $3$. Cần trả lời câu hỏi về tổng hay về người ở giữa? Xem [thời gian chờ](#khi-trung-binh-khong-dien-hinh) và [khi một số chưa đủ](#mot-so-chua-du) | [Nhiệm vụ 28e](#nv26) |
-| Vị trí và giá trị | Lấy số thứ tự làm trung vị hoặc chưa sắp mẫu | “Thứ sáu” chỉ chỗ đứng trong danh sách; số đo ở chỗ đó mới là giá trị cần lấy. Em đã sắp đủ các số, kể cả số trùng nhau, chưa? Xem [Ví dụ 01 trong mẫu gốc](#hoc-goc) | [Nhiệm vụ 26a–b](#nv24) |
-| Hai nửa khi cỡ mẫu lẻ | Đưa quan sát chính giữa vào cả hai nửa hoặc xóa mọi giá trị bằng trung vị | Em đang tách theo vị trí hay loại mọi giá trị bằng trung vị? Theo cách lấy trung vị của hai nửa, quan sát ở vị trí chính giữa dùng để xác định $Q_2$; hai nửa để tìm $Q_1,Q_3$ gồm các quan sát đứng trước và sau vị trí ấy. Chỉ tách theo vị trí, không xóa một giá trị khỏi mẫu. Xem [Ví dụ 02](#vd02) | [Nhiệm vụ 26c](#nv24) |
+| Số dòng và số giá trị dùng được | Đếm cả ô thiếu hoặc thay ô thiếu bằng $0$ | Ô đó ghi số đo hay còn thiếu dữ liệu? Khi tính trung bình, cộng các số đo đã ghi rồi chia cho số lượng giá trị đã dùng. Xem [đọc dữ liệu](#hoc-doc) | [Nhiệm vụ 28a](#nv26) |
+| Trung bình và thời gian của người ở giữa | Cho rằng trung bình luôn gần thời gian của phần lớn người, hoặc trung vị luôn tốt hơn | Trong mẫu $2;3;3;4;28$, bốn người chờ $2$–$4$ phút nhưng trung bình là $8$ phút. Số $28$ kéo trung bình lên, còn số ở vị trí giữa vẫn là $3$. Câu hỏi cần mức chia đều hay giá trị ở giữa? Xem [thời gian chờ](#khi-trung-binh-khong-dien-hinh) và [khi một số chưa đủ](#mot-so-chua-du) | [Nhiệm vụ 28e](#nv26) |
+| Vị trí và giá trị | Lấy số thứ tự làm trung vị hoặc chưa sắp mẫu | Em đã sắp đủ các số đo, kể cả số trùng nhau chưa? Nếu cần số đo ở vị trí thứ sáu, hãy đọc giá trị tại vị trí đó. Xem [Ví dụ 01 trong mẫu gốc](#hoc-goc) | [Nhiệm vụ 26a–b](#nv24) |
+| Hai nửa khi cỡ mẫu lẻ | Đưa quan sát chính giữa vào cả hai nửa hoặc xóa mọi giá trị bằng trung vị | Em đang tách theo vị trí hay loại mọi giá trị bằng trung vị? Quan sát chính giữa cho $Q_2$. Khi tìm $Q_1,Q_3$, lấy các quan sát đứng trước và đứng sau vị trí ấy để lập hai nửa. Nếu giá trị ở giữa còn xuất hiện ở vị trí khác, vẫn giữ lần xuất hiện đó trong nửa tương ứng. Xem [Ví dụ 02](#vd02) | [Nhiệm vụ 26c](#nv24) |
 | Cùng trung bình và trung vị, khác các giá trị còn lại | Kết luận hai mẫu giống nhau chỉ vì hai số trung tâm bằng nhau | Hai nửa của từng mẫu có những giá trị nào? Trung vị của mỗi nửa có bằng nhau không? Xem [hai mẫu có tứ phân vị khác nhau](#vi-sao-can-tu-phan-vi) | [Nhiệm vụ 26d](#nv24) |
-| Một mốt, nhiều mốt, không có mốt | Gọi tần số là mốt hoặc cho rằng cứ có số lặp lại thì có mốt | Mỗi giá trị khác nhau xuất hiện bao nhiêu lần? Lập tần số của từng giá trị khác nhau. Với nhiều giá trị khác nhau, nếu mọi tần số bằng nhau thì quy ước SGK là không có mốt; nếu không, lấy đủ các giá trị đạt tần số lớn nhất. Mốt là giá trị, không phải số lần lặp. Xem [mốt mẫu gốc](#hoc-goc) và [lưu ý về quy ước](#chu-thich-mot) | [Nhiệm vụ 26b](#nv24): một mốt; [27a](#nv25): nhiều mốt; [28d](#nv26): không có mốt |
+| Một mốt, nhiều mốt, không có mốt | Gọi tần số là mốt hoặc cho rằng cứ có số lặp lại thì có mốt | Mỗi giá trị xuất hiện bao nhiêu lần? Nếu mẫu có nhiều giá trị khác nhau và mọi tần số đều bằng nhau, mẫu không có mốt theo quy ước đã học. Các trường hợp còn lại, ghi tất cả giá trị có tần số lớn nhất. Xem [mốt mẫu gốc](#hoc-goc) và [lưu ý về quy ước](#chu-thich-mot) | [Nhiệm vụ 26b](#nv24): một mốt; [27a](#nv25): nhiều mốt; [28d](#nv26): không có mốt |
 | Đầu mút khoảng | Đếm một giá trị ở biên hai lần hoặc bỏ sót | Giá trị ở biên thuộc khoảng nào? Kiểm từng giá trị có thỏa $a\leq x<b$ để thuộc $[a;b)$ không, rồi mới kiểm tổng tần số. Tổng đúng chưa đủ chứng minh mọi giá trị đã vào đúng nhóm. Xem [ghép nhóm](#hoc-ghep) | [Nhiệm vụ 27a](#nv25) |
 | Trung điểm và số đo thật | Cho rằng mọi giá trị trong nhóm bằng trung điểm | Bảng có ghi từng số đo hay chỉ đếm số giá trị trong khoảng? Trung điểm là số dùng thay tạm khi tính trung bình. Hai giá trị $1;1$ và $9;9$ đều thuộc $[0;10)$ nhưng có trung bình khác nhau; bảng không cho biết từng số. Xem [vì sao dùng trung điểm](#vi-sao-trung-diem) | [Nhiệm vụ 27b–c](#nv25) |
-| Mức tích lũy và giá trị nội suy | Nhầm $r$ là số đo; nhầm $F$ với số cộng dồn đến hết nhóm | Có bao nhiêu quan sát thuộc các nhóm đứng trước nhóm đang xét? Số đó là $F$, còn $r$ là mức tần số tích lũy cần đạt. Phần cần thêm $r-F$ chiếm tỉ lệ $\frac{r-F}{f}$ tần số của nhóm. Theo giả thiết phân bố đều, lấy tỉ lệ ấy nhân với độ rộng nhóm, rồi cộng kết quả vào giá trị ở đầu mút trái. Xem [giải thích nội suy](#vi-sao-noi-suy) và [Ví dụ 05](#vd05). Nếu chưa theo được từng bước, mở [Ôn nền nội suy](#nen-noi-suy) | [Nhiệm vụ 27c](#nv25) |
+| Mức tích lũy và giá trị nội suy | Nhầm $r$ là số đo; nhầm $F$ với số cộng dồn đến hết nhóm | Em đã tính $F$ tới ngay trước nhóm được chọn chưa? Lấy mức cần đạt $r$ trừ $F$, rồi chia cho tần số nhóm $f$. Theo giả thiết phân bố đều trong nhóm, nhân tỉ lệ ấy với độ rộng nhóm và cộng vào đầu mút trái. Xem [giải thích nội suy](#vi-sao-noi-suy) và [Ví dụ 05](#vd05). Nếu chưa theo được từng bước, mở [Ôn nền nội suy](#nen-noi-suy) | [Nhiệm vụ 27c](#nv25) |
 | Điều kiện tính mốt ghép nhóm | Dùng công thức cho nhóm khác độ rộng hoặc suy số mốt từ số nhóm cao nhất | Các nhóm có cùng độ rộng không, và những nhóm nào có tần số lớn nhất? Nếu có nhiều nhóm cùng đạt tần số lớn nhất, xét tần số của các nhóm liền kề trước khi tính; hai nhóm kề có thể cho cùng một giá trị ở biên. Nếu mẫu số bằng $0$, ghi rõ công thức không xác định ở nhóm đang xét. Mốt ước lượng cũng chưa chắc là giá trị đã được ghi. Xem [Ví dụ 06](#vd06) và [lưu ý về quy ước](#chu-thich-mot) | [Nhiệm vụ 27d](#nv25) |
-| Cỡ nhóm khi tính trung bình chung | Cộng hai trung bình rồi chia đôi dù cỡ hai nhóm khác nhau | Mỗi nhóm có bao nhiêu quan sát và tổng của nhóm bằng bao nhiêu? Nhân trung bình chưa làm tròn của mỗi nhóm với cỡ nhóm để khôi phục tổng; cộng các tổng rồi chia tổng cỡ mẫu. Cộng hai trung bình rồi chia tổng cho $2$ là tính hai nhóm ngang nhau, dù số quan sát của chúng có thể khác nhau. Xem [trung bình có trọng số](#trung-binh-co-trong-so) và [Ví dụ 07](#vd07). Nếu cần tập lại thao tác, mở [Ôn nền tính trung bình chung](#nen-trong-so) | [Nhiệm vụ 28b](#nv26) |
-| Số 0, ký hiệu ghi kèm và tổng | Coi $0$ luôn là không có hiện tượng; suy trung vị $0$ thì tổng $0$ | Số $0$ có ký hiệu gì đi kèm, và các ngày khác có số đo dương không? Ký hiệu T cho biết vết giáng thủy dù giá trị số là $0$. Trung vị được xác định từ một hoặc hai giá trị ở giữa dãy đã sắp. Với số đo giáng thủy không âm, trung vị có thể bằng $0$ trong khi tổng vẫn dương, vì một số ngày khác có lượng giáng thủy dương. Xem [Ví dụ 09](#vd09) | [Nhiệm vụ 29](#nv27) |
+| Cỡ nhóm khi tính trung bình chung | Cộng hai trung bình rồi chia đôi dù cỡ hai nhóm khác nhau | Em đang chia cho số nhóm hay số quan sát? Nhân trung bình chưa làm tròn của mỗi nhóm với số quan sát trong nhóm. Cộng các tổng rồi chia cho tổng số quan sát. Xem [trung bình có trọng số](#trung-binh-co-trong-so) và [Ví dụ 07](#vd07). Nếu cần thử lại, mở [Tính trung bình chung](#nen-trong-so) | [Nhiệm vụ 28b](#nv26) |
+| Số 0, ký hiệu ghi kèm và tổng | Coi $0$ luôn là không có hiện tượng; suy trung vị $0$ thì tổng $0$ | Số $0$ có ký hiệu T đi kèm không? T ghi nhận vết giáng thủy. Khi tính tổng, cộng cả các số đo dương dù trung vị của dãy bằng $0$. Xem [Ví dụ 09](#vd09) | [Nhiệm vụ 29](#nv27) |
 | Mẫu quan sát và kết luận tổng quát | Suy mọi cá thể, mọi ngày hoặc nguyên nhân từ một bảng mô tả | Bảng ghi đối tượng nào, ở đâu, thời điểm nào? Sự khác nhau quan sát được chưa đủ cho biết nguyên nhân hoặc khẳng định mọi đối tượng ngoài mẫu cũng như vậy. Xem [chọn số đại diện](#hoc-chon) | [Nhiệm vụ 28c](#nv26), [29c](#nv27) |
 :::
 
-Em có thể dùng các bài sau khi gặp khó ở Bài học, Luyện tập, sau khi kết thúc Kiểm tra hoặc khi Ôn lại. Chỉ chọn ý đúng với chỗ cần sửa theo hướng dẫn trên; không cần làm toàn bộ.
+[]{#xac-nhan-sua-loi}
 
-:::::::: {#xac-nhan-sua-loi data-zo-context="within:area.remediation"}
+### Sau Luyện tập {#sua-sau-luyen data-zo-context="within:area.remediation" data-zo-review-disclosure="closed"}
+
+Chọn Nhiệm vụ 26 để kiểm trên mẫu gốc hoặc Nhiệm vụ 27 để kiểm cách ghép nhóm và ước lượng.
 
 :::: {#nv24 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-NV24" data-zo-function="function.confirmation" data-zo-number="26"}
 
-### Nhiệm vụ 26 — Tự làm với mẫu Gentoo nhỏ
+#### Nhiệm vụ 26 — Tự làm với mẫu Gentoo nhỏ
 
 ::::: {.zo-learning-guidance}
 ::: {.zo-learning-summary}
-Mở đề nhiệm vụ này khi đã chọn để tự kiểm
+Mở đề tự kiểm
 :::
 
 **Gentoo** là tên một loài chim cánh cụt. Cánh của chúng có dạng mái chèo để bơi; trong bài này, ta gọi là **cánh bơi**. Bộ dữ liệu **Palmer Penguins** tập hợp các số đo cơ thể chim cánh cụt được nghiên cứu ở khu vực quần đảo Palmer, Nam Cực.
@@ -2360,7 +2488,7 @@ Mở đề nhiệm vụ này khi đã chọn để tự kiểm
 <figcaption style="text-align: center; font-size: 0.875em; margin-top: 0.5rem;">Minh họa chim cánh cụt Gentoo với mảng trắng trên đầu và mỏ đỏ cam.</figcaption>
 </figure>
 
-Dưới đây là mười hai số đo chiều dài cánh bơi của các cá thể Gentoo được ghi nhận năm 2008. Mỗi số ứng với một cá thể, đơn vị là milimét (mm). Em cần mô tả nhóm chim này bằng các số đặc trưng, rồi xem cách tìm tứ phân vị khi chỉ xét mười một cá thể đầu:
+Dưới đây là mười hai số đo chiều dài cánh bơi của các cá thể Gentoo được ghi nhận năm 2008. Mỗi số đo ứng với một cá thể, đơn vị là milimét (mm).
 
 $$
 \begin{array}{l}
@@ -2369,11 +2497,13 @@ $$
 \end{array}
 $$
 
-a) Nêu cỡ mẫu và sắp thứ tự.
+[]{#nv26-y-a}
+
+a) Nêu cỡ mẫu và sắp các số đo từ nhỏ đến lớn.
 
 b) Tính trung bình, trung vị, $Q_1,Q_3$ và mốt. Chỉ rõ các vị trí đã dùng.
 
-c) Với riêng 11 giá trị đầu trong danh sách ban đầu, tính lại ba tứ phân vị; giải thích cách tách hai nửa.
+c) Dùng 11 giá trị đầu trong danh sách trước khi sắp để tính lại ba tứ phân vị. Giải thích cách tách hai nửa.
 
 d) Với hai mẫu **giả định riêng** $A:0;2;2;4;4;6$ và $B:0;0;3;3;6;6$, tính trung bình, trung vị, $Q_1,Q_3$. So sánh các giá trị trong nửa dưới và nửa trên của hai mẫu, rồi giải thích vì sao cùng trung bình và trung vị chưa đủ để kết luận hai mẫu giống nhau.
 
@@ -2385,20 +2515,18 @@ d) Với hai mẫu **giả định riêng** $A:0;2;2;4;4;6$ và $B:0;0;3;3;6;6$,
 
 ::::
 
-**Đọc kết quả.** Ghi rõ những ý em đã tự làm đúng và những ý còn cần giúp đỡ. Trở về Điểm dừng 01, 04, 05 hoặc bài em đang làm trước khi mở Sửa lỗi. Nếu đã làm bài này hoặc xem lời giải từ trước, ghi đây là lần luyện lại.
-
 :::: {#nv25 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-NV25" data-zo-function="function.confirmation" data-zo-number="27"}
 
-### Nhiệm vụ 27 — Tự kiểm tra ghép nhóm và nội suy
+#### Nhiệm vụ 27 — Tự kiểm tra ghép nhóm và nội suy
 
 ::::: {.zo-learning-guidance}
 ::: {.zo-learning-summary}
-Mở đề nhiệm vụ này khi đã chọn để tự kiểm
+Mở đề tự kiểm
 :::
 
 Bài này dùng một nhóm khác gồm 34 số đo chiều dài cánh bơi của chim cánh cụt Gentoo năm 2008 trong bộ dữ liệu Palmer Penguins. Đây là phần còn lại sau khi tách mười hai cá thể dùng ở Nhiệm vụ 26; đơn vị chiều dài là mm.
 
-Em cần phân biệt kết quả tính từ từng số đo với kết quả ước lượng từ bảng ghép nhóm. Trước hết, xét riêng mười hai số đo đầu của nhóm 34 cá thể này:
+Ý a chỉ dùng 12 số đo đầu của nhóm 34 cá thể:
 
 $$
 \begin{array}{l}
@@ -2409,7 +2537,7 @@ $$
 
 a) Chỉ với 12 giá trị trên, lập tần số theo các khoảng rộng $5$ mm từ $[200;205)$ đến $[230;235)$. Tìm các mốt của mẫu 12 giá trị gốc.
 
-Từ ý b đến ý d, dùng bảng của **toàn bộ 34 số đo** dưới đây. Tần số là số cá thể có chiều dài cánh bơi thuộc khoảng tương ứng; bảng này không chỉ đếm mười hai cá thể ở ý a:
+Từ ý b đến ý d, dùng bảng ghép nhóm của **toàn bộ 34 số đo**.
 
 ::: {#r2g01-table-23 .table-scroll}
 | Khoảng, mm | Tần số |
@@ -2435,20 +2563,20 @@ d) Tính mốt ghép nhóm, nêu điều kiện. Có thể gọi kết quả ấ
 
 ::::
 
-**Đọc kết quả.** Ý a hỏi cách lập bảng và tìm nhiều mốt của mẫu gốc; ý b hỏi trung điểm; ý c hỏi cách tính trung bình theo tần số và nội suy; ý d hỏi mốt ghép nhóm. Làm đúng một ý chưa cho biết em đã làm được các ý còn lại. Trở về Điểm dừng 02, 04, 05, 06 hoặc bài em đang làm trước khi mở Sửa lỗi.
+### Sau Kiểm tra {#sua-sau-kiem data-zo-context="within:area.remediation" data-zo-review-disclosure="closed"}
+
+Sau khi kết thúc lượt tự làm, chọn một ý theo lỗi em đã xác định. Nếu cần kiểm lại cách sắp dữ liệu hoặc ghép nhóm, dùng [Nhiệm vụ 26](#nv24) hoặc [Nhiệm vụ 27](#nv25).
 
 :::: {#nv26 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-NV26" data-zo-function="function.confirmation" data-zo-number="28"}
 
-### Nhiệm vụ 28 — Đếm giá trị, tính trung bình và giới hạn kết luận
+#### Nhiệm vụ 28 — Đếm giá trị, tính trung bình và giới hạn kết luận
 
 ::::: {.zo-learning-guidance}
 ::: {.zo-learning-summary}
-Mở đề nhiệm vụ này khi đã chọn để tự kiểm
+Mở đề tự kiểm
 :::
 
-Bộ dữ liệu Palmer Penguins có các dòng ghi thông tin từng cá thể chim cánh cụt Gentoo năm 2009. Bài này xét chiều dài cánh bơi, tức phần cánh có dạng mái chèo giúp chim bơi; đơn vị là mm. Một dòng vẫn có thể có thông tin khác dù ô chiều dài cánh bơi chưa có số đo.
-
-Bảng dưới chia các dòng theo thứ tự trong nguồn thành hai phần; “chiều dài hợp lệ” là số đo có sẵn và dùng được cho phép tính đang xét. Em cần tính trung bình của những số đo ấy và kiểm tra phạm vi của kết luận:
+Bảng tóm tắt số đo chiều dài cánh bơi của chim cánh cụt Gentoo năm 2009 trong bộ Palmer Penguins. Mỗi dòng trong dữ liệu gốc ứng với một cá thể. “Chiều dài hợp lệ” là số đo có sẵn và dùng được để tính trung bình.
 
 ::: {#r2g01-table-24 .table-scroll}
 | Phần | Số dòng | Số chiều dài hợp lệ | Tổng chiều dài hợp lệ, mm |
@@ -2459,13 +2587,13 @@ Bảng dưới chia các dòng theo thứ tự trong nguồn thành hai phần; 
 
 a) Toàn bộ phần trích có bao nhiêu dòng và bao nhiêu số đo chiều dài dùng được? Một ô thiếu có được coi là chiều dài $0$ mm không?
 
-b) Tính trung bình mỗi phần và trung bình chung. Nêu số giá trị dùng để tính ở mỗi phần; giữ đủ chữ số trung gian.
+b) Tính trung bình mỗi phần và trung bình chung. Ghi số giá trị đã dùng ở mỗi phần. Chỉ làm tròn ở bước cuối.
 
 c) Sửa câu: “Trung bình chung này cho biết chiều dài cánh bơi của mọi chim Gentoo là như nhau.”
 
 d) Bốn giá trị có trong phần trích là $212;\ 221;\ 224;\ 228$ mm. Xét riêng mẫu bốn giá trị này: có mốt không? Giải thích.
 
-e) Xét một mẫu thời gian chờ **giả định riêng**, không phải số đo chim: $5;6;6;7;11$ phút. Thay riêng $11$ bằng $36$. Tính trung bình và trung vị trước và sau thay đổi; giải thích vì sao mỗi số đổi hoặc không đổi. Chọn thông tin để mô tả thời gian của người ở giữa sau sắp xếp, và thông tin để tính tổng thời gian chờ. Giải thích vì sao không thể bỏ giá trị $36$ chỉ vì nó nằm xa các giá trị còn lại.
+e) Xét một mẫu thời gian chờ giả định: $5;6;6;7;11$ phút. Thay riêng $11$ bằng $36$. Tính trung bình và trung vị trước và sau thay đổi; giải thích vì sao mỗi số đổi hoặc không đổi. Chọn thông tin để mô tả thời gian của người ở giữa sau sắp xếp, và thông tin để tính tổng thời gian chờ. Giải thích vì sao không thể bỏ giá trị $36$ chỉ vì nó nằm xa các giá trị còn lại.
 
 *Nguồn dữ liệu: Palmer Penguins; số đo loài Gentoo năm 2009.*
 
@@ -2475,20 +2603,18 @@ e) Xét một mẫu thời gian chờ **giả định riêng**, không phải s�
 
 ::::
 
-**Đọc kết quả.** Ý a hỏi cách đếm khi có ô thiếu; ý b hỏi cách tính trung bình chung; ý c hỏi có thể kết luận về những cá thể nào; ý d hỏi trường hợp không có mốt; ý e hỏi ý nghĩa của trung bình, trung vị và căn cứ giữ một quan sát. Trở về Điểm dừng 01, 03, 04, 07 hoặc bài em đang làm trước khi mở Sửa lỗi. Bốn giá trị ở ý d được chọn để luyện quy tắc tìm mốt, không được chọn ngẫu nhiên để đại diện cho cả loài.
-
 :::: {#nv27 .zo-learning-task data-zo-type="task" data-zo-task="R2G01-NV27" data-zo-function="function.confirmation" data-zo-number="29"}
 
-### Nhiệm vụ 29 — Đọc ký hiệu T
+#### Nhiệm vụ 29 — Đọc ký hiệu T
 
 ::::: {.zo-learning-guidance}
 ::: {.zo-learning-summary}
-Mở đề nhiệm vụ này khi đã chọn để tự kiểm
+Mở đề tự kiểm
 :::
 
 Một trạm khí tượng tại sân bay Seattle–Tacoma, bang Washington, Hoa Kỳ, ghi lượng giáng thủy theo ngày. **Giáng thủy** là nước từ mưa, tuyết… rơi xuống; lượng ghi ở đây được quy đổi thành lượng nước tương đương, đo bằng mm. Ký hiệu **T** cho biết có một lượng rất nhỏ, gọi là vết giáng thủy, không thể hiện bằng số đo dương ở độ chính xác đang dùng.
 
-Bảng sau ghi ba ngày liên tiếp trong tháng 02/2023. Em cần mô tả ba ngày này sao cho không bỏ mất thông tin từ ký hiệu đi kèm hoặc từ ngày có giá trị khác $0$:
+Bảng dưới ghi số liệu của ba ngày liên tiếp trong tháng 02/2023.
 
 ::: {#r2g01-table-25 .table-scroll}
 | Ngày | Lượng giáng thủy, mm | Ký hiệu T |
@@ -2512,37 +2638,35 @@ c) Kết quả trung vị bằng $0$ có cho phép bỏ qua ngày 09/02 khi mô 
 
 ::::
 
-**Đọc kết quả.** Cần đọc cả con số và ký hiệu ghi kèm, phân biệt trung vị với tổng, giới hạn kết luận trong ba ngày đã xét. Trở về Điểm dừng 03, 04 hoặc bài em đang làm trước khi mở Sửa lỗi. Bài này không hỏi lại toàn bộ nội dung về thống kê ghép nhóm.
+### Sau Ôn lại {#sua-sau-on data-zo-context="within:area.remediation" data-zo-review-disclosure="closed"}
 
-::::::::
+Nếu vướng cách đọc bảng nhóm, chọn một ý ở [Nhiệm vụ 27](#nv25). Nếu vướng cách đọc số $0$ và ký hiệu T, chọn [Nhiệm vụ 29](#nv27). Với lỗi khác, tìm trong [bảng Tra lỗi](#tra-loi).
 
 ## Nhật kí {#nhat-ky}
 
 []{#nhat-ki}
 
-Nhật kí giúp em nhớ mình đã tự làm được gì, còn vướng ở đâu và buổi sau cần tiếp tục việc gì. Ghi khi kết thúc buổi học hoặc khi cần lưu lại một chỗ vừa sửa; không cần ghi sau mọi câu. Chỉ ghi những việc đã thực sự làm, để trống hoặc ghi “chưa kiểm tra” với việc chưa làm.
+::: {#huong-dan-ghi-nhat-ki}
+<!-- zo-section huong-dan-ghi-nhat-ki lesson-intro -->
 
-[Mở mẫu Nhật kí học tập, gồm 14 mục cần ghi](#mau-nhat-ki). Em sao chép mẫu ra giấy hoặc công cụ ghi chú; trang này không có ô nhập để tự lưu câu trả lời.
+Ghi khi em còn vướng một bước hoặc cần hẹn việc làm tiếp.
 
-Mỗi lần ghi, chọn một việc hoặc một lỗi cụ thể cần lưu lại. Điền những thông tin liên quan; với mục chưa thực hiện, để trống hoặc ghi “chưa kiểm tra”. Không cần chép lại toàn bộ diễn biến buổi học.
+- **Em đã làm gì?** Ghi nhiệm vụ, ý đã làm và phần hỗ trợ đã dùng, nếu có.
+- **Em vướng ở bước nào?** Nêu điều em đã làm hoặc bỏ sót ở bước đó.
+- **Em đã sửa và thử lại thế nào?** Ghi cách sửa. Nếu đã tự làm một bài mới, ghi riêng kết quả của lần tự làm.
+- **Lần tới em làm gì?** Ghi bài sẽ học tiếp và ngày hẹn kiểm lại lỗi, nếu cần.
 
-**Ghi điều gì vào từng mục?**
+<!-- /zo-section -->
+:::
 
-- **Ngày–giờ; Gói / mục tiêu; Nguồn phát hiện:** ghi lúc học, tên bài và điều muốn làm được. “Nguồn phát hiện” là nơi em nhận ra chỗ còn vướng, chẳng hạn Nhiệm vụ 15b trong Kiểm tra; không phải tên bộ dữ liệu hay tài liệu tham khảo.
-- **Bài làm ban đầu; Mức hỗ trợ ban đầu; Bằng chứng quan sát:** giữ lại câu trả lời hoặc bước tính trước khi sửa; nói rõ đã tự làm, xem gợi ý hay được giúp. “Bằng chứng quan sát” là chi tiết cụ thể trong bài làm cho thấy em đã hiểu hoặc còn nhầm ở đâu, không chỉ là nhận xét “chưa hiểu”.
-- **Phân loại; Mã lỗi hoặc mã Nền:** ghi loại vướng mắc, như chưa hiểu ý nghĩa, tính sai hoặc đọc sai đề. Ở mục tên lỗi, có thể viết bằng lời, chẳng hạn “nhầm vị trí với giá trị” hoặc “chưa rõ đầu mút khoảng”; không cần tự đặt mã. Nếu chưa biết nguyên nhân, ghi điều mình đang cần hỏi.
-- **Hành động; Bài khắc phục mới; Trạng thái sau sửa:** ghi đã đọc lại phần nào, sửa bước nào và tự làm nhiệm vụ nào để kiểm tra. Với bài tự kiểm tra, ghi cả số nhiệm vụ, ý đã làm và việc đã xem đề hoặc lời giải từ trước hay chưa. Tách kết quả ngay sau Ôn nền khỏi kết quả tự làm ở buổi sau; mẫu và bước điền tiếp là hỗ trợ, không phải một lần kiểm tra độc lập. Chỉ kết luận về ý đã kiểm, không lấy một câu đúng làm kết quả cho cả gói.
-- **Hẹn Ôn lại; Kết quả sau khoảng trễ; Quyết định tiếp theo:** ghi ngày hẹn, kết quả thực tế khi quay lại tự làm sau một thời gian và việc sẽ làm tiếp. “Sau khoảng trễ” nghĩa là sau khi đã cách lần học trước một khoảng thời gian, không phải ngay sau khi vừa đọc lời giải.
+**Ví dụ.** Khi tìm trung vị của 12 số đo ở Nhiệm vụ 15b, em ghi vị trí thứ 6 và thứ 7 làm đáp số. Em sửa bằng cách lấy hai số đo ở các vị trí ấy rồi tính trung bình cộng. Em tự làm đúng ý tìm trung vị ở Nhiệm vụ 26b. Em hẹn kiểm lại lỗi này vào ngày 30/10. Kết quả vào ngày hẹn: **Chưa kiểm lại**.
 
-**Ví dụ ở cuối mục này minh họa cách ghi một lỗi về trung vị.** Một bạn nhầm số thứ tự của vị trí giữa với số đo cần tìm. Bảng ghi lại bài làm ban đầu, việc bạn đã làm để sửa và điều cần kiểm ở buổi học sau. Đây là tình huống giả định; em ghi đúng việc mình đã làm, không chép kết quả của ví dụ thành kết quả của mình.
+Ghi riêng ngày hẹn kiểm lại một lỗi và lịch [Ôn lại](#on-lai) của chuyên đề. Tính ba mốc 2, 7 và 28 ngày từ ngày hoàn tất lượt học chính.
 
-**Ghi lịch ôn.** Khi hoàn tất lượt học chính, lấy ngày đó làm mốc và ghi ba ngày hẹn: sau 2 ngày, 7 ngày và 28 ngày. Cả ba đều tính từ cùng mốc, không tính nối tiếp từ lần ôn trước. Đến ngày hẹn, mở đúng lượt trong [Ôn lại](#on-lai), tự làm rồi mới ghi kết quả. Nếu kiểm riêng một lỗi vừa sửa ở buổi học kế tiếp, ghi lần kiểm ấy riêng; nó không thay ba lượt ôn toàn gói.
+<details id="mau-nhat-ki" class="zo-block zo-learning-guidance">
+<summary class="zo-block-title">Mẫu nhật kí chi tiết</summary>
 
-Mẫu trống dưới đây giữ đủ 14 mục để em sử dụng. Bảng kế tiếp minh họa cách điền các mục ấy với lỗi nhầm vị trí và giá trị vừa nêu.
-
-::: {#mau-nhat-ki}
-
-Sao chép mẫu trống này ra giấy hoặc công cụ ghi chú. Không có ô nào được điền sẵn “đã đạt”.
+Sao chép mẫu trống ra giấy hoặc công cụ ghi chú.
 
 ::: {#r1-table-t13 .table-scroll}
 | Trường | Em ghi |
@@ -2563,38 +2687,44 @@ Sao chép mẫu trống này ra giấy hoặc công cụ ghi chú. Không có ô
 | Quyết định tiếp theo | … |
 :::
 
-**Ví dụ giả định — ghi lại một lỗi về trung vị.** Bảng minh họa cách ghi, không cung cấp đáp số của bài tự kiểm tra.
+**Ví dụ giả định — ghi một lỗi về trung vị**
 
 ::: {#r1-table-t18 .table-scroll}
 | Trường | Ví dụ ghi |
 |---|---|
 | Ngày–giờ | 28/10/2026, 19:40 |
-| Gói / mục tiêu | Đọc dữ liệu và đo xu thế trung tâm; phân biệt vị trí giữa với giá trị trung vị |
-| Nguồn phát hiện | Nhiệm vụ 15b trong Kiểm tra; nhận ra lỗi khi đối chiếu sau khi đã kết thúc lượt |
-| Bài làm ban đầu | Ghi số chỉ vị trí giữa làm đáp số trung vị, chưa lấy các số đo ở những vị trí ấy |
+| Gói / mục tiêu | R2-G01 · Phân biệt vị trí giữa với giá trị trung vị |
+| Nguồn phát hiện | Nhiệm vụ 15b · Nhận ra khi đối chiếu sau Kiểm tra |
+| Bài làm ban đầu | Ghi vị trí thứ 6 và thứ 7 làm đáp số trung vị |
 | Mức hỗ trợ ban đầu | Tự làm trong lượt Kiểm tra, chưa xem lời giải |
-| Bằng chứng quan sát | Bài làm có bước tìm vị trí nhưng chưa có bước lấy số đo và tính trung bình cộng của hai số đo ở giữa |
+| Bằng chứng quan sát | Bài làm chưa lấy hai số đo ở hai vị trí đã xác định |
 | Phân loại | Chưa phân biệt số thứ tự trong danh sách với số đo |
 | Mã lỗi hoặc mã Nền | Nhầm vị trí với giá trị |
-| Hành động | Đọc lại Ví dụ 01 và sửa bài: xác định hai vị trí giữa, lấy hai số đo tại đó rồi tính trung bình cộng |
-| Bài khắc phục mới | Tự làm ý tìm trung vị của Nhiệm vụ 26b, chưa xem đề và lời giải của nhiệm vụ này trước lần tự kiểm |
-| Trạng thái sau sửa | Đã tự tìm đúng trung vị và giải thích được trong bài mới; mới kiểm việc phân biệt vị trí với giá trị, chưa kết luận về các mục tiêu khác |
-| Hẹn Ôn lại | Kiểm lại riêng lỗi này ở buổi học kế tiếp. Sau khi hoàn tất lượt học chính, ghi ba ngày hẹn ôn toàn bài theo lịch ở trên |
-| Kết quả sau khoảng trễ | Chưa kiểm tra lại ở buổi sau, nên chưa biết còn tự làm được hay không |
+| Hành động | Đọc lại Ví dụ 01. Lấy hai số đo ở vị trí giữa rồi tính trung bình cộng. |
+| Bài khắc phục mới | Tự làm ý tìm trung vị ở Nhiệm vụ 26b, chưa xem lời giải trước khi làm |
+| Trạng thái sau sửa | Tự tìm đúng trung vị và giải thích được cách lấy hai số đo giữa |
+| Hẹn Ôn lại | Kiểm riêng lỗi này ngày 30/10/2026. Hẹn ba lượt ôn chuyên đề từ ngày hoàn tất lượt học chính. |
+| Kết quả sau khoảng trễ | Chưa kiểm lại |
 | Quyết định tiếp theo | Trở lại Điểm dừng 04 để đối chiếu những yêu cầu còn lại |
 :::
 
-Nếu bài tự kiểm tra vẫn còn sai, ghi rõ bước còn vướng và đọc lại phần liên quan trước khi làm tiếp. Nếu đã tự làm đúng một bài mới và giải thích được, ghi điều đã làm được ở bài ấy; một kết quả đúng chưa đủ để kết luận đã đạt mọi mục tiêu.
+</details>
 
-Nếu chưa có bài phù hợp mà em chưa gặp trước đó, ghi “chưa kiểm tra được bằng một bài mới”. Vài ngày sau, khi quay lại tự làm, hãy ghi kết quả thực tế: còn làm được, cần gợi ý hay lại mắc lỗi cũ. Lần kiểm riêng một lỗi vừa sửa được ghi riêng với ba lượt Ôn lại toàn bài.
+## Lời giải {#loi-giai data-zo-solution-prompts="true"}
 
+[Mũi tên cuối khung đưa em về chỗ vừa bấm **Xem lời giải** hoặc về đề gốc nếu mở từ mục lục.]{data-zo-solution-return="inline"}
+
+::: {#cach-thuc-hien-dung-loi-giai}
+<!-- zo-section cach-thuc-hien-dung-loi-giai lesson-intro -->
+
+Sau khi tự làm, mở lời giải của nhiệm vụ cần đối chiếu. So lại từ cách đọc dữ liệu đến phép tính và kết luận. Bấm **Hiện đề bài** nếu cần đọc lại dữ kiện.
+
+Với Kiểm tra, làm xong cả đề rồi dùng **Căn cứ cho điểm** để tự chấm từng ý.
+
+<!-- /zo-section -->
 :::
 
-## Lời giải {#loi-giai}
-
-Giữ bài làm ban đầu trước khi mở phần tương ứng. Các ví dụ trong Bài học đã được giải tại chỗ; ở đây là lời giải của những nhiệm vụ tự làm. Lời giải Kiểm tra chỉ dùng sau khi kết thúc lượt.
-
-### Bài học — Khởi động
+### Bài học {#bài-học-khởi-động data-zo-solution-group="true"}
 
 :::::: {#giai01 .zo-learning-solution}
 
@@ -2608,12 +2738,14 @@ b) $\frac{3}{12}\cdot100\%=25\%$. Trong nhóm giả định này, $25\%$ cá th�
 
 c) $190\in[190;195)$ vì $190\leq190<195$. Khoảng $[185;190)$ không nhận đầu mút phải $190$.
 
-[Xem đề bài](#nv01).
+::: {.answer-link}
+[Xem đề bài](#nv01)
+:::
 
 
 ::::::
 
-### Bài học — Các nhiệm vụ trong mạch học
+[]{#bài-học-các-nhiệm-vụ-trong-mạch-học}
 
 :::::: {#giai02 .zo-learning-solution}
 
@@ -2621,13 +2753,15 @@ c) $190\in[190;195)$ vì $190\leq190<195$. Khoảng $[185;190)$ không nhận đ
 Lời giải Nhiệm vụ 02 — Đếm đúng mẫu dùng để tính
 :::
 
-a) Đơn vị quan sát là một cá thể chim; biến là chiều dài cánh bơi; đơn vị đo mm.
+a) Mỗi quan sát ứng với một cá thể chim. Biến là chiều dài cánh bơi, đo bằng mm.
 
-b) Có $16$ giá trị hợp lệ nên phải chia cho $16$: $\overline{x}=\frac{3021}{16}=188{,}8125$ mm. Số $17$ là số dòng trong bảng, gồm cả dòng thiếu số đo chiều dài.
+b) Bảng có $17$ dòng, trong đó một dòng thiếu số đo. Dùng $16$ số đo đã ghi, ta được $\overline{x}=\frac{3021}{16}=188{,}8125$ mm.
 
 c) Sửa thành: “Dòng 4 chưa có số đo chiều dài cánh bơi.” Không có căn cứ gán chiều dài bằng $0$.
 
-[Xem đề bài](#nv02).
+::: {.answer-link}
+[Xem đề bài](#nv02)
+:::
 
 
 ::::::
@@ -2638,13 +2772,15 @@ c) Sửa thành: “Dòng 4 chưa có số đo chiều dài cánh bơi.” Khôn
 Lời giải Nhiệm vụ 03 — Vị trí và giá trị
 :::
 
-a) $4{,}5$ diễn tả vị trí nằm giữa vị trí 4 và 5, không phải chiều dài. Hai giá trị ở đó là $182$ và $185$ mm, nên $Q_1=\frac{182+185}{2}=183{,}5$ mm.
+a) Mốc $4{,}5$ nằm giữa vị trí thứ 4 và thứ 5. Lấy hai số đo ở các vị trí ấy, ta được $Q_1=\frac{182+185}{2}=183{,}5$ mm.
 
-b) Không. Trong mẫu năm số đo ở Ví dụ 02, quan sát $190$ mm ở vị trí thứ ba dùng để xác định trung vị $Q_2$. Theo cách xác định tứ phân vị bằng trung vị của hai nửa đã nêu trong Bài học, nửa dưới chỉ gồm hai quan sát trước vị trí ấy, nửa trên chỉ gồm hai quan sát sau vị trí ấy; mẫu ban đầu vẫn giữ đủ năm số đo. Đưa nó vào cả hai nửa là dùng quy ước khác, có thể làm thay đổi kết quả. Cần nêu và dùng nhất quán quy ước, không đổi theo đáp số mong muốn.
+b) Không. Trong mẫu năm số đo ở Ví dụ 02, quan sát $190$ mm ở vị trí thứ ba dùng để xác định trung vị $Q_2$. Theo cách xác định tứ phân vị bằng trung vị của hai nửa đã nêu trong Bài học, nửa dưới chỉ gồm hai quan sát trước vị trí ấy, nửa trên chỉ gồm hai quan sát sau vị trí ấy; mẫu ban đầu vẫn giữ đủ năm số đo. Đưa quan sát giữa vào cả hai nửa sẽ đổi quy ước và có thể làm đổi kết quả.
 
 c) Mẫu ban đầu có tổng $15$, trung bình $3$ phút và trung vị $2$ phút. Tổng mới là $35$, trung bình $7$ phút; trung vị vẫn bằng $2$ phút. Giá trị cuối tăng $20$ làm trung bình tăng $\frac{20}{5}=4$ phút, nhưng giá trị ở vị trí thứ ba chưa đổi. Với câu hỏi về người ở giữa theo thời gian chờ, dùng trung vị $2$ phút. Kết luận này không cho phép quên người chờ $27$ phút khi đánh giá toàn bộ tình huống.
 
-[Xem đề bài](#nv03).
+::: {.answer-link}
+[Xem đề bài](#nv03)
+:::
 
 
 ::::::
@@ -2661,7 +2797,9 @@ b) Không. Bảng chỉ cho biết năm giá trị thuộc $[190;195)$; trung đ
 
 c) Nếu chỉ mắc lỗi đếm $195$ hai lần, tổng tần số sẽ vượt $16$. Kiểm thêm quy tắc đầu mút để biết phải sửa ở nhóm nào, thay vì chỉ ép tổng về đúng số.
 
-[Xem đề bài](#nv04).
+::: {.answer-link}
+[Xem đề bài](#nv04)
+:::
 
 
 ::::::
@@ -2682,11 +2820,13 @@ Q_{3,\text{nhóm}}&=190+\frac{36{,}75-30}{10}\cdot5 \\
 \end{aligned}
 $$
 
-Từ $30$ đến $36{,}75$ còn thiếu $6{,}75$, chiếm $\frac{6{,}75}{10}=0{,}675$ tần số nhóm. Giả sử tần số tích lũy tăng đều, ta lấy $0{,}675$ độ rộng $5$ mm, được $3{,}375$ mm; cộng vào $190$ mm được $193{,}375$ mm. Đây là giá trị ước lượng tại mức tích lũy $75\%$, không phải số thứ tự của một cá thể.
+Phần tần số còn thiếu là $6{,}75$, chiếm $\frac{6{,}75}{10}=0{,}675$ tần số nhóm. Giả thiết tần số tích lũy tăng đều cho phép lấy cùng tỉ lệ trên độ rộng $5$ mm rồi cộng vào đầu mút trái. Kết quả là số đo ước lượng tại mức tích lũy $75\%$.
 
 b) Phép tính $187{,}25$ đúng cho trung vị của mẫu ghép nhóm và được dùng làm ước lượng. Nó không khôi phục trung vị gốc $186$ mm. Sửa câu thành: “Từ bảng nhóm này, trung vị được ước lượng là $187{,}25$ mm; tính trực tiếp trên mẫu gốc cho $186$ mm.”
 
-[Xem đề bài](#nv05).
+::: {.answer-link}
+[Xem đề bài](#nv05)
+:::
 
 
 ::::::
@@ -2701,14 +2841,16 @@ a) “Tháng 01/2012, hệ thống Capital Bikeshare ghi nhận trung bình kho�
 
 b) “Tháng 01/2023 tại trạm Seattle–Tacoma có $13$ ngày được ghi lượng giáng thủy bằng $0$ mm; trong đó $6$ ngày có ký hiệu vết giáng thủy.” Ký hiệu T bác bỏ cách hiểu rằng mọi số $0$ đều xác nhận hoàn toàn không có giáng thủy.
 
-c) Chưa đủ căn cứ. Một tháng tại một trạm chỉ mô tả đúng phạm vi đó. Muốn kết luận về khí hậu lâu dài, cần dữ liệu của nhiều năm, kiểm tra xem cách đo qua các năm có so sánh được với nhau hay không và các trạm đo có đủ để nói về khu vực muốn xét hay không. Riêng bảng này chưa đủ.
+c) Chưa đủ căn cứ. Một tháng tại một trạm chỉ mô tả đúng phạm vi đó. Để xét xu thế khí hậu, cần số liệu có thể so sánh qua nhiều năm và từ các trạm phù hợp với khu vực đang xét.
 
-[Xem đề bài](#nv06).
+::: {.answer-link}
+[Xem đề bài](#nv06)
+:::
 
 
 ::::::
 
-### Luyện tập — Chặng 1
+### Luyện tập {#luyện-tập-chặng-1 data-zo-solution-group="true"}
 
 :::::: {#giai07 .zo-learning-solution}
 
@@ -2731,11 +2873,13 @@ Tổng $2276$ mm nên $\overline{x}=\frac{2276}{12}\approx189{,}67$ mm. Hai vị
 
 Trong nhóm $12$ cá thể Adélie năm 2008 này, có sáu số đo nhỏ hơn $189$ mm và sáu số đo lớn hơn $189$ mm.
 
-Mốt là $186$ mm, xuất hiện hai lần; các giá trị còn lại xuất hiện một lần. Trung vị $189$ mm nằm giữa hai giá trị chính giữa của mẫu đã sắp, không phải một chiều dài bắt buộc xuất hiện trong dữ liệu.
+Mốt là $186$ mm vì số đo này xuất hiện hai lần, còn các số khác xuất hiện một lần. Trung vị $189$ mm là trung bình cộng của hai số đo giữa và có thể vắng mặt trong mẫu.
 
-c) Trong mẫu 13 giá trị, $185$ và $186$ đều xuất hiện hai lần; các giá trị khác xuất hiện một lần. Mẫu có hai mốt $185$ và $186$ mm. Đây là mẫu đã thêm một quan sát, không phải đổi đáp án của mẫu 12 giá trị ở ý b.
+c) Sau khi thêm số đo, $185$ và $186$ đều xuất hiện hai lần, còn mỗi giá trị khác xuất hiện một lần. Mẫu 13 số đo có hai mốt là $185$ và $186$ mm.
 
-[Xem đề bài](#nv07).
+::: {.answer-link}
+[Xem đề bài](#nv07)
+:::
 
 
 ::::::
@@ -2771,12 +2915,14 @@ c) Hai ý xét hai mẫu khác nhau. Giảm số quan sát làm thay đổi các
 
 d) Mỗi mẫu có tổng $72$, nên trung bình bằng $9$; hai giá trị ở giữa là $8$ và $10$, nên trung vị cũng bằng $9$. Nửa dưới A là $2;4;6;8$, nửa trên là $10;12;14;16$, cho $Q_1=5$, $Q_3=13$. Nửa dưới B là $2;8;8;8$, nửa trên là $10;10;10;16$, cho $Q_1=8$, $Q_3=10$. B có sáu giá trị tập trung tại $8$ và $10$, còn A có các giá trị tăng đều từ $2$ đến $16$. Hai tứ phân vị cho thấy sự khác nhau giữa các nửa mẫu mà trung bình và trung vị chung chưa cho thấy.
 
-[Xem đề bài](#nv08).
+::: {.answer-link}
+[Xem đề bài](#nv08)
+:::
 
 
 ::::::
 
-### Luyện tập — Chặng 2
+[]{#luyện-tập-chặng-2}
 
 :::::: {#giai09 .zo-learning-solution}
 
@@ -2800,7 +2946,9 @@ Bảng đếm số cá thể theo từng khoảng chiều dài cánh bơi, khôn
 
 d) Một cách tạo là A: $0;0;4;4$, B: $3;3;7;7$. Cả hai có tần số $2;2$, nhưng trung bình lần lượt bằng $2$ và $5$. Từ hai trung điểm $2$ và $6$, trung bình ghép nhóm bằng $\frac{2\cdot2+2\cdot6}{4}=4$. Bảng không còn biết mỗi quan sát nằm ở đâu trong khoảng; vì thế cùng kết quả $4$ không thể khôi phục cả hai trung bình khác nhau. Có nhiều cặp mẫu khác cũng đúng; cần kiểm điều kiện mỗi số thuộc đúng khoảng và hai trung bình thực sự khác nhau.
 
-[Xem đề bài](#nv09).
+::: {.answer-link}
+[Xem đề bài](#nv09)
+:::
 
 
 ::::::
@@ -2815,13 +2963,17 @@ a) Tần số tích lũy lần lượt là $0;1;4;19;37;46;48;50;50$. Tổng cá
 
 b) Các phép nội suy:
 
+<!-- zo-section r2g01-table-27 block-table -->
 ::: {#r2g01-table-27 .table-scroll}
-| Số cần tìm | Mức tần số tích lũy $r$ | Nhóm, mm | $F$ | $f$ | Kết quả, mm |
+Khi nội suy, $r$ là mức tần số tích lũy cần đạt, $F$ là tần số tích lũy trước nhóm, còn $f$ là tần số của nhóm.
+
+| Số cần tìm | Mức $r$ | Khoảng (mm) | Trước nhóm $F$ | Trong nhóm $f$ | Kết quả (mm) |
 |---|---:|---|---:|---:|---:|
 | $Q_1$ | $12{,}5$ | $[185;190)$ | $4$ | $15$ | $187{,}83$ |
 | $M_e=Q_2$ | $25$ | $[190;195)$ | $19$ | $18$ | $191{,}67$ |
 | $Q_3$ | $37{,}5$ | $[195;200)$ | $37$ | $9$ | $195{,}28$ |
 :::
+<!-- /zo-section -->
 
 Chẳng hạn, để tìm $Q_1$, mức tích lũy cần đạt là $12{,}5$. Mức này nằm giữa $4$ và $19$, nên chọn $[185;190)$. Cần thêm $12{,}5-4=8{,}5$ trong tổng tần số $15$ của nhóm. Theo giả thiết tích lũy tăng đều, lấy $\frac{8{,}5}{15}$ độ rộng $5$ mm rồi cộng vào $185$ mm, được $Q_{1,\text{nhóm}}\approx187{,}83$ mm. Hai phép tính còn lại cùng cách: trung vị là $190+\frac{25-19}{18}\cdot5$; $Q_3$ là $195+\frac{37{,}5-37}{9}\cdot5$.
 
@@ -2834,9 +2986,11 @@ M_{o,\text{nhóm}}&=190+\frac{18-15}{(18-15)+(18-9)}\cdot5 \\
 \end{aligned}
 $$
 
-d) Các kết quả trên mô tả bảng ghép nhóm của $50$ số đo cánh bơi Adélie năm 2008. Bảng không giữ từng chiều dài. Dùng trung điểm và nội suy tạo các số đặc trưng dùng để ước lượng. Khác biệt với số gốc không tự chứng minh có lỗi tính toán.
+d) Bảng ghép nhóm của $50$ số đo chỉ giữ tần số từng khoảng. Khi tính trung bình bằng trung điểm hoặc tính trung vị bằng nội suy, ta thu được số ước lượng nên có thể khác kết quả tính từ từng số đo.
 
-[Xem đề bài](#nv10).
+::: {.answer-link}
+[Xem đề bài](#nv10)
+:::
 
 
 ::::::
@@ -2861,12 +3015,14 @@ b) Bảng rộng $10$ mm cho $191{,}8$, cách trung bình gốc $191{,}04$ một
 
 c) Phát biểu “chắc chắn” là sai; chính mẫu đang xét là một phản ví dụ đối với số trung bình. Khoảng hẹp hơn giúp xác định số đo nằm trong một phạm vi hẹp hơn. Tuy nhiên, kết quả ước lượng gần số tính từ mẫu gốc đến đâu còn phụ thuộc từng số đo nằm ở đâu trong khoảng và cách chọn đầu mút các khoảng. Không đảo thành quy tắc “nhóm rộng hơn luôn tốt hơn”.
 
-[Xem đề bài](#nv11).
+::: {.answer-link}
+[Xem đề bài](#nv11)
+:::
 
 
 ::::::
 
-### Luyện tập — Chặng 3
+[]{#luyện-tập-chặng-3}
 
 :::::: {#giai12 .zo-learning-solution}
 
@@ -2878,7 +3034,7 @@ a) $\overline{x}=\frac{103137}{29}\approx3556{,}45$ lượt/ngày. Số trung b�
 
 Có thể viết: “Trong tháng 02/2012, Capital Bikeshare ghi nhận trung bình khoảng $3556{,}45$ lượt thuê mỗi ngày.”
 
-b) Chọn trung vị $3777$ lượt mỗi ngày. Khi xếp 29 số lượt thuê từ nhỏ đến lớn, vị trí chính giữa là thứ $15$, và giá trị ở vị trí ấy là $3777$ lượt. Số $15$ là số thứ tự trong dãy đã sắp, không phải ngày 15 của tháng; $3777$ mới là số lượt thuê cần báo cáo. Trung vị không được tính bằng cách chia tổng, nên không thể lấy $29\cdot3777$ để khôi phục tổng lượt thuê trong tháng.
+b) Chọn trung vị $3777$ lượt mỗi ngày. Khi xếp 29 số lượt thuê từ nhỏ đến lớn, vị trí chính giữa là thứ $15$, và giá trị ở vị trí ấy là $3777$ lượt. Vị trí thứ $15$ chỉ thứ tự sau khi sắp, còn ngày 15 là một mốc trên lịch. Muốn khôi phục tổng lượt thuê, lấy số ngày nhân với trung bình chưa làm tròn.
 
 c) Mẫu có 29 giá trị khác nhau; mỗi giá trị có tần số 1. Các tần số bằng nhau, nên mẫu gốc không có mốt theo quy ước đã học. Lượt thuê không phải người dùng khác nhau; một người có thể thực hiện nhiều lượt.
 
@@ -2886,7 +3042,9 @@ d) Mẫu giả định có tổng $100$ lượt, trung bình $20$ lượt mỗi 
 
 Bốn ngày có từ $10$ đến $14$ lượt, còn một ngày có $52$ lượt. Nếu chỉ báo cáo trung vị $12$ lượt, người đọc chưa biết ngày có mức sử dụng cao nhất và tổng lượt của cả năm ngày. Ngày có $52$ lượt có thể quan trọng đối với việc bố trí phục vụ, dù nó không làm thay đổi giá trị ở giữa dãy; dữ liệu này cũng chưa đủ để suy nhu cầu của mọi ngày tương lai.
 
-[Xem đề bài](#nv12).
+::: {.answer-link}
+[Xem đề bài](#nv12)
+:::
 
 
 ::::::
@@ -2913,7 +3071,9 @@ Nếu dùng hai trung bình nhóm chưa làm tròn, nhân chúng lần lượt v
 
 c) Có thể kết luận: “Trong dữ liệu Capital Bikeshare tháng 02/2012, trung bình lượt thuê của nhóm ngày làm việc cao hơn nhóm còn lại.” Số lượt thuê còn có thể chịu ảnh hưởng của thời tiết, sự kiện và các yếu tố khác. Riêng bảng này chưa cho biết có phải vì là ngày làm việc mà số lượt thuê cao hơn hay không.
 
-[Xem đề bài](#nv13).
+::: {.answer-link}
+[Xem đề bài](#nv13)
+:::
 
 
 ::::::
@@ -2928,14 +3088,16 @@ a) Tổng là $2{,}3$ mm nên trung bình $\frac{2{,}3}{31}\approx0{,}07$ mm/ng�
 
 b) Sửa thành: “Trung vị bằng $0$ mm, nhưng tổng các giá trị lượng giáng thủy được ghi trong tháng là $2{,}3$ mm.” Trung vị không tính bằng tổng chia cho cỡ mẫu, cũng không quyết định tổng.
 
-c) Có thể viết: “Tháng 07/2023 tại trạm Seattle–Tacoma có 30 ngày có lượng giáng thủy được ghi bằng $0$ và ngày 24/07 ghi $2{,}3$ mm; trung vị bằng $0$ mm.” Câu này giữ cả hiện tượng phổ biến và ngày có giá trị dương. Chỉ cần chọn những thông tin giúp người đọc hiểu đặc điểm của tháng đang xét; không cần đưa tất cả các số đặc trưng vào một câu.
+c) Có thể viết: “Tháng 07/2023 tại trạm Seattle–Tacoma có 30 ngày có lượng giáng thủy được ghi bằng $0$ và ngày 24/07 ghi $2{,}3$ mm; trung vị bằng $0$ mm.” Câu này cho biết điều thường gặp trong tháng và vẫn ghi rõ ngày có số đo dương.
 
-[Xem đề bài](#nv14).
+::: {.answer-link}
+[Xem đề bài](#nv14)
+:::
 
 
 ::::::
 
-### Kiểm tra — Chỉ đối chiếu sau khi kết thúc lượt
+### Kiểm tra {#lg-kiem-tra data-zo-solution-group="true"}
 
 :::::: {#giai15 .zo-learning-solution}
 
@@ -2968,9 +3130,29 @@ $$
 
 Các kết quả mô tả chiều dài cánh bơi của đúng nhóm mười hai cá thể đang xét; đơn vị là mm. Mốt là $190$ mm: giá trị này xuất hiện hai lần, còn mỗi giá trị khác xuất hiện một lần.
 
-c) Tần số của các khoảng từ $[180;185)$ đến $[200;205)$ lần lượt là $3;0;5;3;1$, tổng $12$. Khoảng $[185;190)$ không chứa giá trị $190$.
+c) Lập bảng theo thứ tự các khoảng đã cho:
 
-[Xem đề bài](#nv15).
+::: {#giai15-tan-so .table-scroll}
+| Khoảng, mm | Tần số |
+|---|---:|
+| $[180;185)$ | $3$ |
+| $[185;190)$ | $0$ |
+| $[190;195)$ | $5$ |
+| $[195;200)$ | $3$ |
+| $[200;205)$ | $1$ |
+:::
+
+Tổng tần số là $12$. Giá trị $190$ thuộc $[190;195)$, nên khoảng $[185;190)$ có tần số $0$.
+
+**Căn cứ cho điểm (5 điểm)**
+
+- **a · 1 điểm.** 0,5 điểm nếu nêu đúng đơn vị quan sát và biến. Thêm 0,5 điểm nếu ghi đúng đơn vị mm và cỡ mẫu 12.
+- **b · 3 điểm.** 0,5 điểm nếu sắp đủ 12 số đo. Tính đúng trung bình được 0,5 điểm, xác định hai vị trí giữa và tính đúng trung vị được 0,5 điểm. Mỗi tứ phân vị $Q_1$, $Q_3$ đúng giá trị và đúng hai vị trí được 0,5 điểm. Tìm đúng mốt và giải thích từ tần số được 0,5 điểm.
+- **c · 1 điểm.** 0,5 điểm nếu ghép đúng các số đo ở đầu mút. Thêm 0,5 điểm nếu ghi đủ năm tần số, kể cả tần số $0$.
+
+::: {.answer-link}
+[Xem đề bài](#nv15)
+:::
 
 
 ::::::
@@ -2981,7 +3163,23 @@ c) Tần số của các khoảng từ $[180;185)$ đến $[200;205)$ lần lư�
 Lời giải Nhiệm vụ 16 — Bảng ghép nhóm Adélie 2009
 :::
 
-a) Tần số tích lũy là $0;1;5;16;35;47;51;51;52$. Tổng các tích tần số với trung điểm là $10020$, nên
+a) Tính dần tổng tần số từ nhóm đầu đến từng nhóm:
+
+::: {#giai16-tich-luy .table-scroll}
+| Khoảng, mm | Tần số | Tần số tích lũy |
+|---|---:|---:|
+| $[170;175)$ | $0$ | $0$ |
+| $[175;180)$ | $1$ | $1$ |
+| $[180;185)$ | $4$ | $5$ |
+| $[185;190)$ | $11$ | $16$ |
+| $[190;195)$ | $19$ | $35$ |
+| $[195;200)$ | $12$ | $47$ |
+| $[200;205)$ | $4$ | $51$ |
+| $[205;210)$ | $0$ | $51$ |
+| $[210;215)$ | $1$ | $52$ |
+:::
+
+Tổng các tích tần số với trung điểm là $10020$, nên
 
 $$
 \overline{x}_{\text{nhóm}}=\frac{10020}{52}\approx192{,}69\ \text{mm}.
@@ -3012,7 +3210,16 @@ $$
 
 d) $210$ thuộc $[210;215)$, không thuộc $[205;210)$. Trung vị ở ý b được tính từ mẫu ghép nhóm và là ước lượng cho trung vị gốc; chỉ bảng nhóm không cho phép khẳng định bằng nhau chính xác.
 
-[Xem đề bài](#nv16).
+**Căn cứ cho điểm (7 điểm)**
+
+- **a · 1,5 điểm.** 0,5 điểm nếu lập đúng tần số tích lũy, 0,5 điểm nếu dùng trung điểm và tần số để tính tổng có trọng số, 0,5 điểm nếu chia cho 52 và ghi đúng kết quả.
+- **b · 3 điểm.** Mỗi kết quả $Q_1$, $M_e$ và $Q_3$ được 1 điểm: 0,5 điểm nếu chọn đúng mức tích lũy, nhóm và các đại lượng nội suy, 0,5 điểm nếu thay đúng vào công thức và tính đúng giá trị ước lượng.
+- **c · 1,5 điểm.** 0,5 điểm nếu nêu điều kiện các nhóm cùng độ rộng, 0,5 điểm nếu chọn đúng nhóm có tần số cao nhất và hai tần số kề, 0,5 điểm nếu tính đúng mốt.
+- **d · 1 điểm.** 0,5 điểm nếu xếp $210$ vào đúng khoảng và giải thích qua đầu mút. 0,5 điểm nếu nêu kết quả ở ý b là ước lượng vì bảng ghép nhóm không giữ các số đo gốc.
+
+::: {.answer-link}
+[Xem đề bài](#nv16)
+:::
 
 
 ::::::
@@ -3027,11 +3234,20 @@ a) $\overline{x}=\frac{164875}{31}\approx5318{,}55$ lượt/ngày. Có thể vi�
 
 b) Chọn trung vị $5382$ lượt mỗi ngày. Trong dãy 31 số lượt thuê đã sắp từ nhỏ đến lớn, giá trị thứ $16$ bằng $5382$; đó là số lượt thuê ở vị trí chính giữa. Ý a hỏi mức chia đều tổng lượt thuê cho 31 ngày, còn ý b hỏi giá trị ở giữa dãy đã sắp. Vì cách xác định khác nhau, hai số trả lời hai câu hỏi khác nhau.
 
-c) Mẫu có 31 giá trị khác nhau, mỗi giá trị xuất hiện một lần. Theo quy ước đã học, mẫu không có mốt vì các tần số đều bằng nhau. Chưa thể suy ra số người dùng khác nhau, hoặc khẳng định một ngày tương lai sẽ có đúng số lượt thuê bằng trung bình này. Một người có thể thuê nhiều lượt, còn số lượt thuê của một ngày tương lai không được xác định bởi trung bình tháng đã qua. Em chỉ cần nêu một điều chưa thể kết luận và giải thích vì sao dữ liệu này chưa đủ.
+c) Mẫu có 31 giá trị khác nhau, mỗi giá trị xuất hiện một lần. Theo quy ước đã học, mẫu không có mốt vì các tần số đều bằng nhau. Chưa thể suy ra số người dùng khác nhau, hoặc khẳng định một ngày tương lai sẽ có đúng số lượt thuê bằng trung bình này. Một người có thể thuê nhiều lượt, còn số lượt thuê của một ngày tương lai không được xác định bởi trung bình tháng đã qua.
 
 d) Một giá trị tăng thêm $30$ phút trong mẫu $6$ giá trị nên trung bình tăng $\frac{30}{6}=5$ phút. Trung bình ban đầu bằng $\frac{35}{6}\approx5{,}83$ phút, sau thay đổi bằng $\frac{65}{6}\approx10{,}83$ phút. Cả hai dãy đã sắp có hai giá trị ở giữa là $4$ và $5$, nên trung vị vẫn bằng $4{,}5$ phút. Tổng tăng từ $35$ lên $65$ phút; trung vị giữ nguyên không có nghĩa tổng giữ nguyên. Khi hỏi về tổng thời gian, phải ghi nhận thay đổi này.
 
-[Xem đề bài](#nv17).
+**Căn cứ cho điểm (5 điểm)**
+
+- **a · 1 điểm.** 0,5 điểm nếu tính đúng giá trị và ghi đúng đơn vị. 0,5 điểm nếu chọn trung bình để trả lời câu hỏi về tổng chia đều.
+- **b · 1 điểm.** 0,5 điểm nếu nêu đúng vị trí thứ 16 và giá trị trung vị. 0,5 điểm nếu phân biệt việc đọc giá trị ở giữa với phép chia đều tổng.
+- **c · 1 điểm.** 0,5 điểm nếu kết luận không có mốt và giải thích mọi tần số bằng nhau. 0,5 điểm nếu nêu một điều chưa thể kết luận và giải thích thông tin còn thiếu.
+- **d · 2 điểm.** 0,5 điểm nếu nhận ra tổng tăng 30 phút, 0,5 điểm nếu suy ra trung bình tăng 5 phút, 0,5 điểm nếu tìm đúng trung vị trước và sau từ hai giá trị giữa, 0,5 điểm nếu giải thích vì sao vẫn phải ghi nhận tổng đã tăng.
+
+::: {.answer-link}
+[Xem đề bài](#nv17)
+:::
 
 
 ::::::
@@ -3054,12 +3270,20 @@ b) “Có 15 ngày có lượng giáng thủy được ghi bằng $0$; trong đ�
 
 c) Một tháng ở một trạm chưa đủ để suy ra xu thế dài hạn. Cần dữ liệu của nhiều năm, kiểm tra xem cách đo có so sánh được giữa các thời điểm hay không và các trạm đo có đủ để nói về khu vực muốn xét hay không.
 
-[Xem đề bài](#nv18).
+**Căn cứ cho điểm (3 điểm)**
+
+- **a · 1,5 điểm.** 0,5 điểm nếu tính đúng trung bình, 0,5 điểm nếu giải thích đúng hai giá trị ở vị trí 15 và 16, 0,5 điểm nếu tính đúng trung vị.
+- **b · 1 điểm.** 0,5 điểm nếu sửa câu thành 15 ngày có số đo được ghi bằng $0$. 0,5 điểm nếu nêu ngày 07/11 có ký hiệu T và giải thích ý nghĩa của ký hiệu.
+- **c · 0,5 điểm.** Nêu một tháng ở một trạm chưa đủ để suy ra xu thế dài hạn và cần số liệu so sánh được qua nhiều năm.
+
+::: {.answer-link}
+[Xem đề bài](#nv18)
+:::
 
 
 ::::::
 
-### Ôn lại
+### Ôn lại {data-zo-solution-group="true"}
 
 :::::: {#giai19 .zo-learning-solution}
 
@@ -3082,7 +3306,7 @@ b) Tổng là 2319 mm nên số trung bình bằng $193{,}25$ mm. Hai vị trí 
 
 c) Có ba mốt 193, 197 và 198 mm: mỗi giá trị xuất hiện hai lần, còn mỗi giá trị khác xuất hiện một lần. Chỉ ghi một mốt sẽ bỏ sót hai giá trị cùng đạt tần số lớn nhất.
 
-d) Trong 12 quan sát Chinstrap được ghi nhận năm 2007 này, sáu chiều dài nhỏ hơn và sáu chiều dài lớn hơn $194{,}5$ mm. Trung vị không nhất thiết là một chiều dài đã quan sát.
+d) Trong mẫu 12 cá thể Chinstrap được ghi nhận năm 2007, trung bình cộng của hai số đo chiều dài cánh bơi ở giữa dãy đã sắp là $194{,}5$ mm.
 
 **Câu 2**
 
@@ -3096,7 +3320,7 @@ $$
 \overline{x}_{\text{nhóm}}=\frac{2320}{12}\approx193{,}33\ \text{mm}.
 $$
 
-Kết quả khác $193{,}25$ mm vì mỗi giá trị đã được thay bằng trung điểm nhóm. Sự khác nhau này không tự chứng minh bảng sai.
+Kết quả có thể khác $193{,}25$ mm vì phép tính dùng trung điểm thay cho từng số đo. Để biết bảng có sai không, cần kiểm cách xếp các số đo vào từng nhóm.
 
 d) Không thể khôi phục chính xác từng số đo từ bảng. Chẳng hạn, bảng chỉ cho biết có 6 cá thể trong khoảng $[195;200)$, không cho biết riêng từng chiều dài 195, 196, 197 hay 198 mm như danh sách ban đầu.
 
@@ -3143,7 +3367,9 @@ có 2 giá trị dùng được, trung bình bằng 3. Không tính ô thiếu v
 [Trở lại câu tự kiểm 3](#cau-tu-kiem-on1-3).
 :::::
 
-[Xem đề bài](#nv19).
+::: {.answer-link}
+[Xem đề bài](#nv19)
+:::
 
 ::::::
 
@@ -3197,13 +3423,17 @@ $$
 
 b) Các thông tin dùng để tính:
 
+<!-- zo-section r2g01-table-35 block-table -->
 ::: {#r2g01-table-35 .table-scroll}
-| Số cần tìm | Mức tần số tích lũy cần đạt | Khoảng, mm | Số quan sát trước khoảng | Tần số của khoảng |
+Khi nội suy, $r$ là mức tần số tích lũy cần đạt, $F$ là tần số tích lũy trước nhóm, còn $f$ là tần số của nhóm.
+
+| Số cần tìm | Mức $r$ | Khoảng (mm) | Trước nhóm $F$ | Trong nhóm $f$ |
 |---|---:|---|---:|---:|
 | $Q_1$ | $4{,}5$ | $[190;195)$ | 3 | 2 |
 | Trung vị | 9 | $[195;200)$ | 5 | 5 |
 | $Q_3$ | $13{,}5$ | $[200;205)$ | 10 | 4 |
 :::
+<!-- /zo-section -->
 
 Các khoảng rộng $5$ mm. Với trung vị, mức tích lũy $r=9$ nằm giữa $5$ và $10$, nên chọn $[195;200)$. Trước nhóm đã có $5$, còn thiếu $4$ trong tần số nhóm $5$; theo giả thiết tích lũy tăng đều, lấy $\frac{4}{5}$ độ rộng $5$ mm rồi cộng vào $195$ mm. Các tứ phân vị được tính tương tự:
 
@@ -3263,7 +3493,7 @@ Có thể sửa thành: “Từ ngày 01 đến ngày 07/04/2012, hệ thống g
 
 **Câu 4**
 
-Mức tích lũy một nửa mẫu là $r=\frac{24}{2}=12$. Trước nhóm $[12;24)$ đã có $F=8$, đến hết nhóm có $16$, nên chọn nhóm này. Phần cần thêm là $12-8=4$, chiếm $\frac{4}{8}=\frac{1}{2}$ tần số nhóm. Khi giả sử tần số tích lũy tăng đều từ đầu trái đến đầu phải, cùng tỉ lệ $\frac{1}{2}$ được dùng cho độ rộng $24-12=12$. Trung vị ước lượng là $12+\frac{1}{2}\cdot12=18$. Bảng không cho biết vị trí từng giá trị, nên kết quả không chứng minh đúng bốn giá trị gốc trong nhóm nhỏ hơn $18$. Tỉ lệ theo độ rộng là hệ quả của giả thiết tăng đều, không phải điều đã được bảng quan sát xác nhận.
+Mức cần đạt là $r=\frac{24}{2}=12$. Trước nhóm $[12;24)$ có $F=8$ quan sát và đến hết nhóm có $16$, nên chọn nhóm này. Cần thêm $12-8=4$ quan sát, tức $\frac{4}{8}=\frac{1}{2}$ tần số nhóm. Giả sử tần số tích lũy tăng đều, ta lấy $\frac{1}{2}$ độ rộng $24-12=12$ và cộng vào đầu mút trái. Trung vị ước lượng là $12+\frac{1}{2}\cdot12=18$. Bảng chỉ ghi tần số nhóm, nên chưa biết có đúng bốn quan sát trong nhóm nhỏ hơn $18$ hay không.
 
 [**Đáp án tự kiểm tra — Chọn đúng câu đã làm**]{#tu-kiem-on2}
 
@@ -3296,7 +3526,9 @@ tổng 65, cỡ mẫu 5, trung bình 13. Trung bình cộng của hai trung bìn
 [Trở lại câu tự kiểm 3](#cau-tu-kiem-on2-3).
 :::::
 
-[Xem đề bài](#nv20).
+::: {.answer-link}
+[Xem đề bài](#nv20)
+:::
 
 ::::::
 
@@ -3316,7 +3548,7 @@ $$
 
 Hai vị trí giữa, thứ 12 và thứ 13, đều mang giá trị 198 mm, nên trung vị bằng 198 mm.
 
-Có sáu mốt: 187, 193, 198, 201, 202, 203 mm. Mỗi giá trị ấy xuất hiện hai lần; mỗi giá trị khác chỉ xuất hiện một lần. Vì vậy, đây là trường hợp nhiều mốt, không phải mọi giá trị khác nhau đều có cùng tần số.
+Có sáu mốt: 187, 193, 198, 201, 202, 203 mm. Mỗi giá trị ấy xuất hiện hai lần, còn mỗi giá trị khác xuất hiện một lần.
 
 b) Một cách viết tham khảo: “Với 24 cá thể Chinstrap được ghi nhận năm 2009 ở khu vực quần đảo Palmer, Nam Cực, trung bình cộng của hai chiều dài cánh bơi ở giữa dãy đã sắp là $198$ mm. Các số đo trong nhóm nằm từ $187$ mm đến $212$ mm.”
 
@@ -3351,7 +3583,7 @@ Trung bình mẫu gốc khoảng $198{,}08$ mm; trung vị mẫu gốc bằng 19
 
 b) Nhận xét sai ở từ “duy nhất”. Hai khoảng $[195;200)$ và $[200;205)$ đều có 6 cá thể, cùng đạt tần số lớn nhất.
 
-c) Sự khác nhau không tự chứng minh có phép tính sai. Danh sách cho biết chính xác hai số đo ở vị trí giữa. Bảng nhóm chỉ cho biết bao nhiêu số đo thuộc mỗi khoảng, không giữ vị trí chính xác của từng số đo bên trong khoảng. Trung vị tính từ bảng nhóm vì thế là kết quả ước lượng.
+c) Hai kết quả có thể khác nhau dù cả hai phép tính đều đúng. Danh sách cho biết hai số đo ở vị trí giữa, còn bảng nhóm chỉ cho biết có bao nhiêu số đo trong mỗi khoảng. Từ bảng nhóm, ta chỉ ước lượng được trung vị.
 
 **Câu 3**
 
@@ -3406,11 +3638,13 @@ trung bình của ba số được ghi bằng $0{,}8$ mm. Ngày có 0 kèm T v�
 [Trở lại câu tự kiểm 3](#cau-tu-kiem-on3-3).
 :::::
 
-[Xem đề bài](#nv21).
+::: {.answer-link}
+[Xem đề bài](#nv21)
+:::
 
 ::::::
 
-### Ôn nền
+### Ôn nền {data-zo-solution-group="true"}
 
 :::::: {#giai22 .zo-learning-solution}
 
@@ -3424,7 +3658,9 @@ b) Hai giá trị lớn hơn $7$ là $8$ và $10$, chiếm $\frac{2}{4}=50\%$. N
 
 c) Còn ba giá trị $4;6;8$, trung bình $\frac{18}{3}=6$. Đây là trung bình của ba giá trị đã ghi. Chưa biết giá trị ở ô cuối nên chưa thể tính trung bình của đủ bốn ô; không coi ô trống là một giá trị bằng $0$.
 
-[Xem đề bài](#nv22).
+::: {.answer-link}
+[Xem đề bài](#nv22)
+:::
 
 
 ::::::
@@ -3439,7 +3675,9 @@ a) Dãy đã sắp: $9;10;14;15;15$. Dãy vẫn có năm giá trị, gồm cả 
 
 b) Xếp từng giá trị: $9$ thuộc $[5;10)$; $10$ và $14$ thuộc $[10;15)$; cả hai giá trị $15$ thuộc $[15;20)$. Vì thế tần số lần lượt là $1;2;2$, có tổng $5$, đúng bằng cỡ mẫu. Kiểm tổng giúp phát hiện một số sai sót, nhưng vẫn phải kiểm từng giá trị thuộc đúng khoảng: tổng đúng chưa loại trừ khả năng bỏ sót một giá trị và đếm lặp giá trị khác.
 
-[Xem đề bài](#nv23).
+::: {.answer-link}
+[Xem đề bài](#nv23)
+:::
 
 
 ::::::
@@ -3452,7 +3690,9 @@ a) Tổng thời gian chờ là $4\cdot5+6\cdot10=80$ phút. Chia cho tổng $4+
 
 b) Trung bình cộng của hai trung bình là $7{,}5$ phút, không bằng $8$ phút. Nếu mỗi nhóm cùng có $n>0$ khách và trung bình lần lượt $a,b$, trung bình chung là $\frac{na+nb}{2n}=\frac{a+b}{2}$. Vì vậy cách chia đôi đúng khi hai nhóm có cùng cỡ. Với cỡ khác nhau nhưng hai trung bình bằng nhau, hai cách cũng trùng kết quả; không suy ngược “chia đôi ra đúng” thành “hai nhóm cùng cỡ”.
 
-[Xem đề bài](#nen-trong-so-kiem).
+::: {.answer-link}
+[Xem đề bài](#nen-trong-so-kiem)
+:::
 ::::::
 
 :::::: {#giai-nen-noi-suy .zo-learning-solution}
@@ -3473,10 +3713,12 @@ $$
 
 b) Không thể khẳng định. Bảng giữ số khách trong mỗi khoảng, không giữ từng thời gian. Nếu ba khách chờ $1$ phút, mười khách chờ $9$ phút và bảy khách chờ $17$ phút, bảng vẫn như đề nhưng hai giá trị ở giữa đều bằng $9$ phút. Trung vị mẫu gốc khi đó là $9$ phút, khác $13{,}6$ phút. Kết quả nội suy phụ thuộc giả thiết, không khôi phục chính xác mẫu gốc.
 
-[Xem đề bài](#nen-noi-suy-kiem).
+::: {.answer-link}
+[Xem đề bài](#nen-noi-suy-kiem)
+:::
 ::::::
 
-### Sửa lỗi — Đối chiếu đúng ý đã tự làm
+### Sửa lỗi {#sửa-lỗi-đối-chiếu-đúng-ý-đã-tự-làm data-zo-solution-group="true"}
 
 :::::: {#giai24 .zo-learning-solution}
 
@@ -3509,7 +3751,9 @@ c) Chỉ dùng 11 số đo đầu, không đưa số đo cuối $217$ mm của d
 
 d) Mỗi mẫu có tổng $18$, trung bình $3$ và trung vị $3$. A có nửa dưới $0;2;2$, nửa trên $4;4;6$, nên $Q_1=2$, $Q_3=4$. B có nửa dưới $0;0;3$, nửa trên $3;6;6$, nên $Q_1=0$, $Q_3=6$. Các giá trị trong mỗi nửa khác nhau; hai tứ phân vị phản ánh sự khác nhau ấy dù trung bình, trung vị và hai giá trị đầu, cuối bằng nhau.
 
-[Xem đề bài](#nv24).
+::: {.answer-link}
+[Xem đề bài](#nv24)
+:::
 
 
 ::::::
@@ -3562,7 +3806,9 @@ $$
 
 Kết quả này mô tả mẫu ghép nhóm của 34 số đo cánh bơi, được nội suy từ bảng; không chứng minh có một quan sát mang đúng giá trị ấy.
 
-[Xem đề bài](#nv25).
+::: {.answer-link}
+[Xem đề bài](#nv25)
+:::
 
 
 ::::::
@@ -3573,7 +3819,7 @@ Kết quả này mô tả mẫu ghép nhóm của 34 số đo cánh bơi, đư�
 Lời giải Nhiệm vụ 28 — Đếm giá trị, tính trung bình và giới hạn kết luận
 :::
 
-a) Có $44$ dòng, với $43$ số đo chiều dài dùng được và một ô thiếu. Dòng có ô thiếu vẫn ghi một cá thể, nhưng không cung cấp số đo cánh bơi để đưa vào phép tính. Ô thiếu không phải một phép đo bằng $0$.
+a) Có $44$ dòng và $43$ số đo chiều dài dùng được. Ô thiếu vẫn thuộc dòng của một cá thể và chưa cho biết chiều dài cánh bơi, nên không điền $0$ vào ô đó.
 
 b) Trung bình hai phần lần lượt là $\frac{4375}{20}=218{,}75$ mm và $\frac{5017}{23}\approx218{,}13$ mm. Trung bình chung:
 
@@ -3585,15 +3831,17 @@ $$
 \end{aligned}
 $$
 
-Dùng hai trung bình chưa làm tròn, nhân lần lượt với $20$ và $23$ sẽ khôi phục tổng $4375$ và $5017$ mm. Cộng hai tổng rồi chia cho $43$ số đo cho trung bình chung. Không dùng $24$ cho phần sau vì có một ô thiếu. Cũng không chia đôi tổng hai trung bình: hai phần chiếm $\frac{20}{43}$ và $\frac{23}{43}$ số đo, không phải mỗi phần một nửa.
+Phần sau có $24$ dòng nhưng chỉ có $23$ số đo. Hai phần đóng góp lần lượt $\frac{20}{43}$ và $\frac{23}{43}$ số đo, nên lấy tổng $4375+5017$ mm chia cho $43$. Nếu tính từ hai số trung bình, cần nhân mỗi số trung bình chưa làm tròn với số quan sát tương ứng để khôi phục tổng.
 
-c) “Trong 43 giá trị hợp lệ của phần trích Gentoo 2009, chiều dài cánh bơi trung bình khoảng $218{,}42$ mm.” Trung bình không làm mọi quan sát bằng nhau và không tự mở rộng phạm vi ra mọi cá thể Gentoo.
+c) “Trong 43 giá trị hợp lệ của phần trích Gentoo 2009, chiều dài cánh bơi trung bình khoảng $218{,}42$ mm.” Số trung bình mô tả mức chia đều của 43 số đo trong phần trích. Chiều dài của từng cá thể có thể khác mức đó.
 
 d) Bốn giá trị 212, 221, 224, 228 mm khác nhau và đều xuất hiện một lần. Các tần số đều bằng 1, nên mẫu không có mốt theo quy ước đã học.
 
 e) Mẫu giả định ban đầu có tổng $35$, trung bình $7$ phút và trung vị $6$ phút. Sau khi tăng giá trị cuối thêm $25$, tổng là $60$, trung bình $12$ phút, trung vị vẫn $6$ phút. Câu hỏi về người ở giữa dùng trung vị; câu hỏi về tổng dùng tổng hoặc tích cỡ mẫu với trung bình chưa làm tròn. Giá trị $36$ là một quan sát đã được đề cho; muốn loại phải có căn cứ về sai dữ liệu hoặc thay đổi phạm vi, không phải vì nó làm mức chia đều tăng.
 
-[Xem đề bài](#nv26).
+::: {.answer-link}
+[Xem đề bài](#nv26)
+:::
 
 
 ::::::
@@ -3610,70 +3858,76 @@ b) Không. Ngày 10/02 có ký hiệu T, cho biết vết giáng thủy. Có th�
 
 c) Trung vị bằng $0$ vì giá trị ở giữa dãy $0;0;2{,}3$ là $0$. Tổng vẫn bằng $2{,}3$ mm vì phép cộng tính cả lượng giáng thủy dương của ngày 09/02. Muốn mô tả cả năm, cần dữ liệu của các ngày còn lại; ba ngày này chưa đủ để kết luận cho cả năm.
 
-[Xem đề bài](#nv27).
+::: {.answer-link}
+[Xem đề bài](#nv27)
+:::
 
 
 ::::::
 
-## Nguồn và cách dùng dữ liệu {#nguon}
+## Tài liệu {#nguon}
 
-Mục này cho biết kiến thức toán dựa vào tài liệu nào, số liệu đến từ đâu và ZO Math đã chọn, trình bày số liệu ra sao. Em có thể dùng các liên kết để tra cách ghi số đo hoặc đọc thêm; không cần học thuộc tên tác giả, mã cột hay mã trạm.
+::: {#danh-muc-nguon}
+<!-- zo-section danh-muc-nguon -->
 
-### Tài liệu toán học
+<a id="tài-liệu-toán-học"></a>
 
-- **Toán 10, Tập một — Kết nối tri thức với cuộc sống**, Nhà xuất bản Giáo dục Việt Nam, Bài 13, trang 78–81: trung bình, trung vị, tứ phân vị và mốt của mẫu chưa ghép nhóm.
-- **Toán 11, Tập một — Kết nối tri thức với cuộc sống**, Nhà xuất bản Giáo dục Việt Nam, Bài 8, trang 58–60; Bài 9, trang 62–66: mẫu ghép nhóm, các số đặc trưng và điều kiện áp dụng.
-
-- **Chương trình giáo dục phổ thông môn Toán 2018**, Bộ Giáo dục và Đào tạo, trang 85 và 101–102: yêu cầu tính, giải thích ý nghĩa và sử dụng các số đặc trưng của mẫu không ghép nhóm và ghép nhóm, phần lớp 10 và lớp 11.
-- **Toán 10 — Sách giáo viên, Kết nối tri thức với cuộc sống**, Nhà xuất bản Giáo dục Việt Nam, trang 142–145: ý nghĩa, cách lựa chọn các số đặc trưng, hướng dẫn dạy mốt và lời giải liên quan.
-- **Toán 11 — Sách giáo viên, Kết nối tri thức với cuộc sống**, Nhà xuất bản Giáo dục Việt Nam, trang 103–105: cách dẫn dắt về mốt ghép nhóm, giải thích kết quả và phân biệt nhóm chứa mốt với giá trị tính được.
-- **Bài tập Toán 10, Tập một — Kết nối tri thức với cuộc sống**, Nhà xuất bản Giáo dục Việt Nam, trang 75, 77, 126: phần nhắc kiến thức về mốt, bài 5.10 và lời giải.
-- **Bài tập Toán 11, Tập một — Kết nối tri thức với cuộc sống**, Nhà xuất bản Giáo dục Việt Nam, trang 48, 50–52, 128–129: quy tắc mốt ghép nhóm, các bài 3.8, 3.15, 3.20–3.21, 3.25 và lời giải.
-
-Chương trình xác định yêu cầu cần đạt; sách giáo khoa cung cấp căn cứ về định nghĩa, quy tắc và công thức; sách giáo viên cung cấp gợi ý về ý nghĩa và cách dẫn dắt. Các bộ dữ liệu dưới đây cung cấp số đo, đơn vị và phạm vi quan sát.
-
-Lời giảng, nhiệm vụ, lời giải và hình minh họa do ZO Math biên soạn; không sao chép bài tập hoặc hình sách.
+- **Chương trình giáo dục phổ thông môn Toán.** Bộ Giáo dục và Đào tạo, 2018, ban hành kèm Thông tư 32/2018/TT-BGDĐT. Trang 85 và 101–102 nêu yêu cầu tính và giải thích các số đặc trưng của mẫu chưa ghép nhóm và mẫu ghép nhóm.
+- **Toán 10, tập một — Kết nối tri thức với cuộc sống.** Nhà xuất bản Giáo dục Việt Nam. Bài 13, trang in 78–81 (PDF 79–82), về số trung bình, trung vị, tứ phân vị và mốt của mẫu chưa ghép nhóm.
+- **Toán 11, tập một — Kết nối tri thức với cuộc sống.** Nhà xuất bản Giáo dục Việt Nam.
+  - **Bài 8, trang in 58–60 (PDF 59–61).** Cách lập bảng ghép nhóm.
+  - **Bài 9, trang in 62–66 (PDF 63–67).** Cách ước lượng các số đặc trưng từ bảng ghép nhóm.
+- **Toán 10, sách giáo viên — Kết nối tri thức với cuộc sống.** Nhà xuất bản Giáo dục Việt Nam. Trang in 142–145 (PDF 143–146) về ý nghĩa và cách chọn số đặc trưng, trong đó có mốt.
+- **Toán 11, sách giáo viên — Kết nối tri thức với cuộc sống.** Nhà xuất bản Giáo dục Việt Nam. Trang in 103–105 (PDF 104–106) về mốt của mẫu ghép nhóm, gồm ví dụ có hai nhóm cùng đạt tần số lớn nhất.
+- **Bài tập Toán 10, tập một — Kết nối tri thức với cuộc sống.** Nhà xuất bản Giáo dục Việt Nam. Trang in 75, 77, 126 (PDF 76, 78, 127) để tra định nghĩa mốt, bài 5.10 và lời giải.
+- **Bài tập Toán 11, tập một — Kết nối tri thức với cuộc sống.** Nhà xuất bản Giáo dục Việt Nam. Trang in 48, 50–52 và 128–129 (PDF 49, 51–53 và 129–130) để tra công thức mốt ghép nhóm, các bài 3.8, 3.15, 3.20–3.21, 3.25 và lời giải.
 
 ::: {#chu-thich-mot .zo-source-note}
-**Lưu ý về định nghĩa và quy ước mốt.** Toán 10, Tập một, bộ Kết nối tri thức với cuộc sống, trang 81, định nghĩa mốt theo tần số lớn nhất và nêu quy ước không có mốt khi các giá trị xuất hiện với tần số như nhau. Với mẫu có nhiều giá trị khác nhau, cần đọc cả định nghĩa lẫn quy ước này: việc các giá trị đều lặp lại chưa đủ để kết luận có mốt.
+**Lưu ý về định nghĩa và quy ước mốt.** Trang 81 của Toán 10 nêu quy ước mẫu không có mốt khi mọi giá trị khác nhau đều có cùng tần số. Trong mẫu $5;5;5$, cả ba quan sát đều bằng $5$. Trang 81 chưa nói rõ cách áp dụng quy ước này khi tất cả các quan sát đều bằng nhau.
 
-Nếu mẫu chỉ có một giá trị khác nhau, cần phân biệt điều đếm được với cách gọi tên: chẳng hạn, trong $5;5;5$, chắc chắn giá trị $5$ xuất hiện ba lần. Việc gọi đó là “mốt” hay áp dụng lời quy ước “các tần số như nhau” cần được làm rõ trong định nghĩa mà đề sử dụng; không suy ra một quy tắc mới chỉ từ cách đếm. Trang sách nêu trên không giải thích riêng trường hợp này.
-
-Với mẫu ghép nhóm, công thức ở Toán 11, Tập một, trang 66, áp dụng cho các nhóm cùng độ rộng; sách cũng nêu quy ước không có mốt khi tất cả tần số nhóm bằng nhau. Khi có nhiều nhóm cùng đạt tần số lớn nhất, xét từng nhóm cùng tần số của hai nhóm liền kề: nếu mẫu số khác $0$ thì tính và đối chiếu các kết quả; nếu mẫu số bằng $0$ thì ghi rõ công thức không xác định ở nhóm đó. Hai nhóm kề có thể cho cùng một giá trị tại biên, như ví dụ trong [phần mốt ghép nhóm](#vi-sao-cong-thuc-mot). Không suy số giá trị mốt từ số nhóm có tần số lớn nhất và không tự dùng công thức cho các nhóm khác độ rộng.
+Trang 66 của Toán 11 dùng công thức mốt cho các nhóm cùng độ rộng và quy ước mẫu không có mốt khi mọi tần số nhóm bằng nhau. Nếu có nhiều nhóm cùng đạt tần số lớn nhất, kiểm tra mẫu số trước khi áp dụng công thức cho từng nhóm. Hai nhóm kề nhau có thể cho cùng một giá trị tại biên. Xem [cách đọc mốt của mẫu ghép nhóm](#vi-sao-cong-thuc-mot).
 :::
 
-### Palmer Penguins
+### Số đo chim cánh cụt ở quần đảo Palmer {#palmer-penguins}
 
-Đây là bộ dữ liệu về chim cánh cụt được nghiên cứu ở khu vực quần đảo Palmer, Nam Cực. Adélie, Chinstrap và Gentoo là tên ba loài có trong bảng. Các bài tập sử dụng chiều dài cánh bơi — phần cánh có dạng mái chèo giúp chim bơi — đo bằng mm; trong bảng gốc, cột này mang tên `flipper_length_mm`. Mỗi dòng ghi thông tin một cá thể.
+Bộ dữ liệu về chim cánh cụt (Palmer Penguins) do Allison Horst, Alison Hill và Kristen Gorman tập hợp từ số liệu của Kristen Gorman và chương trình nghiên cứu dài hạn tại trạm Palmer. Mỗi dòng ghi một cá thể Adélie, Chinstrap hoặc Gentoo. Học liệu trích cột `flipper_length_mm` theo loài và năm. Cột này ghi chiều dài cánh bơi bằng mm. Các ô thiếu được giữ nguyên và bỏ qua khi tính. Những nhóm nhỏ được chọn để luyện tập.
 
-[Trang dữ liệu và mô tả biến](https://allisonhorst.github.io/palmerpenguins/reference/penguins.html) · [Tệp bảng số liệu CSV](https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv) · [CC0 1.0](https://allisonhorst.github.io/palmerpenguins/LICENSE.html).
+[Mô tả bộ dữ liệu](https://allisonhorst.github.io/palmerpenguins/reference/penguins.html) · [Tệp CSV](https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv) · [Nghiên cứu của Gorman, Williams và Fraser (2014)](https://doi.org/10.1371/journal.pone.0090081) · [CC0 1.0](https://allisonhorst.github.io/palmerpenguins/LICENSE.html).
 
-Ghi công Allison Horst, Alison Hill, Kristen Gorman. Dữ liệu gốc do Kristen Gorman và chương trình nghiên cứu sinh thái dài hạn tại trạm Palmer (Palmer Station LTER) cung cấp; trang nguồn dẫn tới các bộ dữ liệu lưu tại Environmental Data Initiative (EDI). Nghiên cứu liên quan: Gorman, Williams và Fraser (2014), [Ecological Sexual Dimorphism and Environmental Variability within a Community of Antarctic Penguins](https://doi.org/10.1371/journal.pone.0090081).
+### Lượt thuê xe đạp Capital Bikeshare {#bike-sharing}
 
-ZO Math chọn các số đo cánh bơi theo loài và năm nghiên cứu để lập bài học. Ô thiếu vẫn được giữ trong hồ sơ; khi tính với chiều dài cánh bơi, chỉ dùng các ô có số đo phù hợp, không thay ô thiếu bằng 0. Các bảng ghép nhóm được lập từ những số đo ấy; kết quả gần đúng chỉ làm tròn ở bước cuối. Những nhóm nhỏ dùng trong bài được chọn để học thao tác, không phải mẫu lấy ngẫu nhiên để đại diện cho toàn bộ loài.
+Bộ dữ liệu về lượt thuê xe đạp (Bike Sharing) của Hadi Fanaee-T và João Gama được lưu tại Kho dữ liệu học máy của Đại học California, Irvine (UCI Machine Learning Repository). Học liệu trích từ `day.csv` số lượt thuê xe đạp và thông tin ngày làm việc của Capital Bikeshare trong giai đoạn 2011–2012. ZO Math chọn các tháng cần dùng, dịch nhãn cột và tính các số đặc trưng từ số liệu gốc. Một người có thể được tính nhiều lượt thuê.
 
-### Bike Sharing
+[Trang bộ dữ liệu](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) · [DOI dữ liệu](https://doi.org/10.24432/C5W894) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Bộ dữ liệu này ghi số lượt thuê xe đạp của hệ thống Capital Bikeshare tại Hoa Kỳ trong các năm 2011–2012. Một lượt thuê là một lần sử dụng dịch vụ, không phải một người dùng khác nhau. UCI Machine Learning Repository là kho lưu trữ và giới thiệu bộ dữ liệu, được liên kết dưới đây.
+### Lượng giáng thủy ở Seattle–Tacoma {#noaancei}
 
-Fanaee-T, H. và Gama, J., [Bike Sharing — UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset), [DOI dữ liệu](https://doi.org/10.24432/C5W894), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Bộ dữ liệu khí tượng theo ngày (GHCN-Daily, phiên bản 3) của Menne và cộng sự do Trung tâm Thông tin Môi trường Quốc gia Hoa Kỳ (NOAA/NCEI) cung cấp. Học liệu trích số liệu giáng thủy theo ngày của trạm Seattle–Tacoma (`USW00024233`) trong năm 2023. Cột `PRCP` ghi lượng nước tương đương, trình bày bằng mm. Kí hiệu `T` chỉ vết giáng thủy. ZO Math giữ kí hiệu đó và tính từ các số đo đã ghi.
 
-ZO Math dùng tệp `day.csv`, trong đó mỗi dòng ứng với một ngày, chọn các cột ngày, số lượt thuê và thông tin cho biết ngày đó có phải ngày làm việc hay không; trích theo tháng, tính tổng và các số đặc trưng, dịch nhãn sang tiếng Việt. Không thay các giá trị quan sát. Việc ghi công không hàm ý tác giả hoặc UCI bảo trợ học liệu.
+[DOI dữ liệu](https://doi.org/10.7289/V5D21VHZ) · [Thông tin trạm](https://www.ncei.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND%3AUSW00024233/detail) · [Mô tả các cột và kí hiệu](https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt) · [Chính sách dữ liệu NCEI](https://www.ncei.noaa.gov/sites/default/files/2023-12/NCEI%20PD-10-2-02%20-%20Open%20Data%20Policy%20Signed.pdf).
 
-Dữ liệu mô tả một hệ thống thuê xe và giai đoạn cụ thể. Không dùng lượt thuê để suy trực tiếp số người khác nhau, năng lực phục vụ cần có ở mọi thời điểm hoặc nguyên nhân của sự khác biệt.
+Dữ liệu được truy cập ngày 22/10/2026. ZO Math biên soạn lời giảng, các tình huống, hình minh họa, nhiệm vụ và lời giải.
 
-### NOAA/NCEI
+<!-- /zo-section -->
+:::
 
-NOAA là Cơ quan Quản lý Khí quyển và Đại dương Quốc gia Hoa Kỳ; NCEI là Trung tâm Thông tin Môi trường Quốc gia thuộc NOAA. Bộ GHCN-Daily tập hợp số liệu khí tượng theo ngày. Các số liệu được sử dụng ở đây ghi lượng giáng thủy tại trạm sân bay Seattle–Tacoma, bang Washington, Hoa Kỳ; `USW00024233` là mã giúp tìm đúng trạm trong nguồn.
+## Tải PDF {#tai-tai-lieu}
 
-Menne và cộng sự, [GHCN-Daily, Version 3](https://doi.org/10.7289/V5D21VHZ), [giải thích các cột và ký hiệu trong dữ liệu](https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt), [thông tin trạm USW00024233](https://www.ncei.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND%3AUSW00024233/detail).
+::: {#huong-dan-tai-pdf}
+<!-- zo-section huong-dan-tai-pdf lesson-intro -->
 
-`PRCP` là mã cột lượng giáng thủy: nước từ mưa, tuyết… được quy đổi thành lượng nước tương đương. Các số liệu được chọn thuộc năm 2023, được lấy theo hệ mét và trình bày bằng mm. Ký hiệu T cho biết vết giáng thủy — một lượng rất nhỏ chưa thể hiện bằng số đo dương ở độ chính xác đang dùng.
+<!-- Mốc đặt danh sách tải. -->
 
-ZO Math giữ các ký hiệu đi kèm số đo. Tổng và trung bình được tính từ những con số đã ghi; không tự đặt một lượng nước cụ thể thay cho T. Khi diễn giải kết quả, vẫn phải đọc ký hiệu này, không coi mọi ngày ghi 0 là hoàn toàn không có giáng thủy.
+<!-- /zo-section -->
+:::
 
-[Chính sách dữ liệu mở của NCEI](https://www.ncei.noaa.gov/sites/default/files/2023-12/NCEI%20PD-10-2-02%20-%20Open%20Data%20Policy%20Signed.pdf) phân biệt dữ liệu chính phủ Hoa Kỳ thuộc phạm vi công cộng với dữ liệu bên thứ ba có thể có điều kiện riêng. Không suy rằng mọi dữ liệu trên NCEI đều mang CC0. Học liệu chỉ sử dụng phần dữ liệu trạm Hoa Kỳ đã nêu, không sử dụng logo hoặc ảnh của cơ quan.
+::: r1-downloads
+:::
 
-Các nguồn dữ liệu được truy cập ngày 22/10/2026. Khi diễn giải số liệu, cần giữ đúng đơn vị, mẫu và thời điểm quan sát.
+::: r1-section-downloads
+:::
+
+::: r1-download-support
+:::
 
 ::::::::::::
