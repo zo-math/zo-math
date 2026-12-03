@@ -1,6 +1,8 @@
 {
   "schema_version": 1,
   "package": "r2_g02",
+  "reader_catalog": ["d0", "r1_g01", "r1_g02", "r1_g03", "r1_g04", "r1_g05", "r2_g01", "r2_g02"],
+  "reader_catalog_show_pending": true,
   "opt_in": "zo-web-2027-r2-g02",
   "runtime": "r2_g02_revision_r01",
   "eyebrow": "Ôn thi Toán THPT 2027 · Thống kê",
@@ -14,7 +16,7 @@
   "review_rounds": [
     {
       "view": "on-lai-1",
-      "label": "Ôn lần 1 — Sau 2–3 ngày",
+      "label": "Ôn lần 1 — Sau 2 ngày",
       "target": "luot1",
       "parent": "on-lai"
     },
@@ -26,7 +28,7 @@
     },
     {
       "view": "on-lai-3",
-      "label": "Ôn lần 3 — Sau 3–4 tuần",
+      "label": "Ôn lần 3 — Sau 28 ngày",
       "target": "luot3",
       "parent": "on-lai"
     }
@@ -60,10 +62,6 @@
           "target": "hoc-trung-tam",
           "children": [
             {
-              "target": "gm01",
-              "label": "Gợi mở 01 — Một số trung bình có kể hết câu chuyện?"
-            },
-            {
               "target": "nv02",
               "label": "Nhiệm vụ 05 — Trung bình còn thiếu thông tin gì?"
             }
@@ -76,10 +74,6 @@
               "target": "khoảng-biến-thiên",
               "label": "2.1. Khoảng biến thiên",
               "children": [
-                {
-                  "target": "gm02",
-                  "label": "Gợi mở 02 — Biết hai đầu mút đã đủ chưa?"
-                },
                 {
                   "target": "vd01",
                   "label": "Ví dụ 01 — Một giá trị rất xa làm thay đổi khoảng biến thiên."
@@ -114,12 +108,7 @@
             {
               "target": "vì-sao-không-cộng-trực-tiếp-các-độ-lệch",
               "label": "3.1. Vì sao không cộng trực tiếp các độ lệch?",
-              "children": [
-                {
-                  "target": "gm03",
-                  "label": "Gợi mở 03 — Tổng bằng không có nghĩa là không phân tán?"
-                }
-              ]
+              "children": []
             },
             {
               "target": "phương-sai",
@@ -150,10 +139,6 @@
         {
           "target": "hoc-ghep-nhom",
           "children": [
-            {
-              "target": "gm04",
-              "label": "Gợi mở 04 — Bảng còn giữ thông tin nào?"
-            },
             {
               "target": "khoảng-biến-thiên-của-mẫu-ghép-nhóm",
               "label": "4.1. Khoảng biến thiên của mẫu ghép nhóm",
@@ -193,10 +178,6 @@
         {
           "target": "hoc-so-sanh",
           "children": [
-            {
-              "target": "gm05",
-              "label": "Gợi mở 05 — Ít phân tán hơn có luôn tốt hơn?"
-            },
             {
               "target": "chọn-số-đo-theo-điều-cần-biết",
               "label": "5.1. Chọn số đo theo điều cần biết"
@@ -285,23 +266,36 @@
       "view": "kiem-tra",
       "items": [
         {
-          "target": "nv13",
-          "label": "Nhiệm vụ 16 — Thời gian chuẩn bị một đơn hàng"
+          "target": "de-kiem-tra",
+          "label": "Đề bài",
+          "children": [
+            {
+              "target": "nv13",
+              "label": "Nhiệm vụ 16 — Thời gian chuẩn bị một đơn hàng"
+            },
+            {
+              "target": "nv14",
+              "label": "Nhiệm vụ 17 — Chỉ còn bảng thời gian"
+            },
+            {
+              "target": "nv15",
+              "label": "Nhiệm vụ 18 — Đúng hay sai, vì sao?"
+            },
+            {
+              "target": "nv16",
+              "label": "Nhiệm vụ 19 — Nhanh hơn hay ít biến động hơn?"
+            }
+          ]
         },
         {
-          "target": "nv14",
-          "label": "Nhiệm vụ 17 — Chỉ còn bảng thời gian"
-        },
-        {
-          "target": "nv15",
-          "label": "Nhiệm vụ 18 — Đúng hay sai, vì sao?"
-        },
-        {
-          "target": "nv16",
-          "label": "Nhiệm vụ 19 — Nhanh hơn hay ít biến động hơn?"
-        },
-        {
-          "target": "dung04"
+          "target": "sau-khi-hoan-thanh-kiem-tra",
+          "label": "Sau khi hoàn thành bài kiểm tra",
+          "children": [
+            {
+              "target": "dung04",
+              "label": "Điểm dừng 04 — Đọc kết quả sau khi kết thúc lượt"
+            }
+          ]
         }
       ]
     },
@@ -350,26 +344,14 @@
       "view": "on-nen",
       "items": [
         {
-          "target": "nen-doc",
-          "children": [
-            {
-              "target": "nv20",
-              "label": "Nhiệm vụ 23 — Đếm đủ quan sát"
-            }
-          ]
+          "target": "nen-doc"
         },
         {
           "target": "nen-khoang",
           "label": "Đọc đầu mút của khoảng"
         },
         {
-          "target": "nen-tinh",
-          "children": [
-            {
-              "target": "nv21",
-              "label": "Nhiệm vụ 24 — Bình phương trước hay cộng trước?"
-            }
-          ]
+          "target": "nen-tinh"
         }
       ]
     },
@@ -377,36 +359,58 @@
       "view": "sua-loi",
       "items": [
         {
-          "target": "nv22",
-          "label": "Nhiệm vụ 25 — Cùng hai đầu mút"
+          "target": "tra-loi",
+          "label": "Tra lỗi"
         },
         {
-          "target": "nv23",
-          "label": "Nhiệm vụ 26 — Ba cách tính"
+          "target": "sua-sau-luyen",
+          "label": "Sau Luyện tập",
+          "children": [
+            {
+              "target": "nv22",
+              "label": "Nhiệm vụ 25 — Cùng hai đầu mút"
+            },
+            {
+              "target": "nv23",
+              "label": "Nhiệm vụ 26 — Ba cách tính"
+            },
+            {
+              "target": "nv24",
+              "label": "Nhiệm vụ 27 — Hai giá trị, sáu quan sát"
+            },
+            {
+              "target": "nv25",
+              "label": "Nhiệm vụ 28 — Bảng không giữ vị trí từng giá trị"
+            }
+          ]
         },
         {
-          "target": "nv24",
-          "label": "Nhiệm vụ 27 — Hai giá trị, sáu quan sát"
+          "target": "sua-sau-kiem",
+          "label": "Sau Kiểm tra",
+          "children": [
+            {
+              "target": "nv26",
+              "label": "Nhiệm vụ 29 — Đánh dấu rồi làm gì?"
+            },
+            {
+              "target": "nv27",
+              "label": "Nhiệm vụ 30 — Đổi đơn vị một lần nữa"
+            },
+            {
+              "target": "nv28",
+              "label": "Nhiệm vụ 31 — Hai đặc điểm của phép đo"
+            }
+          ]
         },
         {
-          "target": "nv25",
-          "label": "Nhiệm vụ 28 — Bảng không giữ vị trí từng giá trị"
-        },
-        {
-          "target": "nv26",
-          "label": "Nhiệm vụ 29 — Đánh dấu rồi làm gì?"
-        },
-        {
-          "target": "nv27",
-          "label": "Nhiệm vụ 30 — Đổi đơn vị một lần nữa"
-        },
-        {
-          "target": "nv28",
-          "label": "Nhiệm vụ 31 — Hai đặc điểm của phép đo"
-        },
-        {
-          "target": "nv29",
-          "label": "Nhiệm vụ 32 — Phần giữa cùng một giá trị"
+          "target": "sua-sau-on",
+          "label": "Sau Ôn lại",
+          "children": [
+            {
+              "target": "nv29",
+              "label": "Nhiệm vụ 32 — Phần giữa cùng một giá trị"
+            }
+          ]
         }
       ]
     },
@@ -414,132 +418,174 @@
       "view": "loi-giai",
       "items": [
         {
-          "target": "giai01",
-          "label": "Lời giải Nhiệm vụ 01 — Đọc mẫu và xác định các số đặc trưng"
+          "target": "bài-học",
+          "label": "Bài học",
+          "children": [
+            {
+              "target": "lg-khoi-dong",
+              "label": "Khởi động",
+              "children": [
+                {
+                  "target": "giai01",
+                  "label": "Nhiệm vụ 01 — Đọc mẫu và xác định các số đặc trưng"
+                },
+                {
+                  "target": "giai-kd02",
+                  "label": "Nhiệm vụ 02 — Đếm đủ quan sát trong bảng tần số"
+                },
+                {
+                  "target": "giai-kd03",
+                  "label": "Nhiệm vụ 03 — Bình phương và căn bậc hai số học"
+                },
+                {
+                  "target": "giai-kd04",
+                  "label": "Nhiệm vụ 04 — Đọc đầu mút của khoảng"
+                }
+              ]
+            },
+            {
+              "target": "giai02",
+              "label": "Nhiệm vụ 05 — Trung bình còn thiếu thông tin gì?"
+            },
+            {
+              "target": "giai03",
+              "label": "Nhiệm vụ 06 — Đánh dấu để kiểm tra"
+            },
+            {
+              "target": "giai04",
+              "label": "Nhiệm vụ 07 — Ba phép lấy trung bình khác nhau"
+            },
+            {
+              "target": "giai05",
+              "label": "Nhiệm vụ 08 — Số đo nào đang được tính?"
+            },
+            {
+              "target": "giai06",
+              "label": "Nhiệm vụ 09 — Viết lại một nhận xét"
+            }
+          ]
         },
         {
-          "target": "giai-kd02",
-          "label": "Lời giải Nhiệm vụ 02 — Đếm đủ quan sát trong bảng tần số"
+          "target": "luyện-tập",
+          "label": "Luyện tập",
+          "children": [
+            {
+              "target": "giai07",
+              "label": "Nhiệm vụ 10 — Độ dài cánh bơi của chim Adélie"
+            },
+            {
+              "target": "giai08",
+              "label": "Nhiệm vụ 11 — Cùng trung bình và khoảng biến thiên"
+            },
+            {
+              "target": "giai09",
+              "label": "Nhiệm vụ 12 — Hai nhóm ngoài cùng không có số liệu"
+            },
+            {
+              "target": "giai10",
+              "label": "Nhiệm vụ 13 — Một bảng nhóm, hai khả năng"
+            },
+            {
+              "target": "giai11",
+              "label": "Nhiệm vụ 14 — Xentimét hay milimét?"
+            },
+            {
+              "target": "giai12",
+              "label": "Nhiệm vụ 15 — Lặp lại ổn định và gần chuẩn"
+            }
+          ]
         },
         {
-          "target": "giai-kd03",
-          "label": "Lời giải Nhiệm vụ 03 — Bình phương và căn bậc hai số học"
+          "target": "lg-kiem-tra",
+          "label": "Kiểm tra",
+          "children": [
+            {
+              "target": "giai13",
+              "label": "Nhiệm vụ 16 — Thời gian chuẩn bị một đơn hàng"
+            },
+            {
+              "target": "giai14",
+              "label": "Nhiệm vụ 17 — Chỉ còn bảng thời gian"
+            },
+            {
+              "target": "giai15",
+              "label": "Nhiệm vụ 18 — Đúng hay sai, vì sao?"
+            },
+            {
+              "target": "giai16",
+              "label": "Nhiệm vụ 19 — Nhanh hơn hay ít biến động hơn?"
+            }
+          ]
         },
         {
-          "target": "giai-kd04",
-          "label": "Lời giải Nhiệm vụ 04 — Đọc đầu mút của khoảng"
+          "target": "ôn-lại",
+          "label": "Ôn lại",
+          "children": [
+            {
+              "target": "giai17",
+              "label": "Nhiệm vụ 20 — Thời gian đi bộ tới điểm hẹn"
+            },
+            {
+              "target": "giai18",
+              "label": "Nhiệm vụ 21 — Thời gian chờ nhận hàng"
+            },
+            {
+              "target": "giai19",
+              "label": "Nhiệm vụ 22 — Cùng một sản phẩm, hai điều cần kiểm"
+            }
+          ]
         },
         {
-          "target": "giai02",
-          "label": "Lời giải Nhiệm vụ 05 — Trung bình còn thiếu thông tin gì?"
+          "target": "ôn-nền",
+          "label": "Ôn nền",
+          "children": [
+            {
+              "target": "giai20",
+              "label": "Nhiệm vụ 23 — Đếm đủ quan sát"
+            },
+            {
+              "target": "giai21",
+              "label": "Nhiệm vụ 24 — Bình phương trước hay cộng trước?"
+            }
+          ]
         },
         {
-          "target": "giai03",
-          "label": "Lời giải Nhiệm vụ 06 — Đánh dấu để kiểm tra"
-        },
-        {
-          "target": "giai04",
-          "label": "Lời giải Nhiệm vụ 07 — Ba phép lấy trung bình khác nhau"
-        },
-        {
-          "target": "giai05",
-          "label": "Lời giải Nhiệm vụ 08 — Số đo nào đang được tính?"
-        },
-        {
-          "target": "giai06",
-          "label": "Lời giải Nhiệm vụ 09 — Viết lại một nhận xét"
-        },
-        {
-          "target": "giai07",
-          "label": "Lời giải Nhiệm vụ 10 — Độ dài cánh bơi của chim Adélie"
-        },
-        {
-          "target": "giai08",
-          "label": "Lời giải Nhiệm vụ 11 — Cùng trung bình và khoảng biến thiên"
-        },
-        {
-          "target": "giai09",
-          "label": "Lời giải Nhiệm vụ 12 — Hai nhóm ngoài cùng không có số liệu"
-        },
-        {
-          "target": "giai10",
-          "label": "Lời giải Nhiệm vụ 13 — Một bảng nhóm, hai khả năng"
-        },
-        {
-          "target": "giai11",
-          "label": "Lời giải Nhiệm vụ 14 — Xentimét hay milimét?"
-        },
-        {
-          "target": "giai12",
-          "label": "Lời giải Nhiệm vụ 15 — Lặp lại ổn định và gần chuẩn"
-        },
-        {
-          "target": "giai13",
-          "label": "Lời giải Nhiệm vụ 16 — Thời gian chuẩn bị một đơn hàng · 3 điểm"
-        },
-        {
-          "target": "giai14",
-          "label": "Lời giải Nhiệm vụ 17 — Chỉ còn bảng thời gian · 3 điểm"
-        },
-        {
-          "target": "giai15",
-          "label": "Lời giải Nhiệm vụ 18 — Đúng hay sai, vì sao? · 2,5 điểm"
-        },
-        {
-          "target": "giai16",
-          "label": "Lời giải Nhiệm vụ 19 — Nhanh hơn hay ít biến động hơn? · 1,5 điểm"
-        },
-        {
-          "target": "giai17",
-          "label": "Lời giải Nhiệm vụ 20 — Thời gian đi bộ tới điểm hẹn"
-        },
-        {
-          "target": "giai18",
-          "label": "Lời giải Nhiệm vụ 21 — Thời gian chờ nhận hàng"
-        },
-        {
-          "target": "giai19",
-          "label": "Lời giải Nhiệm vụ 22 — Cùng một sản phẩm, hai điều cần kiểm"
-        },
-        {
-          "target": "giai20",
-          "label": "Lời giải Nhiệm vụ 23 — Đếm đủ quan sát"
-        },
-        {
-          "target": "giai21",
-          "label": "Lời giải Nhiệm vụ 24 — Bình phương trước hay cộng trước?"
-        },
-        {
-          "target": "giai22",
-          "label": "Lời giải Nhiệm vụ 25 — Cùng hai đầu mút"
-        },
-        {
-          "target": "giai23",
-          "label": "Lời giải Nhiệm vụ 26 — Ba cách tính"
-        },
-        {
-          "target": "giai24",
-          "label": "Lời giải Nhiệm vụ 27 — Hai giá trị, sáu quan sát"
-        },
-        {
-          "target": "giai25",
-          "label": "Lời giải Nhiệm vụ 28 — Bảng không giữ vị trí từng giá trị"
-        },
-        {
-          "target": "giai26",
-          "label": "Lời giải Nhiệm vụ 29 — Đánh dấu rồi làm gì?"
-        },
-        {
-          "target": "giai27",
-          "label": "Lời giải Nhiệm vụ 30 — Đổi đơn vị một lần nữa"
-        },
-        {
-          "target": "giai28",
-          "label": "Lời giải Nhiệm vụ 31 — Hai đặc điểm của phép đo"
-        },
-        {
-          "target": "giai29",
-          "label": "Lời giải Nhiệm vụ 32 — Phần giữa cùng một giá trị"
+          "target": "sửa-lỗi",
+          "label": "Sửa lỗi",
+          "children": [
+            {
+              "target": "giai22",
+              "label": "Nhiệm vụ 25 — Cùng hai đầu mút"
+            },
+            {
+              "target": "giai23",
+              "label": "Nhiệm vụ 26 — Ba cách tính"
+            },
+            {
+              "target": "giai24",
+              "label": "Nhiệm vụ 27 — Hai giá trị, sáu quan sát"
+            },
+            {
+              "target": "giai25",
+              "label": "Nhiệm vụ 28 — Bảng không giữ vị trí từng giá trị"
+            },
+            {
+              "target": "giai26",
+              "label": "Nhiệm vụ 29 — Đánh dấu rồi làm gì?"
+            },
+            {
+              "target": "giai27",
+              "label": "Nhiệm vụ 30 — Đổi đơn vị một lần nữa"
+            },
+            {
+              "target": "giai28",
+              "label": "Nhiệm vụ 31 — Hai đặc điểm của phép đo"
+            },
+            {
+              "target": "giai29",
+              "label": "Nhiệm vụ 32 — Phần giữa cùng một giá trị"
+            }
+          ]
         }
       ]
     }

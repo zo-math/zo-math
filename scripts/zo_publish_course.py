@@ -196,13 +196,20 @@ def candidate(target, docs, rendered, destination, pages, pdfs, config, approved
             raise p.ConfigError('Canonical dependency not public: '+name)
     rendered.mkdir(parents=True)
     p.copy_manifest(docs, rendered, {'files': {name: raw['files'][name] for name in selected}})
-    selected_indexes(rendered, pages, config, allow_body=preserved_pdfs is not None)
+    # Some existing pages are selected only to validate a shared asset update.
+    # Their exact HTML requires no replacement of existing public index entries.
+    indexed_pages = pages
+    if preserved_pdfs is not None:
+        indexed_pages = [
+            name for name in pages if before['files'].get(name) != raw['files'][name]
+        ]
+    selected_indexes(rendered, indexed_pages, config, allow_body=preserved_pdfs is not None)
     destination.mkdir(parents=True)
     p.copy_manifest(target, destination, before)
     overlay=p.tree_manifest(rendered)
     overlay['files']={name:item for name,item in overlay['files'].items() if name not in {'search.json','sitemap.xml'}}
     p.copy_manifest(rendered, destination, overlay)
-    merge_indexes(target, rendered, destination, pages, config)
+    merge_indexes(target, rendered, destination, indexed_pages, config)
     manifest = p.tree_manifest(destination)
     indexes = p.normalize_public_indexes(destination, manifest, config)
     manifest = p.tree_manifest(destination)

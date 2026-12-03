@@ -1,6 +1,6 @@
 ---
 title: Độ phân tán và so sánh dữ liệu
-subtitle: Hiểu độ trải, tính các số đo và so sánh đúng phạm vi dữ liệu.
+subtitle: Tính các số đo độ phân tán và dùng chúng để so sánh dữ liệu.
 lang: vi
 language:
   section-title-footnotes: Chú thích nguồn
@@ -46,7 +46,7 @@ r1-tables:
   label: Thời gian · $[0;4)$ · $[4;8)$ · $[8;12)$ · $[12;16)$
   row_header: true
 - id: r2g02-table-09
-  label: Nút thắt nhận thức · Câu hỏi để kiểm lại · Cách tháo gỡ · Tự kiểm tra
+  label: Nút thắt nhận thức · Biểu hiện dễ nhầm · Câu hỏi và cách tháo gỡ · Tự kiểm tra
   row_header: true
 - id: r2g02-table-10
   label: Trường · Em ghi
@@ -56,15 +56,25 @@ r1-tables:
   row_header: true
 ---
 
-:::::::::::: {.zo-on-thi-package data-r1-title="Độ phân tán và so sánh dữ liệu" data-r1-code="R2-G02" data-r1-support-context="semantic" data-r1-lesson-count="5" data-r1-page-navigation="true"}
+:::::::::::: {.zo-on-thi-package data-r1-title="Độ phân tán và so sánh dữ liệu" data-r1-code="R2-G02" data-r1-support-context="semantic" data-r1-lesson-count="5" data-r1-page-navigation="true" data-zo-omit-context-labels="true"}
 
 ## Bắt đầu {#bat-dau}
 
-Hai chuyến xe có cùng thời gian đi trung bình chưa chắc đem lại trải nghiệm giống nhau. Một chuyến thường mất gần $30$ phút; chuyến kia có hôm rất nhanh, có hôm rất chậm. Nếu chỉ biết trung bình, ta chưa biết thời gian từng ngày khác nhau đến mức nào.
+<!-- zo-section tong-quan overview -->
 
-Khoảng biến thiên, khoảng tứ phân vị, phương sai và độ lệch chuẩn giúp mô tả những mặt khác nhau của sự phân tán. Ta sẽ tìm hiểu ý nghĩa, cách tính và giới hạn của chúng, rồi dùng các số đo ấy cùng thông tin về trung tâm để so sánh dữ liệu.
+**Nếu hai mẫu có cùng trung bình, em dùng số đo nào để biết mẫu nào phân tán hơn?**\
+**Khi chỉ có bảng ghép nhóm, em có thể so sánh hai mẫu chính xác đến đâu?**
 
-**[Học xong, em cần làm được gì?]{#muc-tieu}**
+Từ số liệu về thời gian chờ, chiều dài và các lần đo cùng một vật, em sẽ chọn số đo độ phân tán phù hợp và giải thích kết quả cho từng mẫu.
+
+**Chọn phần học**
+
+- [Bài học](#bai-hoc) — Khoảng biến thiên, khoảng tứ phân vị, phương sai và độ lệch chuẩn qua các ví dụ.
+- [Luyện tập](#phieu-luyen) — Bài tập tính độ phân tán, đổi đơn vị và so sánh hai mẫu.
+- [Kiểm tra](#tu-kiem-tra) — Tự kiểm cách tính, so sánh và giải thích độ phân tán.
+- [Ôn lại](#on-lai) — Ba lượt ôn sau 2, 7 và 28 ngày, tính từ ngày hoàn tất lượt học chính.
+
+[**Học xong, em cần làm được gì?**]{#muc-tieu .r1-orientation-label}
 
 ::: {#r2g02-table-01 .table-scroll}
 | Mục tiêu | Việc em cần làm được |
@@ -76,15 +86,19 @@ Khoảng biến thiên, khoảng tứ phân vị, phương sai và độ lệch 
 | So sánh có căn cứ | Chọn số đo phù hợp; xử lí đổi đơn vị; viết kết luận đúng đối tượng, tiêu chí và phạm vi dữ liệu. |
 :::
 
-**Kiến thức cần có.** Biết sắp xếp số liệu, tìm trung bình và tứ phân vị, đọc khoảng, tần số và tần số tích lũy; biết bình phương và căn bậc hai. [Ôn nền](#on-nen) giúp kiểm lại thao tác đang thiếu. Phần trung bình và tứ phân vị được giải thích đầy đủ trong [Đọc dữ liệu và đo xu thế trung tâm](../r2_g01/index.qmd#bai-hoc).
+**Kiến thức cần dùng.** Em cần biết sắp xếp số liệu, tìm trung bình và tứ phân vị, đọc khoảng, tần số và tần số tích lũy; biết bình phương và căn bậc hai. [Ôn nền](#on-nen) giúp kiểm lại thao tác đang thiếu. Phần trung bình và tứ phân vị được giải thích đầy đủ trong [Đọc dữ liệu và đo xu thế trung tâm](../r2_g01/index.qmd#bai-hoc).
 
-**Chọn nơi bắt đầu.** Cần học hoặc học lại thì vào [Bài học](#bai-hoc); đã hiểu và muốn tự vận dụng thì vào [Luyện tập](#luyen-tap). Nếu đã chuẩn bị kĩ hoặc đủ tự tin, em có thể bắt đầu [Kiểm tra](#kiem-tra). [Ôn lại](#on-lai) dành cho việc tự huy động kiến thức sau khoảng trễ. Bỏ qua một phần chưa phải bằng chứng đã đạt mục tiêu của phần đó.
+<!-- /zo-section -->
+
+### Cách học
+
+Nếu đã chuẩn bị kĩ hoặc đủ tự tin, em có thể vào [Kiểm tra](#tu-kiem-tra). Hãy làm cả đề trong một lượt trước khi mở lời giải hoặc tài liệu hỗ trợ.
 
 Lượt học chính dự kiến $5$–$6$ giờ, tùy kiến thức đã có; riêng Kiểm tra dự kiến $50$ phút trong một lượt. Đây là thời gian để lập kế hoạch, chưa gồm thời gian bổ sung nền và các lượt ôn. Có thể chia học và luyện thành nhiều buổi. Mỗi lượt Ôn lại dự kiến $20$–$30$ phút.
 
 ::: {#lich-on data-zo-review-calendar="prose"}
 
-Em hoàn tất lượt chính khi các mục tiêu thiết yếu đã có bài làm tự lực phù hợp, các lỗi cản trở cách hiểu đã được xác nhận sau sửa, và đã hẹn ngày ôn. Giữ kết quả kiểm tra ban đầu riêng với phần làm sau hỗ trợ. Hẹn ôn sau khoảng [$2$–$3$ ngày](#luot1), [$7$ ngày](#luot2) và [$3$–$4$ tuần](#luot3) tính từ ngày hoàn tất lượt chính; điều chỉnh theo ngày thực tế và ghi rõ khoảng trễ đã trải qua.
+Khi đã tự làm được các bài theo mục tiêu, ghi ngày hoàn tất lượt chính vào Nhật kí. Từ ngày đó, hẹn ôn sau [2 ngày](#luot1), [7 ngày](#luot2) và [28 ngày](#luot3). Nếu đổi lịch, ghi cả ngày hẹn và ngày thực tế em ôn.
 
 :::
 
@@ -92,26 +106,21 @@ Em hoàn tất lượt chính khi các mục tiêu thiết yếu đã có bài l
 
 ::: {#dinh-huong .zo-lesson-intro}
 
-Hai mẫu có cùng mức trung tâm có thể khác nhau thế nào, và dùng số đo nào để mô tả sự khác biệt ấy?
+Hai mẫu có cùng trung bình có thể khác nhau về độ phân tán thế nào?
 
-Ta sẽ bắt đầu từ những mẫu nhỏ để thấy từng giá trị tham gia vào số đo ra sao. Sau đó, khi chỉ còn bảng ghép nhóm, ta xem thông tin nào vẫn còn, thông tin nào phải thay bằng một cách ước lượng và kết luận nào được phép rút ra.
+Trước hết, em sẽ xem cách tính các số đo trên những mẫu nhỏ. Sau đó, em sẽ dùng bảng ghép nhóm để ước lượng các số đo và nhận ra những điều bảng chưa cho biết.
 
-:::
-
-::: {.lesson-toc}
 :::
 
 ### Khởi động {#khoi-dong}
 
-Tự làm bốn nhiệm vụ ngắn trước khi mở lời giải. Đối chiếu từng nhiệm vụ, chỉ ôn thao tác còn vướng rồi học tiếp.
+Tự làm bốn nhiệm vụ ngắn để kiểm lại cách đọc mẫu, dùng tần số, tính bình phương và đọc đầu mút của khoảng.
 
 :::: {#nv01 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV01" data-zo-function="function.warmup" data-zo-number="1" .zo-lesson-activity}
 
 **[Nhiệm vụ 01]{.zo-activity-kind} — Đọc mẫu và xác định các số đặc trưng**
 
 Với mẫu $3;5;5;7;9$, tìm cỡ mẫu, trung bình, trung vị, tứ phân vị thứ nhất và thứ ba.
-
-[Xem lời giải](#giai01). Nếu còn vướng, xem [Đọc mẫu và vị trí](#nen-doc), rồi trở lại tự làm nhiệm vụ này.
 
 ::::
 
@@ -129,8 +138,6 @@ Một bảng tần số cho biết:
 
 Cỡ mẫu là bao nhiêu? Muốn tính trung bình có phải chia tổng $2+4+6$ cho $3$ không?
 
-[Xem lời giải](#giai-kd02). Nếu còn vướng, xem [Đọc mẫu và vị trí](#nen-doc), rồi trở lại tự làm nhiệm vụ này.
-
 ::::
 
 :::: {#kd03 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-KD03" data-zo-function="function.warmup" data-zo-number="3" .zo-lesson-activity}
@@ -138,8 +145,6 @@ Cỡ mẫu là bao nhiêu? Muốn tính trung bình có phải chia tổng $2+4+
 **[Nhiệm vụ 03]{.zo-activity-kind} — Bình phương và căn bậc hai số học**
 
 Tính $(-2)^2$ và căn bậc hai số học của $9$.
-
-[Xem lời giải](#giai-kd03). Nếu còn vướng, xem [Phép tính cần dùng](#nen-tinh), rồi trở lại tự làm nhiệm vụ này.
 
 ::::
 
@@ -149,15 +154,14 @@ Tính $(-2)^2$ và căn bậc hai số học của $9$.
 
 Giá trị $10$ có thuộc khoảng $[5;10)$ không? Viết bất đẳng thức để giải thích.
 
-[Xem lời giải](#giai-kd04). Nếu còn vướng, xem [Đọc đầu mút của khoảng](#nen-khoang), rồi trở lại tự làm nhiệm vụ này.
-
 ::::
+
+[Xem lời giải](#lg-khoi-dong)
 
 ### 1. Cùng mức trung tâm, khác mức phân tán {#hoc-trung-tam data-zo-lesson="true"}
 
-:::: {#gm01 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-GM01" data-zo-function="function.guided_thinking" data-zo-number="1" .zo-lesson-activity}
-
-**[Gợi mở 01]{.zo-activity-kind} — Một số trung bình có kể hết câu chuyện?**
+:::: {#gm01 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-GM01" data-zo-function="function.guided_thinking" data-zo-number="1" .zo-lesson-activity data-zo-lead="true"}
+<!-- zo-section gm01 lesson-lead -->
 
 Xét hai mẫu giả định:
 
@@ -167,7 +171,7 @@ $$
 
 Trước khi tính, hãy hình dung vị trí của năm giá trị trong mỗi mẫu trên cùng một trục số. Những giá trị nào nằm gần $10$ hơn?
 
-
+<!-- /zo-section -->
 ::::
 <figure id="r2g02-cung_trung_tam" class="zo-statistical-figure" data-zo-role="context-illustration"><div class="zo-statistical-scroll" tabindex="0" role="region" aria-label="Mẫu A: 8; 9; 10; 11; 12, trung bình 10.; cuộn ngang khi cần"><img src="hinh/cung_trung_tam_a.svg" style="min-width:620px" alt="Mẫu A: 8; 9; 10; 11; 12, trung bình 10." width="620" height="329" loading="lazy"></div><div class="zo-statistical-scroll" tabindex="0" role="region" aria-label="Mẫu B: 2; 6; 10; 14; 18, trung bình 10, cùng thang đo với mẫu A.; cuộn ngang khi cần"><img src="hinh/cung_trung_tam_b.svg" style="min-width:620px" alt="Mẫu B: 2; 6; 10; 14; 18, trung bình 10, cùng thang đo với mẫu A." width="620" height="329" loading="lazy"></div></figure>
 
@@ -191,12 +195,12 @@ Tự kiểm hai số trung bình và hai trung vị ở trên. Viết một câu
 
 #### 2.1. Khoảng biến thiên
 
-:::: {#gm02 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-GM02" data-zo-function="function.guided_thinking" data-zo-number="2" .zo-lesson-activity}
-
-**[Gợi mở 02]{.zo-activity-kind} — Biết hai đầu mút đã đủ chưa?**
+:::: {#gm02 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-GM02" data-zo-function="function.guided_thinking" data-zo-number="2" .zo-lesson-activity data-zo-lead="true"}
+<!-- zo-section gm02 lesson-lead -->
 
 Hai mẫu giả định $0;5;5;5;10$ và $0;0;5;10;10$ cùng có giá trị nhỏ nhất $0$, lớn nhất $10$. Những giá trị ở giữa hai đầu mút có được phân bố giống nhau không?
 
+<!-- /zo-section -->
 ::::
 
 Khoảng biến thiên của một mẫu không rỗng là
@@ -205,7 +209,7 @@ $$
 R=x_{\max}-x_{\min}.
 $$
 
-Nó cho biết khoảng cách giữa hai giá trị xa nhau nhất của mẫu. Cả hai mẫu trong Gợi mở đều có $R=10$, nhưng mẫu thứ nhất có nhiều giá trị ở giữa hơn. Khoảng biến thiên dùng hai đầu mút và không ghi lại cách các giá trị còn lại phân bố.
+Nó cho biết khoảng cách giữa hai giá trị xa nhau nhất của mẫu. Hai mẫu vừa xét đều có $R=10$, nhưng mẫu thứ nhất có nhiều giá trị ở giữa hơn. Khoảng biến thiên dùng hai đầu mút và không ghi lại cách các giá trị còn lại phân bố.
 
 :::::: {#vd01 .zo-learning-example data-zo-type="example" data-zo-unit="R2G02-VD01" .zo-lesson-activity}
 
@@ -219,7 +223,7 @@ Nó cho biết khoảng cách giữa hai giá trị xa nhau nhất của mẫu. 
 
 #### 2.2. Khoảng tứ phân vị
 
-Để chú ý tới phần giữa, ta dùng các tứ phân vị $Q_1$ và $Q_3$. Với mẫu gốc có ít nhất hai quan sát, trước hết sắp xếp tăng dần. Quy ước đang dùng là: $Q_2$ là trung vị; $Q_1,Q_3$ là trung vị của nửa dưới và nửa trên, loại giá trị đứng chính giữa khỏi hai nửa khi cỡ mẫu lẻ.
+Để chú ý tới phần giữa, ta dùng các tứ phân vị $Q_1$ và $Q_3$. Với mẫu gốc có ít nhất hai quan sát, trước hết sắp xếp tăng dần. Lấy trung vị của mẫu làm $Q_2$. Lấy trung vị của nửa dưới và nửa trên lần lượt làm $Q_1$ và $Q_3$. Khi cỡ mẫu lẻ, để riêng quan sát ở vị trí chính giữa khi chia hai nửa.
 
 Khoảng tứ phân vị là số
 
@@ -227,7 +231,7 @@ $$
 \Delta_Q=Q_3-Q_1.
 $$
 
-Đây là độ dài khoảng từ $Q_1$ đến $Q_3$, không phải chính khoảng $[Q_1;Q_3]$. Nó mô tả độ trải của phần giữa theo thứ tự mẫu. Cách nói “phần giữa khoảng một nửa mẫu” không có nghĩa luôn đúng một nửa số quan sát nằm trong đoạn đóng $[Q_1;Q_3]$: các giá trị trùng nhau và quy ước tính tứ phân vị có thể làm số đếm khác đi.
+Hiệu này đo độ dài đoạn $[Q_1;Q_3]$, tức mức phân tán của phần giữa dãy đã sắp xếp. Số quan sát nằm trong đoạn có thể khác một nửa cỡ mẫu, chẳng hạn khi nhiều quan sát trùng giá trị ở hai đầu mút.
 
 :::::: {#vd02 .zo-learning-example data-zo-type="example" data-zo-unit="R2G02-VD02" .zo-lesson-activity}
 
@@ -273,7 +277,7 @@ Khoảng biến thiên, khoảng tứ phân vị và phát hiện giá trị b�
 
 Với mẫu ở Ví dụ 02, hãy tự tính lại $R,\Delta_Q,L,U$. Một bạn nói: “Xóa $14$ đi thì dữ liệu sẽ đúng hơn.” Em cần biết thêm điều gì trước khi chấp nhận việc xóa? Nếu chỉ đổi $14$ thành $24$, số đo nào trong $R,\Delta_Q$ thay đổi?
 
-[Xem lời giải](#giai03). Đây là câu củng cố ngay sau ví dụ; không dùng nó làm bằng chứng độc lập của bài Kiểm tra.
+[Xem lời giải](#giai03).
 
 ::::
 
@@ -285,12 +289,12 @@ Với mẫu ở Ví dụ 02, hãy tự tính lại $R,\Delta_Q,L,U$. Một bạn
 
 #### 3.1. Vì sao không cộng trực tiếp các độ lệch?
 
-:::: {#gm03 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-GM03" data-zo-function="function.guided_thinking" data-zo-number="3" .zo-lesson-activity}
-
-**[Gợi mở 03]{.zo-activity-kind} — Tổng bằng không có nghĩa là không phân tán?**
+:::: {#gm03 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-GM03" data-zo-function="function.guided_thinking" data-zo-number="3" .zo-lesson-activity data-zo-lead="true"}
+<!-- zo-section gm03 lesson-lead -->
 
 Mẫu giả định $2;4;6$ có trung bình $4$. Các độ lệch so với trung bình là $-2;0;2$, tổng bằng $0$. Nhưng ba giá trị rõ ràng không trùng nhau. Điều gì đã xảy ra trong phép cộng?
 
+<!-- /zo-section -->
 ::::
 
 Độ lệch có dấu cho biết giá trị nằm về bên nào của trung bình. Khi cộng, độ lệch âm và dương triệt tiêu nhau. Với mọi mẫu $x_1,\ldots,x_n$ có trung bình $\bar{x}$,
@@ -386,12 +390,12 @@ Với mẫu giả định $1;2;3;4;5$, tính trung bình mẫu, tổng độ l�
 
 ### 4. Khi chỉ còn bảng ghép nhóm {#hoc-ghep-nhom data-zo-lesson="true"}
 
-:::: {#gm04 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-GM04" data-zo-function="function.guided_thinking" data-zo-number="4" .zo-lesson-activity}
-
-**[Gợi mở 04]{.zo-activity-kind} — Bảng còn giữ thông tin nào?**
+:::: {#gm04 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-GM04" data-zo-function="function.guided_thinking" data-zo-number="4" .zo-lesson-activity data-zo-lead="true"}
+<!-- zo-section gm04 lesson-lead -->
 
 Giả sử ta chỉ biết có hai giá trị thuộc $[0;10)$ và hai giá trị thuộc $[10;20)$. Có biết giá trị nhỏ nhất và lớn nhất thật sự là bao nhiêu không? Có biết mỗi giá trị cách trung bình bao xa không?
 
+<!-- /zo-section -->
 ::::
 
 Bảng giữ số quan sát trong từng khoảng, nhưng không giữ vị trí của từng giá trị bên trong khoảng. Để tính các số đặc trưng, ta phải quy định cách dùng những thông tin còn lại. Kết quả được tính xác định từ bảng theo quy tắc đó; khi dùng mô tả mẫu gốc, nó mang ý nghĩa xấp xỉ.
@@ -424,7 +428,7 @@ $$
 Q_k=L+\frac{\frac{kn}{4}-F}{f}h.
 $$
 
-Chọn nhóm có tần số dương đầu tiên mà tần số tích lũy đạt hoặc vượt $\frac{kn}{4}$. Khi mốc đúng bằng tần số tích lũy cuối nhóm, công thức cho biên phải; với các nhóm kề nhau, tính từ nhóm kế tiếp có số liệu ngay sát biên cũng cho cùng kết quả. Nếu có khoảng nhóm trống ngăn cách đúng tại mốc, phải làm rõ quy ước ước lượng; bảng không cho một vị trí tự nhiên duy nhất trong khoảng trống ấy.
+Chọn nhóm có tần số dương đầu tiên mà tần số tích lũy đạt hoặc vượt $\frac{kn}{4}$. Nếu mốc đúng bằng tần số tích lũy cuối nhóm, quy ước này cho tứ phân vị tại đầu mút phải của nhóm. Nếu nhóm kế tiếp cũng có số liệu và bắt đầu ngay tại đầu mút ấy, tính từ nhóm đó cho cùng kết quả. Khi có nhóm trống ở giữa, hãy ghi rõ quy ước đang dùng vì bảng chỉ cho biết mức tích lũy không đổi qua khoảng trống.
 
 :::::: {#vd06 .zo-learning-example data-zo-type="example" data-zo-unit="R2G02-VD06" .zo-lesson-activity}
 
@@ -503,12 +507,12 @@ Từ bảng ở Ví dụ 06, tự tính bốn số đo độ phân tán. Với m
 
 ### 5. Chọn thước đo và viết kết luận {#hoc-so-sanh data-zo-lesson="true"}
 
-:::: {#gm05 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-GM05" data-zo-function="function.guided_thinking" data-zo-number="5" .zo-lesson-activity}
-
-**[Gợi mở 05]{.zo-activity-kind} — Ít phân tán hơn có luôn tốt hơn?**
+:::: {#gm05 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-GM05" data-zo-function="function.guided_thinking" data-zo-number="5" .zo-lesson-activity data-zo-lead="true"}
+<!-- zo-section gm05 lesson-lead -->
 
 Giả sử hai cân dùng để đo một vật chuẩn $100$ g. Cân thứ nhất luôn báo $103$ g, cân thứ hai cho các giá trị gần $100$ g nhưng không hoàn toàn trùng nhau. Cân nào cho kết quả lặp lại ổn định hơn? Câu trả lời ấy đã cho biết cân nào gần chuẩn hơn chưa?
 
+<!-- /zo-section -->
 ::::
 
 ::::::: {#chọn-số-đo-theo-điều-cần-biết .zo-knowledge-section}
@@ -523,7 +527,7 @@ Giả sử hai cân dùng để đo một vật chuẩn $100$ g. Cân thứ nh�
 | Phân tán quanh trung bình, có dùng mọi quan sát | Phương sai hoặc độ lệch chuẩn | Trung bình, đơn vị, các giá trị xa trung tâm, mức ghép nhóm. |
 :::
 
-Không nhất thiết phải tính đủ bốn số đo trong mọi bài. Câu hỏi về toàn bộ biên độ, phần giữa hay độ lệch quanh trung bình có thể cần những số đo khác nhau. Nếu hai số đo cho những thứ tự khác nhau giữa hai mẫu, hãy giải thích chúng đang nhìn vào phần thông tin nào; không tự chọn số có lợi cho kết luận muốn có.
+Nếu hai số đo xếp hai mẫu theo thứ tự khác nhau, hãy giải thích mỗi số đang mô tả phần nào của mẫu và chọn số phù hợp với câu hỏi.
 
 Trước so sánh, kiểm đối tượng, đại lượng, đơn vị và điều kiện quan sát có tương ứng không. Độ lệch chuẩn theo milimét không thể so trực tiếp với độ lệch chuẩn theo xentimét. Các mẫu có mức trung bình rất khác nhau cũng không tự cho phép kết luận về “ổn định tương đối” chỉ từ độ lệch chuẩn tuyệt đối.
 
@@ -573,23 +577,23 @@ Hai mẫu thời gian giao hàng giả định được đo bằng phút. Mẫu 
 
 ### Khép lại Bài học
 
-Hãy tự giải thích: vì sao hai mẫu cùng trung bình có thể khác độ phân tán; vì sao tổng độ lệch có dấu không đo được độ phân tán; vì sao độ lệch chuẩn có cùng đơn vị với dữ liệu; và vì sao một bảng nhóm không xác định lại được mọi số đo của mẫu gốc. Nếu còn phải dựa vào khẩu quyết mà chưa giải thích được, trở lại đúng mục liên quan trước khi tự luyện.
+Hãy tự giải thích: vì sao hai mẫu cùng trung bình có thể khác độ phân tán; vì sao tổng độ lệch có dấu không đo được độ phân tán; vì sao độ lệch chuẩn có cùng đơn vị với dữ liệu; và vì sao một bảng nhóm không xác định lại được mọi số đo của mẫu gốc. Nếu em nhớ công thức nhưng chưa giải thích được vì sao, hãy đọc lại mục tương ứng trước khi luyện tập.
 
 ## Luyện tập {#phieu-luyen}
 
 []{#luyen-tap}
 
-Tự làm từng chặng rồi đối chiếu. Nếu cần xem lại Bài học hoặc Ôn nền, ghi chỗ đã dùng hỗ trợ; sau đó trở về nhiệm vụ đang làm. Nhiệm vụ đã xem lời giải có thể dùng để học nhưng không trở lại thành câu mới chỉ vì làm lại vào ngày khác.
+Tự làm sáu nhiệm vụ qua ba chặng và giữ bài ban đầu. Cuối mỗi chặng, dùng Điểm dừng để xem em có thể học tiếp hay cần ôn một bước.
 
 ### Chặng 1 — Đọc và tính trên mẫu gốc {#chang1 data-zo-context="stage:1"}
 
-Mục tiêu: tính đúng các số đo và giải thích phần thông tin mỗi số sử dụng.
+Tính các số đo rồi giải thích mỗi số dùng những giá trị nào trong mẫu.
 
 :::: {#nv07 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV07" data-zo-function="function.practice" data-zo-number="10"}
 
 #### Nhiệm vụ 10 — Độ dài cánh bơi của chim Adélie
 
-Dưới đây là độ dài cánh bơi, tính bằng mm, của mười quan sát có số đo đầu tiên thuộc loài chim cánh cụt Adélie năm 2007 trong bộ Palmer Penguins:
+Dưới đây là mười số đo chiều dài cánh bơi có sẵn đầu tiên, tính bằng mm, của chim cánh cụt Adélie năm 2007 trong bộ dữ liệu về chim cánh cụt ở quần đảo Palmer (Palmer Penguins):
 
 $$
 181;186;195;193;190;181;195;193;190;186.
@@ -597,14 +601,14 @@ $$
 
 Một dòng thiếu số đo đã được bỏ khỏi phép tính; không thay ô thiếu bằng $0$. Đây là mẫu trích theo thứ tự lưu, không được coi là mẫu ngẫu nhiên đại diện cho toàn loài.
 
-a) Tìm trung bình, $R,Q_1,Q_3,\Delta_Q$.
+a) Tìm trung bình, khoảng biến thiên, hai tứ phân vị $Q_1,Q_3$ và khoảng tứ phân vị.
 
 b) Tính phương sai và độ lệch chuẩn, ghi đúng đơn vị. Giữ đủ chữ số khi tính và làm tròn độ lệch chuẩn đến hàng phần trăm.
 
 c) Kiểm giá trị bất thường bằng quy tắc tứ phân vị. Viết một câu mô tả độ phân tán của mười quan sát; nêu một kết luận về toàn loài mà mẫu trích này chưa đủ bảo đảm.
 
 ::: {.zo-source-note}
-Dữ liệu Palmer Penguins do Allison Horst, Alison Hill và Kristen Gorman cung cấp; số đo gốc được thu thập bởi Kristen Gorman và chương trình Palmer Station Antarctica LTER. Dùng các dòng dữ liệu 1, 2, 3, 5–11, cột độ dài cánh bơi, của bản nguồn đã đăng ký trong Đọc dữ liệu và đo xu thế trung tâm. Dòng 4 thiếu số đo; giấy phép dữ liệu CC0. Nguồn và cách trích được ghi cuối tài liệu.
+Nguồn: [Số đo chim cánh cụt ở quần đảo Palmer](#palmer-penguins), các dòng 1–3 và 5–11 của bảng gốc. Dòng 4 thiếu số đo.
 :::
 
 [Xem lời giải](#giai07).
@@ -631,7 +635,7 @@ b) Tính khoảng tứ phân vị và phương sai của mỗi mẫu. Giải th�
 
 ### Chặng 2 — Tính từ bảng nhóm và hiểu phần chưa biết {#chang2 data-zo-context="stage:2"}
 
-Mục tiêu: tính theo đúng biên nhóm, tần số và đại diện; phân biệt số đo từ bảng với số đo mẫu gốc.
+Tính từ biên nhóm, tần số và trung điểm. Chỉ rõ khi nào kết quả từ bảng là số ước lượng của mẫu gốc.
 
 :::: {#nv09 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV09" data-zo-function="function.practice" data-zo-number="12"}
 
@@ -671,7 +675,7 @@ Cần tính đúng ở Nhiệm vụ 12 và dùng hai khả năng trong Nhiệm v
 
 ### Chặng 3 — Đơn vị và kết luận {#chang3 data-zo-context="stage:3"}
 
-Mục tiêu: so sánh bằng tiêu chí phù hợp và giữ đúng đơn vị.
+Đổi các số đo về cùng đơn vị khi cần, rồi chọn tiêu chí để so sánh.
 
 :::: {#nv11 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV11" data-zo-function="function.practice" data-zo-number="14"}
 
@@ -679,7 +683,7 @@ Mục tiêu: so sánh bằng tiêu chí phù hợp và giữ đúng đơn vị.
 
 Một mẫu chiều dài có trung bình $16$ cm, độ lệch chuẩn $0{,}4$ cm.
 
-a) Tính phương sai theo cm, rồi đổi trung bình, phương sai và độ lệch chuẩn sang đơn vị mm.
+a) Tính phương sai theo đơn vị xentimét vuông. Sau đó đổi trung bình, phương sai và độ lệch chuẩn sang đơn vị tương ứng với milimét.
 
 b) Sau khi đổi sang mm, cộng $5$ mm vào từng giá trị. Ba số đo vừa nêu thay đổi thế nào? Giải thích qua độ lệch so với trung bình.
 
@@ -711,13 +715,19 @@ So sánh trung bình, phương sai và khoảng cách từ trung bình đến ch
 
 []{#kiem-tra}
 
-Em có thể bắt đầu khi đã chuẩn bị kĩ hoặc đủ tự tin. Dự kiến $50$ phút, làm liền mạch trong một lượt; dùng máy tính cho phép tính số, trình bày căn cứ và kết luận. Không mở Bài học, Ôn nền, Lời giải hoặc Sửa lỗi khi đang làm. Nếu cần trợ giúp, kết thúc lượt tại đó, giữ bài làm ban đầu và ghi riêng phần sau hỗ trợ. Thang điểm đề xuất là $10$ điểm; đọc kết quả theo mục tiêu bên cạnh tổng điểm.
+**Thời gian đề xuất: 50 phút · 10 điểm**
 
-Các bảng và số đo ở phần này đều là giả định. Khi cần, làm tròn kết quả cuối đến hàng phần trăm; không làm tròn sớm các bước trung gian.
+Tự làm cả bốn nhiệm vụ trong một lượt. Em có thể dùng máy tính cho phép tính số học. Hãy trình bày căn cứ cho từng kết luận. Nếu cần trợ giúp, kết thúc lượt và giữ phần bài đã tự làm.
+
+Số liệu trong đề là giả định. Khi cần, làm tròn kết quả cuối đến hai chữ số thập phân.
+
+### Đề bài {#de-kiem-tra}
 
 :::: {#nv13 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV13" data-zo-function="function.test" data-zo-number="16"}
 
-### Nhiệm vụ 16 — Thời gian chuẩn bị một đơn hàng
+#### Nhiệm vụ 16 — Thời gian chuẩn bị một đơn hàng
+
+**3 điểm.**
 
 Tám lần quan sát cho thời gian, tính bằng phút:
 
@@ -725,7 +735,7 @@ $$
 6;7;7;8;8;9;9;18.
 $$
 
-a) Tính trung bình, khoảng biến thiên và khoảng tứ phân vị.
+a) Tính trung bình, khoảng biến thiên và khoảng tứ phân vị. Ghi hai tứ phân vị $Q_1,Q_3$ đã dùng.
 
 b) Tính phương sai, độ lệch chuẩn và ghi đơn vị.
 
@@ -735,7 +745,9 @@ c) Kiểm giá trị bất thường bằng quy tắc tứ phân vị. Một nh�
 
 :::: {#nv14 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV14" data-zo-function="function.test" data-zo-number="17"}
 
-### Nhiệm vụ 17 — Chỉ còn bảng thời gian
+#### Nhiệm vụ 17 — Chỉ còn bảng thời gian
+
+**3 điểm.**
 
 Thời gian dùng một thiết bị, tính bằng phút, được ghi thành bảng:
 
@@ -745,9 +757,9 @@ Thời gian dùng một thiết bị, tính bằng phút, được ghi thành b�
 | Số lượt | $2$ | $6$ | $8$ | $4$ |
 :::
 
-a) Tính khoảng biến thiên và khoảng tứ phân vị của mẫu ghép nhóm.
+a) Tính khoảng biến thiên và khoảng tứ phân vị của mẫu ghép nhóm. Ghi hai tứ phân vị $Q_1,Q_3$ đã dùng.
 
-b) Tính trung bình, phương sai, độ lệch chuẩn từ bảng.
+b) Tính trung bình, phương sai và độ lệch chuẩn từ bảng. Ghi đơn vị của từng số đo.
 
 c) Một báo cáo viết: “Độ lệch chuẩn chính xác của các thời gian gốc bằng kết quả vừa tính.” Hãy đánh giá câu này và giải thích.
 
@@ -755,7 +767,9 @@ c) Một báo cáo viết: “Độ lệch chuẩn chính xác của các thời
 
 :::: {#nv15 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV15" data-zo-function="function.test" data-zo-number="18"}
 
-### Nhiệm vụ 18 — Đúng hay sai, vì sao?
+#### Nhiệm vụ 18 — Đúng hay sai, vì sao?
+
+**2,5 điểm.**
 
 Với mẫu không rỗng hoặc bảng có tổng tần số dương, xét các khẳng định:
 
@@ -775,9 +789,11 @@ Nêu lí do hoặc phản ví dụ cho từng ý.
 
 :::: {#nv16 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV16" data-zo-function="function.test" data-zo-number="19"}
 
-### Nhiệm vụ 19 — Nhanh hơn hay ít biến động hơn?
+#### Nhiệm vụ 19 — Nhanh hơn hay ít biến động hơn?
 
-Hai quy trình xử lí cùng loại yêu cầu có kết quả thống kê trên hai mẫu quan sát bằng phút:
+**1,5 điểm.**
+
+Bảng dưới đây tóm tắt thời gian xử lí, tính bằng phút, của hai quy trình dùng cho cùng một loại yêu cầu:
 
 ::: {#r2g02-table-06 .table-scroll}
 | Quy trình | Trung bình | Độ lệch chuẩn |
@@ -794,32 +810,49 @@ c) Viết một câu lựa chọn có điều kiện theo tiêu chí mà em nêu
 
 ::::
 
-### Điểm dừng 04 — Đọc kết quả sau khi kết thúc lượt {#dung04 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 04 — sau Kiểm tra"}
+### Sau khi hoàn thành bài kiểm tra {#sau-khi-hoan-thanh-kiem-tra}
 
-Giữ bài làm ban đầu, rồi mở [Xem lời giải](#giai13). Nếu đã nhận trợ giúp giữa lượt, ghi rõ giới hạn phần tự lực. Không cộng điểm của bài chữa vào điểm ban đầu.
+Khi đã làm xong cả đề, bấm [Xem lời giải](#lg-kiem-tra) để đối chiếu từng nhiệm vụ.
 
-Đối chiếu từng nhiệm vụ sau khi kết thúc lượt: Nhiệm vụ 16: [Xem lời giải](#giai13), Nhiệm vụ 17: [Xem lời giải](#giai14), Nhiệm vụ 18: [Xem lời giải](#giai15), Nhiệm vụ 19: [Xem lời giải](#giai16).
+#### Điểm dừng 04 — Đọc kết quả sau khi kết thúc lượt {#dung04 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 04 — sau Kiểm tra"}
+
+Giữ bài làm ban đầu và đánh dấu phần bỏ trống. Tự chấm từng ý theo **Căn cứ cho điểm** trong lời giải. Ghi riêng điểm ban đầu và kết quả sau khi sửa vào [Nhật kí](#nhat-ky).
+
+::: {.zo-post-test-review}
+
+<details class="zo-block zo-learning-guidance">
+<summary class="zo-block-title">Xem lại những ý em còn vướng</summary>
 
 ::: {#r2g02-table-07 .table-scroll}
 | Mục tiêu cần xác nhận | Bằng chứng | Tiêu chí | Nếu còn vướng |
 |---|---|---|---|
-| Cùng trung tâm chưa có nghĩa cùng phân tán | [Nhiệm vụ 18e](#nv15)| Tính hoặc chỉ ra độ lệch của hai mẫu để bác suy luận từ trung bình. | [Mục 1](#hoc-trung-tam); [Nhiệm vụ 25](#nv22). |
-| Tính và đọc độ trải mẫu gốc | [Nhiệm vụ 16a,c](#nv13)| Tứ phân vị đúng; phát hiện bất thường đi kèm kiểm nguồn, không tự xóa. | Mục 2; Nhiệm vụ 29 hoặc 29. |
-| Phương sai và độ lệch chuẩn | [Nhiệm vụ 16b](#nv13), [18a,c](#nv15)| Mẫu số, căn, đơn vị và lí do đúng. | Mục 3; Nhiệm vụ 26 hoặc 24. |
-| Tính và hiểu bảng nhóm | [Nhiệm vụ 17](#nv14), [18d](#nv15)| Đúng biên, tần số, trung điểm, tứ phân vị; nêu mức xấp xỉ. | Mục 4; Nhiệm vụ 28. |
-| Biến đổi và đơn vị | [Nhiệm vụ 16b](#nv13), [18b](#nv15)| Không nhầm đơn vị hoặc ảnh hưởng của phép cộng. | Mục 5.2; Nhiệm vụ 30. |
-| So sánh có điều kiện | [Nhiệm vụ 19](#nv16)| Phân biệt tốc độ trung bình, phân tán và từng lượt; nêu tiêu chí. | Mục 5; Nhiệm vụ 31. |
+| Các số đo của mẫu gốc | [16a, c](#nv13) | Em đã tìm tứ phân vị theo vị trí và giải thích cần làm gì trước khi loại số đo bị đánh dấu chưa? | [Khoảng tứ phân vị](#khoảng-tứ-phân-vị), [Nhiệm vụ 29](#nv26) |
+| Phương sai và độ lệch chuẩn | [16b](#nv13), [18a, c](#nv15) | Em đã dùng đúng mẫu số và giải thích mối liên hệ giữa phương sai, độ lệch chuẩn và đơn vị chưa? | [Tính độ lệch chuẩn](#hoc-phuong-sai), [Nhiệm vụ 24](#nv21) hoặc [26](#nv23) |
+| Đọc bảng ghép nhóm | [17](#nv14), [18d](#nv15) | Em đã chọn đúng biên nhóm, nhóm chứa tứ phân vị và phân biệt số đo từ bảng với số đo của mẫu gốc chưa? | [Bảng ghép nhóm](#hoc-ghep-nhom), [Nhiệm vụ 28](#nv25) |
+| Đổi đơn vị và cộng cùng một số | [16b](#nv13), [18b](#nv15) | Em có giải thích được độ lệch thay đổi thế nào khi đổi đơn vị hoặc khi cộng cùng một số vào mọi quan sát không? | [Cộng và đổi đơn vị](#cộng-cùng-một-số-và-đổi-đơn-vị), [Nhiệm vụ 30](#nv27) |
+| Cùng trung bình, khác độ phân tán | [18e](#nv15) | Em đã dùng các độ lệch để đối chiếu hai mẫu cùng trung bình chưa? | [So sánh hai mẫu](#hoc-trung-tam), [Nhiệm vụ 25](#nv22) |
+| So sánh có điều kiện | [19](#nv16) | Em đã phân biệt thời gian trung bình, độ phân tán và thời gian từng lượt khi chọn tiêu chí chưa? | [Chọn số đo](#hoc-so-sanh), [Nhiệm vụ 31](#nv28) |
 :::
 
-Một lỗi tính riêng lẻ cần được sửa và kiểm ảnh hưởng. Nếu còn nhầm cỡ mẫu, độ lệch chuẩn với khoảng cách trung bình, giá trị nhóm với mẫu gốc hoặc ý nghĩa kết luận, mục tiêu tương ứng chưa được xác nhận. Chọn đúng tuyến [Sửa lỗi](#sua-loi), tự làm câu phù hợp còn mới, rồi trở lại Điểm dừng này. Nếu câu đã gặp, không tính lại thành bằng chứng mới; ghi mục tiêu chưa xác nhận.
+</details>
 
-Khi đủ bằng chứng cho các mục tiêu thiết yếu, ghi ngày hoàn tất lượt chính và hẹn [Ôn lại](#on-lai). Một kết quả sau sửa chỉ xác nhận nội dung được thử, không chứng nhận toàn bộ gói hoặc độ bền sau khoảng trễ.
+:::
+
+Nếu sai một phép tính, sửa và kiểm xem kết luận có đổi không. Nếu vướng cách làm, chọn kiến thức cần [ôn nền](#on-nen) hoặc tìm một bài chưa làm trong [bảng Tra lỗi](#tra-loi) để tự kiểm, rồi quay lại đây.
+
+Khi đã tự làm được các bài theo [mục tiêu](#muc-tieu), ghi ngày hoàn tất lượt học chính và hẹn [Ôn lại](#on-lai).
 
 ## Ôn lại {#on-lai}
 
-Ghi ngày thực và số ngày từ khi hoàn tất lượt chính. Chọn lượt phù hợp; tự làm trước khi xem lời giải. Đề cung cấp dữ kiện cần hiểu tình huống, còn việc chọn công thức và cách giải do em tự huy động. Nếu cần hỗ trợ sau lần tự làm, giữ riêng hai phần. Không làm trước nhiệm vụ của lượt sau để bù thiếu bằng chứng cho lượt hiện tại.
+::: {#cach-thuc-hien-on-lai}
+<!-- zo-section cach-thuc-hien-on-lai lesson-intro -->
 
-### Lượt 1 — Sau khoảng 2–3 ngày {#luot1 data-zo-context="round:1"}
+Tính ba ngày hẹn từ ngày hoàn tất lượt học chính. Mỗi lượt dự kiến 20–30 phút. Tự làm trước khi mở lời giải, giữ bài ban đầu và ghi ngày hẹn cùng ngày thực làm vào [Nhật kí](#nhat-ky).
+
+<!-- /zo-section -->
+:::
+
+### Ôn lần 1 — Sau 2 ngày {#luot1 data-zo-context="round:1" data-zo-review-disclosure="closed"}
 
 :::: {#nv17 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV17" data-zo-function="function.review" data-zo-number="20"}
 
@@ -835,9 +868,9 @@ Nếu mỗi thời gian đều tăng thêm $5$ phút, hãy dự đoán bốn s�
 
 #### Điểm dừng 05 {#dung05 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 05 — Ôn lại, lượt 1"}
 
-Lượt này lấy mẫu khả năng tính, phân biệt các số đo trên mẫu gốc và đọc giá trị bất thường. Nếu cần sửa, dùng mục 2–3 và đúng câu trong Sửa lỗi còn mới, rồi quay về đây. Ghi rõ phần tự huy động và phần sau hỗ trợ; chưa dùng lượt này để xác nhận bảng ghép nhóm.
+Đối chiếu cách tính các số đo trên mẫu gốc và lí do đánh dấu giá trị bất thường. Nếu vướng, xem lại [khoảng tứ phân vị](#hoc-khoang) hoặc [phương sai](#hoc-phuong-sai), rồi chọn một bài chưa làm trong [bảng Tra lỗi](#tra-loi). Ghi riêng kết quả tự làm và kết quả sau hỗ trợ.
 
-### Lượt 2 — Sau khoảng 7 ngày {#luot2 data-zo-context="round:2"}
+### Ôn lần 2 — Sau 7 ngày {#luot2 data-zo-context="round:2" data-zo-review-disclosure="closed"}
 
 :::: {#nv18 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV18" data-zo-function="function.review" data-zo-number="21"}
 
@@ -861,11 +894,9 @@ Tính trung bình và bốn số đo độ phân tán từ bảng. Nếu một n
 
 #### Điểm dừng 06 {#dung06 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 06 — Ôn lại, lượt 2"}
 
-Lượt này kiểm việc tự chọn cách tính trên bảng nhóm và giữ đúng giới hạn kết luận. Cần giải thích được những chỗ thay bằng đại diện hoặc nội suy. Nếu vướng, quay mục 4–5 và Nhiệm vụ 28 nếu còn mới; sau hỗ trợ, trở lại đây ghi kết quả riêng.
+Đối chiếu riêng hai phần: cách dùng trung điểm hoặc nội suy trong bảng ghép nhóm, và ý nghĩa của khoảng tứ phân vị bằng $0$ trên mẫu gốc. Nếu cần thử lại, chọn [Nhiệm vụ 28](#nv25) về bảng nhóm hoặc [Nhiệm vụ 32](#nv29) về khoảng tứ phân vị nếu em chưa làm và chưa xem lời giải.
 
-Phần mẫu chưa ghép nhóm còn kiểm việc phân biệt khoảng tứ phân vị bằng $0$ với phương sai bằng $0$. Ghi riêng kết quả này với phần tính trên bảng nhóm.
-
-### Lượt 3 — Sau khoảng 3–4 tuần {#luot3 data-zo-context="round:3"}
+### Ôn lần 3 — Sau 28 ngày {#luot3 data-zo-context="round:3" data-zo-review-disclosure="closed"}
 
 :::: {#nv19 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV19" data-zo-function="function.review" data-zo-number="22"}
 
@@ -877,7 +908,7 @@ a) Viết hai nhận xét riêng về trung bình so với chuẩn và độ ph�
 
 b) Đổi độ lệch chuẩn, phương sai của hai mẫu sang đơn vị kg và kg bình phương.
 
-c) Có thể kết luận dây chuyền nào có ít sản phẩm dưới $195$ g hơn chỉ từ bảng tóm tắt này không? Nêu thông tin cần thêm.
+c) Có thể kết luận dây chuyền nào có ít sản phẩm dưới $195$ g hơn chỉ từ trung bình và độ lệch chuẩn không? Nêu thông tin cần thêm.
 
 d) Một phép đo thời gian khác, tính bằng phút, được ghép thành ba nhóm $[0;4)$, $[4;8)$, $[8;12)$ với tần số lần lượt $1;2;1$. Tính phương sai từ bảng. Hai mẫu $C:1;5;7;11$ và $D:3;5;7;9$ có cùng bảng ấy không? Tính phương sai của mỗi mẫu rồi xét nhận định “phương sai ghép nhóm luôn lớn hơn phương sai mẫu gốc”.
 
@@ -887,19 +918,28 @@ d) Một phép đo thời gian khác, tính bằng phút, được ghép thành 
 
 #### Điểm dừng 07 {#dung07 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 07 — Ôn lại, lượt 3"}
 
-Lượt này kiểm việc diễn giải, đổi đơn vị và nhận ra thông tin chưa đủ. Nếu sai, dùng mục 5 hoặc tài nguyên số gần đúng–sai số khi nhầm độ phân tán với độ đúng. Ghi khả năng được xác nhận ở đúng khoảng trễ thực tế; hoàn thành ba lượt chưa có nghĩa đã kiểm mọi tình huống thống kê.
-
-Ý d kiểm thêm việc tự tính sau khoảng trễ và nhận ra thông tin mất đi khi ghép nhóm. Nếu cần xem lại công thức, ghi rõ phần nào đã làm trước khi xem.
+Đối chiếu cách đổi đơn vị, so với khối lượng chuẩn và chỉ ra dữ kiện còn thiếu để đếm số sản phẩm dưới mức đã cho. Ở ý d, kiểm vì sao phương sai từ cùng một bảng nhóm có thể lệch theo hai hướng. Nếu vướng, xem [chọn số đo](#hoc-so-sanh) hoặc [tính từ bảng ghép nhóm](#hoc-ghep-nhom).
 
 ## Ôn nền {#on-nen}
 
-Chọn đúng phần đang vướng. Sau khi học, tự làm câu ngắn rồi quay về nhiệm vụ đã gọi hỗ trợ; không cần đi qua toàn bộ Ôn nền nếu đã có đủ tiên quyết.
+Chọn thẻ theo bước em đang vướng. Đọc ví dụ, tự làm bước tiếp theo rồi mở phần đối chiếu. Nếu có bài tự kiểm phù hợp mà em chưa làm và chưa xem lời giải, hãy thử bài đó trước khi quay lại bài đang làm.
 
-### Đọc mẫu và vị trí {#nen-doc data-zo-foundation="local"}
+### Đọc mẫu và vị trí {#nen-doc data-zo-foundation="local" data-zo-outline-group="true"}
+
+**Dùng thẻ này khi** em chưa đếm đủ số quan sát từ bảng tần số hoặc chia nhầm hai nửa để tìm tứ phân vị.
 
 Trong bảng tần số, một hàng có giá trị $4$ với tần số $3$ nghĩa là giá trị $4$ xuất hiện ba lần, không phải một lần. Ví dụ, các giá trị $2;4$ với tần số $1;3$ tạo mẫu $2;4;4;4$, có $n=4$ và trung bình $\frac{2+3\cdot4}{4}=3{,}5$.
 
 Khi tìm tứ phân vị mẫu gốc, sắp xếp rồi chia theo vị trí. Với $1;2;4;6;9$, bỏ giá trị đứng chính giữa $4$ khỏi hai nửa; $Q_1=\frac{1+2}{2}=1{,}5$, $Q_3=\frac{6+9}{2}=7{,}5$. Bỏ vị trí chính giữa không có nghĩa xóa mọi quan sát mang cùng giá trị ấy.
+
+**Làm tiếp một bước.** Các giá trị $3;6$ có tần số $2;3$. Có bao nhiêu quan sát và tổng các giá trị là bao nhiêu?
+
+<details class="zo-block zo-learning-guidance">
+<summary class="zo-block-title">Đối chiếu bước vừa làm</summary>
+
+Có $2+3=5$ quan sát. Tổng là $2\cdot3+3\cdot6=24$. Tần số cho biết mỗi giá trị được cộng bao nhiêu lần.
+
+</details>
 
 :::: {#nv20 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV20" data-zo-function="function.foundation_confirmation" data-zo-number="23"}
 
@@ -907,27 +947,42 @@ Khi tìm tứ phân vị mẫu gốc, sắp xếp rồi chia theo vị trí. V�
 
 Các giá trị $2;5;8$ có tần số $2;3;1$. Viết mẫu dưới dạng danh sách, tìm cỡ mẫu, trung bình, $Q_1,Q_3$. Giá trị $5$ thuộc khoảng nào trong hai khoảng $[2;5)$ và $[5;8)$?
 
-[Xem lời giải](#giai20). Nếu đạt, quay lại nhiệm vụ đang vướng; nếu chưa, đọc lại cách đếm và chia vị trí trước khi tính độ phân tán.
+[Xem lời giải](#giai20).
 
 ::::
 
-### Đọc đầu mút của khoảng {#nen-khoang data-zo-foundation="local"}
+Khi quay lại bài đang làm, kiểm số quan sát trước khi tính trung bình hoặc chia mẫu thành hai nửa.
+
+### Đọc đầu mút của khoảng {#nen-khoang data-zo-foundation="local" data-zo-outline-group="true"}
+
+**Dùng thẻ này khi** em chưa biết số ở đầu mút chung thuộc khoảng nào.
 
 Khoảng $[a;b)$ gồm các số $x$ thỏa $a\le x<b$: lấy đầu mút trái $a$, không lấy đầu mút phải $b$. Chẳng hạn, $6$ thuộc $[2;6]$ nhưng không thuộc $[2;6)$. Khi đọc một lớp ghép nhóm, cần giữ đúng các dấu ngoặc của lớp ấy.
 
-[Trở lại Nhiệm vụ 04](#kd04) và tự giải thích bằng bất đẳng thức.
+**Làm tiếp một bước.** Với $[6;9)$ và $[9;12)$, số $9$ thuộc khoảng nào? Viết bất đẳng thức để giải thích.
 
-### Phép tính cần dùng {#nen-tinh data-zo-foundation="local"}
+<details class="zo-block zo-learning-guidance">
+<summary class="zo-block-title">Đối chiếu bước vừa làm</summary>
+
+Số $9$ thuộc $[9;12)$ vì $9\leq9<12$. Khoảng $[6;9)$ loại đầu mút phải.
+
+</details>
+
+Khi quay lại bài đang làm, viết bất đẳng thức của từng khoảng rồi dùng nó để kiểm giá trị ở đầu mút chung.
+
+### Phép tính cần dùng {#nen-tinh data-zo-foundation="local" data-zo-outline-group="true"}
+
+**Dùng thẻ này khi** em còn nhầm thứ tự bình phương, cộng, chia và lấy căn khi tính độ lệch chuẩn.
 
 Bình phương số âm cho số không âm: $(-3)^2=9$. Căn bậc hai số học của số không âm luôn không âm: $\sqrt9=3$. Trong mẫu $2;4$, trung bình $3$, nên tổng bình phương độ lệch là $(-1)^2+1^2=2$; phương sai bằng $1$ và độ lệch chuẩn bằng $1$.
 
 **Theo dõi một phép tính có tần số.** Các số đo $2;4;6$ cm có tần số $1;2;1$, tức mẫu $2;4;4;6$. Có bốn quan sát, trung bình $4$ cm. Tổng bình phương độ lệch là $1(2-4)^2+2(4-4)^2+1(6-4)^2=8$ cm bình phương. Chia cho $4$ quan sát được $s^2=2$ cm bình phương; lấy căn được $s=\sqrt2$ cm. Chia cho ba giá trị khác nhau sẽ đếm sai mẫu.
 
-**Điền tiếp trước khi đối chiếu.** Các số đo $2;4;5$ cm có tần số $1;1;2$. Cỡ mẫu và trung bình đều bằng $4$. Điền tổng bình phương độ lệch $1(2-4)^2+1(4-4)^2+2(5-4)^2=\ldots$, rồi tính phương sai và độ lệch chuẩn, kèm đơn vị.
+**Làm tiếp một bước.** Các số đo $2;4;5$ cm có tần số $1;1;2$. Cỡ mẫu và trung bình đều bằng $4$. Tính tổng bình phương độ lệch có tính đến tần số. Từ đó, tìm phương sai và độ lệch chuẩn, kèm đơn vị.
 
 ::::: {.zo-learning-guidance}
 ::: {.zo-learning-summary}
-Đối chiếu bước điền tiếp
+Đối chiếu bước vừa làm
 :::
 
 Tổng bằng $6$ cm bình phương; phương sai $\frac64=1{,}5$ cm bình phương, độ lệch chuẩn $\sqrt{1{,}5}$ cm. Hai quan sát bằng $5$ đóng góp hai lần. Nếu phải mở phần này để làm tiếp, đó là bước học có hỗ trợ.
@@ -942,42 +997,50 @@ Tính $(-4)^2+2^2$, $(-4+2)^2$ và $\sqrt{16}$. Dùng kết quả để giải t
 
 Tiếp tục tự làm với các số đo $1;3;7$ cm có tần số $1;2;1$: tìm cỡ mẫu, trung bình, phương sai và độ lệch chuẩn. Nếu đổi tất cả số đo sang mm, phương sai và độ lệch chuẩn nhân với bao nhiêu? Giải thích bằng việc đổi từng độ lệch, không chỉ đổi kí hiệu đơn vị.
 
-[Xem lời giải](#giai21). Đối chiếu thứ tự thao tác, số quan sát, tần số và đơn vị rồi trở về câu đang làm.
+[Xem lời giải](#giai21).
 
 ::::
 
-### Số gần đúng, sai số và quy tròn
+Khi quay lại bài đang làm, kiểm thứ tự tính: bình phương từng độ lệch, cộng theo tần số, chia cho cỡ mẫu rồi lấy căn.
 
-Nếu vướng giới hạn sai số, số chữ số thập phân hoặc việc làm tròn, mở [tài nguyên Số gần đúng, sai số và quy tròn](../_dung_chung/nen/so_gan_dung_sai_so.qmd). Tài nguyên có giải thích, ví dụ, bốn nhiệm vụ tự làm và lời giải riêng. Chọn đúng mục; ghi nơi đang dừng để trở về đây hoặc nhiệm vụ gốc sau khi tự kiểm.
+### Số gần đúng, sai số và quy tròn {#nen-sai-so}
+
+Nếu vướng cách làm tròn hoặc cần phân biệt sai số với độ phân tán, xem [Số gần đúng, sai số và quy tròn](../_dung_chung/nen/so_gan_dung_sai_so.qmd). Chọn mục liên quan rồi quay lại kiểm phép tính hoặc câu kết luận của em.
 
 ## Sửa lỗi {#sua-loi}
 
-Chỉ dùng sau khi đã giữ bài làm ban đầu; nếu đang Kiểm tra, phải kết thúc lượt trước. Xác định đúng bước sai, đọc phần tháo gỡ, rồi tự làm nhiệm vụ xác nhận còn mới. Câu đã đọc đề và lời giải không trở lại thành câu mới. Nếu không còn câu phù hợp chưa gặp, ghi “chưa xác nhận” và cần thêm nhiệm vụ, không đổi trạng thái chỉ vì đã đọc hiểu lời giải.
+Giữ bài làm ban đầu. Tìm dấu hiệu trong cột **Biểu hiện dễ nhầm**, sửa bước sai rồi chọn một bài tự kiểm em chưa làm và chưa xem lời giải. Nếu hết bài phù hợp, ghi lỗi cần kiểm lại vào [Nhật kí](#nhat-ky).
 
-Chọn đúng nhiệm vụ từ bảng rồi mới mở đề. Chỉ đọc đề cũng có thể làm em quen với câu hỏi dù chưa xem lời giải; hãy ghi rõ đã xem gì. Làm lại vẫn có ích để luyện, nhưng không coi đó là lần đầu gặp bài.
+Nếu đang làm Kiểm tra, hãy kết thúc lượt tự làm trước khi tra lỗi. Sau khi tự kiểm, quay lại bài đang làm ở [Luyện tập](#luyen-tap), [Điểm dừng sau Kiểm tra](#dung04) hoặc [Ôn lại](#on-lai).
 
-::: {#r2g02-table-09 .table-scroll data-zo-remediation="bottlenecks-v1" data-zo-remediation-layout="question-remedy-v1"}
-| Nút thắt nhận thức | Câu hỏi để kiểm lại | Cách tháo gỡ | Tự kiểm tra |
+### Tra lỗi {#tra-loi data-zo-remediation-chooser="true"}
+
+::: {#r2g02-table-09 .table-scroll data-zo-remediation="bottlenecks-v1" data-zo-contexts="Sau Luyện tập; Sau Kiểm tra; Sau Ôn lại"}
+| Nút thắt nhận thức | Biểu hiện dễ nhầm | Câu hỏi và cách tháo gỡ | Tự kiểm tra |
 |---|---|---|---|
-| Cùng trung bình hoặc cùng khoảng biến thiên thì phân tán giống nhau | Các quan sát ở giữa hai đầu mút có thể thay đổi không? | Đối chiếu thông tin mỗi số sử dụng ở [mục 1–2](#hoc-trung-tam). | [Nhiệm vụ 25 — Cùng hai đầu mút](#nv22). |
-| Cộng độ lệch có dấu, hoặc gọi độ lệch chuẩn là trung bình khoảng cách tuyệt đối | Đang lấy trung bình của những số nào? | Viết riêng độ lệch, bình phương và khoảng cách ở [mục 3](#hoc-phuong-sai). | [Nhiệm vụ 26 — Ba cách tính](#nv23). |
-| Chia cho số nhóm hoặc bỏ tần số | Mỗi giá trị đóng góp bao nhiêu lần? | Trải bảng thành mẫu; dùng tổng tần số ở [mục 3.3](#hoc-phuong-sai). | [Nhiệm vụ 27 — Hai giá trị, sáu quan sát](#nv24). |
-| Dùng biên nhóm trống, chọn sai nhóm chứa tứ phân vị hoặc coi số đo nhóm là chính xác của mẫu gốc | Nhóm nào có số liệu, mốc cần tìm nằm ở đâu, bảng có cho từng giá trị không? | Xác định nhóm có số liệu, dùng tần số tích lũy và nhận rõ phần bị thay thế ở [mục 4](#hoc-ghep-nhom). | [Nhiệm vụ 28 — Bảng không giữ vị trí từng giá trị](#nv25); kiểm riêng phần tính đã sai và ý b. |
-| Giá trị bất thường chắc chắn sai và phải xóa | Ngưỡng đã chứng minh nguyên nhân của giá trị ấy chưa? | Phân biệt quy tắc đánh dấu với việc kiểm nguồn ở [mục 2.3](#hoc-khoang). | [Nhiệm vụ 29 — Đánh dấu rồi làm gì?](#nv26). |
-| Phương sai đổi đơn vị giống độ lệch chuẩn | Đơn vị nào đã bị bình phương? | Theo từng độ lệch khi đổi đơn vị ở [mục 5.2](#hoc-so-sanh). | [Nhiệm vụ 30 — Đổi đơn vị một lần nữa](#nv27). |
-| Ít phân tán hơn là gần chuẩn hơn hoặc tốt hơn mọi mặt | Đang so với trung bình mẫu hay với một chuẩn? | Tách tiêu chí ở [mục 5](#hoc-so-sanh) và tài nguyên sai số. | [Nhiệm vụ 31 — Hai đặc điểm của phép đo](#nv28). |
-| Khoảng tứ phân vị bằng không thì mọi số bằng nhau | Phần giữa trùng nhau có giữ được hai đầu không? | So sánh [định nghĩa khoảng tứ phân vị](#hoc-khoang) với [điều kiện phương sai bằng không](#hoc-phuong-sai). | [Nhiệm vụ 32 — Phần giữa cùng một giá trị](#nv29). |
+| Trung bình và khoảng biến thiên | Kết luận hai mẫu phân tán như nhau vì có cùng trung bình hoặc khoảng biến thiên | Hai mẫu có thể khác nhau ở những quan sát nằm giữa hai đầu mút không? Xem [các số đo dùng thông tin nào](#hoc-trung-tam). | [Nhiệm vụ 25 — Cùng hai đầu mút](#nv22) |
+| Độ lệch có dấu và độ lệch chuẩn | Cộng độ lệch có dấu, hoặc gọi độ lệch chuẩn là trung bình khoảng cách tuyệt đối | Em đang lấy trung bình của những số nào? Viết riêng độ lệch có dấu, bình phương độ lệch và khoảng cách tuyệt đối. Xem [mức phân tán quanh trung bình](#hoc-phuong-sai). | [Nhiệm vụ 26 — Ba cách tính](#nv23) |
+| Tần số và cỡ mẫu | Chia cho số nhóm hoặc bỏ tần số | Mỗi giá trị xuất hiện bao nhiêu lần? Viết bảng thành danh sách và kiểm mẫu số bằng tổng tần số. Xem [tính phương sai từ bảng tần số](#hoc-phuong-sai). | [Nhiệm vụ 27 — Hai giá trị, sáu quan sát](#nv24) |
+| Biên nhóm, tứ phân vị và mẫu gốc | Dùng biên của nhóm trống, chọn sai nhóm chứa tứ phân vị hoặc coi số đo từ bảng nhóm là số đo chính xác của mẫu gốc | Nhóm nào có số liệu và nhóm nào chứa mốc cần tìm? Xác định tần số tích lũy, rồi xem bảng còn giữ từng giá trị hay chỉ giữ số lượng trong nhóm. Xem [bảng ghép nhóm](#hoc-ghep-nhom). | [Nhiệm vụ 28 — Bảng không giữ vị trí từng giá trị](#nv25) |
+| Giá trị bất thường và lỗi dữ liệu | Loại ngay giá trị vượt ngưỡng | Ngưỡng có cho biết vì sao số đo đó khác các số đo còn lại không? Kiểm lại cách ghi và điều kiện đo trước khi quyết định. Xem [kiểm tra giá trị bất thường](#giá-trị-bất-thường-và-việc-kiểm-tra-dữ-liệu). | [Nhiệm vụ 29 — Đánh dấu rồi làm gì?](#nv26) |
+| Đơn vị của phương sai và độ lệch chuẩn | Dùng cùng một hệ số để đổi hai số đo | Số đo nào dùng bình phương độ lệch? Đổi đơn vị của từng độ lệch, rồi xem hệ số thay đổi ở phương sai và độ lệch chuẩn. Xem [đổi đơn vị](#cộng-cùng-một-số-và-đổi-đơn-vị). | [Nhiệm vụ 30 — Đổi đơn vị một lần nữa](#nv27) |
+| Độ phân tán và độ gần chuẩn | Cho rằng ít phân tán hơn thì gần chuẩn hơn | Em đang so độ lệch quanh trung bình của mẫu hay đang so kết quả với chuẩn? Nêu hai nhận xét riêng. Xem [chọn số đo và viết kết luận](#hoc-so-sanh). | [Nhiệm vụ 31 — Hai đặc điểm của phép đo](#nv28) |
+| Khoảng tứ phân vị bằng không | Kết luận mọi quan sát bằng nhau khi khoảng tứ phân vị bằng không | Hai tứ phân vị bằng nhau thì hai đầu mút có còn khác được không? So [khoảng tứ phân vị](#hoc-khoang) với [điều kiện phương sai bằng không](#hoc-phuong-sai). | [Nhiệm vụ 32 — Phần giữa cùng một giá trị](#nv29) |
 :::
 
-:::::::: {#xac-nhan-sua-loi data-zo-context="within:area.remediation"}
+[]{#xac-nhan-sua-loi}
+
+### Sau Luyện tập {#sua-sau-luyen data-zo-context="within:area.remediation" data-zo-review-disclosure="closed"}
+
+Nếu còn nhầm cách tính hoặc đọc các số đo độ phân tán, chọn một nhiệm vụ dưới đây.
 
 :::::: {#nv22 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV22" data-zo-function="function.confirmation" data-zo-number="25"}
 
-### Nhiệm vụ 25 — Cùng hai đầu mút
+#### Nhiệm vụ 25 — Cùng hai đầu mút
 
 ::::: {.zo-learning-guidance}
 ::: {.zo-learning-summary}
-Mở đề nhiệm vụ này khi đã chọn để tự kiểm
+Mở đề tự kiểm
 :::
 
 Hai mẫu giả định $A:1;2;5;8;9$ và $B:1;4;5;6;9$. So sánh trung bình, khoảng biến thiên và phương sai. Chỉ rõ một thông tin khoảng biến thiên bỏ qua.
@@ -990,11 +1053,11 @@ Hai mẫu giả định $A:1;2;5;8;9$ và $B:1;4;5;6;9$. So sánh trung bình, k
 
 :::::: {#nv23 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV23" data-zo-function="function.confirmation" data-zo-number="26"}
 
-### Nhiệm vụ 26 — Ba cách tính
+#### Nhiệm vụ 26 — Ba cách tính
 
 ::::: {.zo-learning-guidance}
 ::: {.zo-learning-summary}
-Mở đề nhiệm vụ này khi đã chọn để tự kiểm
+Mở đề tự kiểm
 :::
 
 Với mẫu giả định $0;0;6$, tính tổng độ lệch có dấu, trung bình khoảng cách tuyệt đối tới trung bình và độ lệch chuẩn. Giải thích vì sao chúng không phải cùng một số đo.
@@ -1007,11 +1070,11 @@ Với mẫu giả định $0;0;6$, tính tổng độ lệch có dấu, trung b�
 
 :::::: {#nv24 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV24" data-zo-function="function.confirmation" data-zo-number="27"}
 
-### Nhiệm vụ 27 — Hai giá trị, sáu quan sát
+#### Nhiệm vụ 27 — Hai giá trị, sáu quan sát
 
 ::::: {.zo-learning-guidance}
 ::: {.zo-learning-summary}
-Mở đề nhiệm vụ này khi đã chọn để tự kiểm
+Mở đề tự kiểm
 :::
 
 Giá trị $1$ xuất hiện $4$ lần, giá trị $3$ xuất hiện $2$ lần. Tính trung bình và phương sai của mẫu. Giải thích vì sao mẫu số không phải $2$. Nếu mọi tần số cùng gấp ba thì phương sai có đổi không?
@@ -1024,11 +1087,11 @@ Giá trị $1$ xuất hiện $4$ lần, giá trị $3$ xuất hiện $2$ lần. 
 
 :::::: {#nv25 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV25" data-zo-function="function.confirmation" data-zo-number="28"}
 
-### Nhiệm vụ 28 — Bảng không giữ vị trí từng giá trị
+#### Nhiệm vụ 28 — Bảng không giữ vị trí từng giá trị
 
 ::::: {.zo-learning-guidance}
 ::: {.zo-learning-summary}
-Mở đề nhiệm vụ này khi đã chọn để tự kiểm
+Mở đề tự kiểm
 :::
 
 Các nhóm $[0;4),[4;8),[8;12),[12;16)$ có tần số $0;2;2;0$.
@@ -1043,13 +1106,17 @@ b) Cho một mẫu gốc phù hợp có khoảng biến thiên nhỏ hơn kết 
 :::::
 ::::::
 
+### Sau Kiểm tra {#sua-sau-kiem data-zo-context="within:area.remediation" data-zo-review-disclosure="closed"}
+
+Sau khi kết thúc lượt, chọn một nhiệm vụ về đánh dấu giá trị bất thường, đổi đơn vị hoặc so sánh với chuẩn.
+
 :::::: {#nv26 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV26" data-zo-function="function.confirmation" data-zo-number="29"}
 
-### Nhiệm vụ 29 — Đánh dấu rồi làm gì?
+#### Nhiệm vụ 29 — Đánh dấu rồi làm gì?
 
 ::::: {.zo-learning-guidance}
 ::: {.zo-learning-summary}
-Mở đề nhiệm vụ này khi đã chọn để tự kiểm
+Mở đề tự kiểm
 :::
 
 Mẫu giả định $5;5;6;6;6;7;7;20$. Tìm $Q_1,Q_3$, hai ngưỡng phát hiện bất thường và giá trị bị đánh dấu. Nêu hai khả năng cần phân biệt trước khi loại giá trị đó.
@@ -1062,11 +1129,11 @@ Mẫu giả định $5;5;6;6;6;7;7;20$. Tìm $Q_1,Q_3$, hai ngưỡng phát hi�
 
 :::::: {#nv27 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV27" data-zo-function="function.confirmation" data-zo-number="30"}
 
-### Nhiệm vụ 30 — Đổi đơn vị một lần nữa
+#### Nhiệm vụ 30 — Đổi đơn vị một lần nữa
 
 ::::: {.zo-learning-guidance}
 ::: {.zo-learning-summary}
-Mở đề nhiệm vụ này khi đã chọn để tự kiểm
+Mở đề tự kiểm
 :::
 
 Một mẫu chiều dài có phương sai $25$ cm bình phương. Tính độ lệch chuẩn theo cm, rồi phương sai và độ lệch chuẩn theo mm. Nếu cộng $100$ mm vào mọi số đo đã đổi đơn vị, hai số đo phân tán có thay đổi không?
@@ -1079,11 +1146,11 @@ Một mẫu chiều dài có phương sai $25$ cm bình phương. Tính độ l�
 
 :::::: {#nv28 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV28" data-zo-function="function.confirmation" data-zo-number="31"}
 
-### Nhiệm vụ 31 — Hai đặc điểm của phép đo
+#### Nhiệm vụ 31 — Hai đặc điểm của phép đo
 
 ::::: {.zo-learning-guidance}
 ::: {.zo-learning-summary}
-Mở đề nhiệm vụ này khi đã chọn để tự kiểm
+Mở đề tự kiểm
 :::
 
 Một vật chuẩn $50$ g được đo bằng hai thiết bị giả định. Mẫu kết quả của $A$ có trung bình $51$ g, độ lệch chuẩn $0{,}1$ g; của $B$ có trung bình $49{,}9$ g, độ lệch chuẩn $0{,}3$ g. Viết nhận xét riêng về độ phân tán và khoảng cách từ trung bình đến chuẩn. Có được nói mọi phép đo của $B$ đều gần chuẩn hơn mọi phép đo của $A$ không?
@@ -1094,13 +1161,17 @@ Một vật chuẩn $50$ g được đo bằng hai thiết bị giả định. M
 :::::
 ::::::
 
+### Sau Ôn lại {#sua-sau-on data-zo-context="within:area.remediation" data-zo-review-disclosure="closed"}
+
+Nếu em còn nhầm ý nghĩa của khoảng tứ phân vị hoặc phương sai bằng không, thử nhiệm vụ sau.
+
 :::::: {#nv29 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV29" data-zo-function="function.confirmation" data-zo-number="32"}
 
-### Nhiệm vụ 32 — Phần giữa cùng một giá trị
+#### Nhiệm vụ 32 — Phần giữa cùng một giá trị
 
 ::::: {.zo-learning-guidance}
 ::: {.zo-learning-summary}
-Mở đề nhiệm vụ này khi đã chọn để tự kiểm
+Mở đề tự kiểm
 :::
 
 Mẫu giả định $3;8;8;8;8;8;8;13$. Tính khoảng tứ phân vị và phương sai. Dùng kết quả đánh giá câu “khoảng tứ phân vị bằng không thì mọi giá trị bằng nhau”.
@@ -1111,19 +1182,22 @@ Mẫu giả định $3;8;8;8;8;8;8;13$. Tính khoảng tứ phân vị và phư�
 :::::
 ::::::
 
-::::::::
-
-### Sau khi tự kiểm tra
-
-Đối chiếu đúng tiêu chí ở lời giải. Nếu đạt, ghi “đã xác nhận điểm này trong lượt” và quay về nhiệm vụ hoặc Điểm dừng đã gọi hỗ trợ: [Luyện tập](#luyen-tap), [sau Kiểm tra](#dung04), hoặc đúng [lượt Ôn lại](#on-lai). Nếu chưa đạt, đọc lại chỗ lập luận còn thiếu; không làm lặp một câu đã thuộc đáp án rồi nhận là bằng chứng mới.
 
 ## Nhật kí {#nhat-ky}
 
-Ghi rõ kết quả ngay sau Ôn nền và kết quả tự làm ở buổi sau. Bước điền tiếp có hỗ trợ, bài tự làm ngay sau mẫu và bài ôn sau một khoảng thời gian cung cấp những thông tin khác nhau; không gộp thành một lần đạt.
-
 []{#nhat-ki}
 
-Ghi khi có quyết định cần lưu hoặc kết thúc buổi học, không cần ghi sau từng phép tính. Mẫu giữ 14 trường của Nhật kí học tập dùng chung.
+Ghi khi còn vướng một bước, cần hẹn ngày ôn hoặc cần nhớ nơi sẽ học tiếp.
+
+- **Em đã tự làm gì?** Ghi nhiệm vụ và hỗ trợ đã dùng nếu có.
+- **Em còn vướng ở đâu?** Ghi rõ bước cần xem lại.
+- **Em đã sửa và thử lại thế nào?** Ghi riêng cách sửa và kết quả của bài mới nếu đã tự làm.
+- **Lần tới em làm gì?** Ghi nơi học tiếp và ngày hẹn kiểm lại nếu cần.
+
+**Ví dụ.** Khi tính phương sai từ bảng tần số, em đã chia cho số hàng. Em sửa mẫu số thành tổng tần số. Lần tới, em sẽ tự làm [Nhiệm vụ 27](#nv24) rồi quay lại Điểm dừng của chặng. Kết quả vào ngày hẹn: **Chưa kiểm lại**.
+
+<details id="mau-nhat-ki" class="zo-block zo-learning-guidance">
+<summary class="zo-block-title">Mẫu nhật kí chi tiết</summary>
 
 ::: {#r2g02-table-10 .table-scroll}
 | Trường | Em ghi |
@@ -1144,7 +1218,7 @@ Ghi khi có quyết định cần lưu hoặc kết thúc buổi học, không c
 | Quyết định tiếp theo | … |
 :::
 
-**Ví dụ ghi giả lập — không phải kết quả của một học sinh.**
+**Ví dụ ghi chi tiết.**
 
 ::: {#r2g02-table-11 .table-scroll}
 | Trường | Ví dụ ghi |
@@ -1161,17 +1235,19 @@ Ghi khi có quyết định cần lưu hoặc kết thúc buổi học, không c
 | Bài khắc phục mới | Chọn câu xác nhận đúng lỗi, chưa xem trước; ghi tên câu khi thực sự chọn. |
 | Trạng thái sau sửa | Chưa xác nhận vì chưa làm câu mới. |
 | Hẹn Ôn lại | Kiểm riêng lỗi này ở buổi kế tiếp; chưa hẹn ôn toàn gói khi chưa hoàn tất lượt chính. |
-| Kết quả sau khoảng trễ | Chưa có. |
+| Kết quả sau khoảng trễ | Chưa kiểm lại. |
 | Quyết định tiếp theo | Tự làm câu xác nhận rồi quay về Điểm dừng của chặng. |
 :::
 
-Không điền sẵn “đã đạt”. Giữ bằng chứng tự lực, kết quả sau hỗ trợ và kết quả sau khoảng trễ là ba thông tin riêng.
+</details>
 
-## Lời giải {#loi-giai}
+## Lời giải {#loi-giai data-zo-solution-prompts="true"}
 
-Đối chiếu sau khi tự làm. Với Kiểm tra, chỉ mở sau khi kết thúc toàn lượt. Mỗi lời giải dưới đây ứng với đúng nhiệm vụ mang cùng số; các bài sửa lỗi có thêm tiêu chí xác nhận.
+Sau khi tự làm, mở lời giải và đối chiếu từng bước. Bấm **Hiện đề bài** nếu cần đọc lại dữ kiện trong cùng khung. [Mũi tên cuối khung đưa em về chỗ vừa bấm **Xem lời giải** hoặc về đề gốc nếu mở từ mục lục.]{data-zo-solution-return="inline"}
 
-### Bài học
+### Bài học {#bài-học data-zo-solution-group="true"}
+
+#### Khởi động {#lg-khoi-dong}
 
 :::: {#giai01 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV01"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1180,8 +1256,11 @@ Lời giải Nhiệm vụ 01 — Đọc mẫu và xác định các số đặc 
 
 $n=5$, $\bar{x}=\frac{29}{5}=5{,}8$; trung vị $5$, $Q_1=4$, $Q_3=8$. Hai nửa dùng tính tứ phân vị là $3;5$ và $7;9$.
 
+::: {.answer-link}
+[Xem đề bài](#nv01)
+:::
+
 ::::
-[Xem đề bài](#nv01).
 
 :::: {#giai-kd02 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-KD02"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1190,8 +1269,11 @@ Lời giải Nhiệm vụ 02 — Đếm đủ quan sát trong bảng tần số
 
 Có $1+3+2=6$ quan sát. Trung bình là $\frac{1\cdot2+3\cdot4+2\cdot6}{6}=\frac{13}{3}$. Chia tổng ba giá trị cho $3$ đã bỏ qua số lần xuất hiện.
 
+::: {.answer-link}
+[Xem đề bài](#kd02)
+:::
+
 ::::
-[Xem đề bài](#kd02).
 
 :::: {#giai-kd03 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-KD03"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1200,8 +1282,11 @@ Lời giải Nhiệm vụ 03 — Bình phương và căn bậc hai số học
 
 $(-2)^2=4$, $\sqrt9=3$. Căn bậc hai số học là số không âm.
 
+::: {.answer-link}
+[Xem đề bài](#kd03)
+:::
+
 ::::
-[Xem đề bài](#kd03).
 
 :::: {#giai-kd04 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-KD04"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1210,8 +1295,13 @@ Lời giải Nhiệm vụ 04 — Đọc đầu mút của khoảng
 
 $10\notin[5;10)$ vì khoảng này gồm các số $x$ thỏa $5\le x<10$. Biên phải $10$ không được lấy.
 
+::: {.answer-link}
+[Xem đề bài](#kd04)
+:::
+
 ::::
-[Xem đề bài](#kd04).
+
+#### Sau Khởi động {#loi-giai-tu-kiem-bai-hoc}
 
 :::: {#giai02 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV02"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1220,8 +1310,11 @@ Lời giải Nhiệm vụ 05 — Trung bình còn thiếu thông tin gì?
 
 Hai tổng đều bằng $50$, cỡ mẫu đều $5$, nên trung bình bằng $10$. Giá trị chính giữa của mỗi mẫu là $10$. Tuy vậy, mẫu $A$ trải từ $8$ đến $12$, mẫu $B$ từ $2$ đến $18$; các giá trị ngoài cùng của $B$ cách trung tâm xa hơn. Câu trả lời phải chỉ ra sự khác nhau của vị trí các giá trị, không chỉ lặp lại hai trung bình.
 
+::: {.answer-link}
+[Xem đề bài](#nv02)
+:::
+
 ::::
-[Xem đề bài](#nv02).
 
 :::: {#giai03 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV03"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1230,8 +1323,11 @@ Lời giải Nhiệm vụ 06 — Đánh dấu để kiểm tra
 
 $R=12$, $Q_1=4$, $Q_3=7$, $\Delta_Q=3$; $L=-0{,}5$, $U=11{,}5$. Giá trị $14$ bị đánh dấu. Cần kiểm số liệu ghi gốc, đơn vị và điều kiện quan sát để phân biệt lỗi ghi nhận với một trường hợp hiếm nhưng thật. Thay $14$ bằng $24$ làm $R$ thành $22$, còn $\Delta_Q=3$ vì các vị trí quyết định hai tứ phân vị giữ nguyên.
 
+::: {.answer-link}
+[Xem đề bài](#nv03)
+:::
+
 ::::
-[Xem đề bài](#nv03).
 
 :::: {#giai04 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV04"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1240,8 +1336,11 @@ Lời giải Nhiệm vụ 07 — Ba phép lấy trung bình khác nhau
 
 Trung bình là $3$; các độ lệch $-2;-1;0;1;2$ cộng thành $0$. Tổng bình phương độ lệch bằng $10$, nên $s^2=2$ và $s=\sqrt2\approx1{,}41$. Trung bình khoảng cách tuyệt đối là $\frac{2+1+0+1+2}{5}=\frac65=1{,}2$, khác $\sqrt2$. Độ lệch chuẩn lấy căn sau khi lấy trung bình các bình phương, không lấy trung bình trực tiếp các khoảng cách tuyệt đối.
 
+::: {.answer-link}
+[Xem đề bài](#nv04)
+:::
+
 ::::
-[Xem đề bài](#nv04).
 
 :::: {#giai05 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV05"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1252,8 +1351,11 @@ Khoảng biến thiên $R_g=30$ phút; $Q_1=10$, $Q_3=20$, nên $\Delta_{Q,g}=10
 
 Nhập trung điểm $5;15;25$ cùng tần số $2;4;2$, tổng tần số $8$. Hai biên ngoài không phải hai giá trị thật đã biết; tứ phân vị được nội suy; trung điểm thay các giá trị bên trong nhóm. Vì thiếu các giá trị gốc, không được gọi những số đo này là chính xác của mẫu gốc.
 
+::: {.answer-link}
+[Xem đề bài](#nv05)
+:::
+
 ::::
-[Xem đề bài](#nv05).
 
 :::: {#giai06 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV06"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1262,10 +1364,13 @@ Lời giải Nhiệm vụ 09 — Viết lại một nhận xét
 
 Trong hai mẫu đã quan sát, $A$ có thời gian trung bình thấp hơn $5$ phút; $B$ có độ lệch chuẩn nhỏ hơn nên thời gian ít phân tán quanh trung bình của chính nó hơn theo số đo này. Muốn chọn dịch vụ cần nêu ưu tiên, chẳng hạn thời gian trung bình hay tính ổn định, và có thể cần dữ liệu về trễ hạn. Độ lệch chuẩn nhỏ hơn chưa đủ cho kết luận “tốt hơn” mọi mặt.
 
-::::
-[Xem đề bài](#nv06).
+::: {.answer-link}
+[Xem đề bài](#nv06)
+:::
 
-### Luyện tập
+::::
+
+### Luyện tập {#luyện-tập data-zo-solution-group="true"}
 
 :::: {#giai07 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV07"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1282,8 +1387,11 @@ $$
 
 Do đó $s^2=25{,}2$ mm bình phương và $s\approx5{,}02$ mm. Hai ngưỡng là $175{,}5$ và $203{,}5$ mm; không giá trị nào bị đánh dấu. Có thể nói phần giữa của mười quan sát có khoảng tứ phân vị $7$ mm, hoặc nêu độ lệch chuẩn cùng mẫu và đơn vị. Chưa đủ căn cứ khẳng định độ lệch chuẩn của toàn loài Adélie bằng $5{,}02$ mm: đây chỉ là mẫu trích theo thứ tự lưu, quy mô nhỏ.
 
+::: {.answer-link}
+[Xem đề bài](#nv07)
+:::
+
 ::::
-[Xem đề bài](#nv07).
 
 :::: {#giai08 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV08"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1292,8 +1400,11 @@ Lời giải Nhiệm vụ 11 — Cùng trung bình và khoảng biến thiên
 
 Cả hai mẫu có trung bình $6$, khoảng biến thiên $4$. Với $A$, $Q_1=4{,}5$, $Q_3=7{,}5$, nên $\Delta_Q=3$; tổng bình phương độ lệch bằng $10$, phương sai $2$. Với $B$, $Q_1=5$, $Q_3=7$, nên $\Delta_Q=2$; tổng bình phương độ lệch bằng $8$, phương sai $1{,}6$. Mẫu $B$ có ba quan sát đúng ở trung bình, trong khi hai đầu mút giống $A$. Khoảng biến thiên chưa ghi lại sự tập trung ấy.
 
+::: {.answer-link}
+[Xem đề bài](#nv08)
+:::
+
 ::::
-[Xem đề bài](#nv08).
 
 :::: {#giai09 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV09"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1304,8 +1415,11 @@ $n=12$. Chỉ các nhóm từ $[5;10)$ tới $[15;20)$ có số liệu, nên $R_
 
 Các trung điểm có tần số dương là $7{,}5;12{,}5;17{,}5$, trung bình nhóm $12{,}5$ phút. Phương sai bằng $\frac{3\cdot25+6\cdot0+3\cdot25}{12}=12{,}5$ phút bình phương; độ lệch chuẩn $\sqrt{12{,}5}\approx3{,}54$ phút. Khoảng biến thiên thật chưa biết: ta chỉ biết giá trị nhỏ nhất ít nhất $5$, lớn nhất nhỏ hơn $20$, nên khoảng biến thiên thật nhỏ hơn $15$ phút.
 
+::: {.answer-link}
+[Xem đề bài](#nv09)
+:::
+
 ::::
-[Xem đề bài](#nv09).
 
 :::: {#giai10 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV10"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1316,8 +1430,11 @@ Cả hai bảng đều có tần số $2;2$. Trung bình hai mẫu đều $10$. 
 
 Với $A$, phương sai nhóm thấp hơn phương sai thật; với $B$, phương sai nhóm cao hơn phương sai thật. Hai trường hợp phản bác hai khẳng định “luôn tăng” và “luôn giảm”. Việc ghép nhóm làm mất vị trí trong nhóm, không quyết định một chiều sai khác cố định.
 
+::: {.answer-link}
+[Xem đề bài](#nv10)
+:::
+
 ::::
-[Xem đề bài](#nv10).
 
 :::: {#giai11 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV11"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1326,8 +1443,11 @@ Lời giải Nhiệm vụ 14 — Xentimét hay milimét?
 
 Phương sai ban đầu là $0{,}16$ cm bình phương. Đổi sang mm: trung bình $160$ mm, phương sai $16$ mm bình phương, độ lệch chuẩn $4$ mm. Cộng thêm $5$ mm vào mỗi giá trị làm trung bình thành $165$ mm; phương sai vẫn $16$, độ lệch chuẩn vẫn $4$ theo các đơn vị tương ứng, vì trung bình cũng tăng $5$ nên mọi độ lệch được giữ nguyên.
 
+::: {.answer-link}
+[Xem đề bài](#nv11)
+:::
+
 ::::
-[Xem đề bài](#nv11).
 
 :::: {#giai12 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV12"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1336,28 +1456,42 @@ Lời giải Nhiệm vụ 15 — Lặp lại ổn định và gần chuẩn
 
 Cân $A$: trung bình $103$ g, phương sai $0$, trung bình cách chuẩn $3$ g. Cân $B$: trung bình $100$ g, phương sai $\frac23$ g bình phương, trung bình trùng chuẩn. Mẫu kết quả $A$ lặp lại ổn định hơn theo phương sai, nhưng sai lệch có hệ thống so với chuẩn. Phương sai xét độ lệch quanh trung bình mẫu, không xét độ lệch quanh giá trị chuẩn.
 
-::::
-[Xem đề bài](#nv12).
+::: {.answer-link}
+[Xem đề bài](#nv12)
+:::
 
-### Kiểm tra — Chỉ đối chiếu sau khi kết thúc lượt
+::::
+
+### Kiểm tra {#lg-kiem-tra data-zo-solution-group="true"}
+
+[]{#kiểm-tra-chỉ-đối-chiếu-sau-khi-kết-thúc-lượt}
 
 :::: {#giai13 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV13"}
 ::: {.r1-summary .zo-learning-summary}
-Lời giải Nhiệm vụ 16 — Thời gian chuẩn bị một đơn hàng · 3 điểm
+Lời giải Nhiệm vụ 16 — Thời gian chuẩn bị một đơn hàng
 :::
 
-a) $n=8$, tổng $72$, trung bình $9$ phút. $R=18-6=12$ phút. Hai nửa cho $Q_1=7$, $Q_3=9$, nên $\Delta_Q=2$ phút. **1,25 điểm:** trung bình 0,25; khoảng biến thiên 0,25; hai tứ phân vị 0,5; hiệu 0,25.
+a) $n=8$, tổng $72$, trung bình $9$ phút. $R=18-6=12$ phút. Hai nửa cho $Q_1=7$, $Q_3=9$, nên $\Delta_Q=2$ phút.
 
-b) Tổng bình phương độ lệch so với $9$ là $9+4+4+1+1+0+0+81=100$. Do đó $s^2=12{,}5$ phút bình phương, $s\approx3{,}54$ phút. **1 điểm:** phương sai 0,5; căn và kết quả 0,25; đơn vị 0,25.
+b) Tổng bình phương độ lệch so với $9$ là $9+4+4+1+1+0+0+81=100$. Do đó $s^2=12{,}5$ phút bình phương, $s\approx3{,}54$ phút.
 
-c) Ngưỡng dưới $7-1{,}5\cdot2=4$, ngưỡng trên $9+1{,}5\cdot2=12$; $18$ bị đánh dấu. Kiểm lại việc ghi giờ, đơn vị và tình huống chuẩn bị trước khi quyết định có lỗi số liệu hay có một đơn hàng thật sự kéo dài. **0,75 điểm:** ngưỡng 0,25; giá trị 0,25; giải thích cần kiểm thêm 0,25.
+c) Ngưỡng dưới $7-1{,}5\cdot2=4$, ngưỡng trên $9+1{,}5\cdot2=12$; $18$ bị đánh dấu. Kiểm lại việc ghi giờ, đơn vị và tình huống chuẩn bị trước khi quyết định có lỗi số liệu hay có một đơn hàng thật sự kéo dài.
+
+**Căn cứ cho điểm (3 điểm)**
+
+- **a · 1,25 điểm.** Trung bình đúng: 0,25 điểm. Khoảng biến thiên đúng: 0,25 điểm. Mỗi tứ phân vị đúng: 0,25 điểm. Khoảng tứ phân vị đúng: 0,25 điểm.
+- **b · 1 điểm.** Phương sai đúng: 0,5 điểm. Lấy căn và tính đúng độ lệch chuẩn: 0,25 điểm. Ghi đúng đơn vị của cả hai số đo: 0,25 điểm.
+- **c · 0,75 điểm.** Tính đúng hai ngưỡng: 0,25 điểm. Chỉ ra giá trị cần kiểm: 0,25 điểm. Nêu việc cần làm trước khi quyết định loại giá trị: 0,25 điểm.
+
+::: {.answer-link}
+[Xem đề bài](#nv13)
+:::
 
 ::::
-[Xem đề bài](#nv13).
 
 :::: {#giai14 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV14"}
 ::: {.r1-summary .zo-learning-summary}
-Lời giải Nhiệm vụ 17 — Chỉ còn bảng thời gian · 3 điểm
+Lời giải Nhiệm vụ 17 — Chỉ còn bảng thời gian
 :::
 
 a) $n=20$, $R_g=50-10=40$ phút. Tần số tích lũy $2;8;16;20$.
@@ -1367,7 +1501,7 @@ Q_1=20+\frac{5-2}{6}\cdot10=25,\qquad
 Q_3=30+\frac{15-8}{8}\cdot10=38{,}75.
 $$
 
-Vậy $\Delta_{Q,g}=13{,}75$ phút. **1,25 điểm:** khoảng biến thiên 0,25; mỗi tứ phân vị 0,25; khoảng tứ phân vị 0,5.
+Vậy $\Delta_{Q,g}=13{,}75$ phút.
 
 b) Trung điểm $15;25;35;45$. Tổng có trọng số $640$ nên $\bar{x}_g=32$ phút. Tổng bình phương trung điểm có trọng số là $22\,100$:
 
@@ -1375,16 +1509,25 @@ $$
 s_g^2=\frac{22\,100}{20}-32^2=81,\qquad s_g=9.
 $$
 
-Đơn vị lần lượt là phút bình phương và phút. **1,25 điểm:** trung bình 0,5; phương sai 0,5; độ lệch chuẩn và đơn vị 0,25.
+Đơn vị lần lượt là phút bình phương và phút.
 
-c) Câu báo cáo chưa đúng. $9$ phút là độ lệch chuẩn tính từ trung điểm và tần số nhóm; bảng không cho từng thời gian thật bên trong nhóm. Không được gọi nó là số chính xác của mẫu gốc. **0,5 điểm:** phân biệt đối tượng 0,25; giải thích thông tin mất và phép thay thế 0,25.
+c) Câu báo cáo chưa đúng. $9$ phút là độ lệch chuẩn tính từ trung điểm và tần số nhóm; bảng không cho từng thời gian thật bên trong nhóm. Không được gọi nó là số chính xác của mẫu gốc.
+
+**Căn cứ cho điểm (3 điểm)**
+
+- **a · 1,25 điểm.** Khoảng biến thiên đúng: 0,25 điểm. Mỗi tứ phân vị đúng: 0,25 điểm. Khoảng tứ phân vị đúng: 0,5 điểm.
+- **b · 1,25 điểm.** Trung bình đúng: 0,5 điểm. Phương sai đúng: 0,5 điểm. Độ lệch chuẩn đúng kèm đơn vị của các số đo: 0,25 điểm.
+- **c · 0,5 điểm.** Phân biệt độ lệch chuẩn từ bảng ghép nhóm với độ lệch chuẩn của mẫu gốc: 0,25 điểm. Giải thích vì sao dùng trung điểm thay cho các thời gian chưa biết: 0,25 điểm.
+
+::: {.answer-link}
+[Xem đề bài](#nv14)
+:::
 
 ::::
-[Xem đề bài](#nv14).
 
 :::: {#giai15 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV15"}
 ::: {.r1-summary .zo-learning-summary}
-Lời giải Nhiệm vụ 18 — Đúng hay sai, vì sao? · 2,5 điểm
+Lời giải Nhiệm vụ 18 — Đúng hay sai, vì sao?
 :::
 
 a) Đúng. Trung bình giữ nguyên; tử số có trọng số và cỡ mẫu đều gấp đôi, nên phương sai không đổi.
@@ -1397,26 +1540,40 @@ d) Sai. Biên nhóm chỉ giới hạn vị trí của giá trị ngoài cùng; 
 
 e) Sai. Hai trung bình đều bằng $2$, nhưng phương sai lần lượt là $\frac83$ và $\frac23$. Trung bình chưa ghi lại độ lớn của các độ lệch quanh nó.
 
-Mỗi ý **0,5 điểm** khi kết luận kèm lí do hoặc phản ví dụ đúng; chỉ khoanh đúng mà chưa giải thích nhận 0,25 điểm mỗi ý.
+**Căn cứ cho điểm (2,5 điểm)**
+
+- Mỗi ý **0,5 điểm** khi kết luận kèm lí do hoặc phản ví dụ đúng; chỉ kết luận đúng mà chưa giải thích nhận 0,25 điểm mỗi ý.
+
+::: {.answer-link}
+[Xem đề bài](#nv15)
+:::
 
 ::::
-[Xem đề bài](#nv15).
 
 :::: {#giai16 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV16"}
 ::: {.r1-summary .zo-learning-summary}
-Lời giải Nhiệm vụ 19 — Nhanh hơn hay ít biến động hơn? · 1,5 điểm
+Lời giải Nhiệm vụ 19 — Nhanh hơn hay ít biến động hơn?
 :::
 
-a) $A$ có thời gian trung bình thấp hơn $1$ phút; $B$ có độ lệch chuẩn nhỏ hơn, nên ít phân tán quanh trung bình của chính mẫu đó hơn theo số đo này. **0,5 điểm.**
+a) $A$ có thời gian trung bình thấp hơn $1$ phút; $B$ có độ lệch chuẩn nhỏ hơn, nên ít phân tán quanh trung bình của chính mẫu đó hơn theo số đo này.
 
-b) Không. Trung bình và độ lệch chuẩn không cho từng giá trị hoặc hai đầu mút; chưa chứng minh mọi lượt của $A$ đều nhanh hơn mọi lượt của $B$. **0,5 điểm.**
+b) Không. Trung bình và độ lệch chuẩn không cho từng giá trị hoặc hai đầu mút; chưa chứng minh mọi lượt của $A$ đều nhanh hơn mọi lượt của $B$.
 
-c) Chẳng hạn: “Nếu ưu tiên thời gian trung bình trong hai mẫu quan sát, chọn $A$; nếu ưu tiên độ phân tán quanh trung bình nhỏ, $B$ đáp ứng tiêu chí ấy hơn.” Có thể chấp nhận lựa chọn khác khi tiêu chí rõ và được dữ liệu hỗ trợ. **0,5 điểm.**
+c) Chẳng hạn: “Nếu ưu tiên thời gian trung bình trong hai mẫu quan sát, chọn $A$; nếu ưu tiên độ phân tán quanh trung bình nhỏ, $B$ đáp ứng tiêu chí ấy hơn.” Có thể chấp nhận lựa chọn khác khi tiêu chí rõ và được dữ liệu hỗ trợ.
+
+**Căn cứ cho điểm (1,5 điểm)**
+
+- **a · 0,5 điểm.** Nêu đúng quy trình có trung bình thấp hơn và quy trình có độ lệch chuẩn nhỏ hơn.
+- **b · 0,5 điểm.** Kết luận chưa đủ dữ kiện và giải thích bảng không cho biết các thời gian của từng lượt.
+- **c · 0,5 điểm.** Viết lựa chọn, nêu rõ tiêu chí và dùng dữ kiện trong bảng để giải thích.
+
+::: {.answer-link}
+[Xem đề bài](#nv16)
+:::
 
 ::::
-[Xem đề bài](#nv16) · [Đọc kết quả theo mục tiêu](#dung04).
 
-### Ôn lại
+### Ôn lại {#ôn-lại data-zo-solution-group="true"}
 
 :::: {#giai17 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV17"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1429,8 +1586,11 @@ Hai ngưỡng là $-0{,}5$ và $11{,}5$ phút; không có giá trị bị đánh
 
 Khi cộng $5$ phút, các đầu mút, tứ phân vị và trung bình đều tăng $5$ phút. Các hiệu và độ lệch quanh trung bình giữ nguyên, nên cả bốn số đo độ phân tán không đổi.
 
+::: {.answer-link}
+[Xem đề bài](#nv17)
+:::
+
 ::::
-[Xem đề bài](#nv17) · [Điểm dừng 05](#dung05).
 
 :::: {#giai18 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV18"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1450,8 +1610,11 @@ Khoảng cách không quá một độ lệch chuẩn tới trung bình nhóm t�
 
 Với mẫu $2;6;6;6;6;10$, hai nửa đều có trung vị $6$, nên $Q_1=Q_3=6$ và $\Delta_Q=0$. Trung bình bằng $6$, nhưng $s^2=\frac{16+0+0+0+0+16}{6}=\frac{16}{3}>0$. Hai đầu mút vẫn khác $6$. Khoảng tứ phân vị bằng $0$ chưa buộc mọi quan sát bằng nhau.
 
+::: {.answer-link}
+[Xem đề bài](#nv18)
+:::
+
 ::::
-[Xem đề bài](#nv18) · [Điểm dừng 06](#dung06).
 
 :::: {#giai19 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV19"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1466,10 +1629,13 @@ c) Chưa đủ. Cần biết số quan sát dưới ngưỡng hoặc phân bố 
 
 d) Trung điểm là $2;6;10$, cỡ mẫu $4$, trung bình nhóm $6$. Phương sai nhóm bằng $\frac{16+2\cdot0+16}{4}=8$ phút bình phương. Cả $C,D$ đều có tần số nhóm $1;2;1$ và trung bình $6$. Phương sai mẫu $C$ bằng $\frac{25+1+1+25}{4}=13$; của $D$ bằng $\frac{9+1+1+9}{4}=5$ phút bình phương. Vì $5<8<13$, giá trị từ bảng có thể thấp hơn hoặc cao hơn phương sai mẫu gốc; không phải một cận chung.
 
-::::
-[Xem đề bài](#nv19) · [Điểm dừng 07](#dung07).
+::: {.answer-link}
+[Xem đề bài](#nv19)
+:::
 
-### Ôn nền
+::::
+
+### Ôn nền {#ôn-nền data-zo-solution-group="true"}
 
 :::: {#giai20 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV20"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1478,8 +1644,11 @@ Lời giải Nhiệm vụ 23 — Đếm đủ quan sát
 
 Danh sách là $2;2;5;5;5;8$, cỡ mẫu $6$, trung bình $\frac{27}{6}=4{,}5$. Hai nửa cho $Q_1=2$, $Q_3=5$. Giá trị $5$ thuộc $[5;8)$ và không thuộc $[2;5)$. Đạt khi mỗi tần số được chuyển thành đúng số lần xuất hiện và giữ đúng biên nửa kín.
 
+::: {.answer-link}
+[Xem đề bài](#nv20)
+:::
+
 ::::
-[Xem đề bài](#nv20).
 
 :::: {#giai21 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV21"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1490,10 +1659,13 @@ $(-4)^2+2^2=20$; $(-4+2)^2=4$; $\sqrt{16}=4$. Bình phương tổng và tổng c
 
 Với mẫu có tần số: $n=4$, $\bar{x}=\frac{1+2\cdot3+7}{4}=3{,}5$ cm. Tổng bình phương độ lệch là $1\cdot6{,}25+2\cdot0{,}25+1\cdot12{,}25=19$ cm bình phương. Do đó $s^2=\frac{19}{4}=4{,}75$ cm bình phương và $s=\frac{\sqrt{19}}2$ cm. Đổi cm sang mm làm từng độ lệch gấp $10$, nên phương sai gấp $100$ thành $475$ mm bình phương, còn độ lệch chuẩn gấp $10$ thành $5\sqrt{19}$ mm. Bài ngay sau mẫu xác nhận bước vừa luyện; chưa đủ để kết luận em còn tự làm được ở buổi sau.
 
-::::
-[Xem đề bài](#nv21).
+::: {.answer-link}
+[Xem đề bài](#nv21)
+:::
 
-### Sửa lỗi
+::::
+
+### Sửa lỗi {#sửa-lỗi data-zo-solution-group="true"}
 
 :::: {#giai22 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV22"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1502,8 +1674,11 @@ Lời giải Nhiệm vụ 25 — Cùng hai đầu mút
 
 Hai mẫu cùng trung bình $5$ và $R=8$. Phương sai $A$ là $\frac{16+9+0+9+16}{5}=10$; phương sai $B$ là $\frac{16+1+0+1+16}{5}=6{,}8$. Đạt khi nêu rõ hai giá trị bên trong đã chuyển gần trung bình hơn nhưng hai đầu mút không đổi, nên khoảng biến thiên chưa phản ánh thay đổi ấy.
 
+::: {.answer-link}
+[Xem đề bài](#nv22)
+:::
+
 ::::
-[Xem đề bài](#nv22).
 
 :::: {#giai23 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV23"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1512,8 +1687,11 @@ Lời giải Nhiệm vụ 26 — Ba cách tính
 
 Trung bình bằng $2$. Tổng độ lệch có dấu là $-2-2+4=0$; trung bình khoảng cách tuyệt đối là $\frac83$; phương sai $\frac{4+4+16}{3}=8$, nên độ lệch chuẩn $2\sqrt2$. Đạt khi phân biệt sự triệt tiêu dấu, lấy trị tuyệt đối và bình phương rồi lấy căn.
 
+::: {.answer-link}
+[Xem đề bài](#nv23)
+:::
+
 ::::
-[Xem đề bài](#nv23).
 
 :::: {#giai24 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV24"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1528,8 +1706,11 @@ $$
 
 Có sáu đóng góp từ sáu quan sát, không phải hai. Gấp ba mọi tần số làm cả tổng có trọng số và cỡ mẫu gấp ba, giữ trung bình và phương sai. Đạt khi giải thích đúng mẫu số và tính bất biến này.
 
+::: {.answer-link}
+[Xem đề bài](#nv24)
+:::
+
 ::::
-[Xem đề bài](#nv24).
 
 :::: {#giai25 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV25"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1540,8 +1721,11 @@ Các nhóm có số liệu trải từ $4$ đến $12$, nên $R_g=8$. Có $n=4$;
 
 Chẳng hạn mẫu $7;7;8;8$ phù hợp với bảng nhưng có khoảng biến thiên $1$, trung bình $7{,}5$ và phương sai $0{,}25$. Đạt đúng lỗi đang sửa khi bỏ đúng nhóm trống ngoài cùng, chọn đúng nhóm và nội suy đúng tứ phân vị nếu đó là chỗ đã sai, hoặc dùng một mẫu gốc cụ thể để chỉ ra số đo thật chưa được bảng xác định. Không lấy việc đúng một phép tính thay cho xác nhận các phép tính còn lại.
 
+::: {.answer-link}
+[Xem đề bài](#nv25)
+:::
+
 ::::
-[Xem đề bài](#nv25).
 
 :::: {#giai26 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV26"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1550,8 +1734,11 @@ Lời giải Nhiệm vụ 29 — Đánh dấu rồi làm gì?
 
 $Q_1=5{,}5$, $Q_3=7$, $\Delta_Q=1{,}5$. Hai ngưỡng $3{,}25$ và $9{,}25$, nên $20$ bị đánh dấu. Cần phân biệt lỗi nhập/đo với một quan sát hiếm nhưng đúng. Đạt khi tính đúng ngưỡng và không coi ngưỡng là bằng chứng tự động cho phép xóa.
 
+::: {.answer-link}
+[Xem đề bài](#nv26)
+:::
+
 ::::
-[Xem đề bài](#nv26).
 
 :::: {#giai27 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV27"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1560,8 +1747,11 @@ Lời giải Nhiệm vụ 30 — Đổi đơn vị một lần nữa
 
 Độ lệch chuẩn $5$ cm; đổi đơn vị được phương sai $2\,500$ mm bình phương và độ lệch chuẩn $50$ mm. Cộng $100$ mm vào mọi giá trị không đổi độ lệch so với trung bình, nên hai số đo phân tán giữ nguyên. Đạt khi phân biệt hệ số $10$ của độ lệch chuẩn với hệ số $100$ của phương sai.
 
+::: {.answer-link}
+[Xem đề bài](#nv27)
+:::
+
 ::::
-[Xem đề bài](#nv27).
 
 :::: {#giai28 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV28"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1570,8 +1760,11 @@ Lời giải Nhiệm vụ 31 — Hai đặc điểm của phép đo
 
 Mẫu $A$ ít phân tán quanh trung bình hơn theo độ lệch chuẩn. Trung bình mẫu $B$ gần chuẩn hơn: khoảng cách $0{,}1$ g so với $1$ g của $A$. Chưa biết từng giá trị nên không kết luận mọi phép đo của $B$ gần chuẩn hơn mọi phép đo của $A$. Đạt khi phân biệt so sánh độ phân tán, so sánh trung bình với chuẩn và khẳng định về từng quan sát.
 
+::: {.answer-link}
+[Xem đề bài](#nv28)
+:::
+
 ::::
-[Xem đề bài](#nv28).
 
 :::: {#giai29 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV29"}
 ::: {.r1-summary .zo-learning-summary}
@@ -1580,18 +1773,25 @@ Lời giải Nhiệm vụ 32 — Phần giữa cùng một giá trị
 
 $Q_1=Q_3=8$, nên $\Delta_Q=0$. Trung bình $8$, tổng bình phương độ lệch $25+25=50$, nên $s^2=\frac{50}{8}=6{,}25$. Mẫu vẫn có $3$ và $13$. Đạt khi giải thích được khoảng tứ phân vị chỉ phản ánh phần giữa, còn điều kiện phương sai bằng $0$ liên quan đến mọi quan sát.
 
+::: {.answer-link}
+[Xem đề bài](#nv29)
+:::
+
 ::::
-[Xem đề bài](#nv29) · [Trở về nơi đã gọi hỗ trợ](#sua-loi).
 
-## Nguồn và cách dùng dữ liệu {#nguon}
-
-Chương trình xác định yêu cầu cần đạt; sách cung cấp định nghĩa, quy tắc và phạm vi nội dung. Lời giảng, ví dụ, nhiệm vụ, lời giải và các hình trong bản thảo được ZO Math biên soạn.
+## Tài liệu {#nguon}
 
 - **Chương trình giáo dục phổ thông môn Toán 2018**, Bộ Giáo dục và Đào tạo, trang 85–86: số gần đúng, sai số, số đo phân tán mẫu không ghép nhóm; trang 110: số đo phân tán mẫu ghép nhóm và yêu cầu giải thích, kết luận.
 - **Toán 10, Tập một — Kết nối tri thức với cuộc sống**, Nhà xuất bản Giáo dục Việt Nam, Bài 12, trang 73–77; Bài 13, trang 78–81 về trung vị và tứ phân vị đã học ở Đọc dữ liệu và đo xu thế trung tâm; Bài 14, trang 84–88 về độ phân tán và giá trị bất thường.
 - **Toán 12, Tập một — Kết nối tri thức với cuộc sống**, Nhà xuất bản Giáo dục Việt Nam, Bài 9, trang 75–79; Bài 10, trang 80–83. Bản đối chiếu thuộc bộ sách đã đăng ký trong hồ sơ khóa học.
-- **Palmer Penguins**, Allison Horst, Alison Hill và Kristen Gorman: [giới thiệu dữ liệu](https://allisonhorst.github.io/palmerpenguins/), [bảng dữ liệu nguồn](https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv). Nhiệm vụ 10 dùng số đo thật từ bản dữ liệu đã được lưu và đăng ký ở Đọc dữ liệu và đo xu thế trung tâm, không thay đổi giá trị hoặc điền ô thiếu. Dữ liệu này đã có thể được gặp trong Đọc dữ liệu và đo xu thế trung tâm, nên được dùng cho luyện tập có đối chiếu, không dùng làm bằng chứng dữ liệu chưa lộ của Kiểm tra.
 
-Các bộ số còn lại là mẫu giả định có chủ đích để học và tự kiểm; chúng không phải số liệu khảo sát về một tổ chức hay một thiết bị có thật. Nhiệm vụ Kiểm tra, Ôn lại và xác nhận sau sửa có dữ liệu riêng; ví dụ đã giải không được tính lại thành bằng chứng độc lập.
+### Số đo chim cánh cụt ở quần đảo Palmer {#palmer-penguins}
+
+Bộ dữ liệu về chim cánh cụt (Palmer Penguins) do Allison Horst, Alison Hill và Kristen Gorman tập hợp từ số liệu của Kristen Gorman và chương trình nghiên cứu dài hạn tại trạm Palmer. [Nhiệm vụ 10](#nv07) dùng cột `flipper_length_mm`, ghi chiều dài cánh bơi bằng mm, trong phần số liệu Adélie năm 2007. Các số đo được giữ nguyên và ô thiếu được bỏ qua khi tính.
+
+- [Giới thiệu bộ dữ liệu](https://allisonhorst.github.io/palmerpenguins/)
+- [Bảng số liệu Palmer Penguins dùng trong bài (CSV)](https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv), giấy phép CC0.
+
+ZO Math biên soạn lời giảng, nhiệm vụ, lời giải và hình minh họa. Ngoài phần trích trên, các mẫu số liệu trong chuyên đề đều là giả định.
 
 ::::::::::::

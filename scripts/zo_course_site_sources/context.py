@@ -2,7 +2,7 @@
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 from datetime import datetime
-import os,json,hashlib,shutil
+import os,json,hashlib,shutil,re
 import yaml
 from bs4 import BeautifulSoup
 
@@ -49,6 +49,38 @@ def presence_data():
     fields={d.get_text(' ',strip=True):d.find_next_sibling('dd').get_text(' ',strip=True) for d in doc.select('dt')}
     target=cfg['target']
     return dict(target=target,status=cfg['status'],date=datetime.fromisoformat(target).strftime('%H:%M · %d/%m/%Y'),notice='Ngày thi năm 2027 chưa được xác nhận; mốc này dùng để tham khảo khi lập kế hoạch ôn tập.',source=cfg['source_url'],qr=rel(Path('assets/course_site_2027/qr.jpg')),invitation=doc.select_one('.support-content > p').get_text(' ',strip=True),bank=fields['Ngân hàng'],account=fields['Số tài khoản'],owner=fields['Chủ tài khoản'],memo=fields['Nội dung chuyển khoản'])
+def limit_reader_catalog(text,page):
+    config=ROOT/page.parent/'giao_dien/html.json'
+    settings=json.loads(config.read_text('utf-8')) if config.is_file() else {}
+    keys=settings.get('reader_catalog')
+    if keys is None:return text
+    show_pending=settings.get('reader_catalog_show_pending') is True
+    owner=next((key for key, path in PAGES.items() if path==page),None)
+    if not isinstance(keys,list) or owner not in keys or len(keys)!=len(set(keys)) or not set(keys)<=set(KEYS):
+        raise ValueError(f'Invalid public reader catalog for {page}')
+    menu=r'<details class="course-switcher">.*?</details>'
+    data=r'(<script id="page-data" type="application/json">)(.*?)(</script>)'
+    def trim_menu(match):
+        def render_item(link):
+            key, label = link.groups()
+            if key in keys:
+                return link[0]
+            if show_pending:
+                label = label.removesuffix(' <small>Chưa phát hành</small>')
+                return f'<a data-course-page="{key}" aria-disabled="true">{label} <small>Chưa phát hành</small></a>'
+            return ''
+        return re.sub(r'<a\b[^>]*data-course-page="([^"]+)"[^>]*>(.*?)</a>', render_item, match[0], flags=re.S)
+    def trim_data(match):
+        payload=json.loads(match[2]);items=payload['catalog']
+        if set(keys)-{item['id'] for item in items}:
+            raise ValueError(f'Missing entries in the reader catalog for {page}')
+        payload['catalog']=[item for item in items if item['id'] in keys]
+        return match[1]+json.dumps(payload,ensure_ascii=False).replace('</','<\\/')+match[3]
+    text,menus=re.subn(menu,trim_menu,text,flags=re.S)
+    text,blocks=re.subn(data,trim_data,text,flags=re.S)
+    if (menus,blocks)!=(1,1):raise ValueError(f'Expected one reader catalog for {page}')
+    return text
+
 def finish(text,page):
     doc=BeautifulSoup(text,'html.parser')
     routes={'index.html':PAGES['home'],**{k+'.html':PAGES[k] for k in KEYS}}
@@ -74,4 +106,4 @@ def finish(text,page):
     if doc.find(id='zo-web-analytics') is None:
         analytics=BeautifulSoup((ROOT/'assets/html/web-analytics.html').read_text('utf-8'),'html.parser')
         for node in list(analytics.contents):doc.body.append(node.extract())
-    return str(doc)
+    return limit_reader_catalog(str(doc), page)
