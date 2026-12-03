@@ -9,6 +9,8 @@
   addEventListener('resize', syncDockHeight);
   syncDockHeight();
   const dialog = document.querySelector('#presence-dialog');
+  const supportCopy = {"title": "Mời ZO Math một ly trà sữa 🧋", "invitation": "Nếu tài liệu giúp bạn học Toán dễ hơn một chút, tụi mình vui lắm! Một ly trà sữa từ bạn sẽ tiếp sức cho ZO Math soạn thêm bài và chia sẻ miễn phí."};
+  dialog.querySelector('[data-presence-panel="support"] > p').textContent = supportCopy.invitation;
   const target = Date.parse(info.target);
   const auto = document.querySelector('#exam-auto');
   let returnFocus = null;
@@ -114,7 +116,7 @@
     returnFocus = button;
     const name = button.dataset.openPresence;
     dialog.querySelectorAll('[data-presence-panel]').forEach(n => { n.hidden = n.dataset.presencePanel !== name; });
-    document.querySelector('#presence-dialog-title').textContent = ({support:'Bảo trợ ZO Math',timer:'Ngày thi Toán 2027',appearance:'Tùy chọn giao diện'})[name];
+    document.querySelector('#presence-dialog-title').textContent = ({support:supportCopy.title,timer:'Ngày thi Toán 2027',appearance:'Tùy chọn giao diện'})[name];
     document.querySelector('.presence-copy-status').textContent = '';
     update();
     dialog.showModal();
