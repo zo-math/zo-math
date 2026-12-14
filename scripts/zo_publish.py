@@ -762,17 +762,30 @@ class LinkCollector(HTMLParser):
 def private_references(text: str, relative: str, config: Mapping[str, Any]) -> list[str]:
     """Inspect literal paths too, not only clickable href/src attributes."""
     deny = config["denylist"]
+    ordinary_globs = [glob for glob in deny["globs"] if glob not in COURSE_PDF_GLOBS]
+    public_host = config["custom_domain"]["cname"].casefold()
     found: set[str] = set()
     # JSON strings are decoded separately below. This also handles escaped slashes
     # in inline HTML scripts and character references in text/attributes.
     tokens = re.findall(r'''[^\s"'<>`{}\[\](),;=]+''', unescape(text).replace("\\/", "/"))
     for token in tokens:
         decoded = decoded_reference(token)
-        if "/" not in decoded and decoded not in deny["paths"]:
-            continue
         candidate = normalized_public_path(decoded)
         local = normalized_public_path(str(PurePosixPath(relative).parent / candidate))
-        if any(path_denied(item, deny["paths"], deny["globs"]) for item in (candidate, local)):
+        if ("/" in decoded or decoded in deny["paths"]) and any(
+                path_denied(item, deny["paths"], ordinary_globs) for item in (candidate, local)):
+            found.add(token)
+        if not config.get('course_pdfs_paused') or not candidate.lower().endswith('.pdf'):
+            continue
+        try:
+            url = urlsplit(decoded)
+            same_host = url.hostname and url.hostname.casefold() == public_host
+        except ValueError:
+            continue
+        if (url.netloc or url.scheme) and not same_host:
+            continue
+        resolved = candidate if same_host or url.path.startswith('/') else local
+        if paused_course_pdf(resolved, config):
             found.add(token)
     return sorted(found)
 
