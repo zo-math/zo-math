@@ -13,13 +13,18 @@ def course_pages():
                    ['chuyen-de.html','cach-hoc.html','da-luu.html',*[g['file'] for g in GUIDES]]})
 
 
-def snapshot(root, target, pages=None, pdfs=None):
+def snapshot(root, target, pages=None, pdfs=None, config=None, retire_course_pdfs=False):
     from zo_course_site_sources import context as c
     from zo_html_dependencies import preview_files
     root=Path(root).resolve();docs=root/'docs';explicit=pages is not None
     known=set(course_pages())
     pages=sorted({p.safe_relative(name,'existing HTML page') for name in pages}) if explicit else sorted(known)
     selected_pdfs={p.safe_relative(name,'existing PDF') for name in (pdfs or [])}
+    config = config or {}
+    if retire_course_pdfs and not config.get('course_pdfs_paused'):
+        raise p.ConfigError('Course PDF publication must be paused before retirement.')
+    if any(p.paused_course_pdf(name, config) for name in selected_pdfs):
+        raise p.ConfigError('Course PDF publication is paused.')
     if not pages or any(not name.endswith('.html') for name in pages):
         raise p.ConfigError('Select existing HTML output paths.')
     record=json.loads((root/c.HOME/'_quy_trinh/ho_so/current_site_build.json').read_text('utf-8')) if known.intersection(pages) else {}
@@ -41,8 +46,17 @@ def snapshot(root, target, pages=None, pdfs=None):
         if file.suffix.lower()=='.pdf' and name not in selected_pdfs:referenced_pdfs.add(name)
         else:canonical[name]=p.sha256(file)
     before=p.tree_manifest(target,True)
+    retired = {name for name in before['files'] if p.paused_course_pdf(name, config)}
+    if explicit and retired and not retire_course_pdfs:
+        raise p.ConfigError('Retiring public course PDFs requires prepare --course-html.')
+    if explicit and retired:
+        untouched = set(before['files']) - set(pages)
+        for name in sorted(path for path in untouched if path.endswith('.html')):
+            references = p.asset_dependencies(target, before, [name])
+            if references & retired:
+                raise p.ConfigError('Select the public page still using a retired course PDF: '+name)
     preserved={name:item['sha256'] for name,item in before['files'].items()
-               if name.endswith('.pdf') and name not in selected_pdfs}
+               if name.lower().endswith('.pdf') and name not in selected_pdfs and name not in retired}
     pdf_hashes={name:canonical[name] for name in selected_pdfs}
     verify_files(root,pdf_hashes)
     if not referenced_pdfs<=set(preserved):

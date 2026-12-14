@@ -189,6 +189,10 @@ def load_config(root: Path, raw_path: str) -> tuple[Path, dict[str, Any]]:
             section,
         )
         data[section]["globs"] = string_list(data[section].get("globs", []), section, True)
+    if not isinstance(data.get("course_pdfs_paused", False), bool):
+        raise ConfigError("course_pdfs_paused phải là true hoặc false.")
+    if data.get("course_pdfs_paused"):
+        data["denylist"]["globs"].extend(COURSE_PDF_GLOBS)
     limit = data.get("default_max_file_size")
     if not isinstance(limit, int) or limit <= 0:
         raise ConfigError("default_max_file_size phải là số nguyên dương.")
@@ -229,6 +233,16 @@ def load_config(root: Path, raw_path: str) -> tuple[Path, dict[str, Any]]:
         if path_denied(required, denied, denied_globs):
             raise ConfigError(f"Tệp bắt buộc nằm trong denylist: {required}")
     return path, data
+
+
+COURSE_PDF_GLOBS = (
+    "content/thpt/on_thi_toan_thpt/hoc_lieu/**/*.pdf",
+    "content/thpt/on_thi_toan_thpt/tot_nghiep_thpt/2027/**/*.pdf",
+)
+
+
+def paused_course_pdf(path, config):
+    return config.get("course_pdfs_paused", False) and path_denied(path, (), COURSE_PDF_GLOBS)
 
 
 def glob_match(path: str, pattern: str) -> bool:
@@ -789,7 +803,7 @@ def course_pdf_issues(public: Path, files: set[str], source_root: Path | None = 
         if result.returncode != 0:
             raise RuntimeError('Committed PDF validator failed: ' + result.stderr)
         return json.loads(result.stdout)
-    from zo_pdf_contract import validate_canonical_pdf_provenance
+    from zo_pdf_print_state import validate_pdf_print_provenance
     source_root = Path(__file__).resolve().parents[1]
     issues = []
     inherited_pdfs = inherited_pdfs or {}
@@ -806,7 +820,7 @@ def course_pdf_issues(public: Path, files: set[str], source_root: Path | None = 
             relative = prefix + '/' + definition['output']
             if relative not in files:
                 continue
-            errors = [] if relative in inherited_pdfs else validate_canonical_pdf_provenance(source_root, source_root / prefix / 'index.qmd', variant=variant)
+            errors = [] if relative in inherited_pdfs else validate_pdf_print_provenance(source_root, source_root / prefix / 'index.qmd', variant=variant)
             if errors:
                 issues.append({'type':'stale-course-pdf', 'path':relative, 'variant':variant, 'errors':errors})
             canonical = source_root / relative
@@ -1879,6 +1893,8 @@ def parser() -> argparse.ArgumentParser:
     value.add_argument("--navigation-only-page", action="append", default=[], help="prepare: inherit published learner HTML and update only its canonical course menu; must also be in --page.")
     value.add_argument("--video-only-page", action="append", default=[], help="prepare: add source-declared videos to published canonical HTML, preserving every existing byte and asset; must also be in --page.")
     value.add_argument("--page", action="append", default=[], help="prepare: giới hạn HTML; lặp lại cho từng trang, vẫn kèm tài nguyên phụ thuộc.")
+    value.add_argument("--retire-course-pdfs", action="store_true",
+                       help="prepare --page: retire paused course PDFs while updating only explicitly selected HTML.")
     value.add_argument('--d0-pdf', action='store_true',
                        help='prepare --page D0: include the one current, receipted D0 PDF.')
     value.add_argument('--with-pdfs', action='store_true',
@@ -1893,6 +1909,9 @@ def parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     started = time.perf_counter()
     args = parser().parse_args(argv)
+    if args.retire_course_pdfs and (args.command != 'prepare' or not args.page or args.with_pdfs or args.d0_pdf):
+        print('ERROR: --retire-course-pdfs requires scoped prepare without PDF products.', file=sys.stderr)
+        return EXIT_USAGE
     if args.command == 'prepare' and (args.full_render or args.committed_source or args.allow_global_inputs_for_pages or args.navigation_only_page or args.video_only_page):
         print('ERROR: Phát hành chỉ dùng tài nguyên đã có. Dựng/chỉnh HTML là nhiệm vụ tài liệu riêng; prepare không render hoặc tạo lại HTML.', file=sys.stderr)
         return EXIT_USAGE

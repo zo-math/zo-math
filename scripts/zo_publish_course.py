@@ -167,6 +167,7 @@ def selected_indexes(rendered, pages, config, allow_body=False):
 
 def candidate(target, docs, rendered, destination, pages, pdfs, config, approved_files=None, inherited_pdfs=None, preserved_pdfs=None):
     before = p.tree_manifest(target, True)
+    retired = {name for name in before['files'] if p.paused_course_pdf(name, config)}
     for name, digest in (preserved_pdfs or {}).items():
         if before['files'].get(name, {}).get('sha256') != digest:
             raise p.ConfigError('Preserved PDF differs from existing public tree: '+name)
@@ -196,16 +197,13 @@ def candidate(target, docs, rendered, destination, pages, pdfs, config, approved
             raise p.ConfigError('Canonical dependency not public: '+name)
     rendered.mkdir(parents=True)
     p.copy_manifest(docs, rendered, {'files': {name: raw['files'][name] for name in selected}})
-    # Some existing pages are selected only to validate a shared asset update.
-    # Their exact HTML requires no replacement of existing public index entries.
     indexed_pages = pages
     if preserved_pdfs is not None:
-        indexed_pages = [
-            name for name in pages if before['files'].get(name) != raw['files'][name]
-        ]
+        indexed_pages = [name for name in pages if before['files'].get(name) != raw['files'][name]]
     selected_indexes(rendered, indexed_pages, config, allow_body=preserved_pdfs is not None)
     destination.mkdir(parents=True)
-    p.copy_manifest(target, destination, before)
+    p.copy_manifest(target, destination, {'files': {name: item for name, item in before['files'].items()
+                                                   if name not in retired}})
     overlay=p.tree_manifest(rendered)
     overlay['files']={name:item for name,item in overlay['files'].items() if name not in {'search.json','sitemap.xml'}}
     p.copy_manifest(rendered, destination, overlay)
@@ -215,7 +213,8 @@ def candidate(target, docs, rendered, destination, pages, pdfs, config, approved
     manifest = p.tree_manifest(destination)
     difference = p.exact_diff(before, manifest)
     issues = list(indexes['issues'])
-    issues.extend({'type': 'output-scope', 'path': x} for x in difference['add']+difference['update']+difference['delete'] if x not in selected | {'search.json', 'sitemap.xml'})
+    issues.extend({'type': 'output-scope', 'path': x} for x in difference['add']+difference['update']+difference['delete']
+                  if x not in selected | retired | {'search.json', 'sitemap.xml'})
     changed_assets = set(difference['update'])-set(pages)-{'search.json','sitemap.xml'}
     for name in before['files']:
         if changed_assets and name.endswith('.html') and name not in pages:
@@ -294,7 +293,8 @@ def prepare(root, target, config_path, config, args, source_state, target_state)
     if getattr(args,'course_html',False) or getattr(args,'built_pages',False):
         from zo_publish_course_html import snapshot, verify_snapshot
         captured=snapshot(root,target,args.page if getattr(args,'built_pages',False) else None,
-                          pdfs=getattr(args,'built_pdfs',None))
+                          pdfs=getattr(args,'built_pdfs',None), config=config,
+                          retire_course_pdfs=getattr(args,'retire_course_pdfs',False))
         verifier=lambda checkout: verify_snapshot(checkout,captured)
     seal = verifier(root)
     stage = root/config['prepare']['staging_dir']
