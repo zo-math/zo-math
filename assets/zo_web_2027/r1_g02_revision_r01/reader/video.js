@@ -1,54 +1,9 @@
-/* Optional videos: lazy load, clear release notices, stop when hidden. */
+/* Optional media is loaded when the card is open, regardless of local dates. */
 (() => {
   'use strict';
   const videos = [...document.querySelectorAll('.zo-learning-video[data-youtube-id]')];
-  const players = new Map();
-  let api;
-  function youtubeAPI() {
-    if (window.YT?.Player) return Promise.resolve(window.YT);
-    if (api) return api;
-    api = new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      const previous = window.onYouTubeIframeAPIReady;
-      const timer = setTimeout(() => reject(new Error('YouTube API timeout')), 15000);
-      window.onYouTubeIframeAPIReady = () => {
-        clearTimeout(timer);
-        resolve(window.YT);
-        if (typeof previous === 'function') previous();
-      };
-      script.src = 'https://www.youtube.com/iframe_api';
-      script.async = true;
-      script.onerror = () => { clearTimeout(timer); reject(new Error('YouTube API unavailable')); };
-      document.head.append(script);
-    }).catch(error => { api = null; throw error; });
-    return api;
-  }
-  function clearNotice(video) {
-    video.querySelectorAll('.zo-video-status, .zo-video-retry').forEach(node => node.remove());
-  }
-  function stop(video) {
-    players.get(video)?.destroy();
-    players.delete(video);
-    video.querySelector('.zo-video-player').replaceChildren();
-  }
-  function trackAvailability(video, frame) {
-    const current = () => frame.isConnected && video.querySelector('iframe') === frame;
-    youtubeAPI().then(YT => {
-      if (!current()) return;
-      const available = () => {
-        if (!current()) return;
-        clearNotice(video);
-        video.dataset.publicPlayback = 'public';
-      };
-      const player = new YT.Player(frame, { events: {
-        onReady: available,
-        onStateChange: event => {
-          if ([YT.PlayerState.PLAYING, YT.PlayerState.CUED].includes(event.data)) available();
-        }
-      }});
-      players.set(video, player);
-    }).catch(() => { /* Playback works without the optional state API. */ });
-  }
+  const attempts = new Map();
+
   function visible(video) {
     if (!video.open || video.closest('[hidden]') || !video.getClientRects().length) return false;
     for (let node = video.parentElement; node; node = node.parentElement) {
@@ -56,38 +11,74 @@
     }
     return true;
   }
-  function sync() {
-    videos.forEach(video => {
-      const host = video.querySelector('.zo-video-player');
-      const scheduled = Date.parse(video.dataset.scheduledAt || '');
-      const pending = video.dataset.publicPlayback === 'pending';
-      if (pending && (!Number.isFinite(scheduled) || Date.now() < scheduled)) {
-        if (host.firstChild) stop(video);
-        return;
-      }
-      // At the release time the player replaces the schedule in place.
-      clearNotice(video);
-      if (!visible(video)) { if (host.firstChild) stop(video); return; }
-      if (host.firstChild) return;
-      const id = video.dataset.youtubeId;
-      if (!/^[\w-]{11}$/.test(id)) return;
-      const frame = document.createElement('iframe');
-      frame.src = `https://www.youtube-nocookie.com/embed/${id}?playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
-      frame.title = video.querySelector('summary').textContent.trim();
-      frame.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      host.append(frame);
-      trackAvailability(video, frame);
-    });
+
+  function clearNotice(video) {
+    video.querySelectorAll('.zo-video-status, .zo-video-retry').forEach(node => node.remove());
   }
+
+  function stop(video) {
+    attempts.get(video)?.playback?.destroy();
+    attempts.delete(video);
+    video.querySelector('.zo-video-player').replaceChildren();
+    clearNotice(video);
+  }
+
+  async function start(video) {
+    if (!visible(video)) return;
+    stop(video);
+    const host = video.querySelector('.zo-video-player');
+    const id = video.dataset.youtubeId;
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id || '')) return;
+    const attempt = {};
+    attempts.set(video, attempt);
+    const status = document.createElement('p');
+    status.className = 'zo-video-status';
+    status.setAttribute('role', 'status');
+    host.before(status);
+    const retry = document.createElement('button');
+    retry.className = 'zo-video-retry button secondary';
+    retry.type = 'button';
+    retry.textContent = 'Thử lại';
+    retry.hidden = true;
+    status.after(retry);
+    retry.addEventListener('click', () => start(video));
+    try {
+      const {mountYouTube, playbackMessage} = await import('./zo_course_video_player.mjs');
+      if (attempts.get(video) !== attempt || !visible(video)) return;
+      attempt.playback = mountYouTube(host, id, {
+        title: video.querySelector('summary').textContent.trim(),
+        onStatus(state) {
+          if (attempts.get(video) !== attempt) return;
+          status.textContent = playbackMessage(state);
+          status.hidden = state === 'playing';
+          retry.hidden = !['unavailable', 'unconfirmed'].includes(state);
+        },
+      });
+    } catch {
+      if (attempts.get(video) !== attempt) return;
+      status.textContent = 'Chưa mở được video. Em thử lại sau.';
+      status.hidden = false;
+      retry.hidden = false;
+    }
+  }
+
+  function sync() {
+    for (const video of videos) {
+      if (!video.querySelector('.zo-video-player')) continue;
+      if (!visible(video)) {
+        if (attempts.has(video)) stop(video);
+      } else if (!attempts.has(video)) {
+        start(video);
+      }
+    }
+  }
+
   document.addEventListener('toggle', sync, true);
   window.addEventListener('hashchange', sync);
   window.addEventListener('popstate', sync);
   window.addEventListener('focus', sync);
-  setInterval(sync, 30000);
   new MutationObserver(sync).observe(document.body, {
-    subtree: true, attributes: true, attributeFilter: ['hidden', 'open']
+    subtree: true, attributes: true, attributeFilter: ['hidden', 'open'],
   });
   sync();
 })();

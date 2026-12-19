@@ -1,0 +1,37 @@
+.nam-home-card {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3.6vw, 3.25rem);
+  padding: clamp(.9rem, 2.15vw, 1.6rem);
+  border: 1px solid var(--opening-line);
+  border-radius: 22px;
+  background: var(--zo-gray-1, #fff);
+  box-shadow: var(--opening-shadow);
+  scroll-margin-top: 110px;
+}
+.nam-home-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.nam-home-copy h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  line-height: 1.18;
+}
+.nam-home-copy p {
+  max-width: 38ch;
+  margin: .65rem 0 1rem;
+}
+.nam-home-copy .button {
+  display: inline-flex;
+  justify-content: center;
+  min-height: 44px;
+}
+@media (max-width: 600px) {
+  .nam-home-card { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
