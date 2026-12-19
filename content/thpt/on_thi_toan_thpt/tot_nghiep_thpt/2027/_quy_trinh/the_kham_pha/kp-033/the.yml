@@ -1,0 +1,39 @@
+topic: r5_g01
+source:
+  anchor: gm02
+  label: Gợi mở — Hai cách tiếp tục cùng một đoạn đầu
+  presentation: restatement
+  problem: |-
+    Một dãy số có bốn số hạng đầu là $3;7;11;15$. Đề bài không cho thêm điều kiện nào về dãy số.
+
+    Một bạn điền $19$ vào vị trí thứ năm vì ba lần liên tiếp đều tăng $4$. Đó có phải là giá trị duy nhất có thể điền không? Hãy thử viết hai quy tắc cùng cho bốn số hạng đầu nhưng khác nhau ở vị trí thứ năm.
+reading: gm02
+focus: Nhiều quy tắc cùng khớp đoạn đầu
+scenario: Một dãy số bắt đầu bằng $3;7;11;15$. Đề bài không cho quy tắc nào khác.
+question: Số hạng thứ năm có bắt buộc bằng 19 không?
+exploration:
+  type: investigation
+  lead: Bốn số hạng đầu của một dãy số là $3;7;11;15$. Chưa biết quy tắc cho các số hạng sau.
+  observe: Cùng bắt đầu từ $3$, $7$, $11$, $15$. Hãy đổi quy tắc và nhìn số hạng đầu tiên mà hai dãy không còn trùng nhau.
+  first: |-
+    **Vì sao ta nghĩ đến $19$?**
+
+    Ba bước đầu đều tăng $4$. Nếu mọi bước về sau cũng thế, số hạng thứ năm phải bằng $15+4=19$.
+
+    Điều ta vừa dùng thêm là quy tắc ấy tiếp tục đúng.
+  second: |-
+    **Có cách khác vẫn khớp đề bài không?**
+
+    Giữ nguyên bốn số đầu rồi đặt mọi số hạng từ vị trí thứ năm trở đi bằng $0$. Ta đã xác định một dãy vô hạn cũng thỏa mãn mọi dữ kiện đề bài.
+
+    Hai dãy khác nhau ngay ở vị trí thứ năm.
+  conclusion: '**Số hạng thứ năm không bắt buộc bằng $19$.** Nếu biết thêm dãy là cấp số cộng, ta có thể khẳng định số tiếp theo là $19$.'
+  trials:
+    Luôn cộng 4: $3,\ 7,\ 11,\ 15,\ \mathbf{19},\ 23,\ 27,\ldots$
+    Từ vị trí 5 ghi 0: $3,\ 7,\ 11,\ 15,\ \mathbf{0},\ 0,\ 0,\ldots$
+preview:
+  prompt: Thử điền số thứ năm. Quy tắc nào cho dãy em chọn?
+  trials:
+    '?': '$3,\quad 7,\quad 11,\quad 15,\quad ?,\ldots$'
+    '19': '$3,\quad 7,\quad 11,\quad 15,\quad \mathbf{19},\ldots$'
+    '0': '$3,\quad 7,\quad 11,\quad 15,\quad \mathbf{0},\ldots$'

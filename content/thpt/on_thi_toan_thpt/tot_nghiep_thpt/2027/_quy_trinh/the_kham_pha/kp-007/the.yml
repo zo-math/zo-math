@@ -1,0 +1,29 @@
+topic: r2_g02
+source:
+  anchor: nv22
+  label: Nhiệm vụ 25 — Cùng hai đầu mút
+  presentation: excerpt
+  problem: |-
+    Hai mẫu giả định $A:1;2;5;8;9$ và $B:1;4;5;6;9$. So sánh trung bình, khoảng biến thiên và phương sai. Chỉ rõ một thông tin khoảng biến thiên bỏ qua.
+reading: hoc-phuong-sai
+focus: Trung bình và khoảng biến thiên
+image: tai_nguyen/so-do.svg
+alt: Mẫu A gồm 1, 2, 5, 8, 9. Mẫu B gồm 1, 4, 5, 6, 9. Hai hàng dùng chung một thang đo.
+scenario: Mỗi chấm là một giá trị. Hai mẫu A và B có cùng trung bình và cùng khoảng biến thiên.
+question: Hai mẫu có phân tán như nhau quanh số trung bình không? Hãy kiểm tra bằng phương sai.
+image_width_em: 20.7
+exploration:
+  type: investigation
+  lead: Hai mẫu A và B đều có năm giá trị, tổng bằng $25$ và hai đầu mút là $1$ và $9$. Cả hai cùng có trung bình $5$ và khoảng biến thiên $8$.
+  observe: Giữ nguyên ba chấm ở $1$, $5$ và $9$. Hai chấm còn lại đã dịch chuyển ra sao?
+  first: |-
+    **Hai chấm tạo nên khác biệt**
+
+    Ở mẫu A, hai giá trị $2$ và $8$ cùng cách trung bình $3$ đơn vị. Sang mẫu B, hai giá trị $4$ và $6$ chỉ còn cách trung bình $1$ đơn vị.
+  second: |-
+    **Tính cả năm độ lệch**
+
+    Bình phương các độ lệch rồi cộng lại, ta được $16+9+0+9+16=50$ ở A và $16+1+0+1+16=34$ ở B.
+
+    Chia mỗi tổng cho $5$, ta được hai phương sai lần lượt là $10$ và $6{,}8$.
+  conclusion: '**Mẫu B ít phân tán quanh số trung bình hơn.** Khoảng biến thiên chỉ phụ thuộc vào hai đầu mút nên đã bỏ qua sự dịch chuyển ấy.'

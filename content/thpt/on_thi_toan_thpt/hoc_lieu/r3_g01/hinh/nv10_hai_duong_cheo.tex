@@ -1,0 +1,50 @@
+\documentclass[10pt,tikz,border=4pt]{standalone}
+\usepackage{fontspec,unicode-math,pgfplots}
+\usetikzlibrary{arrows.meta}
+\input{zo_graph_v02.tex}
+
+\tikzset{
+  box edge/.style={draw=zoGraphVTwoAxis,line width=.55pt},
+  guide/.style={draw=zoGraphVTwoAxis!65,line width=.48pt,dash pattern=on 1.5pt off 1.2pt},
+  vector/.style={draw=zoGraphVTwoAxis,line width=.85pt,-{Straight Barb[length=5pt,width=4.5pt]}},
+  result/.style={vector,draw=zoGraphVTwoStrong,line width=1.18pt},
+  label text/.style={text=zoGraphVTwoText,inner sep=1pt,font=\normalsize},
+  secondary label/.style={font=\small}
+}
+
+\newcommand{\BaseParallelogram}{%
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3.15,0);
+  \coordinate (C) at (4.1,1.4);
+  \coordinate (D) at (.95,1.4);
+  \coordinate (E) at (2.05,.7);
+  \draw[box edge] (A)--(B)--(C)--(D)--cycle;
+}
+\newcommand{\PointLabels}[1]{%
+  \foreach \point in {A,B,C,D,E}
+    \fill[zoGraphVTwoTextStrong] (\point) circle[radius=1.3pt];
+  \node[label text,below left=1pt] at (A) {$A$};
+  \node[label text,below right=1pt] at (B) {$B$};
+  \node[label text,above right=1pt] at (C) {$C$};
+  \node[label text,above left=1pt] at (D) {$D$};
+  \node[label text,above=5pt,#1] at (E) {$E$};
+}
+
+\begin{document}
+\begin{tikzpicture}
+  \BaseParallelogram
+  \ifdefined\NvTenPartB
+    \draw[guide] (A)--(C);
+    \draw[vector] (B)--(A);
+    \draw[vector] (B)--(C);
+    \draw[result] (B)--(D);
+    \PointLabels{secondary label}
+  \else
+    \draw[guide] (B)--(D);
+    \draw[vector] (A)--(B);
+    \draw[vector] (A)--(D);
+    \draw[result] (A)--(C);
+    \PointLabels{}
+  \fi
+\end{tikzpicture}
+\end{document}

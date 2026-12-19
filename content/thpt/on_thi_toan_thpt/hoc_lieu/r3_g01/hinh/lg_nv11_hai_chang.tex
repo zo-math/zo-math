@@ -1,0 +1,16 @@
+\input{lg_figures.tex}
+\begin{document}
+% Coordinates in the plane of the route, with AC as the first axis.
+\begin{tikzpicture}[x=.94cm,y=.94cm]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at ({13/sqrt(21)},{sqrt(125/21)});
+  \coordinate (C) at ({sqrt(21)},0);
+  \draw[vector] (A)--(B);
+  \draw[vector] (B)--(C);
+  \draw[result] (A)--(C);
+  \node[dot,label={[point label]below left:$A$}] at (A) {};
+  \node[dot,label={[point label]above:$B$}] at (B) {};
+  \node[dot,label={[point label]below right:$C$}] at (C) {};
+  \node[zo graph v02 font sentinel] at (A) {x};
+\end{tikzpicture}
+\end{document}

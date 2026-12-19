@@ -1,0 +1,43 @@
+% Canonical TikZ source. The YAML records the original geometry.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{tkz-euclide}
+\input{assets/tex/zo-geometry-styles.tex}
+
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoint(0,0){A}
+  \tkzDefPoint(2.6,0){B}
+  \tkzDefPoint(4.4,1.8){C}
+  \tkzDefPoint(3.1,3.1){D}
+  \tkzDefPoint(2.34,0.12){BLeft}
+  \tkzDefPoint(2.34,-0.12){BRight}
+  \tkzDefPoint(4.1313,1.701){CLeft}
+  \tkzDefPoint(4.301,1.5313){CRight}
+  \tkzDefPoint(3.199,2.8313){DLeft}
+  \tkzDefPoint(3.3687,3.001){DRight}
+  \tkzDefPoint(2.8313,3.001){ADLeft}
+  \tkzDefPoint(3.001,2.8313){ADRight}
+
+  \tkzDrawSegment[zo geometry visible](A,B)
+  \tkzDrawSegment[zo geometry visible](BLeft,B)
+  \tkzDrawSegment[zo geometry visible](BRight,B)
+  \tkzDrawSegment[zo geometry visible](B,C)
+  \tkzDrawSegment[zo geometry visible](CLeft,C)
+  \tkzDrawSegment[zo geometry visible](CRight,C)
+  \tkzDrawSegment[zo geometry visible](C,D)
+  \tkzDrawSegment[zo geometry visible](DLeft,D)
+  \tkzDrawSegment[zo geometry visible](DRight,D)
+  \tkzDrawSegment[zo geometry main hidden](A,D)
+  \tkzDrawSegment[zo geometry main](ADLeft,D)
+  \tkzDrawSegment[zo geometry main](ADRight,D)
+  \tkzDrawPoints[zo geometry point](A,B,C,D)
+
+  \tkzLabelPoint[zo geometry label,below left=3pt and 3pt](A){$A$}
+  \tkzLabelPoint[zo geometry label,below=5pt](B){$B$}
+  \tkzLabelPoint[zo geometry label,right=6pt](C){$C$}
+  \tkzLabelPoint[zo geometry label,above=5pt](D){$D$}
+  \node[opacity=0] at (A) {x};
+\end{tikzpicture}
+\end{document}

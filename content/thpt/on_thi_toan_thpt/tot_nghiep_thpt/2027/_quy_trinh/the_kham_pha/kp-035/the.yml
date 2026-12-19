@@ -1,0 +1,40 @@
+topic: r5_g03
+source:
+  anchor: gm04
+  label: Gợi mở 04 · Tăng theo tỉ lệ trên lượng ngay trước
+  presentation: excerpt
+  problem: |-
+    Một lượng ban đầu bằng $200$ đơn vị. Mỗi lần nó tăng $10\%$ so với lượng ngay trước. Hai lần tăng đầu thêm bao nhiêu đơn vị? Sau hai lần, có thể tính bằng $200+2\cdot20$ không?
+reading: gm04
+focus: Cùng tỉ lệ tăng trên hai lượng khác nhau
+scenario: Ban đầu có 200 đơn vị. Mỗi lần tăng 10% so với lượng hiện có. Lần đầu tăng thêm 20 đơn vị.
+question: Lần thứ hai có tăng thêm đúng 20 đơn vị không?
+exploration:
+  type: investigation
+  lead: Ban đầu có 200 đơn vị. Mỗi lần tăng 10% so với lượng hiện có. Lần đầu tăng thêm 20 đơn vị.
+  observe: |-
+    Lần thứ hai, $10\%$ được tính trên $200$ hay $220$ đơn vị?
+
+    | Lần tăng | Trước khi tăng | Tăng thêm |
+    |---|---:|---:|
+    | 1 | 200 | 20 |
+    | 2 | 220 | 22 |
+  first: |-
+    **Hai đơn vị ở đâu ra?**
+
+    Sau lần đầu, ta có $200+20=220$ đơn vị. Lần sau, cả $200$ đơn vị ban đầu lẫn $20$ đơn vị vừa thêm đều tăng $10\%$.
+
+    Phần cũ góp thêm $20$, phần mới góp thêm $2$. Tổng cộng tăng $22$ đơn vị.
+  second: |-
+    **So với cách cộng đều**
+
+    Nếu lần nào cũng thêm $20$, sau hai lần ta có $240$. Nhưng tăng $10\%$ mỗi lần nghĩa là nhân lượng hiện có với $1{,}1$. Ta được $200\cdot1{,}1^2=242$.
+  conclusion: '**Lần thứ hai tăng thêm $22$ đơn vị.** Tỉ lệ giữ nguyên, còn lượng làm căn cứ tính đã tăng.'
+preview:
+  prompt: Phần màu đỏ bằng 10% của lượng nào?
+  trials:
+    Lần thứ nhất: 'Chia 200 thành 10 phần bằng nhau.'
+    Lần thứ hai: 'Chia $200+20$ thành 10 phần bằng nhau.'
+  diagrams:
+    Lần thứ nhất: {kind: tenths, values: [200], alt: 'Đoạn dài 200 chia 10 phần, tô một phần.'}
+    Lần thứ hai: {kind: tenths, values: [220], alt: 'Đoạn dài 220 theo cùng tỉ lệ, vẫn chia 10 phần và tô một phần.'}

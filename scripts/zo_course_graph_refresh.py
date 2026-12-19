@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def inputs(root=ROOT):
     tool=graphics_root(root)
-    values={str(p.relative_to(tool)).replace('\\','/'):digest(p) for p in [tool/'zo_graph.py',tool/'graph/zo_graph_build.py',tool/'graph/axis_ticks.py',tool/'graph/tex/zo_graph_v02.tex',tool/'graph/tex/zo_graph_v04.tex',tool/'graph/profiles/lesson-g03.json',*sorted((tool/'assets/fonts').glob('STIXTwo*.otf'))]}
+    values={str(p.relative_to(tool)).replace('\\','/'):digest(p) for p in [tool/'zo_graph.py',tool/'graph/zo_graph_build.py',tool/'graph/axis_ticks.py',tool/'graph/tex/zo_graph_v02.tex',tool/'graph/tex/zo_graph_v04.tex',tool/'graph/tex/zo_course_2027_graph.tex',tool/'graph/tex/zo_course_2027_graph_approved.tex',tool/'graph/profiles/lesson-g03.json',*sorted((tool/'assets/fonts').glob('STIXTwo*.otf'))]}
     values['project/scripts/zo_course_graph_refresh.py']=digest(Path(root)/'scripts/zo_course_graph_refresh.py')
     return values
 def refresh(package, reviewed_sources=()):

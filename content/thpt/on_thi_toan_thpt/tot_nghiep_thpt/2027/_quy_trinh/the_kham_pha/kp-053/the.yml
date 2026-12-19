@@ -1,0 +1,42 @@
+topic: r7_g05
+source:
+  anchor: hoc-2
+  label: 2. Vận tốc có dấu và quãng đường
+  presentation: excerpt
+  problem: |-
+    Một xe mô hình chạy thẳng sang phải $5$ m rồi sang trái $5$ m. Nếu chọn chiều sang phải là dương, vị trí cuối thay đổi bao nhiêu so với vị trí đầu? Tổng quãng đường có bằng số ấy không?
+reading: gm02
+focus: Độ dời khác quãng đường và tọa độ
+scenario: Một xe mô hình chạy thẳng sang phải 5 m rồi chạy ngược lại 5 m. Chiều sang phải được chọn là chiều dương.
+question: Độ dời và quãng đường của xe có bằng nhau không?
+exploration:
+  type: investigation
+  lead: Một xe mô hình chạy thẳng sang phải 5 m rồi chạy ngược lại 5 m. Chiều sang phải được chọn là chiều dương.
+  observe: |-
+    Hãy hình dung xe có một đồng hồ đo quãng đường. Khi xe quay lại, đồng hồ có chạy lùi không?
+
+    | Chặng | Độ dời | Quãng đường |
+    |---|---:|---:|
+    | Đi sang phải | $+5$ m | $5$ m |
+    | Đi sang trái | $-5$ m | $5$ m |
+  first: |-
+    **So vị trí cuối với vị trí đầu**
+
+    Chọn điểm xuất phát làm gốc. Chạy sang phải, xe tới tọa độ $5$ m. Chạy ngược lại, xe về đúng gốc.
+
+    Độ dời của cả chuyến là $(+5)+(-5)=0$ m.
+  second: |-
+    **Đếm số mét xe đã chạy**
+
+    Ở chặng về, xe vẫn đi thêm $5$ m. Khi tính quãng đường, ta cộng độ dài từng chặng, được $5+5=10$ m.
+  conclusion: '**Độ dời bằng $0$ m, quãng đường bằng $10$ m.** Độ dời bằng không cho biết xe đã về nơi xuất phát, dù xe có thể đã đi rất xa.'
+preview:
+  prompt: Theo dõi vị trí xe trên đường đi và về.
+  trials:
+    Đi 5 m: 'Xe vừa đến chỗ quay đầu.'
+    Về 2 m: 'Xe đã đi ngược lại 2 m.'
+    Về 5 m: 'Xe đã trở về chỗ xuất phát.'
+  diagrams:
+    Đi 5 m: {kind: travel, values: [5], alt: 'Xe ở mốc 5 m.'}
+    Về 2 m: {kind: travel, values: [3], alt: 'Xe ở mốc 3 m sau khi lùi 2 m.'}
+    Về 5 m: {kind: travel, values: [0], alt: 'Xe ở mốc 0 m sau hai chặng ngược chiều.'}

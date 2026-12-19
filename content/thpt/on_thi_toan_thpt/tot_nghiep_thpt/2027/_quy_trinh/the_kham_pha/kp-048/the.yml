@@ -1,0 +1,38 @@
+topic: r6_g07
+source:
+  anchor: fig-hai-ho-bon-nghiem
+  label: Hình Hai họ, bốn nghiệm khác nhau
+  presentation: restatement
+  problem: |-
+    Khi giải phương trình $\cos 2x=\cos x$, một bạn thu được hai họ nghiệm $x=2m\pi$ và $x=\frac{2n\pi}{3}$ với $m,n\in\mathbb Z$. Trên đoạn $[0;2\pi]$, bạn đếm được hai giá trị từ họ thứ nhất và bốn giá trị từ họ thứ hai.
+
+    Bạn kết luận phương trình có sáu nghiệm trên đoạn này. Em có đồng ý không? Hãy viết các nghiệm phân biệt và giải thích cách đếm hai đầu mút.
+reading: vd03
+focus: Đếm hai lần một nghiệm
+scenario: Giải $\cos 2x=\cos x$ trên $[0;2\pi]$ thu được hai họ. Họ $x=2m\pi$ cho 2 giá trị, họ $x=\frac{2n\pi}{3}$ cho 4 giá trị, với $m,n$ nguyên.
+question: Có thể cộng lại và kết luận phương trình có 6 nghiệm không?
+full_image: tai_nguyen/so-do.svg
+alt: 'Hai hàng cùng thang đo: họ thứ nhất có các mốc 0 và 2 pi; họ thứ hai đã chứa cả hai mốc này cùng hai pi phần ba và bốn pi phần ba.'
+image_width_em: 20.8
+exploration:
+  type: investigation
+  lead: Giải $\cos 2x=\cos x$ trên $[0;2\pi]$ thu được hai họ. Họ $x=2m\pi$ cho 2 giá trị, họ $x=\frac{2n\pi}{3}$ cho 4 giá trị, với $m,n$ nguyên.
+  observe: Đọc hai hàng theo cùng một thang đo. Những giá trị nào xuất hiện ở cả hai hàng?
+  first: |-
+    **Vì sao hai họ trùng nhau một phần?**
+
+    Từ $2x=x+2m\pi$ hoặc $2x=-x+2n\pi$ ta được hai họ trên.
+
+    Chọn $n=3m$ thì $\frac{2n\pi}3=2m\pi$. Vậy mọi nghiệm của họ thứ nhất đều có trong họ thứ hai.
+  second: |-
+    **Đếm trên đoạn đã cho**
+
+    Điều kiện $0\le\frac{2n\pi}3\le2\pi$ cho $n=0,1,2,3$. Ta thu được $0$, $\frac{2\pi}3$, $\frac{4\pi}3$ và $2\pi$.
+
+    Hai đầu mút ứng với cùng một điểm trên đường tròn nhưng là hai số thực khác nhau.
+  conclusion: '**Phương trình có $4$ nghiệm phân biệt trên $[0;2\pi]$.** Phép cộng $2+4$ đếm mỗi đầu mút hai lần.'
+preview:
+  prompt: Liệt kê từng họ trên cùng đoạn $[0;2\pi]$.
+  trials:
+    Họ thứ nhất: '$0,\quad 2\pi$'
+    Họ thứ hai: '$0,\quad \dfrac{2\pi}{3},\quad \dfrac{4\pi}{3},\quad 2\pi$'

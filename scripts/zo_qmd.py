@@ -1189,6 +1189,19 @@ def _early_source_policy_check(root: Path, args: argparse.Namespace) -> int:
 
 
 def command_checker(root: Path, mode: str, args: argparse.Namespace) -> int:
+    from zo_course_site import relevant, project_rendered, validate_render_scope
+    course_paths = relevant(args.paths) if mode == "render" else []
+    topics_catalog = getattr(args, "topics_catalog", False)
+    home_only = getattr(args, "home_only", False)
+    if home_only:
+        from zo_course_site import c
+        if (not args.html_only or args.staged or topics_catalog or len(args.paths) != 1
+                or course_paths != [c.PAGES["home"].with_suffix(".qmd")]):
+            print("ERROR: --home-only cần đúng trang Nhà và --html-only.", file=sys.stderr)
+            return EXIT_FAILED
+    if topics_catalog and (not args.html_only or len(course_paths) != 1 or len(args.paths) != 1):
+        print("ERROR: --topics-catalog cần một trang QMD của khóa 2027 và --html-only.", file=sys.stderr)
+        return EXIT_FAILED
     if mode == "scope":
         preflight = _early_source_policy_check(root, args)
         if preflight != EXIT_OK:
@@ -1204,17 +1217,34 @@ def command_checker(root: Path, mode: str, args: argparse.Namespace) -> int:
     )
     if mode == "render" and getattr(args, "html_only", False):
         command.append("--html-only")
-    from zo_course_site import relevant, project_rendered, validate_render_scope
-    course_paths = relevant(args.paths) if mode == "render" else []
     if course_paths:
         validate_render_scope(course_paths)
     previous_profile = os.environ.get("QUARTO_PROFILE")
     if course_paths and getattr(args, "html_only", False) and previous_profile is None:
         os.environ["QUARTO_PROFILE"] = "on-thi-preview"
     try:
+        if mode == "render" and getattr(args, "html_only", False) and not args.staged:
+            import zo_course_site as site
+            isolated_entries = {site.c.PAGES[key].with_suffix('.qmd') for key in ('home', 'd0')}
+            if len(args.paths) == 1 and len(course_paths) == 1 and course_paths[0] in isolated_entries:
+                from zo_course_site_home import render_entry
+                try:
+                    return render_entry(site, course_paths[0], args.report, home_only=home_only)
+                except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                    print(f"ERROR: {exc}", file=sys.stderr)
+                    return EXIT_FAILED
+            if (course_paths and len(course_paths) == len(args.paths)
+                    and not (set(course_paths) & isolated_entries)
+                    and all(source.parent.name in site.c.KEYS for source in course_paths)):
+                from zo_course_site_home import render_entries
+                try:
+                    return render_entries(site, course_paths, args.report)
+                except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                    print(f"ERROR: {exc}", file=sys.stderr)
+                    return EXIT_FAILED
         result = _run_step(root, f"QMD {mode.upper()}", command)
         if result == EXIT_OK and course_paths:
-            return project_rendered(course_paths, args.report)
+            return project_rendered(course_paths, args.report, topics=topics_catalog)
         return result
     finally:
         if previous_profile is None:
@@ -1498,7 +1528,10 @@ def parser() -> argparse.ArgumentParser:
         parents=[common],
         help="Điều phối kiểm định nguồn, render và kiểm định đầu ra.",
     )
+    render_parser.add_argument("--home-only", action="store_true", help="Chỉ dựng trang Nhà của Ôn toán 2027, giữ nguyên các trang con.")
     render_parser.add_argument("--html-only", action="store_true", help="Chỉ dựng HTML; giữ kiểm nguồn và bỏ nhánh PDF.")
+    render_parser.add_argument("--topics-catalog", action="store_true",
+                               help="Dựng thêm danh mục Chuyên đề khi phát hành cục bộ một gói.")
 
     regression = subparsers.add_parser(
         "regression",

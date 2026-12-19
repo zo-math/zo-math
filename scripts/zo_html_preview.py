@@ -36,7 +36,9 @@ def occupied(port):
     try:
         with socket.create_connection(('127.0.0.1', port), timeout=.3):
             return True
-    except OSError:
+    except OSError as exc:
+        if isinstance(exc, PermissionError) or getattr(exc, 'winerror', None) == 10013:
+            raise PermissionError('Windows denied local preview socket access (10013); server readiness cannot be checked.') from exc
         return False
 
 
@@ -44,7 +46,10 @@ def matches(url, expected):
     try:
         with HTTP.open(url, timeout=2) as response:
             return response.status == 200 and hashlib.sha256(response.read()).hexdigest() == expected
-    except (OSError, URLError):
+    except (OSError, URLError) as exc:
+        cause = exc.reason if isinstance(exc, URLError) else exc
+        if isinstance(cause, PermissionError) or getattr(cause, 'winerror', None) == 10013:
+            raise PermissionError('Windows denied local preview socket access (10013); server readiness cannot be checked.') from exc
         return False
 
 
@@ -93,9 +98,12 @@ def shortcut(root, page, port):
                f'python -B "%~dp0{repo}\\scripts\\zo_python.py" -B "%~dp0{repo}\\scripts\\zo_html_preview.py" '
                f'--page "%~dp0{name}" --port {port}\r\n'
                'if errorlevel 1 pause\r\nendlocal\r\n')
-    if launcher.exists() and launcher.read_bytes() != content.encode('utf-8'):
+    encoded = content.encode('utf-8')
+    if target.stem != 'index' and launcher.exists() and launcher.read_bytes() != encoded:
+        launcher = target.with_name(f'Mo_ban_xem_HTML_{target.stem}.cmd')
+    if launcher.exists() and launcher.read_bytes() != encoded:
         raise ValueError('Tệp mở nhanh đã có nội dung khác; không ghi đè: ' + str(launcher))
-    launcher.write_bytes(content.encode('utf-8'))
+    launcher.write_bytes(encoded)
     return str(launcher)
 
 

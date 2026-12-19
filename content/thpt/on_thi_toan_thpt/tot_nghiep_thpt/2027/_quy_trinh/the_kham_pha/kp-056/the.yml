@@ -1,0 +1,36 @@
+topic: r8_g03
+source:
+  anchor: dinh-huong
+  label: Định hướng bài học — bài toán ô chữ nhật với giới hạn chiều rộng
+  presentation: restatement
+  problem: |-
+    Một ô trang trí hình chữ nhật có cạnh dưới nằm trên đường kính của nửa đường tròn bán kính $5$ m. Hai đỉnh trên nằm trên cung tròn. Cần chọn kích thước sao cho diện tích ô lớn nhất.
+
+    Bản thiết kế ghi chiều rộng “không quá $6$ m”. Nếu sửa thành “nhỏ hơn $6$ m”, liệu còn chọn được một ô có diện tích lớn nhất không? Hãy so sánh hai trường hợp.
+reading: vd03
+focus: Bỏ biên và cận không đạt
+image: tai_nguyen/do-thi.svg
+image_width_em: 21.7
+alt: Hình chữ nhật nội tiếp nửa đường tròn. Bán kính 5 m nối tâm O với góc trên bên phải, tạo tam giác vuông có hai cạnh góc vuông x và h.
+scenario: Ô chữ nhật có cạnh dưới trên đường kính, hai đỉnh trên thuộc nửa đường tròn bán kính 5 m.
+question: Đổi giới hạn chiều rộng từ “không quá 6 m” sang “nhỏ hơn 6 m” có làm mất ô đạt diện tích lớn nhất không?
+exploration:
+  type: investigation
+  lead: Ô chữ nhật có cạnh dưới trên đường kính, hai đỉnh trên thuộc nửa đường tròn bán kính 5 m.
+  observe: Từ nửa chiều rộng $x$, làm sao tính được chiều cao $h$?
+  first: |-
+    **Diện tích tăng đến tận biên**
+
+    Hai đỉnh trên cùng độ cao nên đối xứng qua trục đứng đi qua tâm. Ta có $h=\sqrt{25-x^2}$ và $A(x)=2x\sqrt{25-x^2}$. Với $0<x\le3$, đạo hàm $A'(x)=\frac{2(25-2x^2)}{\sqrt{25-x^2}}>0$.
+
+    Nếu cho phép $x=3$, ô rộng $6$ m và cao $4$ m đạt diện tích lớn nhất $24$ m².
+  second: |-
+    **Nếu chiều rộng phải dưới $6$ m**
+
+    Với bất kì $x<3$ đang xét, chọn $t=\frac{x+3}{2}$. Khi đó $x<t<3$.
+
+    Ô mới vẫn đủ hẹp mà $A(t)>A(x)$. Vậy không ô nào có diện tích lớn nhất.
+  conclusion: '**Đổi “không quá” thành “nhỏ hơn” đã loại mất ô lớn nhất.** Diện tích vẫn có thể tiến sát $24$ m² nhưng không còn đạt được giá trị ấy.'
+resources:
+  - title: Nguồn đồ thị
+    path: tai_nguyen/do-thi.tex

@@ -1,0 +1,49 @@
+topic: r8_g04
+source:
+  anchor: nv23f
+  label: Ý f — Cùng bản ghi, khác giá trị giữa mốc
+  presentation: excerpt
+  problem: |-
+    Chỉ biết một đại lượng có $8$ g lúc phút $0$ và $16$ g lúc phút $4$. Kiểm hai mô hình $Q_1(t)=8+2t$ và $Q_2(t)=8+\frac{t^2}{2}$ trên $[0;4]$. Chúng có cùng khớp bản ghi không? So lượng tại phút $2$ và giải thích điều bản ghi chưa cho biết.
+reading: nv23f
+focus: Hai mô hình khớp cả hai mốc đo
+scenario: |-
+  Thiết bị ghi 8 g lúc đầu và 16 g ở phút 4. Với $0\le t\le4$ (phút), hai mô hình cho lượng chất (g) là
+  $Q_1(t)=8+2t$ và $Q_2(t)=8+\frac{t^2}2$.
+question: Cả hai có khớp bản ghi không? Ở phút thứ 2 có nhất thiết là 12 g không?
+exploration:
+  type: investigation
+  lead: Thiết bị ghi $8$ g ở phút $0$ và $16$ g ở phút $4$. Xét hai mô hình $Q_1(t)=8+2t$ và $Q_2(t)=8+\frac{t^2}2$ trên $[0;4]$, với $t$ tính bằng phút và lượng chất tính bằng gam.
+  observe: Hai đồ thị gặp nhau ở hai mốc đã đo. Tại $t=2$, em đọc được hai giá trị nào?
+  first: |-
+    **Vì sao cả hai đều khớp?**
+
+    Lúc đầu, cả hai mô hình đều cho $8$ g. Sau bốn phút, lượng tăng theo $Q_1$ là $2\cdot4=8$ g, theo $Q_2$ là $\frac{4^2}{2}=8$ g. Cả hai đều dự đoán đúng $16$ g.
+  second: |-
+    **Một lần đo ở giữa**
+
+    Theo $Q_1$, mỗi phút lượng chất tăng $2$ g nên sau hai phút ta có $8+4=12$ g. Theo $Q_2$, lượng chất lúc này là $8+\frac{2^2}{2}=10$ g.
+
+    Vì vậy, nếu đo chính xác được $10$ g ở phút thứ hai, ta có thể loại $Q_1$.
+  conclusion: '**Ở phút thứ hai, $12$ g chỉ là một dự đoán.** Hai số đo đầu và cuối chưa cho biết lượng chất có tăng đều hay không.'
+preview:
+  prompt: Thử so hai mô hình ở những phút khác nhau.
+  trials:
+    Phút 0: |-
+      | Bản ghi | $Q_1$ | $Q_2$ |
+      |---|---|---|
+      | 8 g | 8 g | 8 g |
+    Phút 1: |-
+      | Bản ghi | $Q_1$ | $Q_2$ |
+      |---|---|---|
+      | Không có | 10 g | 8,5 g |
+    Phút 4: |-
+      | Bản ghi | $Q_1$ | $Q_2$ |
+      |---|---|---|
+      | 16 g | 16 g | 16 g |
+full_image: tai_nguyen/do-thi.svg
+image_width_em: 21.7
+alt: Đồ thị Q₁ và Q₂ cùng đi qua hai điểm ứng với 8 g lúc đầu và 16 g ở phút thứ tư. Ở phút thứ hai, Q₁ cho 12 g còn Q₂ cho 10 g.
+resources:
+  - title: Nguồn đồ thị hai mô hình và các mốc đo
+    path: tai_nguyen/do-thi.tex

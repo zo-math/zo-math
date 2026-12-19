@@ -1,0 +1,27 @@
+\input{lg_figures.tex}
+\begin{document}
+\begin{tikzpicture}[box view,y={(-.55919cm,-.22855cm)},x={(.82904cm,-.15413cm)},z={(0cm,.96126cm)},scale=.90]
+  \BoxVertices{4}{3}{2}
+  \BoxOutline
+  \draw[edge line] (C)--(C1);
+  \draw[coordinate axis] (B)--(4.6,0,0) node[point label,right] {$x$};
+  \draw[coordinate axis] (D)--(0,4.05,0) node[point label,left] {$y$};
+  \draw[coordinate axis] (A1)--(0,0,2.83) node[point label,above] {$z$};
+  \coordinate (M) at (2,1.5,1);
+  \draw[hidden edge,line width=.85pt] (B)--(D1);
+  \draw[result,hidden pattern] (A1)--(C);
+  \foreach \p in {A,B,C,D,A1,B1,C1,D1,M} \node[dot] at (\p) {};
+  \node[point label,below=5pt] at (A) {$A$};
+  \node[x-axis point label] at (B) {$B$};
+  \node[point label,below=2pt] at (C) {$C$};
+  \node[point label,above left=2pt] at (D) {$D$};
+  \node[point label,above right=2pt] at (A1) {$A_1$};
+  \node[point label,right=2pt] at (B1) {$B_1$};
+  \node[point label,anchor=west,xshift=2pt,yshift=-4pt] at (C1) {$C_1$};
+  \node[point label,left=2pt] at (D1) {$D_1$};
+  \node[point label,anchor=west,inner sep=.5pt] (midpoint label)
+    at ($(M)+(8pt,25pt)$) {$I=J$};
+  \draw[annotation leader] (M)--(midpoint label.west);
+  \node[zo graph v02 font sentinel] at (A) {x};
+\end{tikzpicture}
+\end{document}

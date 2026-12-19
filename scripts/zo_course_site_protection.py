@@ -1,7 +1,6 @@
 """Generate protection from the current course build, never from old receipts."""
 from datetime import datetime, timezone
 import hashlib
-import json
 from pathlib import Path
 from zo_html_dependencies import preview_files
 
@@ -20,9 +19,10 @@ def refresh(root, context, record, evidence=()):
             raise ValueError('Missing or outside current handoff evidence: '+str(name))
         files.add(path)
     for page in pages:
-        shortcut = page.parent / 'Mo_ban_xem_HTML.cmd'
-        if shortcut.is_file():
-            files.add(shortcut)
+        for name in ('Mo_ban_xem_HTML.cmd', f'Mo_ban_xem_HTML_{page.stem}.cmd'):
+            shortcut = page.with_name(name)
+            if shortcut.is_file():
+                files.add(shortcut)
     # Existing learner PDFs remain protected even when not linked by a card.
     for key in context.KEYS:
         folder = root / context.BASE / 'hoc_lieu' / key
@@ -48,6 +48,6 @@ def refresh(root, context, record, evidence=()):
     data['external_dependencies'] = [
         {'path': p.relative_to(graphics).as_posix(),
          'sha256': hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(external)]
-    path = root / context.HOME / '_quy_trinh/ban_dang_duyet.json'
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', 'utf-8')
+    from zo_course_site import save
+    save(root / context.HOME / '_quy_trinh/ban_dang_duyet.json', data)
     return data

@@ -6,6 +6,7 @@
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{backgrounds,arrows.meta}
 \input{zo_graph_v02.tex}
+\input{zo_course_2027_graph_approved.tex}
 
 \begin{document}
 \begin{tikzpicture}[zo graph v02 field]
@@ -14,10 +15,12 @@
   zo graph v02 axis,
   xmin=-3.2,xmax=4.1,ymin=-8.5,ymax=8.5,
   restrict y to domain=-8.5:8.5,
-  xtick={-2,1,3},ytick=\empty,
-  xlabel={$x$},ylabel={$g^\prime(x)$},
-  every axis x label/.append style={at={(axis description cs:0.985,0.50)},anchor=south east},
-  every axis y label/.append style={at={(axis description cs:0.46,0.985)},anchor=north west}
+  xtick={1,3},ytick=\empty,
+  extra x ticks={-2},
+  extra x tick style={xticklabel style={xshift=-8pt}},
+  xlabel={$x$},ylabel={$y$},
+  every axis x label/.append style={at={(axis description cs:1,0.5)},anchor=west,inner sep=0pt,xshift=4pt},
+  every axis y label/.append style={at={(axis description cs:0.438356164,1)},anchor=south,inner sep=0pt,yshift=4pt}
 ]
   \node[zo graph v02 font sentinel] at (axis cs:0,0) {x};
   \addplot[zo graph v02 curve solid,domain=-3.2:-2,samples=101,forget plot]
@@ -30,6 +33,8 @@
     {(x+2)*(x-1)^2*(x-3)/4};
   \addplot[zo graph v02 point emphasized,forget plot] coordinates {(-2,0) (1,0) (3,0)};
   \begin{pgfonlayer}{zoGraphVTwoTextLayer}
+    \node[zo graph v02 tick label,anchor=north east,xshift=-4.583pt,yshift=0.576pt]
+      at (axis cs:3.72,8.04) {$y=g^\prime(x)$};
     \node[zo graph v02 tick label,anchor=north east,xshift=-2pt,yshift=-2pt]
       at (axis cs:0,0) {$O$};
   \end{pgfonlayer}

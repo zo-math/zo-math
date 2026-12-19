@@ -1,0 +1,39 @@
+topic: r3_g12
+source:
+  anchor: mat-nghieng
+  label: 5.1. Mặt nghiêng và vật hữu hạn
+  presentation: restatement
+  problem: |-
+    Một tấm hình chữ nhật gồm cả đường biên nằm trong mặt phẳng $(P)$. Từ điểm $A$ ngoài $(P)$, hạ đường vuông góc tới $(P)$ tại $H$. Chân $H$ nằm ngoài tấm.
+
+    Một bạn đo $AH$ và gọi đó là khoảng cách từ $A$ tới tấm. Đoạn $AH$ thực sự đo khoảng cách tới đâu? So với $AH$, khoảng cách ngắn nhất từ $A$ tới tấm lớn hơn, nhỏ hơn hay bằng?
+reading: mat-nghieng
+focus: Mặt nghiêng và vật hữu hạn
+scenario: Một tấm hình chữ nhật nằm trong mặt phẳng $(P)$. Từ điểm $A$ ngoài $(P)$, hạ $AH\perp(P)$. Chân $H$ nằm ngoài tấm. Hãy so sánh $AH$ với $AM$ khi $M$ chạy trên tấm.
+question: Khoảng cách từ $A$ đến tấm có bằng $AH$ không?
+exploration:
+  type: investigation
+  lead: Tấm hình chữ nhật gồm cả mép, nằm trong $(P)$. Từ $A$ ngoài $(P)$, hạ $AH\perp(P)$. Chân $H$ nằm ngoài tấm.
+  observe: Muốn $AM=AH$, phải đặt $M$ ở đâu?
+  first: |-
+    **Đoạn nào làm đường đi dài thêm?**
+
+    Với mọi điểm $M$ trên tấm, $AH$ vuông góc với $HM$ nên $AM^2=AH^2+HM^2$.
+
+    Nếu được chọn $M=H$ thì $AM=AH$. Nhưng $H$ nằm ngoài tấm nên $HM$ luôn dương.
+  second: |-
+    **Tìm điểm gần nhất trên tấm**
+
+    Vì $AH$ cố định, muốn $AM$ ngắn nhất, ta cần tìm điểm trên tấm gần $H$ nhất.
+
+    Nếu $M$ ở trong lòng tấm, đoạn $HM$ gặp mép tấm trước khi đến $M$. Chọn giao điểm ấy sẽ gần hơn. Vậy điểm gần nhất nằm trên mép tấm.
+  conclusion: '**Khoảng cách từ $A$ đến tấm lớn hơn $AH$.** Đoạn $AH$ chỉ cho khoảng cách đến mặt phẳng chứa tấm.'
+  trials:
+    Cả mặt phẳng: Có thể chọn $H$, khi đó $HM=0$.
+    Chỉ trên tấm: Phải chọn $M$ khác $H$, nên $HM>0$.
+image: tai_nguyen/de-bai.svg
+image_width_em: 23.46
+alt: H ở ngoài tấm. M trên mép tấm. Các đoạn AH, HM và AM tạo thành tam giác vuông tại H.
+resources:
+  - title: Nguồn hình dùng chung cho hai bản
+    path: tai_nguyen/de-bai.yml

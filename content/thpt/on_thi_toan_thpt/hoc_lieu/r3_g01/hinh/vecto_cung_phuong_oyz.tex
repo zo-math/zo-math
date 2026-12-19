@@ -1,0 +1,46 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{fontspec,amsmath,unicode-math,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\input{zo_graph_v02.tex}
+\pgfplotsset{compat=1.18}
+\tikzset{
+  vector axes/.style={draw=zoGraphVTwoAxis,line width=.65pt,-{Latex[length=5pt,width=4pt]}},
+  vector tick/.style={draw=zoGraphVTwoAxis,line width=.45pt},
+  vector guide/.style={draw=zoGraphVTwoAxis!60,line width=.35pt,densely dashed},
+  vector displacement/.style={draw=zoGraphVTwoMain,line width=1pt,-{Straight Barb[length=5pt,width=4.5pt]}},
+  vector step/.style={draw=zoGraphVTwoMain,line width=.85pt},
+  vector label/.style={text=zoGraphVTwoText,inner sep=.65pt}
+}
+\begin{document}
+\begin{tikzpicture}[x=.59cm,y=.59cm]
+  \coordinate (O) at (0,0);
+  \coordinate (U) at (1,2);
+  \coordinate (V) at (-3,-6);
+  \coordinate (StepOne) at (-1,-2);
+  \coordinate (StepTwo) at (-2,-4);
+
+  \draw[vector guide] (1,0) -- (U) -- (0,2);
+  \draw[vector guide] (-3,0) -- (V) -- (0,-6);
+  \draw[vector axes] (-4.05,0) -- (2.8,0) node[vector label,right=2pt] {$y$};
+  \draw[vector axes] (0,-6.65) -- (0,2.78) node[vector label,above=2pt] {$z$};
+  \draw[vector tick] (-3,-.07) -- (-3,.07);
+  \node[vector label,above=3pt] at (-3,0) {$-3$};
+  \draw[vector tick] (1,-.07) -- (1,.07);
+  \node[vector label,below=3pt] at (1,0) {$1$};
+  \draw[vector tick] (-.07,2) -- (.07,2);
+  \node[vector label,left=3pt] at (0,2) {$2$};
+  \draw[vector tick] (-.07,-6) -- (.07,-6);
+  \node[vector label,right=3pt] at (0,-6) {$-6$};
+
+  \draw[vector displacement] (O) -- (U) node[vector label,above right=2pt] {$\vec u$};
+  \draw[vector displacement] (O) -- (V) node[vector label,below left=2pt] {$\vec v$};
+  \foreach \point in {StepOne,StepTwo} {
+    \draw[vector step] ($(\point)!.10cm!90:(O)$) -- ($(\point)!.10cm!-90:(O)$);
+  }
+  \foreach \point in {O,U,V} {
+    \fill[zoGraphVTwoTextStrong] (\point) circle[radius=1.5pt];
+  }
+  \node[vector label,above left=2pt and 2pt] at (O) {$O$};
+  \node[zo graph v02 font sentinel] at (O) {x};
+\end{tikzpicture}
+\end{document}

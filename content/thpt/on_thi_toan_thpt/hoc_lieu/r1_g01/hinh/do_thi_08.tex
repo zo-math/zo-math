@@ -9,6 +9,7 @@
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{backgrounds,arrows.meta}
 \input{zo_graph_v02.tex}
+\input{zo_course_2027_graph_approved.tex}
 
 \begin{document}
 \begin{tikzpicture}[zo graph v02 field]
@@ -17,10 +18,10 @@
   zo graph v02 axis,
   xmin=-4.25,xmax=3.25,ymin=-2.5,ymax=7,
   restrict y to domain=-2.5:7,
-  xtick={-4,-3,-2,-1,1,2,3},ytick={-2,2,4,6},
+  xtick={-4,-3,-2,-1,1,2,3},xticklabels={$-4$,{},$-2$,$-1$,$1$,$2$,$3$},ytick={-2,2,4,6},
   xlabel={$x$},ylabel={$y$},
-  every axis x label/.append style={at={(axis description cs:0.985,0.278)},anchor=south east},
-  every axis y label/.append style={at={(axis description cs:0.585,0.985)},anchor=north west}
+  every axis x label/.append style={at={(axis description cs:1,0.263157895)},anchor=west,inner sep=0pt,xshift=4pt},
+  every axis y label/.append style={at={(axis description cs:0.566666667,1)},anchor=south,inner sep=0pt,yshift=4pt}
 ]
   \node[zo graph v02 font sentinel] at (axis cs:0,0) {x};
 
@@ -38,15 +39,10 @@
     coordinates {(-3,0) (-1,0) (2,0)};
 
   \begin{pgfonlayer}{zoGraphVTwoTextLayer}
-    \node[zo graph v02 tick label,anchor=north east]
-      at (axis cs:-3.10,-0.62) {$(-3;0)$};
-    \node[zo graph v02 tick label,anchor=north west]
-      at (axis cs:-0.90,-0.62) {$(-1;0)$};
-    \node[zo graph v02 tick label,anchor=north]
-      at (axis cs:2.00,-0.72) {$(2;0)$};
-    % Dau trai: duong cong cham canh duoi-trai cua nen nhan va ha xuong ve nghiem -3.
-    \node[zo graph v02 tick label,anchor=north west]
-      at (axis cs:0.2,6.7) {\shortstack[l]{$y=k^\prime(x)$\\$=0{,}05(x+3)(x+1)$\\$\quad\cdot(x-2)^2$}};
+    \node[zo graph v02 tick label,anchor=north east,xshift=-2pt,yshift=-2pt] at (axis cs:-3,0) {\ensuremath{-3}};
+    % Nhan nam ben phai dau trai cua duong cong.
+    \node[zo graph v02 tick label,anchor=north west,xshift=0.509pt,yshift=-16.220pt]
+      at (axis cs:-3.75,5.65) {$y=k^\prime(x)$};
     \node[zo graph v02 tick label,anchor=north east,xshift=-2pt,yshift=-2pt]
       at (axis cs:0,0) {$O$};
   \end{pgfonlayer}

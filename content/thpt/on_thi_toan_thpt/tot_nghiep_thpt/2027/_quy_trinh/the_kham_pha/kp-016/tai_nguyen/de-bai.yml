@@ -1,0 +1,84 @@
+id: KP-016-SHORT
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: A
+  coordinates:
+  - 0
+  - 0
+  draw: false
+- id: B
+  coordinates:
+  - 6.4
+  - 0
+  draw: false
+- id: C
+  coordinates:
+  - 8
+  - 3.35
+  draw: false
+- id: D
+  coordinates:
+  - 1.6
+  - 3.35
+  draw: false
+- id: E
+  coordinates:
+  - 1.15
+  - 0.98
+  draw: false
+- id: F
+  coordinates:
+  - 5.98
+  - 0.98
+  draw: false
+- id: G
+  coordinates:
+  - 1.8
+  - 2.37
+  draw: false
+- id: H
+  coordinates:
+  - 6.63
+  - 2.37
+  draw: false
+objects:
+- type: segment
+  endpoints:
+  - A
+  - B
+  role: visible
+- type: segment
+  endpoints:
+  - B
+  - C
+  role: visible
+- type: segment
+  endpoints:
+  - C
+  - D
+  role: visible
+- type: segment
+  endpoints:
+  - D
+  - A
+  role: visible
+- type: segment
+  endpoints:
+  - E
+  - F
+  role: emphasized
+- type: segment
+  endpoints:
+  - G
+  - H
+  role: emphasized
+labels:
+- target: H
+  text: $a$
+  anchor: right=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: F
+  text: $b$
+  anchor: right=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none

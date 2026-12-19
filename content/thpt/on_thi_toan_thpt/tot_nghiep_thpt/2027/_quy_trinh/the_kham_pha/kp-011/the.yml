@@ -1,0 +1,42 @@
+topic: r3_g04
+source:
+  anchor: giao-tuyen
+  label: 3. Tìm giao tuyến bằng hai điểm chung phân biệt
+  presentation: restatement
+  problem: |-
+    Cho hình chóp $S.ABCD$ có đáy là tứ giác lồi. Hai đường chéo $AC$ và $BD$ cắt nhau tại $O$.
+
+    Một bạn nói rằng giao tuyến của $(SAC)$ và $(SBD)$ đi qua $S$. Thông tin này đã xác định được giao tuyến chưa? Hãy tìm giao tuyến và giải thích.
+reading: vd03
+focus: Điểm chung và đường chung
+scenario: Đáy của hình chóp $S.ABCD$ là tứ giác lồi. Hai đường chéo $AC$ và $BD$ cắt nhau tại $O$.
+question: Ngoài $S$, điểm nào giúp em xác định giao tuyến của $(SAC)$ và $(SBD)$?
+exploration:
+  type: investigation
+  lead: Đáy của hình chóp $S.ABCD$ là tứ giác lồi. Hai đường chéo $AC$ và $BD$ cắt nhau tại $O$.
+  observe: Mỗi mặt phẳng cắt đáy theo đường nào?
+  first: |-
+    **Bắt đầu từ đỉnh $S$**
+
+    Cả $(SAC)$ và $(SBD)$ đều đi qua $S$. Qua một điểm có vô số đường thẳng. Muốn biết đường nào nằm trong cả hai mặt phẳng, ta tìm thêm một điểm chung.
+  second: |-
+    **Tìm điểm chung trên đáy**
+
+    Hai mặt phẳng cắt mặt đáy theo hai đường khác nhau là $AC$ và $BD$ nên chúng phân biệt.
+
+    Vì $O$ thuộc cả $AC$ và $BD$ nên $O$ thuộc cả hai mặt phẳng. Hơn nữa, $O$ nằm trên đáy còn $S$ nằm ngoài mặt đáy.
+  conclusion: '**Giao tuyến là đường thẳng $SO$.** Qua hai điểm chung phân biệt $S$ và $O$ chỉ có một đường thẳng.'
+  trials:
+    (SAC): Mặt phẳng $(SAC)$ cắt mặt đáy theo $AC$.
+    (SBD): Mặt phẳng $(SBD)$ cắt mặt đáy theo $BD$.
+short_image: tai_nguyen/de-bai.svg
+short_width_em: 17.1
+short_alt: Đáy ABCD của hình chóp có hai đường chéo AC và BD gặp nhau tại O.
+resources:
+  - title: Nguồn hình bản ngắn
+    path: tai_nguyen/de-bai.yml
+  - title: Nguồn hình giao tuyến qua đỉnh và giao điểm hai đường chéo
+    path: tai_nguyen/giao-tuyen.yml
+full_image: tai_nguyen/giao-tuyen.svg
+image_width_em: 15.5
+alt: Hai đường chéo AC và BD của đáy cắt nhau tại O. Phần giao tuyến từ S đến O nằm bên trong hình chóp.

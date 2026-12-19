@@ -1,0 +1,25 @@
+% Loi giai 44(c): hai duong tiem can theo hai dau, khong ve nhanh ham so.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{backgrounds,arrows.meta}
+\input{zo_graph_v02.tex}
+\input{zo_course_2027_graph_approved.tex}
+\begin{document}
+\begin{tikzpicture}[zo graph v02 field]
+\zoGraphVTwoLayers
+\begin{axis}[zo graph v02 axis,width=11cm,height=7cm,
+    xmin=-7,xmax=7,ymin=-4,ymax=7,xtick=\empty,ytick=\empty,xlabel={$x$},ylabel={$y$},
+    every axis x label/.append style={at={(axis description cs:1,0.363636364)},anchor=west,inner sep=0pt,xshift=4pt},
+    every axis y label/.append style={at={(axis description cs:0.5,1)},anchor=south,inner sep=0pt,yshift=4pt}]
+\node[zo graph v02 font sentinel] at (axis cs:0,0) {x};
+\addplot[zo graph v02 asymptote,domain=-7:7,samples=2,forget plot] {5};
+\addplot[zo graph v02 asymptote,domain=-7:7,samples=2,forget plot] {-2};
+\node[zo graph v02 tick label,anchor=south west,xshift=-0.167pt,yshift=-18.569pt] at (axis cs:-6.5,5.12) {$y=5,\quad x\to-\infty$};
+\node[zo graph v02 tick label,anchor=south east,xshift=0.000pt,yshift=1.802pt] at (axis cs:6.5,-1.88) {$y=-2,\quad x\to+\infty$};
+\end{axis}
+\end{tikzpicture}
+\end{document}
+

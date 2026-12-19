@@ -1,0 +1,37 @@
+topic: r1_g02
+source:
+  anchor: g02-goi-mo-04
+  label: Gợi mở 04 · Đổi tập đang xét
+  presentation: restatement
+  problem: |-
+    Trên đoạn $[0;1]$, hàm số $F(x)=x$ đạt giá trị lớn nhất tại $1$. Bây giờ ta bỏ đúng điểm $1$ và xét $F$ trên $[0;1)$.
+
+    Một bạn bảo rằng chỉ cần chọn số gần $1$ nhất ở bên trái là tìm được giá trị lớn nhất mới. Có chọn được số như thế không? Vì sao?
+reading: g02-goi-mo-04
+focus: Cận và giá trị hàm số đạt được
+image: tai_nguyen/dau-mut-mo.svg
+alt: Đồ thị y bằng x. Gốc tọa độ là điểm đặc, còn (1; 1) là điểm rỗng.
+question: Hàm số $F(x)=x$ trên $[0;1)$ có giá trị lớn nhất không?
+exploration:
+  type: investigation
+  lead: Trên đoạn $[0;1]$, giá trị lớn nhất là $1$. Khi bỏ đầu mút phải, liệu có một số gần $1$ nhất để thay thế?
+  observe: Chọn $x$ rồi tìm số nằm giữa $x$ và $1$.
+  first: |-
+    **Điểm nào vừa bị bỏ đi?**
+
+    Trên đoạn $[0;1]$, điểm $(1;1)$ cho giá trị lớn nhất. Trên $[0;1)$, vòng tròn rỗng nhắc ta rằng $F(x)$ không nhận giá trị $1$.
+  second: |-
+    **Luôn tìm được giá trị lớn hơn**
+
+    Dù chọn $x$ sát $1$ đến đâu, ta vẫn có thể lấy trung điểm $t=\frac{x+1}{2}$.
+
+    Vì $x<t<1$ nên $t$ vẫn thuộc nửa khoảng đang xét, mà $F(t)>F(x)$.
+  conclusion: '**Hàm số không có giá trị lớn nhất trên $[0;1)$.** Số $1$ là cận trên nhỏ nhất, nhưng hàm số không đạt tới cận ấy.'
+  trials:
+    0,9: Giữa $0{,}9$ và $1$ còn có $0{,}95$.
+    0,99: Giữa $0{,}99$ và $1$ còn có $0{,}995$.
+    0,999: Giữa $0{,}999$ và $1$ còn có $0{,}9995$.
+image_width_em: 21.7
+resources:
+  - title: Nguồn đồ thị
+    path: tai_nguyen/dau-mut-mo.tex

@@ -6,6 +6,7 @@
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{backgrounds,arrows.meta}
 \input{zo_graph_v02.tex}
+\input{zo_course_2027_graph_approved.tex}
 
 \begin{document}
 \begin{tikzpicture}[zo graph v02 field]
@@ -15,10 +16,11 @@ zo graph v02 axis,
   width=12cm,height=5.2cm,
   xmin=-3.5,xmax=2.5,ymin=-3,ymax=4,
   restrict y to domain=-3:4,
-  xtick={-3,-2,-1,1,2},ytick={-2,-1,1,2,3},
+  xtick={-3,-2,-1,1,2},xticklabels={$-3$,$-2$,{},$1$,$2$},
+  ytick={-2,-1,1,2,3},yticklabels={{},$-1$,$1$,$2$,$3$},
   xlabel={$x$},ylabel={$y$},
-  every axis x label/.append style={at={(axis description cs:0.985,0.44)},anchor=south east},
-  every axis y label/.append style={at={(axis description cs:0.595,0.985)},anchor=north west},
+  every axis x label/.append style={at={(axis description cs:1,0.428571429)},anchor=west,inner sep=0pt,xshift=4pt},
+  every axis y label/.append style={at={(axis description cs:0.583333333,1)},anchor=south,inner sep=0pt,yshift=4pt},
   title style={font=\fontsize{10}{12}\selectfont,text=zoGraphVTwoText,anchor=south west,
     at={(axis description cs:0,1.025)}},
 title={Giữ điểm tại $x=-1$}
@@ -27,12 +29,13 @@ title={Giữ điểm tại $x=-1$}
   \node[zo graph v02 font sentinel] at (axis cs:0,0) {x};
   \addplot[zo graph v02 curve solid,domain=-3.5:-1,samples=168,forget plot] {-x-3};
   \addplot[zo graph v02 curve solid,domain=-1:2.5,samples=234,forget plot] {x-1};
+  \addplot[zo graph v02 auxiliary,forget plot] coordinates {(0,-2) (-1,-2) (-1,0)};
   \addplot[zo graph v02 point emphasized,forget plot] coordinates {(-1,-2)};
   \begin{pgfonlayer}{zoGraphVTwoTextLayer}
-    \node[zo graph v02 tick label,anchor=south west]
-      at (axis cs:-3.15,3.3) {$y=u(x)=|x+1|-2$};
-    \node[zo graph v02 tick label,anchor=north east]
-      at (axis cs:-1.08,-2.12) {$(-1;-2)$};
+    \node[zo graph v02 tick label,anchor=north east,xshift=-2pt,yshift=-2pt] at (axis cs:-1,0) {\ensuremath{-1}};
+    \node[zo graph v02 tick label,anchor=west,xshift=2pt,yshift=0pt] at (axis cs:0,-2) {\ensuremath{-2}};
+    \node[zo graph v02 tick label,anchor=south east,yshift=-8.074pt,xshift=-22.579pt]
+      at (axis cs:2.48,1.4) {$y=u(x)$};
     \node[zo graph v02 tick label,anchor=north east,xshift=-2pt,yshift=-2pt]
       at (axis cs:0,0) {$O$};
   \end{pgfonlayer}

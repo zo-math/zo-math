@@ -38,9 +38,24 @@ def display_label(unit,policy):
         label=suffix+policy["joiner"]+label if spec.get("context_position")=="prefix" else label+policy["joiner"]+suffix
     return label
 
+def is_guided_lead(unit):
+    return unit.get('function') == 'function.guided_thinking' and 'title' not in unit
+
+
+def guided_lead_html(node):
+    return bool(node and node.get('data-zo-lead') == 'true'
+                and node.find('p', recursive=False)
+                and not node.select_one('.zo-task-title,.r1-task-label,h2,h3,h4,h5,h6')
+                and not any(re.match(r'^Gợi mở\s+\d+', p.get_text(' ', strip=True))
+                            for p in node.find_all('p', recursive=False)))
+
+
 def binding_checks(data,root=ROOT):
     vocab=contract(root);policy=vocab["display_contract"];checks={};numbers=defaultdict(list)
-    units=data.get("units",[]);ids=[u.get("id") for u in units];targets=[u.get("question") for u in units]
+    units=data.get("units",[])
+    if data.get("guided_prompt_contract")=="lesson-lead":
+        checks["guided leads have no binding title"]=all(is_guided_lead(u) for u in units if u.get("function")=="function.guided_thinking")
+    ids=[u.get("id") for u in units];targets=[u.get("question") for u in units]
     checks["nonempty unique task IDs/owners"]=bool(units) and None not in ids+targets and len(set(ids))==len(ids) and len(set(targets))==len(targets)
     strict=data.get("display_contract")==VERSION
     checks["known context label presentation"]=data.get("context_labels") in (None,CONTEXT_MODE)
@@ -61,13 +76,13 @@ def binding_checks(data,root=ROOT):
                 spec=policy["functions"][function];base=spec["label"]
                 bases=[prefix+policy["joiner"]+base for prefix in policy["contexts"][spec["context"]].values()] if spec.get("context_position")=="prefix" else [base]
                 checks[key+" legacy label compatible"]=any(label==b or label.startswith(b+policy["joiner"]) for b in bases)
-        if data.get("descriptive_task_titles") and function in {"function.guided_thinking","function.self_check","function.warmup"}:
+        if data.get("descriptive_task_titles") and not is_guided_lead(u) and function in {"function.guided_thinking","function.self_check","function.warmup"}:
             prefix="Gợi mở" if function=="function.guided_thinking" else "Nhiệm vụ"
             expected=rf"{prefix} {u.get('number',0):02d} [—–] \S.+"
             checks[key+" descriptive functional title"]=bool(re.fullmatch(expected,plain_title(u.get("title",""))))
         if function=="function.guided_thinking":checks[key+" no duplicate prompt answer"]=not u.get("answer")
         if strict:
-            checks[key+" canonical task title specified"]=isinstance(u.get("title"),str) and bool(u["title"].strip())
+            checks[key+" canonical task title specified"]=is_guided_lead(u) or (isinstance(u.get("title"),str) and bool(u["title"].strip()))
             if u.get("answer"):checks[key+" canonical answer title specified"]=isinstance(u.get("answer_title"),str) and bool(u["answer_title"].strip())
         if uses_context_labels(data) and u.get("answer"):
             checks[key+" answer context label declared"]=u.get("answer_label")==context_unit_label(u,"answer",data,root)
@@ -99,6 +114,118 @@ def answer_action_targets(data):
     return questions,forward
 
 
+POST_TEST_TITLE = 'Sau khi hoàn thành bài kiểm tra'
+POST_TEST_TARGETS = ('lg-kiem-tra', 'loi-giai-kiem-tra')
+POST_TEST_ACTION_CHECK = 'post-test solution link is part of the instructions before the checkpoint'
+
+
+def post_test_action_source_checks(text):
+    post_test = re.search(rf'(?m)^### {POST_TEST_TITLE}(?: \{{[^\n]*\}})? *$', text)
+    if post_test is None:
+        return {}
+    instructions = re.split(r'(?m)^#{1,4} ', text[post_test.end():], maxsplit=1)[0]
+    targets = '|'.join(POST_TEST_TARGETS)
+    action = re.compile(rf'\[Xem lời giải\]\(#(?:{targets})\)')
+    lines = [line.strip() for line in instructions.splitlines() if action.search(line)]
+    return {POST_TEST_ACTION_CHECK: len(lines) == 1 and len(action.findall(instructions)) == 1
+            and bool(re.search(r'\w', action.sub('', lines[0])))}
+
+
+def post_test_action_html_checks(reader):
+    heading = next((h for h in reader.find_all('h3')
+                    if h.get_text(' ', strip=True) == POST_TEST_TITLE), None)
+    if heading is None:
+        return {}
+    section = heading.find_parent('section')
+    if section is None:
+        return {POST_TEST_ACTION_CHECK: False}
+    links = section.select(','.join(f'a[href="#{target}"]' for target in POST_TEST_TARGETS))
+    if len(links) != 1:
+        return {POST_TEST_ACTION_CHECK: False}
+    link, = links
+    para = link.find_parent('p')
+    return {POST_TEST_ACTION_CHECK: para is not None and link.find_parent('section') is section
+            and para.get_text(' ', strip=True) != link.get_text(' ', strip=True)}
+
+
+WARMUP_ACTION_CHECK = 'warmup has one grouped solution link after all tasks'
+WARMUP_PER_TASK_CHECK = 'each warmup task links to its own solution'
+WARMUP_GROUP_IDS = ('lg-khoi-dong', 'loi-giai-khoi-dong')
+
+
+def warmup_pairs(data):
+    return {u['question']: u['answer'] for u in data['units']
+            if u.get('function') == 'function.warmup' and u.get('answer')}
+
+
+def warmup_action_source_checks(text, data):
+    pairs = warmup_pairs(data)
+    if len(pairs) < 2:
+        return {}
+    per_task = data.get('warmup_answer_actions') == 'per-task'
+    check = WARMUP_PER_TASK_CHECK if per_task else WARMUP_ACTION_CHECK
+    warmup = re.search(r'(?m)^### Khởi động(?: \{[^\n]*\})?[^\S\n]*$', text)
+    if warmup is None:
+        return {check: False}
+    body = re.split(r'(?m)^#{1,3} ', text[warmup.end():], maxsplit=1)[0]
+    links = list(re.finditer(r'\[(Xem lời giải)\]\(#([^\s)]+)\)', body))
+    task_ends = []
+    for task, answer in pairs.items():
+        start = re.search(rf'(?m)^(:{{3,}}) \{{#{re.escape(task)}(?=[\s}}]).*$', body)
+        if start is None:
+            return {check: False}
+        end = re.search(r'(?m)^' + start[1] + r'[^\S\n]*$', body[start.end():])
+        if end is None:
+            return {check: False}
+        if per_task:
+            inside = [link[2] for link in links if start.end() < link.start() < start.end() + end.start()]
+            if inside != [answer]:
+                return {check: False}
+        task_ends.append(start.end() + end.end())
+    if per_task:
+        return {check: len(links) == len(pairs)}
+    if len(links) != 1 or links[0][2] not in WARMUP_GROUP_IDS:
+        return {WARMUP_ACTION_CHECK: False}
+    link, = links
+    checkpoint = re.search(r'(?m)^#### Điểm dừng\b', body)
+    group = re.search(rf'(?m)^#### Khởi động \{{#{re.escape(link[2])}(?=[\s}}]).*$', text)
+    answer_region = re.split(r'(?m)^#{1,4} ', text[group.end():], maxsplit=1)[0] if group else ''
+    return {WARMUP_ACTION_CHECK: max(task_ends) < link.start()
+            and (checkpoint is None or link.end() < checkpoint.start())
+            and all(re.search(rf'(?:\{{#|\bid=["\']){re.escape(answer)}(?=[\s}}"\'])', answer_region)
+                    for answer in pairs.values())}
+
+
+def warmup_action_html_checks(reader, data):
+    pairs = warmup_pairs(data)
+    if len(pairs) < 2:
+        return {}
+    per_task = data.get('warmup_answer_actions') == 'per-task'
+    check = WARMUP_PER_TASK_CHECK if per_task else WARMUP_ACTION_CHECK
+    heading = next((h for h in reader.select('#bai-hoc h3')
+                    if h.get_text(' ', strip=True) == 'Khởi động'), None)
+    section = heading.find_parent('section') if heading else None
+    if section is None:
+        return {check: False}
+    links = [a for a in section.select('a[href]') if a.get_text(' ', strip=True) == 'Xem lời giải']
+    solution = reader.find(id='loi-giai')
+    if per_task:
+        return {check: bool(solution and len(links) == len(pairs)
+                and all((task := section.find(id=question)) and solution.find(id=answer)
+                        and [link['href'] for link in links if task in link.parents] == ['#' + answer]
+                        for question, answer in pairs.items()))}
+    if len(links) != 1:
+        return {WARMUP_ACTION_CHECK: False}
+    link, = links
+    target = link['href'].removeprefix('#')
+    group = reader.find(id=target) if link['href'] == '#' + target and target in WARMUP_GROUP_IDS else None
+    tasks = [section.find(id=task) for task in pairs]
+    return {WARMUP_ACTION_CHECK: bool(group and solution and solution in group.parents
+            and all(task and task not in link.parents and any(node is link for node in task.next_elements)
+                    for task in tasks)
+            and all(group.find(id=answer) for answer in pairs.values()))}
+
+
 def answer_action_source_checks(path,root=ROOT,text=None):
     """Exact action wording, including legacy packages; no HTML is generated."""
     if not governed(path) and not (Path(path).parent.name=="d0" and Path(path).parent.parent.name=="hoc_lieu" and Path(path).name=="index.qmd"):return {}
@@ -107,7 +234,8 @@ def answer_action_source_checks(path,root=ROOT,text=None):
         questions,forward=answer_action_targets(data)
         text=expand(path) if text is None else text
     except (OSError,ValueError,KeyError) as exc:return {'answer actions readable: '+str(exc):False}
-    checks={}
+    checks=post_test_action_source_checks(text)
+    checks.update(warmup_action_source_checks(text, data))
     semantic=set(questions)|set(questions.values())
     owners=[(m.start(),m[1] or m[2]) for m in re.finditer(r'''\{#([^\s}]+)|\bid=["']([^"']+)["']''',text) if (m[1] or m[2]) in semantic]
     owners+= [(m.start(),None) for m in re.finditer(r'^## ',text,re.M)]
@@ -124,7 +252,8 @@ def answer_action_source_checks(path,root=ROOT,text=None):
 def answer_action_html_checks(doc,data,root=ROOT):
     from urllib.parse import urlsplit,unquote
     reader=doc.select_one('.reader-content');questions,forward=answer_action_targets(data)
-    labels=answer_action_labels(root);checks={}
+    labels=answer_action_labels(root);checks=post_test_action_html_checks(reader)
+    checks.update(warmup_action_html_checks(reader, data))
     for n,link in enumerate(reader.select('a[href]'),1):
         url=urlsplit(link['href'])
         if url.scheme or url.netloc or url.path or not url.fragment:continue
@@ -138,6 +267,42 @@ def answer_action_html_checks(doc,data,root=ROOT):
     return checks
 
 
+def guided_outline_violations(contents, data):
+    """Find obsolete title/target entries in authored or projected contents."""
+    if data.get('guided_prompt_contract') != 'lesson-lead':
+        return []
+    leads = {unit['question'] for unit in data.get('units', []) if is_guided_lead(unit)}
+
+    def walk(items):
+        for item in items:
+            target = item['target']
+            label = item.get('label', '')
+            if target in leads or re.match(r'^Gợi mở\b', label.strip(), re.I):
+                yield target
+            yield from walk(item.get('children', []))
+
+    return [target for view in contents for target in walk(view['items'])]
+
+
+def guided_outline_source_checks(path, data):
+    if data.get('guided_prompt_contract') != 'lesson-lead':
+        return {}
+    settings = path.parent / 'giao_dien/html.json'
+    contents = json.loads(settings.read_text(encoding='utf-8')).get('contents', []) if settings.is_file() else []
+    invalid = guided_outline_violations(contents, data)
+    return {'contents source omits guided leads' + (': ' + ', '.join(invalid) if invalid else ''): not invalid}
+
+
+def guided_source_checks(text, data):
+    if data.get('guided_prompt_contract') != 'lesson-lead':
+        return {}
+    lesson = re.search(r'(?ms)^## Bài học[^\n]*\n(.*?)(?=^## |\Z)', text)
+    return {
+        'lesson source contains no numbered guided title': bool(lesson)
+        and not re.search(r'(?m)^\s*(?:#{1,6}\s+|\*\*)?Gợi mở\s+\d+', lesson[1]),
+    }
+
+
 def source_checks(path,root=ROOT):
     path=Path(path);checks={}
     if not governed(path):return checks
@@ -145,13 +310,18 @@ def source_checks(path,root=ROOT):
     try:checks.update(goal_source_checks(path,root))
     except (OSError,ValueError,KeyError) as exc:return {"learning goal/label binding readable: "+str(exc):False}
     from zo_course_numbering import source_checks as numbering_source_checks
-    try:checks.update(numbering_source_checks(expand(path),binding(path)))
-    except (OSError,ValueError,KeyError) as exc:return {"package numbering readable: "+str(exc):False}
+    try:
+        data = binding(path)
+        checks.update(numbering_source_checks(expand(path), data, path=path, root=root))
+        checks.update(guided_outline_source_checks(path, data))
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return {"package numbering/contents readable: " + str(exc): False}
     if path.parent.name in LEGACY:
         try:data=binding(path)
         except (OSError,ValueError):return {"legacy binding readable":False}
         checks.update(binding_checks(data,root))
         checks.update(answer_action_source_checks(path,root))
+        checks.update(guided_source_checks(expand(path),data))
         checks["parent context mode required"]=uses_context_labels(data)
         return checks
     try:data=binding(path);vocab=contract(root)
@@ -162,6 +332,7 @@ def source_checks(path,root=ROOT):
     checks.update(foundation_source_checks(path,data))
     text=expand(path)
     checks.update(answer_action_source_checks(path,root,text))
+    checks.update(guided_source_checks(text,data))
     def has_anchor(ident):return bool(re.search(r"\{#"+re.escape(ident)+r"(?=[\s}])|\bid=[\"']"+re.escape(ident)+r"[\"']",text))
     for u in data.get("units",[]):
         checks[u["id"]+" source owner exists"]=has_anchor(u["question"])
@@ -200,6 +371,9 @@ def omit_type_label(title,type_name):
 def find_title(node,wording=None,selector=None):
     candidates=node.select(selector) if selector else node.select("h2,h3,h4,h5,h6,summary,p > strong")
     if wording is not None:candidates=[n for n in candidates if context_title_text(n)==wording]
+    if not candidates and selector is None:
+        candidates=node.select('.r1-summary > p,.zo-learning-summary > p')
+        if wording is not None:candidates=[n for n in candidates if context_title_text(n)==wording]
     if len(candidates)!=1:raise ValueError("Ambiguous/missing owned title: "+str(wording))
     return candidates[0]
 
@@ -211,39 +385,43 @@ def apply(doc,data,area_labels=None,root=ROOT):
     require(binding_checks(data,root),"binding")
     if data.get("display_contract")!=VERSION:raise ValueError("Explicit QD_025 display contract required")
     reader=doc.select_one(".reader-content");vocab=contract(root)
+    omit_labels = omit_reader_context_labels(reader, root)
     for u in data["units"]:
         for target,kind in [(u["question"],"question"),(u.get("answer"),"answer")]:
             shown_label=context_unit_label(u,kind,data,root)
             if not target:continue
             node=reader.find(id=target)
             if node is None:raise ValueError("Missing label owner "+target)
-            wording=u.get("answer_title",u.get("title")) if kind=="answer" else u.get("title")
-            title=find_title(node,wording,u.get("title_selector") if kind=="question" else None)
             node["data-zo-type"]="solution" if kind=="answer" else "task"
             node["data-zo-function"]=u["function"];node["data-zo-task"]=u["id"]
             if u.get("number") is not None:node["data-zo-number"]=str(u["number"])
-            put_label(doc,title,context_unit_label(u,kind,data,root))
+            if is_guided_lead(u):continue
+            wording=u.get("answer_title",u.get("title")) if kind=="answer" else u.get("title")
+            title=find_title(node,wording,u.get("title_selector") if kind=="question" else None)
+            if not omit_labels:put_label(doc,title,shown_label)
     for anchor,label in data["checkpoints"].items():
         if uses_context_labels(data):label=context_policy(root)["joiner"].join(data["checkpoint_context"][anchor]).upper()
         node=reader.find(id=anchor)
         if node is None:raise ValueError("Missing checkpoint "+anchor)
-        headings=node.select("h2,h3,h4,h5,h6")
-        if not headings:raise ValueError("Checkpoint lacks heading "+anchor)
-        put_label(doc,headings[0],label)
+        title=node.select_one("h2,h3,h4,h5,h6,.zo-activity-label")
+        if title is None:raise ValueError("Checkpoint lacks title "+anchor)
+        if not omit_labels:
+            paragraph = title.find_parent('p') if 'zo-activity-label' in title.get('class', []) else None
+            put_label(doc, paragraph if paragraph is not None else title, label)
     for u in data["knowledge_units"]:
         node=reader.find(id=u["anchor"])
         if node is None or not node.find_parent(id=u["owner"]):raise ValueError("Wrong knowledge owner "+u["id"])
         title=find_title(node,u["title"]);type_name=vocab["terms"][u["type"]]["name"]
         node["data-zo-type"]=u["type"].removeprefix("type.");node["data-zo-unit"]=u["id"]
-        if not omit_type_label(u["title"],type_name):put_label(doc,title,type_name)
+        if not omit_labels and not omit_type_label(u["title"],type_name):put_label(doc,title,type_name)
     for u in data["examples"]:
         node=reader.find(id=u["anchor"])
         if node is None or not node.find_parent(id=u["owner"]):raise ValueError("Wrong example owner "+u["id"])
         node["data-zo-type"]="example";node["data-zo-unit"]=u["id"]
         # The full example title already carries its type and number.
         title=find_title(node,u["title"])
-        if not omit_type_label(title.get_text(" ",strip=True),vocab["terms"]["type.example"]["name"]):put_label(doc,title,"Ví dụ")
-    for paper in reader.select(".reading-region"):
+        if not omit_labels and not omit_type_label(title.get_text(" ",strip=True),vocab["terms"]["type.example"]["name"]):put_label(doc,title,"Ví dụ")
+    for paper in ([] if omit_labels else reader.select(".reading-region")):
         typed=paper.find_parent(attrs={"data-zo-task":True}) or paper.find_parent(attrs={"data-zo-unit":True})
         if typed or paper.select("[data-reading-label]"):continue
         owner=next((n for n in paper.parents if n.get("id") in (area_labels or {})),None)
@@ -261,6 +439,7 @@ def html_checks(doc,data,root=ROOT):
     from zo_course_learning_goals import html_checks as goal_html_checks
     if data.get("learning_goals"):checks.update(goal_html_checks(doc,data["learning_goals"]))
     if reader is None:return {"reader exists for visible labels":False}
+    omit_labels = reader.get("data-zo-omit-context-labels") == "true"
     for u in data["units"]:
         for target,kind in [(u["question"],"question"),(u.get("answer"),"answer")]:
             shown_label=context_unit_label(u,kind,data,root)
@@ -269,21 +448,31 @@ def html_checks(doc,data,root=ROOT):
             label_owner=node.find_parent('details') if target=='lg-cg01' and node else node
             # A section may also own child explanations with the same short
             # area label. Exact title adjacency is checked separately below.
-            checks[key+" metadata/label same owner"]=bool(node and label_owner and node.get("data-zo-function")==u["function"] and node.get("data-zo-task")==u["id"] and any(n.get_text(" ",strip=True)==shown_label for n in label_owner.select("[data-reading-label]")))
+            checks[key+" task metadata matches binding"]=bool(node and node.get("data-zo-function")==u["function"] and node.get("data-zo-task")==u["id"])
+            if is_guided_lead(u):checks[key+" title-free lesson lead"]=guided_lead_html(node)
+            if not omit_labels and not is_guided_lead(u):
+                checks[key+" label within task owner"]=bool(label_owner and any(n.get_text(" ",strip=True)==shown_label for n in label_owner.select("[data-reading-label]")))
             if data.get("display_contract")==VERSION and node:
                 owner=node.find_parent(id=u.get(kind+"_owner")) if u.get(kind+"_owner") else None
                 checks[key+" structural owner matches binding"]=owner is not None
                 if kind=="question" and u.get("context"):
                     context_key,context_value=next(iter(u["context"].items()))
                     checks[key+" source-owned display context matches"]=bool(owner and owner.get("data-zo-context")==context_key+":"+str(context_value))
+                if is_guided_lead(u):continue
                 wording=u.get("answer_title",u.get("title")) if kind=="answer" else u.get("title")
                 try:title=find_title(node,wording,u.get("title_selector") if kind=="question" else None)
                 except ValueError:title=None
-                label=(title.find(attrs={"data-reading-label":True},recursive=False) if title.name=="summary" else title.find_previous_sibling()) if title else None
-                checks[key+" label adjacent to title with shared style"]=bool(label and label.has_attr("data-reading-label") and "role" in label.get("class",[]) and label.get_text(" ",strip=True)==shown_label)
+                checks[key+" declared task title exists"]=title is not None
+                if not omit_labels:
+                    label=(title.find(attrs={"data-reading-label":True},recursive=False) if title.name=="summary" else title.find_previous_sibling()) if title else None
+                    checks[key+" label adjacent to title with shared style"]=bool(label and label.has_attr("data-reading-label") and "role" in label.get("class",[]) and label.get_text(" ",strip=True)==shown_label)
     for anchor,label in data.get("checkpoints",{}).items():
         if uses_context_labels(data):label=context_policy(root)["joiner"].join(data["checkpoint_context"][anchor]).upper()
-        node=reader.find(id=anchor);checks[anchor+" checkpoint visible label"]=bool(node and any(n.get_text(" ",strip=True)==label for n in node.select("[data-reading-label]")))
+        node=reader.find(id=anchor)
+        if omit_labels:
+            checks[anchor+" checkpoint has title"]=bool(node and node.select_one("h2,h3,h4,h5,h6,.zo-activity-label"))
+        else:
+            checks[anchor+" checkpoint visible label"]=bool(node and any(n.get_text(" ",strip=True)==label for n in node.select("[data-reading-label]")))
     vocab=contract(root)
     for u in data.get("knowledge_units",[]):
         node=reader.find(id=u["anchor"]);label=vocab["terms"][u["type"]]["name"]
@@ -315,6 +504,10 @@ def context_policy(root=ROOT):
     path=Path(root)/CATALOG
     return _context_policy_cached(str(path.resolve()),path.stat().st_mtime_ns)
 
+def omit_reader_context_labels(reader, root=ROOT):
+    return (reader.get("data-zo-omit-context-labels") == "true"
+            or context_policy(root).get("omit_in_reader") is True)
+
 def context_unit_label(unit, kind, data, root=ROOT):
     if not uses_context_labels(data):
         return unit["label"]
@@ -330,7 +523,7 @@ def context_heading_label(reader, heading, data, root=ROOT):
     owners={unit[key]:(unit,kind) for unit in data["units"] for key,kind in [("question","question"),("answer","answer")] if unit.get(key)}
     for node in [heading,*heading.parents]:
         match=owners.get(node.get("id"))
-        if match:
+        if match and not is_guided_lead(match[0]):
             unit,kind=match
             wording=unit.get("answer_title",unit["title"]) if kind=="answer" else unit["title"]
             if heading.get_text(" ",strip=True)==wording:
@@ -356,6 +549,7 @@ def context_targets(reader,data):
     areas=context_policy()["areas"]
     result={id(h):(h,None,None) for h in reader.select("h2,h3,h4,h5,h6") if any(n.get("id") in areas for n in h.parents)}
     for unit in data["units"]:
+        if is_guided_lead(unit):continue
         for key,kind in [("question","question"),("answer","answer")]:
             ident=unit.get(key)
             node=reader.find(id=ident) if ident else None
@@ -372,17 +566,25 @@ def apply_context_labels(doc,data,root=ROOT):
     if not uses_context_labels(data):return
     reader=doc.select_one(".reader-content")
     for label in list(reader.select("[data-reading-label]")):label.decompose()
+    reader["data-zo-context-labels"]=CONTEXT_MODE
+    if omit_reader_context_labels(reader, root):
+        reader["data-zo-omit-context-labels"]="true"
+        return
     for heading,unit,kind in context_targets(reader,data):
         label=doc.new_tag("span",attrs={"class":"role","data-reading-label":""})
         label.string=context_unit_label(unit,kind,data,root) if unit else context_heading_label(reader,heading,data,root)
         if heading.name=="summary":heading.insert(0,label)
         else:heading.insert_before(label)
-    reader["data-zo-context-labels"]=CONTEXT_MODE
 
 def context_html_checks(doc,data,root=ROOT):
     if not uses_context_labels(data):return {}
     reader=doc.select_one(".reader-content");checks={}
     if reader is None:return {"context reader exists":False}
+    from zo_course_numbering import html_checks as numbering_html_checks
+    if reader.get("data-zo-omit-context-labels") == "true":
+        checks["reader omits context labels"]=reader.select_one("[data-reading-label]") is None
+        checks.update(numbering_html_checks(doc,data))
+        return checks
     for index,(heading,unit,kind) in enumerate(context_targets(reader,data),1):
         label=heading.find(attrs={"data-reading-label":True},recursive=False) if heading.name=="summary" else heading.find_previous_sibling()
         expected=context_unit_label(unit,kind,data,root) if unit else context_heading_label(reader,heading,data,root)
@@ -390,6 +592,5 @@ def context_html_checks(doc,data,root=ROOT):
         checks[f"context/{index} label stays in reading region"]=bool(label and label.find_parent(class_="reading-region") is heading.find_parent(class_="reading-region"))
     checks["context small-dot separator only"]=all("•" not in n.get_text() for n in reader.select("[data-reading-label]"))
     checks["context at most branch and containing area"]=all(len(n.get_text().split(" · "))<=2 for n in reader.select("[data-reading-label]"))
-    from zo_course_numbering import html_checks as numbering_html_checks
     checks.update(numbering_html_checks(doc,data))
     return checks

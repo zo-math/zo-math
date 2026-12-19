@@ -1,0 +1,130 @@
+id: KP-022-FULL
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: A
+  coordinates:
+  - 0
+  - 0
+  draw: true
+- id: B
+  coordinates:
+  - 8
+  - 0
+  draw: true
+- id: C
+  coordinates:
+  - 4
+  - 3
+  draw: true
+- id: D
+  coordinates:
+  - 0
+  - -1.85
+  draw: true
+- id: E
+  coordinates:
+  - 8
+  - -1.85
+  draw: true
+- id: F
+  coordinates:
+  - 3
+  - -1.85
+  draw: true
+- id: G
+  coordinates:
+  - 2
+  - 1.5
+  draw: false
+- id: H
+  coordinates:
+  - 6
+  - 1.5
+  draw: false
+- id: J
+  coordinates:
+  - 4
+  - 0
+  draw: false
+- id: K
+  coordinates:
+  - 1.5
+  - -1.85
+  draw: false
+- id: L
+  coordinates:
+  - 5.5
+  - -1.85
+  draw: false
+objects:
+- type: segment
+  endpoints:
+  - A
+  - B
+  role: visible
+- type: segment
+  endpoints:
+  - A
+  - C
+  role: emphasized
+- type: segment
+  endpoints:
+  - C
+  - B
+  role: emphasized
+- type: segment
+  endpoints:
+  - D
+  - F
+  role: emphasized
+- type: segment
+  endpoints:
+  - F
+  - E
+  role: emphasized
+labels:
+- target: A
+  text: $F_1$
+  anchor: left=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: B
+  text: $F_2$
+  anchor: right=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: C
+  text: $M$
+  anchor: above=4pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: D
+  text: $F_1$
+  anchor: left=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: E
+  text: $F_2$
+  anchor: right=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: F
+  text: $M$
+  anchor: below=4pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: G
+  text: $5$
+  anchor: above left=4pt and 3pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: H
+  text: $5$
+  anchor: above right=4pt and 3pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: J
+  text: $8$
+  anchor: above=4pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: K
+  text: $3$
+  anchor: above=4pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: L
+  text: $5$
+  anchor: above=4pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none

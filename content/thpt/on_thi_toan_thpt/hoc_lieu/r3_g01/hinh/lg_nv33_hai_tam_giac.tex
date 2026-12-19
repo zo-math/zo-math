@@ -1,0 +1,24 @@
+\input{lg_figures.tex}
+\begin{document}
+% The two right triangles are unfolded around their shared edge AC.
+\begin{tikzpicture}[x=.32cm,y=.32cm]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (-2.4,3.2);
+  \coordinate (C) at (0,5);
+  \coordinate (C1) at (12,5);
+  \draw[edge line] (A)--(B)--(C)--(C1);
+  \draw[edge line,line width=.85pt] (A)--(C);
+  \draw[emphasis] (A)--(C1);
+  \draw[edge line] (-2.13,2.84)--(-1.77,3.11)--(-2.04,3.47);
+  \draw[edge line] (0,4.55)--(.45,4.55)--(.45,5);
+  \foreach \p in {A,B,C,C1} \node[dot] at (\p) {};
+  \node[point label,below] at (A) {$A$};
+  \node[point label,left=2pt] at (B) {$B$};
+  \node[point label,above] at (C) {$C$};
+  \node[point label,right=1pt] at (C1) {$C_1$};
+  \path (A)--(B) node[midway,below left=1pt,point label] {$4$};
+  \path (B)--(C) node[midway,above left=1pt,point label] {$3$};
+  \path (C)--(C1) node[midway,above=1pt,point label] {$12$};
+  \node[zo graph v02 font sentinel] at (A) {x};
+\end{tikzpicture}
+\end{document}

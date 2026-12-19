@@ -1,0 +1,34 @@
+topic: r8_g02
+source:
+  anchor: vd04
+  label: Ví dụ 04 · Tìm toàn bộ phương án đạt cực đại
+  presentation: restatement
+  problem: |-
+    Cho $x,y\ge0$, $x+y\le8$ và $2x+y\le10$. Tìm giá trị lớn nhất của $G=x+y$ và tất cả các điểm đạt giá trị ấy. Điểm $(3;5)$ có $x+y=8$; điểm này có được nhận không?
+reading: vd04
+focus: Giá trị và tất cả điểm đạt
+image: tai_nguyen/do-thi.svg
+image_width_em: 21.7
+alt: Miền tô màu có các đỉnh (0; 0), (5; 0), (2; 6) và (0; 8). Điểm (3; 5) thuộc đường thẳng đi qua (0; 8) và (2; 6).
+scenario: Cho $x,y\ge0$, $x+y\le8$ và $2x+y\le10$. Xét $G=x+y$.
+question: Điểm $(3;5)$ có cho $G$ lớn nhất không? Tìm mọi điểm đạt giá trị lớn nhất.
+exploration:
+  type: investigation
+  lead: Cho $x,y\ge0$, $x+y\le8$ và $2x+y\le10$. Xét $G=x+y$.
+  observe: Đi dọc theo đường thẳng $x+y=8$. Đoạn nào của đường này còn nằm trong miền cho phép?
+  first: |-
+    **Có đạt tới $8$ không?**
+
+    Từ điều kiện đầu, $G$ không vượt quá $8$. Điểm $(0;8)$ thỏa cả hai ràng buộc và cho $G=8$. Vậy $8$ là giá trị lớn nhất.
+
+    Cũng cho tổng $8$, nhưng $(3;5)$ lại có $2\cdot3+5=11>10$ nên bị loại.
+  second: |-
+    **Tìm tất cả điểm cùng đạt**
+
+    Trên đường $x+y=8$, thay $y=8-x$ vào ràng buộc còn lại, ta được $2x+8-x\le10$, tức $x\le2$.
+
+    Kết hợp với $x\ge0$, mọi giá trị $0\le x\le2$ đều được vì khi đó $y=8-x\ge6$.
+  conclusion: '**Giá trị lớn nhất là $8$, đạt trên cả đoạn nối $(0;8)$ với $(2;6)$.** Điểm $(3;5)$ nằm trên đường thẳng ấy nhưng ở ngoài đoạn được nhận.'
+resources:
+  - title: Nguồn đồ thị
+    path: tai_nguyen/do-thi.tex

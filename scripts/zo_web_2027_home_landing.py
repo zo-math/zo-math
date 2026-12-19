@@ -52,9 +52,14 @@ def render_components(program, packages):
     from zo_web_2027_navigation import PAGES
     if [p.ref_id for p in packages] != [relative.parent.name for key,(relative,_) in PAGES.items() if key!='home']:
         raise ValueError('Home catalog must follow the complete canonical navigation order')
+    # Preserve the two existing filter keys while deriving the rest from the course.
+    existing_keys = {'R1': 'functions', 'R2': 'statistics'}
+    categories = {s['id']: existing_keys.get(s['id'], s['id']) for s in program['strands']}
     cards = []
+    visible_categories = set()
     for p in packages:
-        category = 'survey' if p.ref_id == 'd0' else ('statistics' if p.ref_id.startswith('r2_') else 'functions')
+        category = 'survey' if p.ref_id == 'd0' else categories[p.code.split('-')[0]]
+        visible_categories.add(category)
         from zo_course_cover import load_cover
         asset=load_cover(REPO,p.ref_id,allow_direction_approved=p.html_only or p.display_status=='Bản xem trước')
         cover='/' + asset.relative_to(REPO).as_posix()
@@ -65,10 +70,13 @@ def render_components(program, packages):
           <img src="{cover}" alt="" width="420" height="240" loading="lazy">
           <div class="home-card-copy"><span class="role">{html.escape(p.display_status)}</span>
           <h3 id="home-card-title-{p.ref_id}">{html.escape(p.title)}</h3><p>{html.escape(p.summary)}</p>
-          <a class="home-card-action" id="home-card-action-{p.ref_id}" href="{entry}" aria-labelledby="home-card-action-{p.ref_id} home-card-title-{p.ref_id}">{'Làm khảo sát' if p.html_only else 'Mở tài liệu'} <span aria-hidden="true">→</span></a></div></div></article>''')
+          <a class="home-card-action" id="home-card-action-{p.ref_id}" href="{entry}" aria-labelledby="home-card-action-{p.ref_id} home-card-title-{p.ref_id}">{'Làm khảo sát' if p.ref_id == 'd0' else 'Mở tài liệu'} <span aria-hidden="true">→</span></a></div></div></article>''')
     strands = ''.join(f'<div data-strand-id="{html.escape(s["id"], quote=True)}"><span class="home-topic-number" aria-hidden="true">{i:02d}</span><h3>{html.escape(s["title"])}</h3><p>{html.escape(s["description"])}</p></div>' for i,s in enumerate(program['strands'],1))
-    tools = '''<div class="home-catalog-tools" hidden>
-      <div class="home-filters" role="group" aria-label="Lọc học liệu"><button type="button" data-filter="all" aria-pressed="true">Tất cả</button><button type="button" data-filter="survey" aria-pressed="false">Khảo sát</button><button type="button" data-filter="functions" aria-pressed="false">Hàm số</button><button type="button" data-filter="statistics" aria-pressed="false">Thống kê</button></div>
+    filters = ''.join(
+        f'<button type="button" data-filter="{html.escape(categories[s["id"]], quote=True)}" aria-pressed="false">{html.escape(s.get("filter_label", s["title"]))}</button>'
+        for s in program['strands'] if categories[s['id']] in visible_categories)
+    tools = f'''<div class="home-catalog-tools" hidden>
+      <div class="home-filters" role="group" aria-label="Lọc học liệu"><button type="button" data-filter="all" aria-pressed="true">Tất cả</button><button type="button" data-filter="survey" aria-pressed="false">Khảo sát</button>{filters}</div>
       <label class="home-search">Tìm học liệu<input type="search" id="home-search" placeholder="Tên chủ đề muốn ôn" autocomplete="off"></label>
     </div>'''
     fragments = {'countdown': countdown_source(program), 'strands': strands,
@@ -82,7 +90,7 @@ def build(builder):
     root = raw.select_one('.home-landing-content')
     if root is None:
         raise ValueError('Editorial Home profile requires fresh editorial source; refuse old layout')
-    from zo_home_qmd import normalize_native_dom
+    from zo_home_qmd import apply_support_copy, normalize_native_dom
     editorial_text = (REPO / builder.profile['editorial_source']).read_text(encoding='utf-8')
     support_copy = normalize_native_dom(raw, root, editorial_text)
     original = inventory(root)
@@ -95,9 +103,7 @@ def build(builder):
     support = BeautifulSoup(template('support.html', support_href=builder.href(builder.output_root / 'content/support/donate.html'), prototype_note=''), 'html.parser')
     support.select_one('.prototype-note').decompose()
     support.select_one('.support-region')['class'] = ['support-region', 'home-paper', 'home-support']
-    # Home-only approved copy; keep the shared support template, bank and QR intact.
-    support.select_one('.support-content > p').string = support_copy[0]
-    support.select_one('.r1-support-link a').string = support_copy[1]
+    apply_support_copy(support, support_copy)
     styles = ['reading-regions.css', 'web-shell.css', 'appearance-inline.css', 'site-footer.css', 'course-home-landing.css']
     result = template('page.html', title=html.escape(builder.profile['title']), body_class='course-home home-editorial zo-web-2027-home',
         home_href=builder.href(builder.page), breadcrumb='', drawer_title='Trong trang Nhà', navigation=builder.navigation(),

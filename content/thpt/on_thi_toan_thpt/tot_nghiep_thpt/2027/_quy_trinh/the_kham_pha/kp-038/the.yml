@@ -1,0 +1,48 @@
+topic: r5_g06
+source:
+  anchor: vd03
+  label: Ví dụ 03 — Hai cách viết có thể khác tập xác định
+  presentation: restatement
+  problem: |-
+    Xét biểu thức $A=\log_2(x^2-9)$ và tổng $B=\log_2(x-3)$ $+\log_2(x+3)$. Hai biểu thức có cùng tập xác định không? Làm thế nào để viết $A$ thành tổng hai lôgarit đúng trên toàn bộ tập xác định của $A$?
+reading: vd03
+focus: Tích dương và từng thừa số dương
+scenario: |-
+  Xét $A=\log_2(x^2-9)$ và
+  $B=\log_2(x-3)$ $+\log_2(x+3)$.
+question: Khi $A$ có nghĩa, $B$ có luôn bằng $A$ không? Có thể sửa cách tách thế nào?
+exploration:
+  type: investigation
+  lead: Xét $A=\log_2(x^2-9)$ và $B=\log_2(x-3)+\log_2(x+3)$. Ta đã tách một tích thành hai thừa số. Điều kiện nào thay đổi?
+  observe: Thử hai giá trị đối nhau. Kiểm tra dấu của từng thừa số trước khi lấy lôgarit.
+  first: |-
+    **Tích dương, từng thừa số có dương?**
+
+    $A$ cần $(x-3)(x+3)>0$. Điều này xảy ra khi $x<-3$ hoặc $x>3$.
+
+    Với $B$, cả $x-3$ và $x+3$ đều phải dương. Chỉ còn $x>3$. Trên khoảng này, $A=B$.
+  second: |-
+    **Giữ lại cả khoảng bên trái**
+
+    Khi $|x|>3$, hai thừa số cùng dấu và đều khác $0$. Do đó $x^2-9=|x-3|\cdot|x+3|$.
+
+    Hai giá trị tuyệt đối đều dương nên có thể tách lôgarit của tích này.
+  conclusion: '**Trên miền $|x|>3$, ta có $A=\log_2|x-3|$ $+\log_2|x+3|$.** Bỏ dấu giá trị tuyệt đối sẽ làm mất khoảng $x<-3$.'
+  trials:
+    x = 4: Hai thừa số là $1$ và $7$. Cả hai cách viết đều cho $\log_2 7$.
+    x = −4: Hai thừa số là $-7$ và $-1$. Tích vẫn bằng $7$, nhưng cả hai lôgarit trong $B$ đều không có nghĩa.
+preview:
+  prompt: Chọn $x$ rồi kiểm tra dấu của từng đối số.
+  trials:
+    x = 4: |-
+      | $x-3$ | $x+3$ | $x^2-9$ |
+      |---|---|---|
+      | 1 | 7 | 7 |
+    x = −4: |-
+      | $x-3$ | $x+3$ | $x^2-9$ |
+      |---|---|---|
+      | −7 | −1 | 7 |
+    x = 3: |-
+      | $x-3$ | $x+3$ | $x^2-9$ |
+      |---|---|---|
+      | 0 | 6 | 0 |

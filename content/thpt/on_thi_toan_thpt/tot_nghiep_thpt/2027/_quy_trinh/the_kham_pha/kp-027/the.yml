@@ -1,0 +1,37 @@
+topic: r4_g01
+source:
+  anchor: vd04
+  label: Ví dụ 04 · Các nhánh không đều
+  presentation: restatement
+  problem: |-
+    Một mã gồm một chữ cái rồi đến một chữ số. Sau $A$ được dùng $1$ hoặc $2$, sau $B$ chỉ được dùng $2$, sau $C$ được dùng $1$, $2$ hoặc $3$. Không có lựa chọn nào khác.
+
+    Một bạn tính $3\cdot2=6$ vì “có ba chữ cái, sau mỗi chữ có hai cách chọn số”. Kết quả và lí do của bạn ấy có cùng đúng không? Hãy đếm theo từng chữ cái.
+reading: vd04
+focus: Số lựa chọn khác nhau ở từng nhánh
+scenario: Mã gồm một chữ cái rồi đến một chữ số. Sơ đồ cho biết tất cả các cách ghép được phép.
+question: Một bạn tính $3\cdot2=6$ vì mỗi chữ có hai cách chọn số. Bạn đúng ở đâu, sai ở đâu?
+exploration:
+  type: investigation
+  lead: Mã gồm một chữ rồi một chữ số. Sau A được dùng 1 hoặc 2, sau B chỉ được dùng 2, sau C được dùng 1, 2 hoặc 3.
+  observe: Chọn chữ đầu tiên rồi đếm các mã có thể viết tiếp. Chữ nào chỉ cho một mã?
+  first: |-
+    **Đếm theo từng chữ**
+
+    Nhánh A cho hai mã, nhánh B cho một mã và nhánh C cho ba mã. Các mã bắt đầu bằng những chữ khác nhau không thể trùng nhau.
+
+    Có tất cả $2+1+3=6$ mã.
+  second: |-
+    **Vì sao nhân với $2$ vẫn ra $6$?**
+
+    So với việc mỗi nhánh có hai mã, nhánh B thiếu một mã, còn nhánh C lại thừa một mã. Hai chênh lệch vừa khéo bù nhau.
+
+    Số $2$ ở đây là số lựa chọn trung bình của ba nhánh.
+  conclusion: '**Kết quả $6$ đúng, nhưng cách giải thích sai.** Muốn nhân với số cách chọn ở mỗi nhánh, phải kiểm tra số ấy có như nhau ở mọi nhánh hay không.'
+  trials:
+    A: Viết được **A1, A2**. Có hai cách chọn chữ số.
+    B: Chỉ viết được **B2**. Không có mã B1.
+    C: Viết được **C1, C2, C3**. Có ba cách chọn chữ số.
+short_image: tai_nguyen/so-do.svg
+short_width_em: 19.8
+short_alt: Nhánh A có A1 và A2, nhánh B chỉ có B2, nhánh C có C1, C2 và C3.

@@ -1,0 +1,329 @@
+# One coordinate frame with equal scales on both axes and dashed coordinate guides.
+# Geometric coordinates are uniformly scaled for the reading width.
+id: R3G01-VECTO-POSITIONS
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: A
+  coordinates: [-2.56, 2.56]
+- id: B
+  coordinates: [-0.64, 1.28]
+- id: C
+  coordinates: [0.64, 1.92]
+- id: D
+  coordinates: [2.56, 0.64]
+- id: O
+  coordinates: [0, 0]
+- id: M
+  coordinates: [1.92, -1.28]
+- id: Xmin
+  coordinates: [-3.136, 0]
+  draw: false
+- id: Xmax
+  coordinates: [3.2, 0]
+  draw: false
+- id: Ymin
+  coordinates: [0, -1.664]
+  draw: false
+- id: Ymax
+  coordinates: [0, 3.072]
+  draw: false
+- id: Xneg4
+  coordinates: [-2.56, 0]
+  draw: false
+- id: Xneg4TickTop
+  coordinates: [-2.56, 0.0896]
+  draw: false
+- id: Xneg4TickBottom
+  coordinates: [-2.56, -0.0896]
+  draw: false
+- id: Xneg1
+  coordinates: [-0.64, 0]
+  draw: false
+- id: Xneg1TickTop
+  coordinates: [-0.64, 0.0896]
+  draw: false
+- id: Xneg1TickBottom
+  coordinates: [-0.64, -0.0896]
+  draw: false
+- id: Xone
+  coordinates: [0.64, 0]
+  draw: false
+- id: XoneTickTop
+  coordinates: [0.64, 0.0896]
+  draw: false
+- id: XoneTickBottom
+  coordinates: [0.64, -0.0896]
+  draw: false
+- id: Xthree
+  coordinates: [1.92, 0]
+  draw: false
+- id: XthreeTickTop
+  coordinates: [1.92, 0.0896]
+  draw: false
+- id: XthreeTickBottom
+  coordinates: [1.92, -0.0896]
+  draw: false
+- id: Xfour
+  coordinates: [2.56, 0]
+  draw: false
+- id: XfourTickTop
+  coordinates: [2.56, 0.0896]
+  draw: false
+- id: XfourTickBottom
+  coordinates: [2.56, -0.0896]
+  draw: false
+- id: Yfour
+  coordinates: [0, 2.56]
+  draw: false
+- id: YfourTickLeft
+  coordinates: [-0.0896, 2.56]
+  draw: false
+- id: YfourTickRight
+  coordinates: [0.0896, 2.56]
+  draw: false
+- id: Ythree
+  coordinates: [0, 1.92]
+  draw: false
+- id: YthreeTickLeft
+  coordinates: [-0.0896, 1.92]
+  draw: false
+- id: YthreeTickRight
+  coordinates: [0.0896, 1.92]
+  draw: false
+- id: Ytwo
+  coordinates: [0, 1.28]
+  draw: false
+- id: YtwoTickLeft
+  coordinates: [-0.0896, 1.28]
+  draw: false
+- id: YtwoTickRight
+  coordinates: [0.0896, 1.28]
+  draw: false
+- id: Yone
+  coordinates: [0, 0.64]
+  draw: false
+- id: YoneTickLeft
+  coordinates: [-0.0896, 0.64]
+  draw: false
+- id: YoneTickRight
+  coordinates: [0.0896, 0.64]
+  draw: false
+- id: Yneg2
+  coordinates: [0, -1.28]
+  draw: false
+- id: Yneg2TickLeft
+  coordinates: [-0.0896, -1.28]
+  draw: false
+- id: Yneg2TickRight
+  coordinates: [0.0896, -1.28]
+  draw: false
+- id: XminXmaxLeft
+  coordinates: [3.008, 0.0704]
+  draw: false
+- id: XminXmaxRight
+  coordinates: [3.008, -0.0704]
+  draw: false
+- id: YminYmaxLeft
+  coordinates: [-0.0704, 2.88]
+  draw: false
+- id: YminYmaxRight
+  coordinates: [0.0704, 2.88]
+  draw: false
+- id: ABLeft
+  coordinates: [-0.782003, 1.482355]
+  draw: false
+- id: ABRight
+  coordinates: [-0.881406, 1.333251]
+  draw: false
+- id: CDLeft
+  coordinates: [2.417997, 0.842355]
+  draw: false
+- id: CDRight
+  coordinates: [2.318594, 0.693251]
+  draw: false
+- id: OMLeft
+  coordinates: [1.777997, -1.077645]
+  draw: false
+- id: OMRight
+  coordinates: [1.678594, -1.226749]
+  draw: false
+objects:
+- type: segment
+  endpoints: [A, Xneg4]
+  role: auxiliary
+- type: segment
+  endpoints: [A, Yfour]
+  role: auxiliary
+- type: segment
+  endpoints: [B, Xneg1]
+  role: auxiliary
+- type: segment
+  endpoints: [B, Ytwo]
+  role: auxiliary
+- type: segment
+  endpoints: [C, Xone]
+  role: auxiliary
+- type: segment
+  endpoints: [C, Ythree]
+  role: auxiliary
+- type: segment
+  endpoints: [D, Xfour]
+  role: auxiliary
+- type: segment
+  endpoints: [D, Yone]
+  role: auxiliary
+- type: segment
+  endpoints: [M, Xthree]
+  role: auxiliary
+- type: segment
+  endpoints: [M, Yneg2]
+  role: auxiliary
+- type: segment
+  endpoints: [Xmin, Xmax]
+  role: visible
+- type: segment
+  endpoints: [Ymin, Ymax]
+  role: visible
+- type: segment
+  endpoints: [XminXmaxLeft, Xmax]
+  role: visible
+- type: segment
+  endpoints: [XminXmaxRight, Xmax]
+  role: visible
+- type: segment
+  endpoints: [YminYmaxLeft, Ymax]
+  role: visible
+- type: segment
+  endpoints: [YminYmaxRight, Ymax]
+  role: visible
+- type: segment
+  endpoints: [Xneg4TickBottom, Xneg4TickTop]
+  role: visible
+- type: segment
+  endpoints: [Xneg1TickBottom, Xneg1TickTop]
+  role: visible
+- type: segment
+  endpoints: [XoneTickBottom, XoneTickTop]
+  role: visible
+- type: segment
+  endpoints: [XthreeTickBottom, XthreeTickTop]
+  role: visible
+- type: segment
+  endpoints: [XfourTickBottom, XfourTickTop]
+  role: visible
+- type: segment
+  endpoints: [YfourTickLeft, YfourTickRight]
+  role: visible
+- type: segment
+  endpoints: [YthreeTickLeft, YthreeTickRight]
+  role: visible
+- type: segment
+  endpoints: [YtwoTickLeft, YtwoTickRight]
+  role: visible
+- type: segment
+  endpoints: [YoneTickLeft, YoneTickRight]
+  role: visible
+- type: segment
+  endpoints: [Yneg2TickLeft, Yneg2TickRight]
+  role: visible
+- type: segment
+  endpoints: [A, B]
+  role: emphasized
+- type: segment
+  endpoints: [ABLeft, B]
+  role: emphasized
+- type: segment
+  endpoints: [ABRight, B]
+  role: emphasized
+- type: segment
+  endpoints: [C, D]
+  role: emphasized
+- type: segment
+  endpoints: [CDLeft, D]
+  role: emphasized
+- type: segment
+  endpoints: [CDRight, D]
+  role: emphasized
+- type: segment
+  endpoints: [O, M]
+  role: emphasized
+- type: segment
+  endpoints: [OMLeft, M]
+  role: emphasized
+- type: segment
+  endpoints: [OMRight, M]
+  role: emphasized
+labels:
+- target: Xneg4
+  text: $-4$
+  anchor: below=5pt
+  mask: none
+- target: Xneg1
+  text: $-1$
+  anchor: below=5pt
+  mask: none
+- target: Xone
+  text: $1$
+  anchor: above left=3pt and 3pt
+  mask: none
+- target: Xthree
+  text: $3$
+  anchor: above=5pt
+  mask: none
+- target: Xfour
+  text: $4$
+  anchor: below=5pt
+  mask: none
+- target: Yfour
+  text: $4$
+  anchor: above left=1pt and 2pt
+  mask: none
+- target: Ythree
+  text: $3$
+  anchor: left=6pt
+  mask: none
+- target: Ytwo
+  text: $2$
+  anchor: above left=1pt and 2pt
+  mask: none
+- target: Yone
+  text: $1$
+  anchor: above left=1pt and 3pt
+  mask: none
+- target: Yneg2
+  text: $-2$
+  anchor: left=3pt
+  mask: none
+- target: A
+  text: $A$
+  anchor: above left=2pt and 2pt
+  mask: none
+- target: B
+  text: $B$
+  anchor: below left=3pt and 2pt
+  mask: none
+- target: C
+  text: $C$
+  anchor: above right=2pt and 2pt
+  mask: none
+- target: D
+  text: $D$
+  anchor: above right=2pt and 2pt
+  mask: none
+- target: O
+  text: $O$
+  anchor: above left=3pt and 2pt
+  mask: none
+- target: M
+  text: $M$
+  anchor: below right=2pt and 2pt
+  mask: none
+- target: Xmax
+  text: $x$
+  anchor: right=3pt
+  mask: none
+- target: Ymax
+  text: $y$
+  anchor: above=2pt
+  mask: none

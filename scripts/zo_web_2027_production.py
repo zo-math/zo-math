@@ -197,14 +197,14 @@ def adapt(path, output_root):
     relative = path.resolve().relative_to(output_root.resolve())
     is_package = relative.parent.parent == Path('content/thpt/on_thi_toan_thpt/hoc_lieu') and relative.parent.name != 'd0'
     if is_package:
-        load_cover(ROOT, relative.parent.name, allow_direction_approved=relative.parent.name in {"r1_g05","r2_g01"})
+        load_cover(ROOT, relative.parent.name, allow_direction_approved=relative.parent.name in {"r1_g05","r2_g01","r3_g07"})
     result = _adapt(path, output_root)
     from zo_web_2027_shell import require as require_shell
     rendered=BeautifulSoup(path.read_text(encoding="utf-8"),"html.parser")
     if rendered.body is not None and rendered.body.has_attr("data-zo-web-shell"):
         require_shell(rendered,path)
     if is_package:
-        check_html(ROOT, relative.parent.name, path, allow_direction_approved=relative.parent.name in {"r1_g05","r2_g01"})
+        check_html(ROOT, relative.parent.name, path, allow_direction_approved=relative.parent.name in {"r1_g05","r2_g01","r3_g07"})
     return result
 
 
@@ -220,7 +220,12 @@ def _adapt(path, output_root):
         if settings.get('adapter') == 'g01-revision-source-v1':
             from zo_web_2027_g01_revision import adapt as adapt_revision
             return adapt_revision(path,output_root,relative.parent)
-    if (ROOT/relative.parent/'giao_dien/html.json').is_file():
+    package_settings = ROOT/relative.parent/'giao_dien/html.json'
+    # G03–G05 can declare a reader catalog while retaining their native adapters.
+    if package_settings.is_file() and (
+        relative.parent.name not in {'r1_g03', 'r1_g04', 'r1_g05'}
+        or 'runtime' in json.loads(package_settings.read_text(encoding='utf-8'))
+    ):
         from zo_web_2027_package import adapt as adapt_package
         return adapt_package(path,output_root,relative.parent)
     if path.resolve() == (output_root / "content/thpt/on_thi_toan_thpt/hoc_lieu/r1_g05/index.html").resolve():

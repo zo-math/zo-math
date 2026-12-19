@@ -31,16 +31,51 @@ def inv(root):
 
 
 def canonical_math_matches(canonical, rendered):
-    # Alt text is not a visible MathML formula; it is checked as image semantics.
+    # An explicit fig-alt separates the visible caption from the image description.
     def expand(path):
         text = path.read_text(encoding='utf-8')
         return re.sub(r'\{\{<\s*include\s+([^>]+?)\s*>\}\}',
             lambda m: expand((path.parent/m.group(1).strip()).resolve()), text)
     body = expand(canonical).split('---', 2)[2]
-    body = re.sub(r'^!\[.*$', '', body, flags=re.M)
-    formulas = [''.join(x.split()) for pair in re.findall(r'\$\$(.*?)\$\$|\$(.*?)\$', body, re.S) for x in pair if x]
+    body = re.sub(r'^!\[(.*?)\]\([^\n]*?\)([^\n]*)$',
+                  lambda image: image[1] if re.search(r'\bfig-alt\s*=', image[2]) else '',
+                  body, flags=re.M)
+    def inventory(text):
+        # Inline SVG mathematical labels are already typeset as vector glyphs.
+        # Their source TeX survives as data-tex, independently of prose MathML.
+        svg_blocks = re.findall(r'<svg\b[^>]*>.*?</svg>', text, re.S | re.I)
+        labels = [node['data-tex'] for block in svg_blocks
+                  for node in BeautifulSoup(block, 'html.parser').select('[data-tex]')]
+        text = re.sub(r'<svg\b[^>]*>.*?</svg>',
+                      lambda m: re.sub(r'\bdata-tex=(["\']).*?\1', '', m[0], flags=re.S),
+                      text, flags=re.S | re.I)
+        formulas = [''.join(x.split()) for pair in re.findall(r'\$\$(.*?)\$\$|\$(.*?)\$', text, re.S) for x in pair if x]
+        return formulas, labels
+
     annotations = [''.join(n.get_text().split()) for n in rendered.select('annotation')]
-    return formulas == annotations
+    labels = [node['data-tex'] for node in rendered.select('svg [data-tex]')]
+    if inventory(body) == (annotations, labels):
+        return True
+    # Detached Overview fragments are explicitly visible only in the
+    # section builder's Markdown input, not in the native HTML reader.
+    # Compare the entire reader as before; only the exact trailing
+    # Overview wrapper may be absent from its formula inventory.
+    detached = re.search(
+        r'^:{3,}\s*\n\s*'
+        r'(?P<fence>:{3,}) \{\.content-visible when-format="markdown"\}\s*\n\s*'
+        r'<!-- zo-section tong-quan overview -->\s*\n'
+        r'(?P<overview>.*?)'
+        r'^<!-- /zo-section -->\s*\n\s*(?P=fence)\s*\Z',
+        body, flags=re.M | re.S,
+    )
+    if detached is None:
+        return False
+    overview = detached['overview']
+    standard_opening = re.search(r'(?m)^:{3,}[ \t]+\{\.zo-overview-opening(?:[ \t][^}\n]*)?\}[ \t]*$', overview)
+    if '.zo-overview-tab-only' not in overview and standard_opening is None:
+        return False
+    visible = body[:detached.start()]
+    return inventory(visible) == (annotations, labels)
 
 
 def build(output, fresh_source=None, *, builder=None):

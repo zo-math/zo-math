@@ -1,0 +1,120 @@
+id: R3G01-DIFFERENCE
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: A
+  coordinates:
+  - 0
+  - 0
+- id: B
+  coordinates:
+  - 3.8
+  - 0
+- id: C
+  coordinates:
+  - 2.7
+  - 2.2
+- id: CATip
+  coordinates:
+  - 0.077523
+  - 0.063167
+  draw: false
+- id: CALeft
+  coordinates:
+  - 0.205007
+  - 0.302485
+  draw: false
+- id: CARight
+  coordinates:
+  - 0.337658
+  - 0.139686
+  draw: false
+- id: ABTip
+  coordinates:
+  - 3.7
+  - 0.0
+  draw: false
+- id: ABLeft
+  coordinates:
+  - 3.45
+  - -0.105
+  draw: false
+- id: ABRight
+  coordinates:
+  - 3.45
+  - 0.105
+  draw: false
+- id: CBTip
+  coordinates:
+  - 3.755279
+  - 0.089443
+  draw: false
+- id: CBLeft
+  coordinates:
+  - 3.54956
+  - 0.266092
+  draw: false
+- id: CBRight
+  coordinates:
+  - 3.73739
+  - 0.360007
+  draw: false
+objects:
+- type: segment
+  endpoints:
+  - C
+  - A
+  role: visible
+- type: segment
+  endpoints:
+  - CATip
+  - CALeft
+  role: visible
+- type: segment
+  endpoints:
+  - CATip
+  - CARight
+  role: visible
+- type: segment
+  endpoints:
+  - A
+  - B
+  role: visible
+- type: segment
+  endpoints:
+  - ABTip
+  - ABLeft
+  role: visible
+- type: segment
+  endpoints:
+  - ABTip
+  - ABRight
+  role: visible
+- type: segment
+  endpoints:
+  - C
+  - B
+  role: emphasized
+- type: segment
+  endpoints:
+  - CBTip
+  - CBLeft
+  role: emphasized
+- type: segment
+  endpoints:
+  - CBTip
+  - CBRight
+  role: emphasized
+labels:
+- target: A
+  text: $A$
+  anchor: below left=3pt and 3pt
+  mask: none
+- target: B
+  text: $B$
+  anchor: below right=3pt and 3pt
+  mask: none
+- target: C
+  text: $C$
+  anchor: above=5pt
+  mask: none

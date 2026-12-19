@@ -1,0 +1,33 @@
+topic: r8_g06
+source:
+  anchor: vd02
+  label: Ví dụ 02 — Một vạch trên bình
+  presentation: excerpt
+  problem: |-
+    Bình rỗng có phần chứa là nón tròn xoay, đỉnh ở dưới, trục thẳng đứng, cao $2$ dm và bán kính miệng $2$ dm. Mặt nước nằm ngang. Chu kì thứ $k$ kéo dài $1$ phút, có dòng vào $q_k(s)=\pi s\,2^{k-1}$ lít/phút, với $0\le s\le1$ là số phút tính từ đầu chính chu kì ấy. Không hao hụt hoặc dòng ra. Chỉ có tối đa ba chu kì và chỉ được dừng sau trọn chu kì; không được để tràn. Cần mực nước ít nhất $\frac32$ dm. Chọn số chu kì ít nhất nếu có, giải thích và kiểm lại.
+reading: vd02
+focus: Từ hình và tốc độ đến lượng
+image: tai_nguyen/so-do.svg
+alt: Mặt cắt dọc của bình nón cao 2 dm, bán kính miệng 2 dm. Mặt nước ở độ cao z tính từ đỉnh có bán kính r(z).
+scenario: |-
+  Bình nón như hình ban đầu rỗng, không hao nước. Máy bơm chỉ có thể dừng vào cuối phút thứ 1, 2 hoặc 3.
+  Trong phút thứ $k$, lưu lượng là $\pi s\,2^{k-1}$ lít/phút, với $0\le s\le1$ là số phút tính từ đầu phút ấy.
+question: Sớm nhất có thể dừng bơm lúc nào để nước cao ít nhất 1,5 dm mà không tràn?
+image_width_em: 21.4
+exploration:
+  type: investigation
+  lead: Bình nón đặt thẳng đứng, đỉnh ở dưới, ban đầu rỗng và không hao nước. Máy chỉ có thể dừng vào cuối phút thứ $1$, $2$ hoặc $3$. Trong phút thứ $k$, lưu lượng là $\pi s\,2^{k-1}$ lít/phút, với $s$ là số phút tính từ đầu phút thứ $k$.
+  observe: Bình cao $2$ dm, bán kính miệng $2$ dm. Mặt nước nằm ngang ở độ cao $z$ dm thì bán kính $r(z)$ bằng bao nhiêu?
+  first: |-
+    **Đổi vạch nước ra số lít**
+
+    Với $z>0$, hai tam giác đồng dạng cho $\frac{r(z)}{z}=\frac22$, nên $r(z)=z$. Thể tích nước là $\frac{\pi z^3}{3}$ lít vì $1$ dm³ bằng $1$ lít.
+
+    Mức $1{,}5$ dm cần $\frac{9\pi}{8}$ lít. Bình đầy khi có $\frac{8\pi}{3}$ lít.
+  second: |-
+    **Mỗi phút, đồng hồ lại về $0$**
+
+    Sang phút thứ hai, $k$ đổi từ $1$ thành $2$, còn $s$ vẫn chạy từ $0$ đến $1$. Lượng nước bơm trong phút thứ $k$ là $\int_0^1\pi s\,2^{k-1}\,\mathrm{d}s=\pi\,2^{k-2}$ lít.
+
+    Sau một phút, $\frac\pi2$ lít chưa đủ. Phút thứ hai thêm $\pi$ lít. Tổng $\frac{3\pi}2$ lít đã vượt $\frac{9\pi}8$ lít nhưng vẫn dưới sức chứa của bình.
+  conclusion: '**Cần ít nhất $2$ phút trọn vẹn.** Lưu lượng luôn không âm nên trước lúc dừng cũng không có thời điểm nào nước tràn.'

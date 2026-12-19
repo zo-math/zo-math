@@ -1,0 +1,43 @@
+topic: r4_g03
+source:
+  anchor: vd03
+  label: Ví dụ 03 — Không dừng ở số 10
+  presentation: restatement
+  problem: |-
+    Khai triển $(3x-1)^5$ bằng cách nhân năm thừa số. Để có $x^3$, một bạn chọn ba thừa số lấy $3x$ và lấy $-1$ từ hai thừa số còn lại. Có $10$ cách chọn như vậy.
+
+    Bạn kết luận hệ số của $x^3$ là $10$. Số $10$ đếm gì? Mỗi cách chọn đóng góp bao nhiêu vào hệ số cần tìm?
+reading: vd03
+focus: Số cách chọn và hệ số của số hạng
+scenario: Khi khai triển $(3x-1)^5$, có 10 cách chọn ba thừa số để lấy $3x$ và lấy $-1$ ở hai thừa số còn lại.
+question: Vậy hệ số của $x^3$ có phải là 10 không?
+exploration:
+  type: investigation
+  lead: Khi khai triển $(3x-1)^5$, có 10 cách chọn ba thừa số để lấy $3x$ và lấy $-1$ ở hai thừa số còn lại.
+  observe: Thử lấy $3x$ ở ba vị trí khác nhau trong năm thừa số. Hệ số trong từng tích có thay đổi không?
+  first: |-
+    **Theo dõi một tích**
+
+    Muốn có $x^3$, ta phải lấy $3x$ ở đúng ba thừa số. Hai thừa số còn lại đều góp $-1$.
+
+    Ba số $3$ nhân với nhau cho $27$. Hai dấu âm triệt tiêu nhau. Mỗi cách chọn cho cùng một tích $27x^3$.
+  second: |-
+    **Gộp các tích đồng dạng**
+
+    Có $\binom53=10$ cách chọn ba vị trí. Ta phải cộng mười bản của $27x^3$, nên số hạng thu được là $10\cdot27x^3=270x^3$.
+  conclusion: '**Hệ số của $x^3$ là $270$.** Số $10$ đếm các cách chọn. Mỗi cách đóng góp $27$ vào hệ số.'
+  trials:
+    Vị trí 1, 2, 3: |-
+      $(3x)(3x)(3x)(-1)(-1)$
+
+      Tích bằng $27x^3$.
+    Vị trí 1, 3, 5: |-
+      $(3x)(-1)(3x)(-1)(3x)$
+
+      Tích vẫn bằng $27x^3$.
+preview:
+  prompt: Thử chọn ba vị trí lấy $3x$. Mỗi tích góp bao nhiêu?
+  trials:
+    '1, 2, 3': '$(3x)(3x)(3x)(-1)(-1)$'
+    '1, 3, 5': '$(3x)(-1)(3x)(-1)(3x)$'
+    '2, 4, 5': '$(-1)(3x)(-1)(3x)(3x)$'

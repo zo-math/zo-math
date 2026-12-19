@@ -31,11 +31,17 @@ def apply_support_context(root):
  for ident in ['bắt-đầu-từ-đâu','bai-hoc','cp-lt1','cp-lt2','cp-lt3','cp-kt','cp-on1','cp-on2','cp-on3']:
   target=root.find(id=ident)
   if target is not None:
-   heading=target.find(['h2','h3','h4'])
-   target['data-r1-return-label']='Khởi động' if ident=='bắt-đầu-từ-đâu' else heading.get_text(' ',strip=True)
+   if ident=='bắt-đầu-từ-đâu':
+    target['data-r1-return-label']='Khởi động'
+    continue
+   heading=target.select_one(':scope > p .zo-activity-label, :scope > .zo-activity-label') or target.find(['h2','h3','h4'])
+   if heading is None or not heading.get_text(' ',strip=True):
+    raise ValueError('Missing return label for '+ident)
+   target['data-r1-return-label']=heading.get_text(' ',strip=True)
 
 
 def adapt(path,output_root,package):
+ import yaml
  PACKAGE=Path(package)
  if PACKAGE.name!='r1_g01':raise ValueError('R01 adapter is G01-only')
  settings=json.loads((REPO/PACKAGE/'giao_dien/html.json').read_text(encoding='utf-8'));key=settings['runtime']
@@ -55,6 +61,9 @@ def adapt(path,output_root,package):
  root['data-r1-lesson-selector']=settings['lesson_selector']
  root['data-r1-review-rounds']=json.dumps(settings.get('review_rounds',[]),ensure_ascii=False)
  root['data-zo-reading-contract']='source-owned'
+ metadata=yaml.safe_load((REPO/PACKAGE/'index.qmd').read_text(encoding='utf-8').split('---',2)[1])
+ if metadata.get('zo-omit-context-labels') is True:
+  root['data-zo-omit-context-labels']='true'
  apply_support_context(root)
  from zo_course_contents import apply_contents
  apply_contents(root,settings)
@@ -113,6 +122,10 @@ def adapt(path,output_root,package):
    parent=img.find_parent('figure')
    if parent:
     parent['class']=list(dict.fromkeys(parent.get('class',[])+['math-figure']))
+    reason=settings.get('omitted_figure_captions',{}).get(src.name)
+    if reason and not parent.find('figcaption'):
+     img['data-zo-caption']='omitted'
+     img['data-zo-caption-reason']=reason
     viewport=doc.new_tag('div',attrs={'class':'figure-viewport zo-figure-scroll'})
     img.wrap(viewport)
  # Package-owned optional media assets travel with the projected reader.
@@ -124,6 +137,9 @@ def adapt(path,output_root,package):
   if raw.scheme or raw.netloc or not src.is_relative_to((REPO/PACKAGE/'giao_dien').resolve()) or src.suffix!=expected or not src.is_file():
    raise ValueError('Invalid package reader asset '+asset[attribute])
   asset[attribute]=builder.materialize(src,'reader/'+src.name)
+  if src.name=='video.js':
+   from zo_course_player_assets import PLAYER
+   builder.materialize(REPO/PLAYER,'reader/'+PLAYER.name)
  for link in root.select('a[href]'):
   split=urlsplit(link['href'])
   if split.scheme or split.netloc or not split.path:continue
@@ -208,16 +224,14 @@ def adapt(path,output_root,package):
   if kind=='style':result.head.append(result.new_tag('link',rel='stylesheet',href=href))
   else:result.body.append(result.new_tag('script',src=href))
  # Render downloads only when the package declares its complete PDF set.
- import yaml
- metadata=yaml.safe_load((REPO/PACKAGE/'index.qmd').read_text(encoding='utf-8').split('---',2)[1])
- if metadata.get('r1-download-files'):
+ from zo_course_site_sources.context import pdf_downloads_paused
+ if metadata.get('r1-download-files') and not pdf_downloads_paused():
   from zo_web_2027_downloads import apply as apply_downloads
   apply_downloads(result,path,output_root)
   from zo_course_pdf_download_state import apply as apply_pdf_state
   apply_pdf_state(result,REPO,PACKAGE)
   from zo_course_labels import apply_context_labels
   apply_context_labels(result,binding)
-  result.select_one('#tai-tai-lieu .zo-pdf-current-note').string='Các PDF đang giữ bản cũ, chưa phản ánh bản sửa R01. Chỉ xem và góp ý HTML trong 10 đợt sửa; PDF sẽ được xây dựng sau khi toàn bộ kết quả đạt yêu cầu.'
  from zo_course_html import write
  write(path,result)
  print('Package shell:',len(result.select('.reading-region')),'reading regions;',len(result.select('.zo-pdf-card')),'PDF downloads')

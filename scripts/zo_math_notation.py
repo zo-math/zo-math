@@ -62,6 +62,11 @@ def math_errors(text: str) -> list[dict]:
     masked = MATH.sub(blank, text)
     masked = re.sub(r'^---\s*\n.*?\n---\s*\n', blank, masked, count=1, flags=re.S)
     masked = re.sub(r'(?m)^!\[.*$', blank, masked)  # Preserve original line numbers.
+    # Accessible descriptions use plain text; the visible mathematical
+    # expression remains subject to the notation rules and MathML inventory.
+    masked = re.sub(r'<[A-Za-z][^<>]*>',
+                    lambda tag: re.sub(r'\b(?:alt|aria-label)\s*=\s*(["\']).*?\1', blank, tag[0], flags=re.S),
+                    masked)
     for match in re.finditer(r'(?<![\w/.-])[A-Za-z](?:\^\\prime|\x27)?\([A-Za-z0-9 +;-]+\)\s*[=<>]|√|\\(?:frac|sqrt)\s*\{', masked):
         errors.append({'line': masked.count('\n', 0, match.start())+1, 'rule':'formula-outside-math-mode', 'formula':match[0]})
     return errors

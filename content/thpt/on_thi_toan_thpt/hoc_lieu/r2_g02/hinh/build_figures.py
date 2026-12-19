@@ -1,6 +1,7 @@
 """R2-G02 statistical figures: canonical data, explicit ZO Math 0.4 typography."""
 from pathlib import Path
 import argparse, collections, hashlib, json, statistics
+import sys
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -10,8 +11,9 @@ from matplotlib.patches import Rectangle
 HERE=Path(__file__).resolve().parent
 REPO=next(p for p in HERE.parents if (p/'scripts/zo_python.py').is_file())
 ASSETS=REPO/'_design/ngon_ngu_thiet_ke_zo_math_0_4/07_mau_thi_giac/assets'
-STYLE=REPO/'_design/ngon_ngu_thiet_ke_zo_math_0_4/03_du_lieu/color_system.json'
-P=json.loads(STYLE.read_text('utf-8'))['palette']
+sys.path.insert(0, str(REPO/'scripts'))
+from zo_2027_figure_palette import statistics_palette
+P=statistics_palette()
 REG=FontProperties(fname=str(ASSETS/'BeVietnamPro_Regular.ttf'),size=12)
 HEAD=FontProperties(fname=str(ASSETS/'BeVietnamPro_SemiBold.ttf'),size=14)
 plt.rcParams.update({'svg.fonttype':'path','svg.hashsalt':'zo-r2g02-figures-v2',
@@ -56,7 +58,7 @@ def draw(preview_dir=None):
         ax.set_xlim(0,20);ax.set_ylim(0,.95);ax.set_xticks([0,5,10,15,20])
         dots(ax,values);mean=statistics.mean(values)
         ax.vlines(mean,0,.65,color=P['red-5'],lw=1.1,linestyles='dashed')
-        text(ax,mean,.78,f'Trung bình của mẫu: {mean:g}',ha='center',color=P['red-5'])
+        text(ax,mean,.78,f'Trung bình của mẫu: {mean:g}',ha='center',color=P['red-text'])
         save(fig,ax,'cung_trung_tam_'+name.lower(),'Mẫu '+name+' có trung bình bằng 10')
     for name in ['A','B']:
         values=data['cung_bang_nhom'][name]['values'] if isinstance(data['cung_bang_nhom'][name],dict) else data['cung_bang_nhom'][name]
@@ -68,7 +70,7 @@ def draw(preview_dir=None):
             ax.axvspan(lo,hi,facecolor=P['yellow-1'],edgecolor=P['gray-3'],lw=.7,zorder=0)
             text(ax,middle,1.48,f'Lớp [{lo}; {hi})\nCó {count} quan sát.',ha='center',va='top',linespacing=1.5)
             ax.plot(middle,.86,'D',color=P['red-5'],ms=5,zorder=3)
-            text(ax,middle,.68,f'Trung điểm của lớp: {middle:g}',ha='center',va='top',color=P['red-5'],fontsize=11)
+            text(ax,middle,.68,f'Trung điểm của lớp: {middle:g}',ha='center',va='top',color=P['red-text'],fontsize=11)
         dots(ax,values)
         save(fig,ax,'cung_bang_nhom_'+name.lower(),'Cùng bảng nhóm; phương sai mẫu '+name+' bằng '+str(variance))
     d=data['gia_tri_bat_thuong']
@@ -77,12 +79,12 @@ def draw(preview_dir=None):
     dots(ax,d['values'])
     ax.add_patch(Rectangle((d['Q1'],1.35),d['Q3']-d['Q1'],.30,facecolor=P['yellow-1'],edgecolor=P['gray-7'],lw=.9))
     ax.vlines(d['median'],1.35,1.65,color=P['red-5'],lw=1.3)
-    text(ax,3.8,1.72,'Q₁ = 4',ha='right');text(ax,7.2,1.72,'Q₃ = 7',ha='left')
-    text(ax,5,2.0,'Trung vị: 5',ha='center',color=P['red-5'])
+    text(ax,3.8,1.72,r'$Q_1=4$',ha='right');text(ax,7.2,1.72,r'$Q_3=7$',ha='left')
+    text(ax,5,2.0,'Trung vị: 5',ha='center',color=P['red-text'])
     for x,label in [(d['lower'],'Ngưỡng dưới: −0,5'),(d['upper'],'Ngưỡng trên: 11,5')]:
         ax.vlines(x,0,1.0,color=P['gray-6'],lw=.9,linestyles='dashed')
         text(ax,x,1.07,label,ha='center',fontsize=11)
-    ax.annotate('Giá trị 14 vượt\nngưỡng trên.',(14,.23),(15.5,.56),ha='center',fontproperties=REG,color=P['red-5'],fontsize=11,
+    ax.annotate('Giá trị 14 vượt\nngưỡng trên.',(14,.23),(15.5,.56),ha='center',fontproperties=REG,color=P['red-text'],fontsize=11,
                 arrowprops={'arrowstyle':'-','lw':.8,'color':P['red-5']})
     save(fig,ax,'gia_tri_bat_thuong','Giá trị 14 vượt ngưỡng trên 11,5')
     manifest={'style':'ZO Math 0.4','data_sha256':hashlib.sha256((HERE/'data.json').read_bytes()).hexdigest(),

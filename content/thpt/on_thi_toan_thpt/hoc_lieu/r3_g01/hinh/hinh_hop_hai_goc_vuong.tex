@@ -1,0 +1,58 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{fontspec,amsmath,unicode-math,pgfplots,tikz-3dplot}
+\usetikzlibrary{positioning}
+\input{zo_graph_v02.tex}
+\pgfplotsset{compat=1.18}
+\tikzset{
+  box edge/.style={draw=zoGraphVTwoAxis,line width=.65pt},
+  box hidden/.style={box edge,draw=zoGraphVTwoAxis!65,densely dashed},
+  triangle side/.style={draw=zoGraphVTwoAxis,line width=.95pt},
+  triangle hidden/.style={triangle side,densely dashed},
+  target diagonal/.style={draw=zoGraphVTwoMain,line width=.95pt,densely dashed},
+  angle corner/.style={draw=zoGraphVTwoStrong,line width=.8pt},
+  box label/.style={text=zoGraphVTwoText,inner sep=.65pt},
+  box length/.style={box label,fill=white}
+}
+\begin{document}
+% The coordinates and view match the rectangular box introduced in Section 2.1.
+\tdplotsetmaincoords{68}{118}
+\begin{tikzpicture}[tdplot_main_coords,scale=1.05]
+  \coordinate (A) at (0,0,0);
+  \coordinate (B) at (3,0,0);
+  \coordinate (C) at (3,4,0);
+  \coordinate (D) at (0,4,0);
+  \coordinate (A1) at (0,0,2);
+  \coordinate (B1) at (3,0,2);
+  \coordinate (C1) at (3,4,2);
+  \coordinate (D1) at (0,4,2);
+
+  \fill[zoGraphVTwoBackground] (A)--(B)--(C)--(D)--cycle;
+  \draw[box hidden] (D)--(A)--(A1);
+  \draw[triangle hidden] (B)--(A)--(C);
+  \draw[target diagonal] (A)--(C1);
+  \draw[box edge] (B)--(B1)--(A1)--(D1)--(D)--(C);
+  \draw[box edge] (B1)--(C1)--(D1);
+  \draw[triangle side] (B)--(C)--(C1);
+
+  % The first corner lies in ABC, along BA and BC.
+  \draw[angle corner] (2.55,0,0)--(2.55,.45,0)--(3,.45,0);
+  % The second lies in ACC1, along CA and CC1; the unit direction of CA is (-.6,-.8,0).
+  \draw[angle corner] (2.73,3.64,0)--(2.73,3.64,.45)--(3,4,.45);
+
+  \foreach \point in {A,B,C,D,A1,B1,C1,D1} {
+    \fill[zoGraphVTwoTextStrong] (\point) circle[radius=1.5pt];
+  }
+  \node[box label,above left=2pt and 3pt] at (A) {$A$};
+  \node[box label,below left=2pt and 2pt] at (B) {$B$};
+  \node[box label,below right=2pt and 2pt] at (C) {$C$};
+  \node[box label,right=3pt] at (D) {$D$};
+  \node[box label,above left=2pt and 2pt] at (A1) {$A_1$};
+  \node[box label,left=3pt] at (B1) {$B_1$};
+  \node[box label,above left=4pt and 3pt] at (C1) {$C_1$};
+  \node[box label,above right=2pt and 2pt] at (D1) {$D_1$};
+  \path (A)--(B) node[pos=.48,box length,below left=1pt] {$3\,\mathrm{m}$};
+  \path (B)--(C) node[pos=.53,box length,below=3pt] {$4\,\mathrm{m}$};
+  \path (C)--(C1) node[pos=.76,box length,right=.8pt] {$2\,\mathrm{m}$};
+  \node[zo graph v02 font sentinel] at (A) {x};
+\end{tikzpicture}
+\end{document}

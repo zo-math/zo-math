@@ -14,15 +14,15 @@ from zo_web_2027_navigation import ROOT, PAGES, require, destinations
 from unittest.mock import patch
 from zo_web_2027_check import Browser, edge_executable
 
-def source_checks(text_overrides=None):
+def source_checks(text_overrides=None, *, include_generated=True):
     """Check shared destinations without rendering or reading generated HTML."""
-    expected=['home','d0','g01','g02','g03','g04','g05','r2_g01','r2_g02']
+    expected=list(PAGES)
     output=ROOT/'docs'
     from zo_web_2027_production import runtime_source_checks
-    values=runtime_source_checks(ROOT)
+    values=runtime_source_checks(ROOT) if include_generated else {}
     from zo_build_on_thi import outputs,BuildError
     try:
-        for source,content in outputs().items():
+        for source,content in (outputs().items() if include_generated else []):
             values['course generated source current '+source.relative_to(ROOT).as_posix()]=(source.is_file() and source.read_text(encoding='utf-8')==content.rstrip()+'\n')
     except (BuildError,OSError,ValueError,KeyError,TypeError) as exc:
         values['course catalog and generated sources readable: '+str(exc)]=False
@@ -86,11 +86,22 @@ def source_checks(text_overrides=None):
             values[prefix+' explicit return page']=params.get('r1-return-page')==[source.parent.name]
             values[prefix+' existing caller']=params.get('r1-return',[''])[0] in ids
             values[prefix+' named return view']=bool(params.get('r1-return-view') and params.get('r1-return-label'))
+    # D0 opens the course catalogue. Check both entry points and the
+    # catalogue they use, rather than expecting a second list in the survey.
     d0=source_texts['d0']
-    for key,(relative,_) in PAGES.items():
-        # D0's diagnostic recommendations remain its own approved content.
-        # New catalog entries are available through the shared menu and Home.
-        if key in {'g01','g02','g03','g04'}:values['D0 lists '+key]=('../'+relative.parent.name+'/index.qmd') in d0
+    home=PAGES['home'][0]
+    program=yaml.safe_load((ROOT/home.parent/'_data/chuong_trinh.yml').read_text('utf-8'))['program']
+    topics=program['local_topic_catalog']
+    available={relative.parent.name for key,(relative,_) in PAGES.items() if key not in {'home','d0'}}
+    values['D0 local catalog has unique known topics']=len(set(topics))==len(topics) and set(topics)<=available
+    for strand in program['strands']:
+        values['D0 catalog includes '+strand['id']]=any(k.startswith(strand['id'].lower()+'_g') for k in topics)
+    for key in ('g01','g02','g03','g04'):
+        values['D0 catalog includes '+key]=PAGES[key][0].parent.name in topics
+    for section in ('bat-dau','chon-mach'):
+        body=d0.partition('{#'+section+'}')[2].split('\n## ',1)[0]
+        values['D0 '+section+' links to current catalog']=bool(re.search(
+            r'(?m)^[^\n]*\[[^\]\n]+\]\(\.\./\.\./tot_nghiep_thpt/2027/index\.qmd#hoc-lieu-hien-co\)',body))
     return values
 
 

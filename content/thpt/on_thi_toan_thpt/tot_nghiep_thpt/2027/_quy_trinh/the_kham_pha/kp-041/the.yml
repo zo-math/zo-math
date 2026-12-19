@@ -1,0 +1,48 @@
+topic: r5_g09
+source:
+  anchor: hoc-1
+  label: 1. Bất phương trình mũ cơ bản
+  presentation: restatement
+  problem: |-
+    Ta có $2^2=4$ và $\left(\frac12\right)^2=\frac14$. Với $x>2$, biểu thức $2^x$ lớn hơn hay nhỏ hơn $4$? Biểu thức $\left(\frac12\right)^x$ lớn hơn hay nhỏ hơn $\frac14$?
+reading: hoc-1
+focus: Cơ số và chiều
+scenario: Ta có $2^2=4$ và $\left(\frac12\right)^2=\frac14$. Bây giờ thay số mũ 2 bằng cùng một số $x>2$.
+question: Hai lũy thừa mới có cùng lớn hơn giá trị cũ không?
+exploration:
+  type: investigation
+  lead: Ta có $2^2=4$ và $\left(\frac12\right)^2=\frac14$. Bây giờ thay số mũ 2 bằng cùng một số $x>2$.
+  observe: |-
+    Giữ nguyên số mũ ở cả hai cột. Các số ở hàng dưới thay đổi theo cùng một chiều hay hai chiều ngược nhau?
+
+    | Số mũ | Cơ số $2$ | Cơ số $\frac12$ |
+    |---|---:|---:|
+    | 2 | 4 | $1/4$ |
+    | 3 | 8 | $1/8$ |
+    | 4 | 16 | $1/16$ |
+  first: |-
+    **Khi cơ số lớn hơn $1$**
+
+    Hàm số $y=2^x$ đồng biến trên $\mathbb R$. Vì vậy, dù $x>2$ có nguyên hay không, ta vẫn có $2^x>2^2=4$.
+  second: |-
+    **Lấy nghịch đảo thì sao?**
+
+    Hai vế đều dương. Lấy nghịch đảo làm đổi chiều bất đẳng thức, nên $\frac1{2^x}<\frac14$.
+
+    Mà $\frac1{2^x}=\left(\frac12\right)^x$. Đây chính là lũy thừa thứ hai cần so sánh.
+  conclusion: '**Khi $x>2$, lũy thừa cơ số $2$ tăng, còn lũy thừa cơ số $\frac12$ giảm so với lúc $x=2$.** Hai cơ số ở hai phía của $1$.'
+preview:
+  prompt: Đổi cùng lúc số mũ của hai lũy thừa.
+  trials:
+    x = 2: |-
+      | $x$ | $2^x$ | $\left(\frac12\right)^x$ |
+      |---|---|---|
+      | 2 | 4 | $1/4$ |
+    x = 3: |-
+      | $x$ | $2^x$ | $\left(\frac12\right)^x$ |
+      |---|---|---|
+      | 3 | 8 | $1/8$ |
+    x = 5: |-
+      | $x$ | $2^x$ | $\left(\frac12\right)^x$ |
+      |---|---|---|
+      | 5 | 32 | $1/32$ |

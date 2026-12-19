@@ -1,0 +1,165 @@
+id: R3G01-ANGLE
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: A
+  coordinates:
+  - 0
+  - 0
+- id: B
+  coordinates:
+  - 3
+  - 0
+- id: C
+  coordinates:
+  - 1.5
+  - 2.598076211353316
+- id: D
+  coordinates:
+  - 6
+  - 0
+- id: ABTip
+  coordinates:
+  - 2.9
+  - 0.0
+  draw: false
+- id: ABLeft
+  coordinates:
+  - 2.65
+  - -0.105
+  draw: false
+- id: ABRight
+  coordinates:
+  - 2.65
+  - 0.105
+  draw: false
+- id: BCTip
+  coordinates:
+  - 1.55
+  - 2.511474
+  draw: false
+- id: BCLeft
+  coordinates:
+  - 1.765933
+  - 2.347467
+  draw: false
+- id: BCRight
+  coordinates:
+  - 1.584067
+  - 2.242467
+  draw: false
+- id: BDTip
+  coordinates:
+  - 5.9
+  - 0.0
+  draw: false
+- id: BDLeft
+  coordinates:
+  - 5.65
+  - -0.105
+  draw: false
+- id: BDRight
+  coordinates:
+  - 5.65
+  - 0.105
+  draw: false
+- id: InnerAngle
+  coordinates:
+  - 1.93
+  - 0.32
+  draw: false
+- id: OuterAngle
+  coordinates:
+  - 3.68
+  - 0.65
+  draw: false
+objects:
+- type: segment
+  endpoints:
+  - A
+  - C
+  role: auxiliary
+- type: segment
+  endpoints:
+  - A
+  - B
+  role: visible
+- type: segment
+  endpoints:
+  - ABTip
+  - ABLeft
+  role: visible
+- type: segment
+  endpoints:
+  - ABTip
+  - ABRight
+  role: visible
+- type: segment
+  endpoints:
+  - B
+  - C
+  role: visible
+- type: segment
+  endpoints:
+  - BCTip
+  - BCLeft
+  role: visible
+- type: segment
+  endpoints:
+  - BCTip
+  - BCRight
+  role: visible
+- type: segment
+  endpoints:
+  - B
+  - D
+  role: visible
+- type: segment
+  endpoints:
+  - BDTip
+  - BDLeft
+  role: visible
+- type: segment
+  endpoints:
+  - BDTip
+  - BDRight
+  role: visible
+- type: angle_mark
+  points:
+  - C
+  - B
+  - A
+  role: emphasized
+  size: 0.45
+- type: angle_mark
+  points:
+  - D
+  - B
+  - C
+  role: emphasized
+  size: 0.6
+labels:
+- target: A
+  text: $A$
+  anchor: below left=3pt and 3pt
+  mask: none
+- target: B
+  text: $B$
+  anchor: below=3pt
+  mask: none
+- target: C
+  text: $C$
+  anchor: above=5pt
+  mask: none
+- target: D
+  text: $D$
+  anchor: below right=3pt and 3pt
+  mask: none
+- target: InnerAngle
+  text: $60^\circ$
+  anchor: above=0pt
+  mask: none
+- target: OuterAngle
+  text: $120^\circ$
+  anchor: above=0pt
+  mask: none

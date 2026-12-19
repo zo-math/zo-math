@@ -281,8 +281,12 @@ def check_git_eol(paths: Sequence[Path], checker: Checker) -> None:
     if result.returncode != 0:
         checker.add("git-eol", False, result.stderr.strip() or "git ls-files --eol thất bại.")
         return
-    mixed = [line for line in result.stdout.splitlines() if "w/mixed" in line or "i/mixed" in line]
-    checker.add("git-eol", not mixed, "Git không báo EOL trộn." if not mixed else "; ".join(mixed))
+    # Match the bytes that this check validates. An already corrected working
+    # file can legitimately differ from an older, mixed-EOL Git index entry.
+    field = "i/mixed" if checker.staged else "w/mixed"
+    mixed = [line for line in result.stdout.splitlines()
+             if field in line.split("\t", 1)[0].split()]
+    checker.add("git-eol", not mixed, "Git không báo EOL trộn ở bản đang kiểm." if not mixed else "; ".join(mixed))
 
 
 def check_diff(paths: Sequence[Path], checker: Checker) -> None:
@@ -1703,7 +1707,23 @@ def output_dir(root: Path) -> Path:
     return root / str(value)
 
 
-def render_pages(paths: Sequence[Path], checker: Checker, html_only: bool = False) -> int | None:
+def check_render_result(result, relative, out_dir, checker):
+    combined = "\n".join(part for part in (result.stdout, result.stderr) if part).strip()
+    warnings = [line.strip() for line in combined.splitlines() if re.search(r"\bwarn(?:ing)?\b|cảnh báo", line, re.IGNORECASE)]
+    errors = [line.strip() for line in combined.splitlines() if re.search(r"\berror\b|lỗi", line, re.IGNORECASE)]
+    information = [line.strip() for line in combined.splitlines() if line.strip() and line.strip() not in warnings and line.strip() not in errors]
+    detail = f"; chi tiết lỗi: {' | '.join(errors[:3])}" if errors else ""
+    if result.returncode and not errors and information:
+        detail = f"; cuối nhật ký: {' | '.join(information[-8:])}."
+    checker.add("quarto-render", result.returncode == 0, f"Mã thoát {result.returncode}; lỗi={len(errors)}, cảnh báo={len(warnings)}, thông tin={len(information)}{detail}.", relative)
+    html = out_dir / relative.with_suffix(".html")
+    checker.add("render-html", html.exists(), f"HTML: {html.relative_to(checker.root).as_posix()}", relative)
+    if html.exists():
+        dispatch_article_render_validators(relative, html, checker)
+    return warnings
+
+
+def render_pages(paths: Sequence[Path], checker: Checker, html_only: bool = False, isolated_batch: bool = False) -> int | None:
     try:
         base_command, quarto_env = prepare_quarto([])
     except FileNotFoundError:
@@ -1712,6 +1732,23 @@ def render_pages(paths: Sequence[Path], checker: Checker, html_only: bool = Fals
         checker.add('official-build-input', False, str(exc))
         return None
     out_dir = output_dir(checker.root)
+    if isolated_batch:
+        settings = load_yaml_unique((checker.root / "_quarto.yml").read_text(encoding="utf-8"))
+        declared = (settings.get("project") or {}).get("render", [])
+        selected = [path.as_posix() for path in paths]
+        if (not html_only or checker.staged or not (checker.root / "isolated.index").is_file()
+                or checker.root.parent.name != ".quarto" or sorted(declared) != sorted(selected)
+                or any(path.suffix.lower() != ".qmd" for path in paths)):
+            checker.add("isolated-batch-scope", False, "Dựng nhóm chỉ được chạy trong cây cô lập với danh sách QMD đúng phạm vi.")
+            return None
+        run_scope(paths, checker)
+        if checker.failed:
+            return None
+        result = run([*base_command, "render", "--to", "html"], checker.root, quarto_env)
+        for relative in paths:
+            warnings = check_render_result(result, relative, out_dir, checker)
+        checker.warnings.extend(warnings)
+        return None
     for relative in paths:
         page = checker.root / relative
         if page.suffix.lower() != ".qmd" or not page.is_file():
@@ -1727,17 +1764,7 @@ def render_pages(paths: Sequence[Path], checker: Checker, html_only: bool = Fals
         if html_only:
             command.extend(["--to", "html"])
         result = run(command, checker.root, quarto_env)
-        combined = "\n".join(part for part in (result.stdout, result.stderr) if part).strip()
-        warnings = [line.strip() for line in combined.splitlines() if re.search(r"\bwarn(?:ing)?\b|cảnh báo", line, re.IGNORECASE)]
-        errors = [line.strip() for line in combined.splitlines() if re.search(r"\berror\b|lỗi", line, re.IGNORECASE)]
-        information = [line.strip() for line in combined.splitlines() if line.strip() and line.strip() not in warnings and line.strip() not in errors]
-        checker.warnings.extend(warnings)
-        detail = f"; chi tiết lỗi: {' | '.join(errors[:3])}" if errors else ""
-        checker.add("quarto-render", result.returncode == 0, f"Mã thoát {result.returncode}; lỗi={len(errors)}, cảnh báo={len(warnings)}, thông tin={len(information)}{detail}.", relative)
-        html = out_dir / relative.with_suffix(".html")
-        checker.add("render-html", html.exists(), f"HTML: {html.relative_to(checker.root).as_posix()}", relative)
-        if html.exists():
-            dispatch_article_render_validators(relative, html, checker)
+        checker.warnings.extend(check_render_result(result, relative, out_dir, checker))
     return None
 
 
@@ -1795,6 +1822,7 @@ def parser() -> argparse.ArgumentParser:
     render = subparsers.add_parser("render", parents=[common], help="Kiểm tra rồi render trang tường minh.")
     render.add_argument("paths", nargs="+")
     render.add_argument("--html-only", action="store_true", help="Chỉ dựng HTML; không kích hoạt nhánh PDF của QMD.")
+    render.add_argument("--isolated-batch", action="store_true", help="Dựng nhóm QMD đã khóa phạm vi trong cây cô lập.")
     return result
 
 
@@ -1825,7 +1853,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.mode in {"quick", "scope"}:
             run_scope(paths, checker)
         else:
-            missing = render_pages(paths, checker, args.html_only)
+            missing = render_pages(paths, checker, args.html_only, args.isolated_batch)
             if missing is not None:
                 print("ERROR: Không tìm thấy Quarto trong PATH.", file=sys.stderr)
                 return missing

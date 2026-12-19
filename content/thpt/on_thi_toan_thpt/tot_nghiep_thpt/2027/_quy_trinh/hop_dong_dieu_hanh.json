@@ -233,12 +233,34 @@
     "full_text_structure": {
       "decision": "QD_031",
       "owner": "content/thpt/on_thi_toan_thpt/tot_nghiep_thpt/2027/_quy_trinh/07_quy_chuan_cau_truc_trang_nguoi_hoc.md",
+      "html_presentation": {
+        "decision": "R3G01-FULL-TEXT-20261211",
+        "owner": "content/thpt/on_thi_toan_thpt/tot_nghiep_thpt/2027/_quy_trinh/huong_dan_bien_tap_hoc_lieu.md",
+        "supersedes": ["qd_031_html_section_order", "separate_start_and_learning_guide_in_full_text", "previous_reference_navigation_order"]
+      },
       "supersedes": [
         "journal_nested_in_review",
         "unconditional_bidirectional_local_answer_links",
         "repair_groups_in_wrong_source_order"
       ],
       "guard": "scripts/zo_web_2027_backlog_check.py"
+    },
+    "solution_disclosure_appearance": {
+      "decision": "KHUNG-LOI-GIAI-20261212",
+      "owner": "content/thpt/on_thi_toan_thpt/tot_nghiep_thpt/2027/_quy_trinh/07_quy_chuan_cau_truc_trang_nguoi_hoc.md",
+      "scope": "all_course_learning_packages_single_tabs_and_full_text",
+      "enforcement": "shared_solution_disclosure_css_and_browser_checks",
+      "supersedes": ["filled_background_for_solution_disclosures"]
+    },
+    "mobile_reader_interaction": {
+      "decision": "GIAO-DIEN-MOBILE-20261212",
+      "owner": "content/thpt/on_thi_toan_thpt/tot_nghiep_thpt/2027/_quy_trinh/07_quy_chuan_cau_truc_trang_nguoi_hoc.md",
+      "scope": "all_course_learning_packages",
+      "enforcement": "shared_reader_js_and_css_with_browser_checks_at_320px",
+      "supersedes": [
+        "full_text_retains_absolute_scroll_on_width_change",
+        "vertical_scroll_inside_mobile_math"
+      ]
     },
     "table_language": {
       "decision": "QD_030",
@@ -400,7 +422,56 @@
         "technical_PASS_as_editorial_acceptance"
       ],
       "revision": "R2G01-LESSONS-20261028",
-      "revision_owner_note": "Read the scoped R2G01-LESSONS-20261028 amendment; existing automated guards do not prove all editorial or visual requirements."
+      "revision_owner_note": "Read the scoped R2G01-LESSONS-20261028 amendment; existing automated guards do not prove all editorial or visual requirements.",
+      "r3_g01_amendment": {
+        "decision": "R3G01-EDITORIAL-20261205",
+        "review": "07/6.1.6 và B27–B28. Kiểm câu hỏi theo trình tự, tiêu chí đủ điều kiện và giới hạn mô hình bằng đọc ngữ nghĩa."
+      }
+    },
+    "instructional_display_review": {
+      "decision": "R1-EDIT-PRINT-20261130",
+      "owner": "content/thpt/on_thi_toan_thpt/tot_nghiep_thpt/2027/_quy_trinh/huong_dan_bien_tap_hoc_lieu.md",
+      "scope": "course_learning_packages_by_assigned_editorial_scope",
+      "enforcement": "compare_current_QMD_then_current_HTML_and_shared_renderer; manual_visual_and_interaction_review",
+      "supersedes": [
+        "same_level_visual_weight_for_group_and_child_assignment",
+        "repeated_rules_between_assignments",
+        "nested_disclosure_for_warmup_checkpoint_table",
+        "visible_numbered_guided_prompt_title_in_lesson_and_full_text_HTML"
+      ],
+      "r3_g01_amendment": {
+        "decision": "R3G01-EDITORIAL-20261205",
+        "review": "07/4.3, 07/6.5, Hướng dẫn biên tập mục Luyện tập, Lời giải và Toàn văn, 02 và B27–B30. Kiểm tự đối chiếu và đường ôn của Điểm dừng. Kiểm thực tế hai chiều đề–lời giải và ca mở trực tiếp ở cả hai chế độ."
+      },
+      "r3_g01_overview": {
+        "decision": "R3G01-OVERVIEW-20261209",
+        "scope": "R3-G01/tong-quan và bat-dau",
+        "owner_section": "huong_dan_bien_tap_hoc_lieu.md#tổng-quan",
+        "review": "Kiểm câu hỏi trọng tâm đậm nghiêng ngoài khung hình, cỡ chữ trong hình, ba thẻ thu gọn và các đích mục lục trong cả hai chế độ."
+      }
+    },
+    "review_editorial_layout": {
+      "decision": "R3G01-REVIEW-20261210",
+      "owner": "content/thpt/on_thi_toan_thpt/tot_nghiep_thpt/2027/_quy_trinh/huong_dan_bien_tap_hoc_lieu.md",
+      "scope": "course_learning_packages_when_editing_review",
+      "enforcement": "manual_every_task_part_comparison_and_visual_interaction_review_after_QMD_HTML_render",
+      "supersedes": [
+        "collapsed_review_round_by_default",
+        "reload_returns_to_collapsed_review_round_heading",
+        "review_activity_labels_as_document_headings"
+      ]
+    },
+    "pdf_edition_consistency": {
+      "decision": "R1-EDIT-PRINT-20261130",
+      "owner": "_design/ngon_ngu_thiet_ke_zo_math_0_4/04_ap_dung/06_pdf.md",
+      "scope": "r1_g01_r1_g02_r1_g03",
+      "guard": "scripts/zo_course_pdf_layout.py",
+      "enforcement": "shared_print_profile_and_scoped_PDF_output_review",
+      "supersedes": [
+        "per_package_subtitle_as_PDF_edition_label",
+        "unqualified_no_answers_description_with_inline_foundation_answers",
+        "PDF_instruction_referring_to_omitted_post_test_review"
+      ]
     },
     "mathematical_explanation": {
       "decision": "R2G01-LESSONS-20261028",
@@ -433,7 +504,11 @@
         "unexplained_plot_symbols",
         "draft_exemption_from_design"
       ],
-      "implementation_status": "R2_G01_scoped_implementation; other_products_not_migrated_by_this_documentation_update"
+      "implementation_status": "R2_G01_scoped_implementation; other_products_not_migrated_by_this_documentation_update",
+      "r3_g01_amendment": {
+        "decision": "R3G01-EDITORIAL-20261205",
+        "review": "07/6.3 và B29. Kiểm vai trò của nét và mũi tên, khoảng hở nhãn, góc chiếu và tỉ lệ mốc trong hình dựng."
+      }
     },
     "section_pagination": {
       "decision": "R2G01-LESSONS-20261028",

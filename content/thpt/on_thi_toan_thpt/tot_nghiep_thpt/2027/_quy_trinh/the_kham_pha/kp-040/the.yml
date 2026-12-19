@@ -1,0 +1,51 @@
+topic: r5_g08
+source:
+  anchor: dinh-huong
+  label: Định hướng bài học — hai phương trình có điều kiện xác định khác nhau
+  presentation: restatement
+  problem: |-
+    Xét hai phương trình
+
+    $\log_2(x-2)+\log_2(x+2)=3$
+
+    và $\log_2(x^2-4)=3$.
+
+    Trong điều kiện xác định tương ứng, cả hai đều dẫn tới $x^2=12$. Liệu chúng có cùng tập nghiệm? Hãy kiểm tra xem mỗi phương trình nhận những nghiệm nào.
+reading: vd06
+focus: Tổng log và log của tích
+scenario: |-
+  $\log_2(x-2)+\log_2(x+2)=3$
+  $\log_2(x^2-4)=3$
+  Cả hai đều dẫn tới $x^2=12$ trên tập điều kiện tương ứng.
+question: Hai phương trình ban đầu có cùng tập nghiệm không?
+exploration:
+  type: investigation
+  lead: So sánh $\log_2(x-2)+\log_2(x+2)=3$ với $\log_2(x^2-4)=3$. Cả hai đều dẫn tới $x^2=12$ trên miền xác định tương ứng.
+  observe: Thử $x=-3$ trước khi giải. Ta chưa cần biết nó có phải nghiệm hay không. Phương trình nào cho phép thay số này vào?
+  first: |-
+    **Hai miền xác định**
+
+    Ở phương trình đầu, cần đồng thời $x-2>0$ và $x+2>0$, tức $x>2$.
+
+    Ở phương trình sau, chỉ cần $x^2-4>0$, tức $x<-2$ hoặc $x>2$.
+  second: |-
+    **Sàng lọc hai giá trị tìm được**
+
+    Trên mỗi miền tương ứng, ta có $x^2-4=2^3=8$, suy ra $x=\pm2\sqrt3$.
+
+    Nghiệm dương lớn hơn $2$ nên cả hai phương trình đều nhận. Nghiệm âm nhỏ hơn $-2$ nên chỉ phương trình sau nhận.
+  conclusion: '**Phương trình đầu có một nghiệm, phương trình sau có hai nghiệm.** Khi gộp lôgarit, phải giữ điều kiện của từng lôgarit ban đầu.'
+  trials:
+    Tổng hai lôgarit: Hai đối số là $-5$ và $-1$. Cả hai lôgarit đều không xác định.
+    Lôgarit của tích: Tích là $(-5)(-1)=5$. Biểu thức $\log_2 5$ có nghĩa dù không bằng $3$.
+preview:
+  prompt: Chọn một nghiệm của $x^2=12$ và xét dấu.
+  trials:
+    '2√3': |-
+      | $x-2$ | $x+2$ | $x^2-4$ |
+      |---|---|---|
+      | Dương | Dương | 8 |
+    '−2√3': |-
+      | $x-2$ | $x+2$ | $x^2-4$ |
+      |---|---|---|
+      | Âm | Âm | 8 |

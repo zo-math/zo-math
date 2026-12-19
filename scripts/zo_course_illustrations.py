@@ -4,11 +4,30 @@ import argparse, hashlib, json, os, re
 from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parents[1]
 
+def illustration_figure(img):
+    figure = img.find_parent('figure')
+    if figure is None or not all(img.get(key) for key in ('alt', 'width', 'height')):
+        return None
+    role = figure.get('data-zo-role')
+    if role in {'context-illustration', 'lesson-graph'}:
+        return figure
+    if role == 'overview-illustration':
+        wrapper = figure.find_parent(class_='zo-overview-illustrations')
+        if (wrapper is not None and wrapper.find_parent(['section', 'div'], id='bat-dau') is not None
+                and {'zo-graph-asset', 'zo-geometry-figure'}.intersection(figure.get('class', []))
+                and figure.find('figcaption') is not None):
+            return figure
+    return None
+
+
 def materialize(root, package, builder):
     for img in root.select('img[src]'):
-        figure=img.find_parent('figure',attrs={'data-zo-role':'context-illustration'})
-        if figure is None or not img.get('alt') or not img.get('width') or not img.get('height'):
+        figure = illustration_figure(img)
+        if figure is None:
             raise ValueError('Body image needs explicit contextual role, alt and dimensions')
+        if figure.get('data-zo-role')=='lesson-graph':
+            if img.find_parent(class_='figure-viewport') is None or 'zo-graph-asset' not in figure.get('class',[]):
+                raise ValueError('Lesson graph needs its native graph viewport')
         src=(package/img['src']).resolve()
         if not src.is_relative_to((package/'hinh').resolve()) or not src.is_file():
             raise ValueError('Illustration escapes canonical image directory')

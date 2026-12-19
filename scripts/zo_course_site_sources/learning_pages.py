@@ -1,25 +1,76 @@
 """Canonical editorial learning guidance for the 2027 course."""
 from html import escape as esc
+from bs4 import BeautifulSoup
+import mistune
 
-def guide_hub(guides, icon, btn):
-    rows = ''.join(f'''<article class="guide-entry-row" id="{g['key']}">
-      <h2>{esc(g['label'])}</h2><div><p class="guide-when">{esc(g['when'])}</p>
-      <p>{esc(g['action'])}</p>{btn(g['file'],g['link_label'],'text')}</div></article>''' for g in guides)
-    return f'''<main id="main-content" class="learning-hub">
-      <header class="learning-heading"><h1>Cách học</h1>
-      <p>Mỗi chuyên đề có bốn phần dưới đây. Em chọn phần phù hợp với việc mình cần làm; không bắt buộc học lần lượt từ đầu đến cuối.</p></header>
-      <section class="learning-articles" aria-label="Bốn phần trong mỗi chuyên đề">{rows}</section>
-      <section class="learning-tools learning-utilities" aria-labelledby="utilities-title"><h2 id="utilities-title">Ghi chép và dùng website</h2>
-      <details id="ghi-chu-va-lich-on"><summary>Giữ bài làm và lịch ôn ở đâu?</summary><div>
-      <p>Làm bài trên giấy hoặc công cụ ghi chú em đang dùng. Khi sửa, giữ phần ban đầu và viết phần sửa bên cạnh.</p>
-      <p>Cuối buổi, ghi việc còn vướng, nơi sẽ học tiếp và ngày cần ôn. Mục <strong>Nhật kí</strong> trong mỗi chuyên đề có mẫu để sao chép; website chưa lưu bài giải hoặc gửi lời nhắc lịch ôn.</p></div></details>
-      <details id="danh-dau-vi-tri"><summary>Làm sao mở lại chỗ đang học?</summary><div>
-      <p>Dùng biểu tượng đánh dấu ở chuyên đề hoặc vị trí đọc. Lần sau, mở mục <strong>Đã lưu</strong> trên thanh đầu trang để quay lại.</p>
-      <p>Dấu lưu được giữ trên trình duyệt đang dùng. Nó không thay cho bài giải và ghi chú, cũng không cho biết em đã hiểu bài.</p></div></details>
-      <details id="doc-nguon"><summary>Khi cần hỏi hoặc đọc thêm thì làm gì?</summary><div>
-      <p>Khi hỏi giáo viên, bạn học hoặc công cụ trí tuệ nhân tạo, gửi đề bài, phần đã tự làm và bước chưa hiểu. Nêu câu hỏi cụ thể, chẳng hạn: “Vì sao ở bước này được dùng công thức đó?”. Sau khi nhận gợi ý, thử tự viết lại lời giải.</p>
-      <p>Muốn đọc thêm tài liệu dùng để biên soạn, mở mục <strong>Nguồn</strong> trong chuyên đề. Đối chiếu điều kiện và kí hiệu của tài liệu ấy với bài đang học.</p></div></details>
-      </section>
+
+def guide_hub(markdown, guides, icon, btn):
+    visible = markdown.split('<!--', 1)[0]
+    doc = BeautifulSoup(mistune.html(visible), 'html.parser')
+    headings = doc.find_all('h2', recursive=False)
+    if len(headings) != len(guides) + 1 or not doc.h1 or not doc.p:
+        raise ValueError('Bản Cách học cần đoạn mở, bốn phần học và mục ghi chép')
+
+    icons = ('book', 'pen', 'check', 'repeat')
+    links, cards = [], []
+    for heading, guide, glyph in zip(headings[:-1], guides, icons, strict=True):
+        situation, label = heading.get_text().split(' → ', 1)
+        key = esc(guide['key'])
+        paragraphs = []
+        for node in heading.find_next_siblings():
+            if node.name == 'h2':
+                break
+            paragraphs.append(node)
+        action = ''
+        link = paragraphs[-1].find('a')
+        if link is not None and link['href'] == guide['file']:
+            paragraphs.pop()
+            action = btn(link['href'], link.get_text(), 'text')
+        for paragraph in paragraphs:
+            if paragraph.find('a'):
+                paragraph['class'] = 'method-example'
+        links.append(f'<a href="#{key}">{icon(glyph)}{esc(label)}</a>')
+        cards.append(f'''<article class="method-card" id="{key}">
+        <span class="method-icon">{icon(glyph)}</span>
+        <h2>{esc(label)}</h2><p class="method-situation">{esc(situation)}</p>
+        <div class="method-copy">{''.join(map(str, paragraphs))}</div>
+        {action}</article>''')
+
+    notes = headings[-1].find_next_siblings('p')
+    for note, anchor in zip(notes, ('ghi-chu-va-lich-on', 'danh-dau-vi-tri'), strict=True):
+        note['id'] = anchor
+    return f'''<main id="main-content" class="learning-hub method-hub">
+      <header class="method-hero"><div>{doc.h1}{doc.p}</div>
+        <nav aria-label="Chọn phần học">{''.join(links)}</nav></header>
+      <section class="method-cards" aria-label="Bốn phần học">{''.join(cards)}</section>
+      <section class="method-notes" aria-labelledby="utilities-title">
+        <h2 id="utilities-title">{esc(headings[-1].get_text())}</h2>
+        <div>{''.join(map(str, notes))}</div></section>
+    </main>'''
+
+
+def self_check_article(markdown, icon):
+    doc = BeautifulSoup(mistune.html(markdown), 'html.parser')
+    summary = doc.h1.find_next_sibling('p')
+    headings = doc.find_all('h2', recursive=False)
+    anchors = ('truoc-khi-lam', 'mo-loi-giai', 'doi-chieu-muc-tieu', 'sua-loi', 'sau-kiem-tra')
+    sections, toc = [], []
+    for index, (heading, anchor) in enumerate(zip(headings, anchors, strict=True), 1):
+        title = esc(heading.get_text())
+        toc.append(f'<a href="#{anchor}"><span aria-hidden="true">{index}</span>{title}</a>')
+        body = []
+        for node in heading.find_next_siblings():
+            if node.name == 'h2':
+                break
+            body.append(str(node))
+        sections.append(f'<section class="guidance-section" id="{anchor}">{heading}{"".join(body)}</section>')
+    contents = ''.join(toc)
+    return f'''<main id="main-content" class="guidance-main">
+      <nav class="guidance-breadcrumb" aria-label="Đường dẫn"><a href="cach-hoc.html">Cách học</a>{icon('chevron')}<span>Kiểm tra</span></nav>
+      <header class="guidance-heading">{doc.h1}{summary}</header>
+      <details class="guidance-mobile-toc"><summary>Mục lục</summary><nav aria-label="Mục lục trên điện thoại">{contents}</nav></details>
+      <div class="guidance-layout"><aside class="guidance-toc"><nav aria-label="Mục lục hướng dẫn">{contents}</nav></aside>
+      <article class="guidance-body">{''.join(sections)}</article></div>
     </main>'''
 
 

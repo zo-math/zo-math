@@ -1,0 +1,17 @@
+\input{lg_figures.tex}
+\begin{document}
+\begin{tikzpicture}
+  \draw[vector] (0,0)--(120:1.48) node[point label,above left=1pt] {$\vec v$};
+  \ifdefined\OriginalDirection
+    \draw[result] (0,0)--(0:1.48) node[point label,right=1pt] {$\vec u$};
+    \draw[edge line] (0:.41) arc[start angle=0,end angle=120,radius=.41];
+    \node[point label] at (60:.88) {$120^\circ$};
+  \else
+    \draw[result] (0,0)--(180:1.48) node[point label,left=1pt] {$-\vec u$};
+    \draw[edge line] (120:.41) arc[start angle=120,end angle=180,radius=.41];
+    \node[point label] at (151:.88) {$60^\circ$};
+  \fi
+  \node[dot] at (0,0) {};
+  \node[zo graph v02 font sentinel] at (0,0) {x};
+\end{tikzpicture}
+\end{document}

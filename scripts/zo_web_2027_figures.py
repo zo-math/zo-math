@@ -40,7 +40,7 @@ def module(name, path):
 
 def dependencies(config):
     paths = [CONFIG, ROOT/'scripts/zo_course_cover_assets.py', GRAPH/'axis_ticks.py', GRAPH/'zo_graph_build.py', GRAPH/'tex/zo_graph_v02.tex',
-             GRAPH/'tex/zo_graph_v04.tex', GRAPH/'profiles/lesson-g03.json', GRAPH/'mau/cover_cubic_04.tex',
+             GRAPH/'tex/zo_graph_v04.tex', GRAPH/'tex/zo_course_2027_graph.tex', GRAPH/'tex/zo_course_2027_graph_approved.tex', GRAPH/'profiles/lesson-g03.json', GRAPH/'mau/cover_cubic_04.tex',
              PROFILE/'frame-tokens.json', PROFILE/'production-figures.css',
              VARIATION/'zo_variation_html.py', VARIATION/'zo_variation_build.py',
              PACKAGE/config['variation_source'],
@@ -152,9 +152,12 @@ def verify_print():
     return directory,receipt
 
 def verify_print_source(text,config):
-    references=re.findall(r'\]\(([^)]+do_thi_\d{2}(?:_[ab])?\.svg)\)',text)
+    from zo_course_editorial import closure
+    sources = closure(PACKAGE / 'index.qmd', ROOT, text)
+    pattern = r'\]\(([^)]+do_thi_\d{2}(?:_[ab])?\.(?:svg|pdf))\)'
+    references = {reference for source in sources.values() for reference in re.findall(pattern, source)}
     expected={config['asset_directory']+'/'+name+'.svg' for name in config['graphs']}
-    if set(references)!=expected or len(references)!=len(expected):
+    if references != expected:
         raise ValueError('QMD graph references must select exactly the current shared SVG/PDF pairs; legacy paths are forbidden.')
 
 def apply(target, page, output_root):

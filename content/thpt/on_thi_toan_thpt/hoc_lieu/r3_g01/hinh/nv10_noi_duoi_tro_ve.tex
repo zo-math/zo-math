@@ -1,0 +1,30 @@
+\documentclass[10pt,tikz,border=4pt]{standalone}
+\usepackage{fontspec,unicode-math,pgfplots}
+\usetikzlibrary{arrows.meta}
+\input{zo_graph_v02.tex}
+
+\tikzset{
+  vector/.style={draw=zoGraphVTwoAxis,line width=.85pt,-{Straight Barb[length=5pt,width=4.5pt]}},
+  label text/.style={text=zoGraphVTwoText,inner sep=1pt,font=\normalsize},
+  step label/.style={label text,font=\small}
+}
+
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (2,0);
+  \coordinate (Ap) at (3.2,0);
+  \coordinate (Bp) at (5.2,0);
+  \draw[vector] (B)--(A);
+  \draw[vector] (Ap)--(Bp);
+  \foreach \point in {A,B,Ap,Bp}
+    \fill[zoGraphVTwoTextStrong] (\point) circle[radius=1.3pt];
+  \node[label text,below=2pt] at (A) {$A$};
+  \node[label text,below=2pt] at (B) {$B$};
+  \node[label text,below=2pt] at (Ap) {$A$};
+  \node[label text,below=2pt] at (Bp) {$B$};
+  \node[step label] at (1,.45) {Đi từ $B$ đến $A$};
+  \node[step label] at (2.6,0) {rồi};
+  \node[step label] at (4.2,.45) {Từ $A$ quay về $B$};
+\end{tikzpicture}
+\end{document}

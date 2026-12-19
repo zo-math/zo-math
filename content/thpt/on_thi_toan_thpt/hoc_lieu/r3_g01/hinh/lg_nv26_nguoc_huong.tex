@@ -1,0 +1,17 @@
+\input{lg_figures.tex}
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (K) at (0,0);
+  \coordinate (L) at (3.7,0);
+  \coordinate (M) at (3.7,1.62);
+  \coordinate (N) at (0,1.62);
+  \draw[edge line] (K)--(L)--(M)--(N)--cycle;
+  \draw[result] (K)--(L);
+  \draw[result] (M)--(N);
+  \node[dot,label={[point label]below left:$K$}] at (K) {};
+  \node[dot,label={[point label]below right:$L$}] at (L) {};
+  \node[dot,label={[point label]above right:$M$}] at (M) {};
+  \node[dot,label={[point label]above left:$N$}] at (N) {};
+  \node[zo graph v02 font sentinel] at (K) {x};
+\end{tikzpicture}
+\end{document}

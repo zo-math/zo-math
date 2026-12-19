@@ -6,6 +6,7 @@
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{backgrounds,arrows.meta}
 \input{zo_graph_v02.tex}
+\input{zo_course_2027_graph_approved.tex}
 
 \begin{document}
 \begin{tikzpicture}[zo graph v02 field]
@@ -16,22 +17,20 @@
   restrict y to domain=-4:4,
   xtick={-1,1},ytick={-3,-2,-1,1,2,3},
   xlabel={$x$},ylabel={$y$},
-  every axis x label/.append style={at={(axis description cs:1,0.5)},anchor=south west,xshift=5pt,yshift=5pt},
-  every axis y label/.append style={at={(axis description cs:0.515,0.985)},anchor=north west}
+  every axis x label/.append style={at={(axis description cs:1,0.5)},anchor=west,inner sep=0pt,xshift=4pt},
+  every axis y label/.append style={at={(axis description cs:0.5,1)},anchor=south,inner sep=0pt,yshift=4pt}
 ]
   \node[zo graph v02 font sentinel] at (axis cs:0,0) {x};
   \addplot[zo graph v02 curve solid,domain=-1.5:1.5,samples=401,forget plot] {x^3};
   \addplot[zo graph v02 curve dashed,domain=-1.5:1.5,samples=401,forget plot] {2*x^3};
+  \addplot[zo graph v02 auxiliary,forget plot] coordinates {(0,1) (1,1)};
+  \addplot[zo graph v02 auxiliary,forget plot] coordinates {(0,2) (1,2) (1,0)};
   \addplot[zo graph v02 point emphasized,forget plot] coordinates {(1,1) (1,2)};
   \begin{pgfonlayer}{zoGraphVTwoTextLayer}
-    \node[zo graph v02 tick label,anchor=north west]
-      at (axis cs:-1.35,3.7) {$y=x^3$};
-    \node[zo graph v02 tick label,anchor=north west]
-      at (axis cs:0.35,3.7) {$y=2x^3$};
-    \node[zo graph v02 tick label,anchor=north west]
-      at (axis cs:1.06,0.88) {$(1;1)$};
-    \node[zo graph v02 tick label,anchor=south east]
-      at (axis cs:0.95,2.12) {$(1;2)$};
+    \node[zo graph v02 tick label,anchor=south east,xshift=-0.244pt,yshift=-4.648pt]
+      at (axis cs:-1.15,-1.52) {$y=x^3$};
+    \node[zo graph v02 tick label,anchor=south east,xshift=0.081pt,yshift=-2.439pt]
+      at (axis cs:1.14,2.96) {$y=2x^3$};
     \node[zo graph v02 tick label,anchor=north east,xshift=-2pt,yshift=-2pt]
       at (axis cs:0,0) {$O$};
   \end{pgfonlayer}

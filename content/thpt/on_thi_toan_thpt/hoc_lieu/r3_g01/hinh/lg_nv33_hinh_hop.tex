@@ -1,0 +1,25 @@
+\input{lg_figures.tex}
+\begin{document}
+\begin{tikzpicture}[box view,scale=.47]
+  \BoxVertices{4}{3}{12}
+  \draw[hidden edge] (D)--(A)--(A1);
+  \BoxVisibleEdges
+  \draw[hidden edge,line width=.85pt] (A)--(B);
+  \draw[edge line,line width=.95pt] (B)--(C)--(C1);
+  \draw[hidden edge,line width=.85pt] (A)--(C);
+  \draw[emphasis,hidden pattern] (A)--(C1);
+  \foreach \p in {A,B,C,D,A1,B1,C1,D1} \node[dot] at (\p) {};
+  \node[point label,below=5pt] at (A) {$A$};
+  \node[point label,right=2pt] at (B) {$B$};
+  \node[point label,below=2pt] at (C) {$C$};
+  \node[note label,left=2pt] at (D) {$D$};
+  \node[note label,above=2pt] at (A1) {$A_1$};
+  \node[note label,right=2pt] at (B1) {$B_1$};
+  \node[front top label] at (C1) {$C_1$};
+  \node[note label,left=2pt] at (D1) {$D_1$};
+  \path (A)--(B) node[pos=.67,point label,above=2pt,fill=none] {$4$};
+  \path (B)--(C) node[midway,point label,below right=1pt] {$3$};
+  \path (C)--(C1) node[pos=.61,point label,right=2pt] {$12$};
+  \node[zo graph v02 font sentinel] at (A) {x};
+\end{tikzpicture}
+\end{document}

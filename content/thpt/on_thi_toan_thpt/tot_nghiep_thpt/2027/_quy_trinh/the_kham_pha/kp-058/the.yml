@@ -1,0 +1,37 @@
+topic: r8_g05
+source:
+  anchor: vd04
+  label: Ví dụ 04 · Tỉ lệ gộp và cơ cấu chung
+  presentation: restatement
+  problem: |-
+    Hai quy trình A và B cùng được đánh giá theo một tiêu chuẩn. Mỗi việc thuộc đúng một trong hai loại. Bảng ghi số việc đạt trên tổng số việc đã làm trong từng nhóm.
+
+    | Loại việc | A | B |
+    | --- | ---: | ---: |
+    | Đơn giản | 90/100 | 19/20 |
+    | Phức tạp | 8/20 | 45/100 |
+
+    Quy trình B có tỉ lệ đạt cao hơn ở cả hai loại việc. Nếu gộp tất cả công việc đã làm của mỗi quy trình, B có còn đứng trước không? Vì sao?
+reading: vd04
+show_table: true
+focus: Đổi cơ cấu và trọng số
+scenario: B đạt tỉ lệ cao hơn A ở cả hai loại việc. Mỗi ô ghi số việc đạt trên tổng số việc đã làm.
+question: Gộp hai loại việc lại, B còn có tỉ lệ đạt cao hơn A không?
+exploration:
+  type: investigation
+  lead: Theo cùng một tiêu chuẩn đánh giá, quy trình B có tỉ lệ đạt cao hơn A ở từng loại việc.
+  observe: Mỗi ô ghi số việc đạt trên số việc đã làm. Các mẫu số cho biết điều gì?
+  first: |-
+    **So trong từng loại việc**
+
+    Với việc đơn giản, A đạt $90\%$, B đạt $95\%$. Với việc phức tạp, A đạt $40\%$, B đạt $45\%$. Ở cả hai loại, B đều hơn A đúng $5$ điểm phần trăm.
+  second: |-
+    **Vì sao thứ tự đảo ngược?**
+
+    Mỗi phần trên hình ứng với $20$ việc. Ở A, việc đơn giản chiếm $5$ trong $6$ phần. Ở B, loại việc dễ đạt này chỉ chiếm $1$ phần.
+
+    Cùng làm $120$ việc, A đạt $90+8=98$ việc (khoảng $81{,}7\%$), còn B đạt $19+45=64$ việc (khoảng $53{,}3\%$).
+  conclusion: '**Gộp số liệu thực tế, A đứng trước.** Nếu tính trung bình hai tỉ lệ với trọng số bằng nhau, B lại đứng trước với $70\%$ so với $65\%$.'
+full_image: tai_nguyen/co-cau.svg
+image_width_em: 21
+alt: Mỗi thanh gồm sáu phần, mỗi phần ứng với 20 việc. A làm 100 việc đơn giản và 20 việc phức tạp. B làm 20 việc đơn giản và 100 việc phức tạp.

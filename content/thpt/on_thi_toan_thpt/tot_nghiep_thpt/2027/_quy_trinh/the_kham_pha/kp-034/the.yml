@@ -1,0 +1,31 @@
+topic: r5_g02
+source:
+  anchor: vd03
+  label: Ví dụ 03 — Hiệu giá trị chia cho số bước
+  presentation: restatement
+  problem: |-
+    Một cấp số cộng vô hạn có $u_4=11$ và $u_9=31$. Hai bạn tranh luận xem $71$ và $72$ có xuất hiện trong dãy hay không.
+
+    Không cần liệt kê các số hạng, em hãy quyết định số nào xuất hiện và ở vị trí nào. Vì sao chỉ cần biết hai số hạng đã cho?
+reading: vd03
+focus: Số bước giữa hai vị trí
+image: tai_nguyen/so-do.svg
+alt: Từ u₄ bằng 11 đến u₉ bằng 31, mỗi cung nối hai số hạng liên tiếp và biểu thị một lần cộng d.
+scenario: Cấp số cộng vô hạn có $u_4=11$ và $u_9=31$.
+question: Trong hai số 71 và 72, số nào xuất hiện trong dãy? Ở vị trí nào?
+image_width_em: 20.6
+exploration:
+  type: investigation
+  lead: Cấp số cộng vô hạn có $u_4=11$ và $u_9=31$.
+  observe: Từ vị trí thứ $4$ đến vị trí thứ $9$ có sáu số hạng. Có bao nhiêu lần cộng thêm công sai?
+  first: |-
+    **Đếm khoảng cách giữa hai vị trí**
+
+    Đi từ $u_4$ đến $u_9$ mất $9-4=5$ bước. Trong năm bước ấy, giá trị tăng $31-11=20$. Mỗi bước tăng $20:5=4$.
+  second: |-
+    **Từ giá trị tìm lại vị trí**
+
+    Lấy $u_4=11$ làm mốc, ta có $u_n=11+4(n-4)=4n-5$.
+
+    Muốn được $71$, ta cần $n=19$. Muốn được $72$, ta cần $n=\frac{77}{4}$. Chỉ số của số hạng phải là số nguyên dương.
+  conclusion: '**Chỉ có $71$ xuất hiện, ở vị trí thứ $19$.** Bước tiếp theo từ $71$ đưa ta thẳng tới $75$, bỏ qua $72$.'

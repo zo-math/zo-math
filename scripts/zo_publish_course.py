@@ -145,10 +145,9 @@ def require_exact_products(tree, docs, pages, pdfs):
             raise p.ConfigError('Approved PDF bytes changed: '+name)
 
 
-def selected_indexes(rendered, pages, config, allow_body=False):
-    """Derive only selected index records from the exact approved HTML."""
+def course_search_records(rendered, pages, allow_body=False):
+    """Extract search text from the selected HTML."""
     records = []
-    sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for name in pages:
         doc = BeautifulSoup((rendered/name).read_text(encoding='utf-8'), 'html.parser')
         reading = doc.select_one('.home-landing-content, .reader-content, .course-home, .utility-main, .guidance-main, .learning-hub, .catalog-page')
@@ -157,8 +156,21 @@ def selected_indexes(rendered, pages, config, allow_body=False):
             raise p.ConfigError('Missing canonical reader: '+name)
         for node in reading.select('script,style,nav'):
             node.decompose()
+        for semantics in reading.select('math semantics'):
+            presentation = semantics.find(recursive=False)
+            if presentation is not None and presentation.name not in {'annotation', 'annotation-xml'}:
+                for alternative in semantics.find_all(['annotation', 'annotation-xml'], recursive=False):
+                    alternative.decompose()
         title = doc.title.get_text(' ', strip=True) if doc.title else name
         records.append({'href': name, 'title': title, 'section': '', 'text': reading.get_text(' ', strip=True)})
+    return records
+
+
+def selected_indexes(rendered, pages, config, allow_body=False):
+    """Derive only selected index records from the exact approved HTML."""
+    records = course_search_records(rendered, pages, allow_body=allow_body)
+    sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    for name in pages:
         url = ET.SubElement(sitemap, 'url')
         ET.SubElement(url, 'loc').text = 'https://'+config['custom_domain']['cname']+'/'+name
     p.write_text_lf(rendered/'search.json', json.dumps(records, ensure_ascii=False, indent=2)+'\n')
@@ -167,6 +179,7 @@ def selected_indexes(rendered, pages, config, allow_body=False):
 
 def candidate(target, docs, rendered, destination, pages, pdfs, config, approved_files=None, inherited_pdfs=None, preserved_pdfs=None):
     before = p.tree_manifest(target, True)
+    retired = {name for name in before['files'] if p.paused_course_pdf(name, config)}
     for name, digest in (preserved_pdfs or {}).items():
         if before['files'].get(name, {}).get('sha256') != digest:
             raise p.ConfigError('Preserved PDF differs from existing public tree: '+name)
@@ -196,19 +209,24 @@ def candidate(target, docs, rendered, destination, pages, pdfs, config, approved
             raise p.ConfigError('Canonical dependency not public: '+name)
     rendered.mkdir(parents=True)
     p.copy_manifest(docs, rendered, {'files': {name: raw['files'][name] for name in selected}})
-    selected_indexes(rendered, pages, config, allow_body=preserved_pdfs is not None)
+    indexed_pages = pages
+    if preserved_pdfs is not None:
+        indexed_pages = [name for name in pages if before['files'].get(name) != raw['files'][name]]
+    selected_indexes(rendered, indexed_pages, config, allow_body=preserved_pdfs is not None)
     destination.mkdir(parents=True)
-    p.copy_manifest(target, destination, before)
+    p.copy_manifest(target, destination, {'files': {name: item for name, item in before['files'].items()
+                                                   if name not in retired}})
     overlay=p.tree_manifest(rendered)
     overlay['files']={name:item for name,item in overlay['files'].items() if name not in {'search.json','sitemap.xml'}}
     p.copy_manifest(rendered, destination, overlay)
-    merge_indexes(target, rendered, destination, pages, config)
+    merge_indexes(target, rendered, destination, indexed_pages, config)
     manifest = p.tree_manifest(destination)
     indexes = p.normalize_public_indexes(destination, manifest, config)
     manifest = p.tree_manifest(destination)
     difference = p.exact_diff(before, manifest)
     issues = list(indexes['issues'])
-    issues.extend({'type': 'output-scope', 'path': x} for x in difference['add']+difference['update']+difference['delete'] if x not in selected | {'search.json', 'sitemap.xml'})
+    issues.extend({'type': 'output-scope', 'path': x} for x in difference['add']+difference['update']+difference['delete']
+                  if x not in selected | retired | {'search.json', 'sitemap.xml'})
     changed_assets = set(difference['update'])-set(pages)-{'search.json','sitemap.xml'}
     for name in before['files']:
         if changed_assets and name.endswith('.html') and name not in pages:
@@ -287,7 +305,8 @@ def prepare(root, target, config_path, config, args, source_state, target_state)
     if getattr(args,'course_html',False) or getattr(args,'built_pages',False):
         from zo_publish_course_html import snapshot, verify_snapshot
         captured=snapshot(root,target,args.page if getattr(args,'built_pages',False) else None,
-                          pdfs=getattr(args,'built_pdfs',None))
+                          pdfs=getattr(args,'built_pdfs',None), config=config,
+                          retire_course_pdfs=getattr(args,'retire_course_pdfs',False))
         verifier=lambda checkout: verify_snapshot(checkout,captured)
     seal = verifier(root)
     stage = root/config['prepare']['staging_dir']

@@ -1,0 +1,127 @@
+# Side-by-side copies of ABCD with the upper arrow reversed in the second panel.
+id: R3G01-PARALLELOGRAM
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: ALeft
+  coordinates: [0, 0]
+- id: BLeft
+  coordinates: [3.05, 0]
+- id: CLeft
+  coordinates: [3.76, 1.45]
+- id: DLeft
+  coordinates: [0.71, 1.45]
+- id: ABLeftUpper
+  coordinates: [2.83, 0.09]
+  draw: false
+- id: ABLeftLower
+  coordinates: [2.83, -0.09]
+  draw: false
+- id: DCLeftUpper
+  coordinates: [3.54, 1.54]
+  draw: false
+- id: DCLeftLower
+  coordinates: [3.54, 1.36]
+  draw: false
+- id: ARight
+  coordinates: [4.82, 0]
+- id: BRight
+  coordinates: [7.87, 0]
+- id: CRight
+  coordinates: [8.58, 1.45]
+- id: DRight
+  coordinates: [5.53, 1.45]
+- id: ABRightUpper
+  coordinates: [7.65, 0.09]
+  draw: false
+- id: ABRightLower
+  coordinates: [7.65, -0.09]
+  draw: false
+- id: CDRightUpper
+  coordinates: [5.75, 1.54]
+  draw: false
+- id: CDRightLower
+  coordinates: [5.75, 1.36]
+  draw: false
+objects:
+- type: segment
+  endpoints: [ALeft, DLeft]
+  role: visible
+- type: segment
+  endpoints: [BLeft, CLeft]
+  role: visible
+- type: segment
+  endpoints: [ALeft, BLeft]
+  role: emphasized
+- type: segment
+  endpoints: [ABLeftUpper, BLeft]
+  role: emphasized
+- type: segment
+  endpoints: [ABLeftLower, BLeft]
+  role: emphasized
+- type: segment
+  endpoints: [DLeft, CLeft]
+  role: emphasized
+- type: segment
+  endpoints: [DCLeftUpper, CLeft]
+  role: emphasized
+- type: segment
+  endpoints: [DCLeftLower, CLeft]
+  role: emphasized
+- type: segment
+  endpoints: [ARight, DRight]
+  role: visible
+- type: segment
+  endpoints: [BRight, CRight]
+  role: visible
+- type: segment
+  endpoints: [ARight, BRight]
+  role: emphasized
+- type: segment
+  endpoints: [ABRightUpper, BRight]
+  role: emphasized
+- type: segment
+  endpoints: [ABRightLower, BRight]
+  role: emphasized
+- type: segment
+  endpoints: [CRight, DRight]
+  role: emphasized
+- type: segment
+  endpoints: [CDRightUpper, DRight]
+  role: emphasized
+- type: segment
+  endpoints: [CDRightLower, DRight]
+  role: emphasized
+labels:
+- target: ALeft
+  text: $A$
+  anchor: below left=3pt and 3pt
+  mask: none
+- target: BLeft
+  text: $B$
+  anchor: below right=3pt and 3pt
+  mask: none
+- target: CLeft
+  text: $C$
+  anchor: above right=3pt and 3pt
+  mask: none
+- target: DLeft
+  text: $D$
+  anchor: above left=3pt and 3pt
+  mask: none
+- target: ARight
+  text: $A$
+  anchor: below left=3pt and 3pt
+  mask: none
+- target: BRight
+  text: $B$
+  anchor: below right=3pt and 3pt
+  mask: none
+- target: CRight
+  text: $C$
+  anchor: above right=3pt and 3pt
+  mask: none
+- target: DRight
+  text: $D$
+  anchor: above left=3pt and 3pt
+  mask: none

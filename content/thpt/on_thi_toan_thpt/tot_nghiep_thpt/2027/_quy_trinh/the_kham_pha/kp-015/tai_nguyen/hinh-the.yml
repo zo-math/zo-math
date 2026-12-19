@@ -1,0 +1,147 @@
+id: KP-015-ART
+dimension: 3d
+backend: tikz-3dplot
+solid_type: convex_polyhedron
+camera:
+  elevation: 58
+  azimuth: 3
+  scale: 1.22
+vertices:
+- id: A
+  coordinates:
+  - -2.7712812921102037
+  - 1.6
+  - 0.0
+- id: B
+  coordinates:
+  - 0
+  - 0
+  - 0.0
+- id: C
+  coordinates:
+  - 2.7712812921102037
+  - 1.6
+  - 0.0
+- id: A1
+  coordinates:
+  - -2.7712812921102037
+  - 1.6
+  - 3.45
+- id: B1
+  coordinates:
+  - 0
+  - 0
+  - 3.45
+- id: C1
+  coordinates:
+  - 2.7712812921102037
+  - 1.6
+  - 3.45
+edges:
+- id: AB
+  endpoints:
+  - A
+  - B
+  visibility: auto
+  emphasized: true
+- id: BC
+  endpoints:
+  - B
+  - C
+  visibility: auto
+- id: CA
+  endpoints:
+  - C
+  - A
+  visibility: auto
+- id: A1B1
+  endpoints:
+  - A1
+  - B1
+  visibility: auto
+- id: B1C1
+  endpoints:
+  - B1
+  - C1
+  visibility: auto
+  emphasized: true
+- id: C1A1
+  endpoints:
+  - C1
+  - A1
+  visibility: auto
+- id: AA1
+  endpoints:
+  - A
+  - A1
+  visibility: auto
+- id: BB1
+  endpoints:
+  - B
+  - B1
+  visibility: auto
+- id: CC1
+  endpoints:
+  - C
+  - C1
+  visibility: auto
+faces:
+- id: f0
+  points:
+  - A
+  - B
+  - C
+  render: false
+- id: f1
+  points:
+  - A1
+  - B1
+  - C1
+  render: false
+- id: f2
+  points:
+  - A
+  - B
+  - B1
+  - A1
+  render: false
+- id: f3
+  points:
+  - B
+  - C
+  - C1
+  - B1
+  render: false
+- id: f4
+  points:
+  - C
+  - A
+  - A1
+  - C1
+  render: false
+segments: []
+labels:
+- target: A
+  text: $A$
+  anchor: left=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: B
+  text: $B$
+  anchor: below=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: C
+  text: $C$
+  anchor: right=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: A1
+  text: $A'$
+  anchor: left=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: B1
+  text: $B'$
+  anchor: below right=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: C1
+  text: $C'$
+  anchor: right=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none

@@ -1,0 +1,39 @@
+topic: r3_g11
+source:
+  anchor: vd02
+  label: Ví dụ 02 — Một đường cao trong mặt bên
+  presentation: restatement
+  problem: |-
+    Cho hình chóp $S.ABC$ có mặt bên $(SAB)$ vuông góc với đáy $(ABC)$. Biết $SA=SB=5$, $AB=6$ và $H$ là trung điểm của $AB$.
+
+    Một bạn lấy ngay $SA$ làm đường cao vì nó nằm trong mặt bên vuông góc với đáy. Lập luận ấy có đúng không? Hãy tìm chiều cao của hình chóp.
+reading: duong-cao
+focus: Mặt vuông góc và đường cao
+scenario: Hình chóp $S.ABC$ có $(SAB)\perp(ABC)$, $SA=SB=5$, $AB=6$. Gọi $H$ là trung điểm của $AB$.
+question: Đường cao là $SA$ hay $SH$? Chiều cao bằng bao nhiêu?
+full_image: tai_nguyen/hinh-the.svg
+alt: Hình chóp S.ABC có mặt SAB vuông góc với đáy. Đoạn SH nối S với trung điểm H của AB.
+image_width_em: 22.1
+exploration:
+  type: investigation
+  lead: Hình chóp $S.ABC$ có $(SAB)\perp(ABC)$, $SA=SB=5$, $AB=6$. Gọi $H$ là trung điểm của $AB$.
+  observe: Trong tam giác cân $SAB$, đoạn nào từ đỉnh $S$ vuông góc với giao tuyến $AB$?
+  first: |-
+    **Tìm đường vuông góc với giao tuyến**
+
+    Tam giác $SAB$ cân tại $S$. Trung tuyến $SH$ cũng là đường cao nên $SH\perp AB$.
+
+    Hai mặt phẳng $(SAB)$ và $(ABC)$ vuông góc với nhau. Trong $(SAB)$, đường $SH$ vuông góc với giao tuyến $AB$ nên vuông góc với đáy.
+  second: |-
+    **Tính chiều cao trong mặt bên**
+
+    Tam giác $SHA$ vuông tại $H$, có cạnh huyền $SA=5$ và $AH=3$. Do đó $SH=\sqrt{5^2-3^2}=4$.
+  conclusion: '**Đường cao của hình chóp là $SH$, chiều cao bằng $4$.** Cạnh $SA$ nằm trong mặt bên vuông góc với đáy nhưng chính nó lại nghiêng so với đáy.'
+short_image: tai_nguyen/de-bai.svg
+short_width_em: 18.59
+short_alt: Riêng mặt bên SAB, hai cạnh bên dài 5. Hai đoạn SA và SH xuất phát từ S.
+resources:
+  - title: Nguồn hình bản ngắn
+    path: tai_nguyen/de-bai.yml
+  - title: Nguồn hình học bản đầy đủ
+    path: tai_nguyen/hinh-the.yml

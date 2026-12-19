@@ -19,8 +19,9 @@ def spec(path):
     return data.get('instructions', {})
 
 def uppercase_start(text):
-    # Lists, Markdown emphasis, punctuation and anchor syntax are not letters.
-    text = re.sub(r'\[\]\{[^}]*\}', '', text)
+    # Source comments (including section markers) and anchors are not visible prose.
+    text = re.sub(r'<!--.*?-->|\[\]\{[^}]*\}', '', text, flags=re.S)
+    text = re.sub(r'^ *:{3,}[^\n]*$', '', text, flags=re.M)
     first = next((c for c in text if c.isalpha()), '')
     return bool(first and first.isupper())
 
@@ -36,8 +37,19 @@ def source_checks(path, root=ROOT, text=None):
     checks['visible instruction bindings complete'] = sorted(actual) == sorted(b.get('required', []))
     for ident in b.get('required', []):
         match = re.search(r'^(:{3,}) \{#'+re.escape(ident)+r'[^\n]*data-zo-instructions="required"[^\n]*\}\n(.*?)^\1[ \t]*$', text, re.M|re.S)
-        checks[ident+' visible source body'] = bool(match and norm(match[2]) and not re.search(r'<details\b|zo-learning-guidance|Cách thực hiện', match[2]))
-        checks[ident+' uppercase opening'] = bool(match and uppercase_start(match[2]))
+        body = match[2] if match else ''
+        if re.search(r'\{\{<\s*include\s+', body):
+            from zo_course_site_sections import declarations
+            fragments = declarations(path, root, override=text)
+            fragment = fragments.get(ident)
+            if fragment is None:
+                # Some required wrappers are inside a declared section.
+                wrapper = re.compile(r'^:{3,} \{#' + re.escape(ident) + r'[ }]', re.M)
+                owners = [part for part in fragments.values() if wrapper.search(part.markdown)]
+                fragment = owners[0] if len(owners) == 1 else None
+            body = fragment.markdown if fragment else ''
+        checks[ident+' visible source body'] = bool(norm(body) and not re.search(r'<details\b|zo-learning-guidance|Cách thực hiện', body))
+        checks[ident+' uppercase opening'] = uppercase_start(body)
     # Generic repeated boxes may return only with explicit optional ownership.
     native = list(re.finditer(r'<details\b(?P<attrs>[^>]*)>\s*<summary[^>]*>Cách thực hiện</summary>(?P<body>.*?)</details>', text, re.S))
     found = []

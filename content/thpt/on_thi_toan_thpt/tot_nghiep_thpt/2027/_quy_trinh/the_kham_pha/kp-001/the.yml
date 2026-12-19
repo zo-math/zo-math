@@ -1,0 +1,35 @@
+topic: r1_g01
+source:
+  anchor: câu-hỏi-dẫn-đường
+  label: Câu hỏi dẫn đường
+  presentation: restatement
+  problem: |-
+    Cho hai hàm số $f(x)=(x-1)^3+2$ và $p(x)=x^3-3x+1$. Trên mỗi đồ thị, tiếp tuyến tại điểm có hoành độ $1$ đều nằm ngang.
+
+    Một bạn cho rằng cả hai hàm số đều đạt cực trị tại $x=1$ vì $f'(1)=p'(1)=0$. Em có đồng ý không? Hãy dự đoán từ hình rồi kiểm tra bằng cách xét dấu từng đạo hàm ở hai phía của $1$.
+reading: đối-chứng-thứ-nhất-đổi-dấu-và-có-cực-trị
+focus: Đạo hàm bằng không và cực trị
+image: tai_nguyen/tiep-tuyen-ngang.svg
+alt: Đồ thị y = f(x) đi lên qua (1; 2). Đồ thị y = p(x) đi xuống đến (1; −1) rồi đi lên. Hai tiếp tuyến tại các điểm này đều nằm ngang.
+resources:
+  - title: Nguồn đồ thị
+    path: tai_nguyen/tiep-tuyen-ngang.tex
+scenario: Tại hai điểm được đánh dấu, cả hai tiếp tuyến đều nằm ngang.
+question: Liệu cả hai hàm số đều đạt cực trị tại $x=1$?
+exploration:
+  type: tangent-pair
+  lead: Với $f(x)=(x-1)^3+2$ và $p(x)=x^3-3x+1$, ta có $f'(1)=p'(1)=0$. Cả hai tiếp tuyến đều nằm ngang.
+  observe: Kéo thanh trượt qua lại. Khi $x$ đi qua $1$, hàm số nào đổi chiều?
+  curve_f: |-
+    **Đồ thị $y=f(x)$**
+
+    Khi $x$ tăng qua $1$, đồ thị của $f$ đi từ phía dưới lên phía trên tiếp tuyến $y=2$.
+
+    Trong $f'(x)=3(x-1)^2$, hiệu $x-1$ được bình phương nên $f'$ dương ở cả hai phía của $1$. Vì thế $f$ tăng qua $1$ mà không đạt cực trị.
+  curve_p: |-
+    **Đồ thị $y=p(x)$**
+
+    Ngay bên trái và bên phải $1$, đồ thị của $p$ đều nằm trên tiếp tuyến $y=-1$. Vì sao $p$ đổi chiều?
+
+    Ta có $p'(x)=3(x-1)(x+1)$. Gần $1$, $x+1>0$ nên $p'$ cùng dấu với $x-1$, âm bên trái và dương bên phải. Vì thế $p$ giảm rồi tăng, đạt cực tiểu tại $1$ với $p(1)=-1$.
+  conclusion: "**Đạo hàm bằng $0$ chưa đủ để kết luận có cực trị.** Trong hai đạo hàm, chỉ $p'$ đổi dấu khi $x$ đi qua $1$."

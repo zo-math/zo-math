@@ -1,0 +1,50 @@
+topic: r6_g03
+source:
+  anchor: vd07
+  label: Ví dụ 07 — Hai dao động cùng tần số
+  presentation: restatement
+  problem: |-
+    Cho $x_1(t)=2\cos\left(\pi t+\frac{\pi}{6}\right)$ và $x_2(t)=2\cos\left(\pi t-\frac{\pi}{6}\right)$, li độ tính bằng cm, $t\ge0$ tính bằng giây, các đối số lượng giác tính bằng radian. Trong mô hình này li độ tổng là $x(t)=x_1(t)+x_2(t)$. Biên độ của dao động tổng có bằng $4$ cm không?
+reading: vd07
+focus: Biên độ khi cộng hai li độ
+scenario: |-
+  Hai dao động có li độ tính bằng cm, với $t\ge0$ tính bằng giây và góc tính bằng radian.
+  $x_1(t)=2\cos\left(\pi t+\frac{\pi}{6}\right)$
+  $x_2(t)=2\cos\left(\pi t-\frac{\pi}{6}\right)$
+question: Mỗi dao động có biên độ 2 cm. Biên độ của tổng có bằng 4 cm không?
+exploration:
+  type: investigation
+  lead: Với $t\ge0$ tính bằng giây, hai li độ tính bằng cm là $x_1(t)=2\cos\left(\pi t+\frac\pi6\right)$ và $x_2(t)=2\cos\left(\pi t-\frac\pi6\right)$. Các góc tính bằng radian.
+  observe: Chọn một thời điểm, so sánh hai li độ rồi cộng chúng. Khi $x_2$ đạt $2$ cm, $x_1$ có đạt $2$ cm không?
+  first: |-
+    **Muốn đạt $4$ cm**
+
+    Mỗi li độ không vượt quá $2$ cm nên muốn tổng bằng $4$ cm thì cả hai phải cùng bằng $2$ cm. Nhưng hai pha luôn lệch nhau $\frac\pi3$, không thể cùng là bội của $2\pi$.
+  second: |-
+    **Tìm biên độ thật sự**
+
+    Nửa tổng hai pha là $\pi t$, nửa hiệu là $\frac\pi6$. Dùng công thức biến tổng hai cosin thành tích, ta được
+
+    $x_1+x_2=4\cos\frac\pi6\cos(\pi t)$
+
+    $=2\sqrt3\cos(\pi t)$.
+  conclusion: '**Biên độ của tổng bằng $2\sqrt3$ cm, nhỏ hơn $4$ cm.** Tại $t=0$, tổng đạt giá trị lớn nhất dù mỗi li độ chỉ bằng $\sqrt3$ cm.'
+  trials:
+    t = 0: Mỗi li độ bằng $\sqrt3$ cm. Tổng bằng $2\sqrt3$ cm.
+    t = 1/6: Ta có $x_1=1$ cm, $x_2=2$ cm. Tổng bằng $3$ cm.
+    t = 1/2: Ta có $x_1=-1$ cm, $x_2=1$ cm. Tổng bằng $0$ cm.
+preview:
+  prompt: So hai li độ (cm) tại cùng thời điểm.
+  trials:
+    t = 0: |-
+      | $x_1$ | $x_2$ |
+      |---|---|
+      | $\sqrt3$ | $\sqrt3$ |
+    t = 1/6: |-
+      | $x_1$ | $x_2$ |
+      |---|---|
+      | 1 | 2 |
+    t = 1/2: |-
+      | $x_1$ | $x_2$ |
+      |---|---|
+      | −1 | 1 |

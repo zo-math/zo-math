@@ -1,0 +1,37 @@
+topic: r4_g05
+source:
+  anchor: doc-lap
+  label: 3. Độc lập khác xung khắc ở đâu?
+  presentation: excerpt
+  problem: |-
+    Gieo một xúc xắc cân đối. Nếu biết đã ra số $1$, khả năng ra số $2$ trong chính lượt gieo đó còn như trước không? Liệu “không thể cùng xảy ra” có nghĩa là “không ảnh hưởng đến khả năng của nhau”?
+reading: doc-lap
+focus: Đánh đồng xung khắc với độc lập
+scenario: Gieo một xúc xắc sáu mặt cân đối một lần. Xét hai biến cố “ra mặt 1” và “ra mặt 2”.
+question: Vì không thể cùng xảy ra nên hai biến cố này độc lập. Lập luận ấy đúng không?
+exploration:
+  type: investigation
+  lead: Gieo một xúc xắc sáu mặt cân đối một lần. Xét hai biến cố “ra mặt 1” và “ra mặt 2”.
+  observe: Gọi $A$ là biến cố ra mặt $1$, $B$ là biến cố ra mặt $2$. Thử thay đổi thông tin em biết về cùng một lượt gieo.
+  first: |-
+    **Có thể cùng xảy ra không?**
+
+    Một lần gieo chỉ cho một mặt. Hai biến cố $A$ và $B$ xung khắc, nghĩa là $P(A\cap B)=0$.
+  second: |-
+    **Biết $A$ có làm thay đổi khả năng của $B$?**
+
+    Có. Trước khi biết kết quả, $B$ có xác suất $\frac16$. Biết $A$ đã xảy ra thì $B$ chắc chắn không xảy ra.
+
+    Nếu độc lập, ta phải có $P(A\cap B)=P(A)P(B)=\frac1{36}$. Kết quả này trái với xác suất bằng $0$ vừa tìm.
+  conclusion: '**Hai biến cố này xung khắc và không độc lập.** Biết đã ra mặt $1$ loại hẳn khả năng ra mặt $2$ trong cùng lượt.'
+  trials:
+    Chưa biết kết quả: Còn đủ sáu khả năng. Mặt $2$ là một trong sáu mặt ấy.
+    Đã ra mặt 1: Chỉ còn một kết quả phù hợp. Mặt $2$ không nằm trong số đó.
+preview:
+  prompt: Những mặt nào còn có thể xuất hiện trong lượt này?
+  trials:
+    Chưa biết: 'Mặt 2 là một trong sáu khả năng.'
+    Đã ra 1: 'Khả năng ra mặt 2 có còn như trước?'
+  diagrams:
+    Chưa biết: {kind: dice, values: [[1], [2], [3], [4], [5], [6]], alt: 'Sáu khả năng từ 1 đến 6.'}
+    Đã ra 1: {kind: dice, values: [[1]], alt: 'Chỉ còn mặt 1.'}

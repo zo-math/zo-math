@@ -1,0 +1,80 @@
+id: KP-018-SHORT
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: A
+  coordinates:
+  - 0
+  - 0
+  draw: true
+- id: H
+  coordinates:
+  - 3
+  - 0
+  draw: true
+- id: B
+  coordinates:
+  - 6
+  - 0
+  draw: true
+- id: S
+  coordinates:
+  - 3
+  - 4
+  draw: true
+- id: L
+  coordinates:
+  - 1.5
+  - 2
+  draw: false
+- id: R
+  coordinates:
+  - 4.5
+  - 2
+  draw: false
+objects:
+- type: segment
+  endpoints:
+  - A
+  - B
+  role: visible
+- type: segment
+  endpoints:
+  - S
+  - B
+  role: visible
+- type: segment
+  endpoints:
+  - S
+  - A
+  role: emphasized
+- type: segment
+  endpoints:
+  - S
+  - H
+  role: emphasized
+labels:
+- target: A
+  text: $A$
+  anchor: below=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: H
+  text: $H$
+  anchor: below=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: B
+  text: $B$
+  anchor: below=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: S
+  text: $S$
+  anchor: above=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: L
+  text: $5$
+  anchor: left=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: R
+  text: $5$
+  anchor: right=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none

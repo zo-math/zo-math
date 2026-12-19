@@ -1,0 +1,69 @@
+.method-hub {
+  --method-line: var(--zo-course-line);
+  --method-shadow: 0 3px 12px color-mix(in srgb, var(--zo-g750) 6%, transparent);
+}
+.method-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(235px, .55fr);
+  gap: clamp(20px, 5vw, 56px);
+  align-items: center;
+  padding: clamp(22px, 4vw, 44px);
+  border: 1px solid var(--method-line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--method-shadow);
+}
+.method-hero h1 { margin: 0 0 10px; font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.1; }
+.method-hero p { max-width: 50ch; margin: 0; }
+.method-hero nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  border-radius: 13px;
+  background: var(--zo-gray-2);
+}
+.method-hero nav a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 600;
+  font-size: .9rem;
+}
+.method-hub .icon { width: 18px; height: 18px; flex: none; color: var(--zo-red-6); }
+.method-hub a { text-decoration: none; }
+.method-hub a:hover { color: var(--zo-red-6); }
+.method-hub a:focus-visible { outline: 2px solid var(--zo-red-6); outline-offset: 3px; }
+.method-hero nav a:hover, .method-card > a:hover { background: var(--zo-yellow-1); }
+.method-hero p a, .method-copy a, .method-notes p a { color: var(--zo-red-6); font-weight: 650; }
+.method-hero p a:hover, .method-copy a:hover, .method-notes p a:hover { background: var(--zo-yellow-1); }
+.method-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+.method-card, .method-notes {
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid var(--method-line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--method-shadow);
+}
+.method-card { display: flex; flex-direction: column; align-items: start; scroll-margin-top: 112px; }
+.method-icon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 10px; background: var(--zo-red-1); }
+.method-card h2 { margin: 12px 0 2px; }
+.method-card .method-situation { margin: 0 0 14px; font-weight: 650; }
+.method-card .method-copy p, .method-notes p { margin: 0 0 12px; font-size: 1rem; line-height: 1.65; }
+.method-copy .method-example { padding: 12px 14px; border-radius: 8px; background: var(--zo-yellow-1); }
+.method-card > a { margin-top: auto; min-height: 42px; padding: 7px 10px; border-radius: 8px; color: var(--zo-red-6); }
+.method-notes { margin-top: 20px; background: var(--zo-gray-2); }
+.method-notes > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.method-notes p { margin: 0; padding: 16px; border-radius: 10px; background: #fff; scroll-margin-top: 120px; }
+@media (max-width: 680px) {
+  .method-hero, .method-cards, .method-notes > div { grid-template-columns: minmax(0, 1fr); }
+  .method-hero { gap: 12px; padding-block: 14px; }
+  .method-hero h1 { margin-bottom: 6px; }
+  .method-hero nav { gap: 6px; padding: 6px; }
+  .method-cards { margin-top: 10px; gap: 12px; }
+  .method-card { scroll-margin-top: 125px; }
+}

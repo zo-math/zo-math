@@ -1,0 +1,24 @@
+\input{lg_figures.tex}
+\begin{document}
+\begin{tikzpicture}[box view,scale=.86]
+  \SkewBoxVertices{3.55}{2.35}{2.2}{.67}{-.54}
+  \draw[hidden edge] (B)--(A)--(D);
+  \BoxVisibleEdges
+  \draw[vector] (C)--(B);
+  \draw[vector] (C)--(D);
+  \draw[vector] (C)--(C1);
+  \draw[vector,hidden pattern] (C)--(A);
+  \draw[vector,hidden pattern] (A)--(A1);
+  \draw[result,hidden pattern] (C)--(A1);
+  \foreach \p in {A,B,C,D,A1,B1,C1,D1} \node[dot] at (\p) {};
+  \node[point label,below=1pt,fill=none] at (A) {$A$};
+  \node[point label,right=2pt] at (B) {$B$};
+  \node[point label,below=2pt] at (C) {$C$};
+  \node[point label,left=2pt] at (D) {$D$};
+  \node[point label,above=2pt] at (A1) {$A_1$};
+  \node[note label,right=2pt] at (B1) {$B_1$};
+  \node[front top label] at (C1) {$C_1$};
+  \node[note label,left=2pt] at (D1) {$D_1$};
+  \node[zo graph v02 font sentinel] at (A) {x};
+\end{tikzpicture}
+\end{document}

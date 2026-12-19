@@ -54,10 +54,10 @@
   \node[zo geometry label,left=4pt] at (B1) {$B_1$};
   \node[zo geometry label,above left=4pt and 4pt] at (C1) {$C_1$};
   \node[zo geometry label,above=4pt] at (D1) {$D_1$};
-  \path (A)--(B) node[pos=0.5,zo geometry label masked,anchor=center] {$3\,\mathrm{m}$};
-  \path (A)--(D) node[pos=0.5,zo geometry label masked,anchor=center] {$4\,\mathrm{m}$};
-  \path (A)--(A1) node[pos=0.5,zo geometry label masked,anchor=center] {$2\,\mathrm{m}$};
-  \pic[zo geometry angle,angle radius=8mm,"$\alpha$"{zo geometry label masked}] {angle=C--A--C1};
+  \path (A)--(B) node[pos=0.5,zo geometry label masked,above=5pt,fill=none] {$3\,\mathrm{m}$};
+  \path (A)--(D) node[pos=0.5,zo geometry label masked,below=3pt,fill=none] {$4\,\mathrm{m}$};
+  \path (A)--(A1) node[pos=0.5,zo geometry label masked,left=3pt,fill=none] {$2\,\mathrm{m}$};
+  \pic[zo geometry angle,angle radius=8mm,zo geometry label masked/.append style={fill=none,yshift=-2pt},angle eccentricity=1.15,"$\alpha$"{zo geometry label masked}] {angle=C--A--C1};
   \node[opacity=0] at (A) {x};
 \end{tikzpicture}
 \end{document}

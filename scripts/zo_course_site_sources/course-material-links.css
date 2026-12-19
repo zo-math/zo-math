@@ -1,0 +1,95 @@
+.exam-reader .exam-origin {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: normal;
+  color: var(--zo-gray-7);
+}
+#main-content.exam-reader .exam-correction-compact dd a[href] { padding: 8px 10px; }
+#main-content.exam-reader .course-material .button { padding: 10px 14px; }
+/* Keep the course's reference mark in prose. These choices are already full cards. */
+#main-content.exam-reader .review-sheet-choices a[href]::before { display: none; }
+#main-content:is(.exam-hub,.exam-reader) .guidance-breadcrumb a {
+  padding: 7px 10px;
+  border-radius: 6px;
+}
+#main-content:is(.exam-hub,.exam-reader) .guidance-breadcrumb { margin-inline-start: -10px; }
+#main-content.exam-reader .course-material :is(p,li) a[href]:not(:where(.button,.review-sheet-choices a,dd a)) {
+  border-radius: 5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: .16em .22em;
+  margin-inline: -.22em;
+}
+#main-content.exam-reader .course-material :is(td,th) a[href]:not(.button) { padding: 6px 8px; }
+#main-content.exam-reader .course-material-actions > a.exam-back { padding-inline: 12px; gap: 6px; }
+.exam-reader :is(.course-material-actions > a.exam-back, a.button[href$="#chon-cau"], .b08-question-menu .button.text)::before {
+  content: "←";
+}
+#main-content.exam-reader .course-material .review-sheet-choices a[href] {
+  padding: 12px 14px;
+  color: var(--ink);
+  box-sizing: border-box;
+}
+#main-content:is(.exam-hub,.exam-reader) a:focus-visible { outline: 2px solid var(--zo-gray-7); outline-offset: -2px; }
+.exam-hint {
+  position: fixed;
+  z-index: 1100;
+  pointer-events: none;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(320px, calc(100% - 24px));
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 4px 14px #0002;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+}
+@media print { .exam-hint { display: none; } }
+
+/* Question links appear in the paper only on return from the matching solution. */
+.exam-reader .exam-revisit { display: none; }
+.exam-reader :is(p:target,p:has(> span:target)) + .exam-revisit {
+  display: inline-block;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  background: var(--zo-gray-2);
+}
+.exam-reader .exam-key tr:target > td { background: var(--zo-gray-2); }
+.exam-reader .course-material :is([id^="de-"], [id^="dap-an-"], [id^="doi-chieu-"]) { scroll-margin-top: 128px; }
+.exam-reader .course-material:has(> .exam-focused-question:target) > ul:has(+ .exam-focused-question) { display: none; }
+.exam-reader .exam-key-help { margin: 1em 0 .5em; font-weight: 600; }
+#main-content.exam-reader .exam-key td { vertical-align: middle; }
+.exam-reader .exam-key td:first-child { text-align: center; }
+.exam-reader .course-material .exam-next { margin: 14px 0; }
+
+.exam-reader .exam-checklist ul { list-style: none; margin: 0; padding: 0; }
+.exam-reader .exam-checklist li { margin: 0; border-top: 1px solid var(--line); }
+.exam-reader .exam-checklist label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  padding: 12px 10px;
+  border-radius: 6px;
+}
+.exam-reader .exam-checklist input { flex: none; width: 18px; height: 18px; margin: 5px 0 0; accent-color: var(--ink); }
+@media (any-hover: hover) {
+  .exam-reader .exam-checklist label:hover { background: var(--control-hover-fill); }
+}
+.exam-reader .course-material .exam-checklist label:focus-within { outline: 2px solid var(--zo-gray-7); }
+
+/* Four short columns can stay together on a phone. */
+@media (max-width: 600px) {
+  #main-content.exam-reader .course-material:has(.exam-resume) table:first-of-type :is(th,td) {
+    min-width: 0;
+    white-space: normal;
+    padding: 8px 5px;
+  }
+}

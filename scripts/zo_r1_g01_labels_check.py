@@ -105,6 +105,10 @@ def predicates(doc, bindings):
             context=node
             if key=='answer' and ident=='lg-cg01' and node:
                 context=node.find_parent('details')
+            from zo_course_labels import is_guided_lead, guided_lead_html
+            if is_guided_lead(unit):
+                checks[unit['id']+'/'+key+' title-free lead identity']=guided_lead_html(node) and node.get('data-zo-task')==unit['id'] and node.get('data-zo-function')==unit['function']
+                continue
             checks[unit['id']+'/'+key+' identity/label/title']=bool(node and context and node.get('data-zo-task')==unit['id'] and node.get('data-zo-function')==unit['function'] and unit['title'] in context.get_text(' ',strip=True) and context_unit_label(unit,key,bindings) in context.get_text(' ',strip=True))
             if key=='answer':
                 from zo_r1_g01_labels import local_answer_pair

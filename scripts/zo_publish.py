@@ -189,6 +189,10 @@ def load_config(root: Path, raw_path: str) -> tuple[Path, dict[str, Any]]:
             section,
         )
         data[section]["globs"] = string_list(data[section].get("globs", []), section, True)
+    if not isinstance(data.get("course_pdfs_paused", False), bool):
+        raise ConfigError("course_pdfs_paused phải là true hoặc false.")
+    if data.get("course_pdfs_paused"):
+        data["denylist"]["globs"].extend(COURSE_PDF_GLOBS)
     limit = data.get("default_max_file_size")
     if not isinstance(limit, int) or limit <= 0:
         raise ConfigError("default_max_file_size phải là số nguyên dương.")
@@ -229,6 +233,16 @@ def load_config(root: Path, raw_path: str) -> tuple[Path, dict[str, Any]]:
         if path_denied(required, denied, denied_globs):
             raise ConfigError(f"Tệp bắt buộc nằm trong denylist: {required}")
     return path, data
+
+
+COURSE_PDF_GLOBS = (
+    "content/thpt/on_thi_toan_thpt/hoc_lieu/**/*.pdf",
+    "content/thpt/on_thi_toan_thpt/tot_nghiep_thpt/2027/**/*.pdf",
+)
+
+
+def paused_course_pdf(path, config):
+    return config.get("course_pdfs_paused", False) and path_denied(path, (), COURSE_PDF_GLOBS)
 
 
 def glob_match(path: str, pattern: str) -> bool:
@@ -748,17 +762,33 @@ class LinkCollector(HTMLParser):
 def private_references(text: str, relative: str, config: Mapping[str, Any]) -> list[str]:
     """Inspect literal paths too, not only clickable href/src attributes."""
     deny = config["denylist"]
+    paused = config.get('course_pdfs_paused', False)
+    ordinary_globs = [glob for glob in deny["globs"] if not paused or glob not in COURSE_PDF_GLOBS]
+    public_host = config["custom_domain"]["cname"].casefold()
     found: set[str] = set()
     # JSON strings are decoded separately below. This also handles escaped slashes
     # in inline HTML scripts and character references in text/attributes.
     tokens = re.findall(r'''[^\s"'<>`{}\[\](),;=]+''', unescape(text).replace("\\/", "/"))
     for token in tokens:
         decoded = decoded_reference(token)
-        if "/" not in decoded and decoded not in deny["paths"]:
+        if "/" not in decoded and decoded not in deny["paths"] and not (paused and '.pdf' in decoded.casefold()):
             continue
         candidate = normalized_public_path(decoded)
         local = normalized_public_path(str(PurePosixPath(relative).parent / candidate))
-        if any(path_denied(item, deny["paths"], deny["globs"]) for item in (candidate, local)):
+        if ("/" in decoded or decoded in deny["paths"]) and any(
+                path_denied(item, deny["paths"], ordinary_globs) for item in (candidate, local)):
+            found.add(token)
+        if not paused or not candidate.lower().endswith('.pdf'):
+            continue
+        try:
+            url = urlsplit(decoded)
+            same_host = url.hostname and url.hostname.casefold() == public_host
+        except ValueError:
+            continue
+        if (url.netloc or url.scheme) and not same_host:
+            continue
+        resolved = candidate if same_host or url.path.startswith('/') else local
+        if paused_course_pdf(resolved, config):
             found.add(token)
     return sorted(found)
 
@@ -789,7 +819,7 @@ def course_pdf_issues(public: Path, files: set[str], source_root: Path | None = 
         if result.returncode != 0:
             raise RuntimeError('Committed PDF validator failed: ' + result.stderr)
         return json.loads(result.stdout)
-    from zo_pdf_contract import validate_canonical_pdf_provenance
+    from zo_pdf_print_state import validate_pdf_print_provenance
     source_root = Path(__file__).resolve().parents[1]
     issues = []
     inherited_pdfs = inherited_pdfs or {}
@@ -806,7 +836,7 @@ def course_pdf_issues(public: Path, files: set[str], source_root: Path | None = 
             relative = prefix + '/' + definition['output']
             if relative not in files:
                 continue
-            errors = [] if relative in inherited_pdfs else validate_canonical_pdf_provenance(source_root, source_root / prefix / 'index.qmd', variant=variant)
+            errors = [] if relative in inherited_pdfs else validate_pdf_print_provenance(source_root, source_root / prefix / 'index.qmd', variant=variant)
             if errors:
                 issues.append({'type':'stale-course-pdf', 'path':relative, 'variant':variant, 'errors':errors})
             canonical = source_root / relative
@@ -827,6 +857,9 @@ def validate_public(public: Path, manifest: Mapping[str, Any], config: Mapping[s
     # A baseline is evidence for the source/render diff, never a release tree.
     # Current and final scoped candidates always enforce current PDF provenance.
     if not historical_comparison_only:
+        if config.get("course_release_pages"):
+            from zo_publish_course_wave import release_issues
+            issues.extend(release_issues(public, files, config))
         for name, digest in (preserved_course_pdfs or {}).items():
             file = public / name
             if (name not in files or safe_relative(name,'preserved public PDF') != name
@@ -1871,6 +1904,9 @@ def parser() -> argparse.ArgumentParser:
     value.add_argument("command", nargs="?", help="Hỗ trợ: plan, check, prepare, validate, publish")
     value.add_argument("--config", default="publish_public.yml")
     value.add_argument("--report")
+    value.add_argument("--course-wave", action="store_true",
+                       help="prepare/validate an isolated course release using course_release_pages, without touching the public worktree.")
+    value.add_argument("--candidate-dir", help="new directory under _audit/ for --course-wave.")
     value.add_argument("--current-course", action="store_true", help="prepare: release the fresh integrated canonical course under explicit current authorization, without inferring owner acceptance.")
     value.add_argument("--existing-course", action="store_true", help="prepare: publish explicitly authorized existing canonical HTML, retaining byte-identical public PDFs; no new content certification.")
     value.add_argument("--course-html", action="store_true", help="prepare: overwrite the current course website from its built HTML; keep published PDFs, without rendering or dated approval records.")
@@ -1879,6 +1915,8 @@ def parser() -> argparse.ArgumentParser:
     value.add_argument("--navigation-only-page", action="append", default=[], help="prepare: inherit published learner HTML and update only its canonical course menu; must also be in --page.")
     value.add_argument("--video-only-page", action="append", default=[], help="prepare: add source-declared videos to published canonical HTML, preserving every existing byte and asset; must also be in --page.")
     value.add_argument("--page", action="append", default=[], help="prepare: giới hạn HTML; lặp lại cho từng trang, vẫn kèm tài nguyên phụ thuộc.")
+    value.add_argument("--retire-course-pdfs", action="store_true",
+                       help="prepare --page: retire paused course PDFs while updating only explicitly selected HTML.")
     value.add_argument('--d0-pdf', action='store_true',
                        help='prepare --page D0: include the one current, receipted D0 PDF.')
     value.add_argument('--with-pdfs', action='store_true',
@@ -1893,6 +1931,25 @@ def parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     started = time.perf_counter()
     args = parser().parse_args(argv)
+    if args.course_wave or args.candidate_dir:
+        if (not args.course_wave or not args.candidate_dir or args.command not in {"prepare", "validate"}
+                or args.page or args.course_html or args.current_course or args.approved_course
+                or args.existing_course or args.with_pdfs or args.full_render or args.d0_pdf
+                or args.committed_source or args.navigation_only_page or args.video_only_page
+                or args.retire_course_pdfs or args.allow_global_inputs_for_pages or args.report):
+            print("ERROR: --course-wave requires standalone prepare/validate and --candidate-dir.", file=sys.stderr)
+            return EXIT_USAGE
+        try:
+            root = repo_root()
+            config_path, config = load_config(root, args.config)
+            from zo_publish_course_wave import run
+            return run(root, config_path, config, args.command, args.candidate_dir)
+        except (OSError, ValueError, ConfigError) as exc:
+            print(str(exc), file=sys.stderr)
+            return EXIT_UNSAFE
+    if args.retire_course_pdfs and (args.command != 'prepare' or not args.page or args.with_pdfs or args.d0_pdf):
+        print('ERROR: --retire-course-pdfs requires scoped prepare without PDF products.', file=sys.stderr)
+        return EXIT_USAGE
     if args.command == 'prepare' and (args.full_render or args.committed_source or args.allow_global_inputs_for_pages or args.navigation_only_page or args.video_only_page):
         print('ERROR: Phát hành chỉ dùng tài nguyên đã có. Dựng/chỉnh HTML là nhiệm vụ tài liệu riêng; prepare không render hoặc tạo lại HTML.', file=sys.stderr)
         return EXIT_USAGE

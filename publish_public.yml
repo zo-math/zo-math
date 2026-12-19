@@ -2,6 +2,45 @@ version: 1
 source_branch: master
 target_branch: gh-pages
 output_dir: docs
+course_pdfs_paused: true
+
+# 2027: only these learning pages are included in the first release.
+course_release_pages:
+  - content/thpt/on_thi_toan_thpt/tot_nghiep_thpt/2027/index.html
+  - content/thpt/on_thi_toan_thpt/tot_nghiep_thpt/2027/chuyen-de.html
+  - content/thpt/on_thi_toan_thpt/tot_nghiep_thpt/2027/hanh-trinh-cua-nam.html
+  - content/thpt/on_thi_toan_thpt/hoc_lieu/d0/index.html
+  - content/thpt/on_thi_toan_thpt/hoc_lieu/r1_g01/index.html
+  - content/thpt/on_thi_toan_thpt/hoc_lieu/r1_g02/index.html
+  - content/thpt/on_thi_toan_thpt/hoc_lieu/r1_g03/index.html
+  - content/thpt/on_thi_toan_thpt/hoc_lieu/r1_g04/index.html
+  - content/thpt/on_thi_toan_thpt/hoc_lieu/r1_g05/index.html
+  - content/thpt/on_thi_toan_thpt/hoc_lieu/r2_g01/index.html
+  - content/thpt/on_thi_toan_thpt/hoc_lieu/r2_g02/index.html
+  - content/thpt/on_thi_toan_thpt/hoc_lieu/r3_g01/index.html
+# The two withheld branches. Directory entries include all their descendants.
+course_release_held_materials:
+  - index.html
+  - luyen-tong-hop.html
+  - thi-thu.html
+  - b03-oxy-oxyz/
+  - b06-luong-giac-giai-tich/
+  - b08-hinh-tong-hop-oxyz/
+  - b08-kiem-tra/
+  - b09-kiem-tra-lien-mach/
+  - giua-lo-trinh/
+  - luyen-phoi-hop/
+  - doi-bieu-dien/
+  - chuyen-chang/
+  - de-mo-phong-1/
+  - de-mo-phong-2/
+  - de-mo-phong-3/
+  - de-mo-phong-4/
+  - de-mo-phong-5/
+  - de-mo-phong-6/
+  - de-du-phong-tuan-35/
+  - phan-tich-thoi-gian/
+  - chua-theo-loi/
 
 custom_domain:
   cname: zomath.vn
@@ -22,8 +61,15 @@ publish:
 
 allowlist:
   files:
+    - assets/course_site_2027/nam-episodes.json
+    - assets/course_site_2027/nam-covers/v2/hanh-trinh-cua-nam.webp
+    - content/thpt/on_thi_toan_thpt/tot_nghiep_thpt/2027/assets/illustrations/home-opening/v2/cong.webp
     - content/thpt/on_thi_toan_thpt/hoc_lieu/r1_g01/giao_dien/video.css
     - content/thpt/on_thi_toan_thpt/hoc_lieu/r1_g01/giao_dien/video.js
+    - assets/js/zo_course_video_player.mjs
+    - content/thpt/on_thi_toan_thpt/hoc_lieu/r1_g01/giao_dien/zo_course_video_player.mjs
+    - assets/zo_web_2027/r1_g01_revision_r01/reader/zo_course_video_player.mjs
+    - assets/zo_web_2027/r1_g02_revision_r01/reader/zo_course_video_player.mjs
     # Exact dependencies of the current integrated course release.
     - assets/zo_web_2027/g03_revision_r01/assets/fonts/BeVietnamPro_Regular.ttf
     - assets/zo_web_2027/g03_revision_r01/assets/fonts/BeVietnamPro_SemiBold.ttf
@@ -70,8 +116,21 @@ allowlist:
     - assets/course_site_2027/fonts/BeVietnamPro_Regular.ttf
     - assets/course_site_2027/fonts/BeVietnamPro_SemiBold.ttf
     - assets/course_site_2027/fonts/STIXTwoMath.ttf
+    - assets/course_site_2027/fonts/ZOMathRadical.ttf
     - assets/course_site_2027/fonts/OFL_BeVietnamPro.txt
     - assets/course_site_2027/fonts/OFL_STIX.txt
+    - assets/zo_web_2027/data-zo-task/assets/fonts/BeVietnamPro_Regular.ttf
+    - assets/zo_web_2027/data-zo-task/assets/fonts/BeVietnamPro_SemiBold.ttf
+    - assets/zo_web_2027/data-zo-task/assets/fonts/STIXTwoMath.ttf
+    - assets/zo_web_2027/data-zo-task/assets/fonts/OFL_BeVietnamPro.txt
+    - assets/zo_web_2027/data-zo-task/assets/fonts/OFL_STIX.txt
+    - content/thpt/on_thi_toan_thpt/hoc_lieu/r6_g04/thuc_hanh/bieu_thuc_13.txt
+    - content/thpt/on_thi_toan_thpt/hoc_lieu/r6_g04/thuc_hanh/bieu_thuc_14.txt
+    - content/thpt/on_thi_toan_thpt/hoc_lieu/r6_g04/thuc_hanh/phieu_quan_sat.csv
+    - content/thpt/on_thi_toan_thpt/hoc_lieu/r6_g05/thuc_hanh/bieu_thuc_desmos.txt
+    - content/thpt/on_thi_toan_thpt/hoc_lieu/r6_g05/thuc_hanh/khoi_cos_a1.obj
+    - content/thpt/on_thi_toan_thpt/hoc_lieu/r6_g05/thuc_hanh/tiet_dien.csv
+    - content/thpt/on_thi_toan_thpt/hoc_lieu/r6_g06/thuc_hanh/bieu_thuc_desmos.txt
     # Exact font assets and licenses required by the course pages.
     - assets/zo_web_2027/assets/fonts/BeVietnamPro_Regular.ttf
     - assets/zo_web_2027/assets/fonts/BeVietnamPro_SemiBold.ttf
@@ -137,6 +196,11 @@ allowlist:
     - content/support/thanks.html
     - content/triet_li_va_dinh_huong.html
   globs:
+    - "assets/zo_web_2027/r[1-8]_g[0-9][0-9]/assets/fonts/BeVietnamPro_Regular.ttf"
+    - "assets/zo_web_2027/r[1-8]_g[0-9][0-9]/assets/fonts/BeVietnamPro_SemiBold.ttf"
+    - "assets/zo_web_2027/r[1-8]_g[0-9][0-9]/assets/fonts/STIXTwoMath.ttf"
+    - "assets/zo_web_2027/r[1-8]_g[0-9][0-9]/assets/fonts/OFL_BeVietnamPro.txt"
+    - "assets/zo_web_2027/r[1-8]_g[0-9][0-9]/assets/fonts/OFL_STIX.txt"
     - "site_libs/**"
     - "assets/css/*.css"
     - "assets/js/*.js"

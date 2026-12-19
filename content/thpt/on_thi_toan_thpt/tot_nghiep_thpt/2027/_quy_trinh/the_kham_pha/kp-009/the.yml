@@ -1,0 +1,32 @@
+topic: r3_g02
+source:
+  anchor: gm02
+  label: Gợi mở về một tham số cho hai tọa độ
+  presentation: restatement
+  problem: |-
+    Trong mặt phẳng tọa độ, xuất phát từ $(2;1)$, mỗi bước làm hoành độ tăng $2$ và tung độ tăng $1$. Ba bước đưa xe tới $P(8;4)$, bốn bước đưa xe tới $R(10;5)$. Xe có thể tới $Q(8;5)$ theo cùng hướng đó không?
+reading: gm02
+focus: Hai tọa độ dùng chung một tham số
+image: tai_nguyen/quy_dao_cung_buoc.svg
+adapted_from: hinh/quy_dao_cung_buoc.svg
+alt: Trên hệ trục, mũi tên đi từ A(2; 1) sang phải 2 đơn vị và lên 1 đơn vị. P(8; 4) và Q(8; 5) nằm trên cùng một đường thẳng đứng.
+scenario: Xe xuất phát tại $A(2;1)$. Mỗi bước xe đi sang phải 2 đơn vị và lên 1 đơn vị như hình.
+question: Xe có đi qua $Q(8;5)$ nếu cứ giữ nguyên hướng ấy không?
+image_width_em: 19.3
+exploration:
+  type: investigation
+  lead: Xe xuất phát tại $A(2;1)$. Mỗi bước xe đi sang phải 2 đơn vị và lên 1 đơn vị như hình.
+  observe: Hai điểm $P$ và $Q$ có cùng hoành độ. Khi xe tới đường thẳng qua hai điểm ấy, nó ở đâu?
+  first: |-
+    **Theo dõi hoành độ**
+
+    Sau $t$ bước, xe sang phải $2t$ đơn vị và lên $t$ đơn vị nên ở vị trí $(2+2t;1+t)$.
+
+    Để đến hoành độ $8$, xe cần đúng $3$ bước. Khi đó tung độ là $4$. Xe ở $P(8;4)$.
+  second: |-
+    **Thử đi đến tung độ $5$**
+
+    Lúc này xe đã đi $4$ bước. Hoành độ là $2+2\cdot4=10$. Xe đã vượt qua đường thẳng $x=8$.
+
+    Dù cho phép đi một phần của bước, $t$ cũng không thể vừa bằng $3$ vừa bằng $4$.
+  conclusion: '**Xe không đi qua $Q(8;5)$.** Hai tọa độ của cùng một vị trí phải ứng với cùng một giá trị của tham số.'

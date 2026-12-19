@@ -266,6 +266,19 @@ def page_for_record(record, config):
     return path
 
 
+def merge_search_records(old, new, pages, config):
+    selected=set(pages)
+    replacements=[x for x in new if page_for_record(x,config) in selected]
+    # Quarto may legitimately exclude a page with search: false.
+    merged=[];inserted=False
+    for record in old:
+        if page_for_record(record,config) in selected:
+            if not inserted:merged.extend(replacements);inserted=True
+        else:merged.append(record)
+    if not inserted:merged.extend(replacements)
+    return merged
+
+
 def merge_indexes(target, rendered, candidate, pages, config):
     """Replace selected search/sitemap entries, preserving other entries verbatim."""
     selected=set(pages)
@@ -274,14 +287,7 @@ def merge_indexes(target, rendered, candidate, pages, config):
         if not (rendered/'search.json').is_file():
             raise p.ConfigError('Scoped render omitted search.json; cannot safely update search.')
         new=json.loads((rendered/'search.json').read_text(encoding='utf-8'))
-        replacements=[x for x in new if page_for_record(x,config) in selected]
-        # Quarto may legitimately exclude a page with search: false.
-        merged=[];inserted=False
-        for record in old:
-            if page_for_record(record,config) in selected:
-                if not inserted:merged.extend(replacements);inserted=True
-            else:merged.append(record)
-        if not inserted:merged.extend(replacements)
+        merged=merge_search_records(old,new,pages,config)
         if merged!=old:save(candidate/'search.json',merged)
     if (target/'sitemap.xml').is_file():
         if not (rendered/'sitemap.xml').is_file():
@@ -341,6 +347,9 @@ def d0_pdf_issues(candidate, source):
 
 def validate_candidate(candidate, manifest, config, before, d0_pdf=False, source=None, pdfs=None):
     issues=inherited_pdf_issues(candidate,manifest,before,d0_pdf,pdfs)
+    if config.get("course_release_pages"):
+        from zo_publish_course_wave import release_issues
+        issues.extend(release_issues(candidate, set(manifest["files"]), config))
     if d0_pdf:
         issues.extend(d0_pdf_issues(candidate,source or Path(__file__).resolve().parents[1]))
     if pdfs:

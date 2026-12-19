@@ -1,0 +1,42 @@
+.catalog-note-start{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.catalog-note-action{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#fff;border:1px solid var(--zo-course-line);border-radius:14px}
+.catalog-note-heading{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px}
+.catalog-note-heading > h2{margin:0;min-width:0;max-width:calc(100% - 52px)}
+.catalog-note-title{font-size:clamp(1.25rem,3vw,1.65rem)}
+.topic-strand > .catalog-note-heading > h2{font-size:clamp(23px,2.45vw,30px);line-height:1.35;letter-spacing:-.5px}
+.catalog-note-geometry h3{font-size:1.05rem;margin:18px 0 10px}
+.catalog-note-action > a{color:var(--zo-course-accent);font-weight:650;text-decoration:none}
+.catalog-note-action > a{margin:0;background:transparent;padding:8px 4px}
+.catalog-note-action > a:hover{background:var(--zo-course-note-highlight)}
+.topic-strand > .topic-grid,.topic-strand > .catalog-note-geometry:first-of-type{margin-top:12px}
+.catalog-note-help{flex:none;position:relative}
+.catalog-note-help > button{display:grid;place-items:center;position:relative;width:34px;height:34px;padding:0;border:0;background:transparent;color:var(--zo-course-ink);font-family:inherit;font-size:.95rem;font-weight:600;line-height:1;text-align:center;cursor:pointer}
+.catalog-note-help > button::before{content:"";position:absolute;inset:7px;border:1px solid var(--zo-course-muted);border-radius:50%;pointer-events:none}
+.catalog-note-help > button:hover,.catalog-note-help > button:focus-visible{color:var(--zo-course-error)}
+.catalog-note-help-panel{position:absolute;z-index:40;top:100%;left:0;width:min(300px,calc(100vw - 48px));padding:12px 14px;background:var(--zo-course-note);color:var(--zo-course-ink);border:1px solid var(--zo-course-line);border-radius:9px;box-shadow:0 8px 24px color-mix(in srgb, var(--zo-g750) 13.3333%, transparent);line-height:1.55;font-size:.92rem;visibility:hidden}
+.catalog-note-help-panel p{margin:0}
+.catalog-note-help-panel p+p{margin-top:8px}
+.catalog-note-help-panel a{color:var(--zo-course-accent);font-weight:650}
+.catalog-note-help[data-open] > .catalog-note-help-panel,.catalog-note-help:focus-within:not([data-dismissed]) > .catalog-note-help-panel{visibility:visible}
+@media(hover:hover){.catalog-note-help:hover:not([data-dismissed]) > .catalog-note-help-panel{visibility:visible}}
+.catalog-note-action .catalog-note-help-panel{left:auto;right:0}
+@media(max-width:650px){
+  .catalog-note-start{grid-template-columns:1fr;gap:6px}
+  .catalog-note-action{flex-wrap:wrap;padding:4px 10px}
+  .catalog-note-help > button{width:44px;height:44px}
+  .catalog-note-help > button::before{inset:10px}
+  .catalog-note-help{position:static}
+  .catalog-note-help > .catalog-note-help-panel{
+    position:static;width:auto;display:none;font-size:1rem;line-height:1.6;
+    margin:4px 0 10px;box-shadow:none
+  }
+  .catalog-note-help[data-open]:not([hidden]){display:contents}
+  .catalog-note-help[data-open] > .catalog-note-help-panel{
+    display:block;flex:0 0 100%;box-sizing:border-box
+  }
+  .catalog-note-action .catalog-note-help > button{margin-left:auto}
+  .catalog-note-help-panel a{
+    color:var(--zo-course-surface);background:var(--zo-course-ink);border-radius:4px;padding:3px 4px;
+    box-decoration-break:clone;-webkit-box-decoration-break:clone
+  }
+}

@@ -1,0 +1,136 @@
+id: R3G01-COSINE-TRIANGLE
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: O
+  coordinates:
+  - 0
+  - 0
+- id: U
+  coordinates:
+  - 4
+  - 0
+- id: V
+  coordinates:
+  - 1.5
+  - 2.5
+- id: OUTip
+  coordinates:
+  - 3.9
+  - 0.0
+  draw: false
+- id: OULeft
+  coordinates:
+  - 3.65
+  - -0.105
+  draw: false
+- id: OURight
+  coordinates:
+  - 3.65
+  - 0.105
+  draw: false
+- id: OVTip
+  coordinates:
+  - 1.44855
+  - 2.414251
+  draw: false
+- id: OVLeft
+  coordinates:
+  - 1.409963
+  - 2.145855
+  draw: false
+- id: OVRight
+  coordinates:
+  - 1.22989
+  - 2.2539
+  draw: false
+- id: UVTip
+  coordinates:
+  - 1.570711
+  - 2.429289
+  draw: false
+- id: UVLeft
+  coordinates:
+  - 1.821734
+  - 2.326759
+  draw: false
+- id: UVRight
+  coordinates:
+  - 1.673241
+  - 2.178266
+  draw: false
+- id: Theta
+  coordinates:
+  - 0.86
+  - 0.26
+  draw: false
+objects:
+- type: segment
+  endpoints:
+  - O
+  - U
+  role: visible
+- type: segment
+  endpoints:
+  - OUTip
+  - OULeft
+  role: visible
+- type: segment
+  endpoints:
+  - OUTip
+  - OURight
+  role: visible
+- type: segment
+  endpoints:
+  - O
+  - V
+  role: visible
+- type: segment
+  endpoints:
+  - OVTip
+  - OVLeft
+  role: visible
+- type: segment
+  endpoints:
+  - OVTip
+  - OVRight
+  role: visible
+- type: segment
+  endpoints:
+  - U
+  - V
+  role: emphasized
+- type: segment
+  endpoints:
+  - UVTip
+  - UVLeft
+  role: emphasized
+- type: segment
+  endpoints:
+  - UVTip
+  - UVRight
+  role: emphasized
+- type: angle_mark
+  points:
+  - U
+  - O
+  - V
+  role: emphasized
+  size: 0.5
+labels:
+- target: O
+  text: $O$
+  anchor: below left=3pt and 3pt
+  mask: none
+- target: U
+  text: $U$
+  anchor: below right=3pt and 3pt
+  mask: none
+- target: V
+  text: $V$
+  anchor: above=5pt
+  mask: none
+- target: Theta
+  text: $\theta$
+  anchor: above=0pt
+  mask: none

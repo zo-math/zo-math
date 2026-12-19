@@ -1,0 +1,120 @@
+id: KP-008-ART
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: A
+  coordinates:
+  - 0
+  - 0
+- id: B
+  coordinates:
+  - 5.2
+  - 0
+- id: C
+  coordinates:
+  - 3.15
+  - 3.05
+- id: ABTip
+  coordinates:
+  - 3.172
+  - 0.0
+  draw: false
+- id: ABLeft
+  coordinates:
+  - 2.862
+  - 0.14
+  draw: false
+- id: ABRight
+  coordinates:
+  - 2.862
+  - -0.14
+  draw: false
+- id: BCTip
+  coordinates:
+  - 3.9495
+  - 1.8604999999999998
+  draw: false
+- id: BCLeft
+  coordinates:
+  - 4.006236006679233
+  - 1.5251180900136472
+  draw: false
+- id: BCRight
+  coordinates:
+  - 4.238622336195132
+  - 1.6813121803440052
+  draw: false
+- id: ACTip
+  coordinates:
+  - 1.9215
+  - 1.8604999999999998
+  draw: false
+- id: ACLeft
+  coordinates:
+  - 1.6014047402841027
+  - 1.7454390391687422
+  draw: false
+- id: ACRight
+  coordinates:
+  - 1.7961759207596113
+  - 1.5442819183497742
+  draw: false
+objects:
+- type: segment
+  endpoints:
+  - A
+  - B
+  role: visible
+- type: segment
+  endpoints:
+  - ABTip
+  - ABLeft
+  role: visible
+- type: segment
+  endpoints:
+  - ABTip
+  - ABRight
+  role: visible
+- type: segment
+  endpoints:
+  - B
+  - C
+  role: visible
+- type: segment
+  endpoints:
+  - BCTip
+  - BCLeft
+  role: visible
+- type: segment
+  endpoints:
+  - BCTip
+  - BCRight
+  role: visible
+- type: segment
+  endpoints:
+  - A
+  - C
+  role: emphasized
+- type: segment
+  endpoints:
+  - ACTip
+  - ACLeft
+  role: emphasized
+- type: segment
+  endpoints:
+  - ACTip
+  - ACRight
+  role: emphasized
+labels:
+- target: A
+  text: $A$
+  anchor: left=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: B
+  text: $B$
+  anchor: right=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: C
+  text: $C$
+  anchor: above=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none

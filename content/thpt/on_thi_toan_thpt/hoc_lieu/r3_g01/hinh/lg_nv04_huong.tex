@@ -1,0 +1,24 @@
+\input{lg_figures.tex}
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (P) at (0,0);
+  \coordinate (Q) at (3.1,0);
+  \coordinate (S) at (.90,1.65);
+  \coordinate (R) at (4,1.65);
+  \draw[edge line] (P)--(Q)--(R)--(S)--cycle;
+  \ifdefined\SumFromQ
+    \draw[vector] (Q)--(P);
+    \draw[vector] (Q)--(R);
+    \draw[result] (Q)--(S);
+  \else
+    \draw[result] (P)--(Q);
+    \draw[result] (S)--(R);
+    \draw[vector] (R)--(Q);
+  \fi
+  \node[dot,label={[point label]below left:$P$}] at (P) {};
+  \node[dot,label={[point label]below right:$Q$}] at (Q) {};
+  \node[dot,label={[point label]above right:$R$}] at (R) {};
+  \node[dot,label={[point label]above left:$S$}] at (S) {};
+  \node[zo graph v02 font sentinel] at (P) {x};
+\end{tikzpicture}
+\end{document}

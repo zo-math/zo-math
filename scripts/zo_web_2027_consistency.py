@@ -61,9 +61,11 @@ def apply_editorial_policy(document):
     data=json.loads(binding_path.read_text(encoding='utf-8'))
     from zo_course_reading_regions import apply as apply_reading_regions
     apply_reading_regions(document,data)
+    from zo_course_labels import is_guided_lead
     if data.get('descriptive_task_titles'):
         for unit in data['units']:
             if unit['function'] not in {'function.guided_thinking','function.self_check','function.warmup'}:continue
+            if is_guided_lead(unit):continue
             owner=root.find(id=unit['question'])
             candidates=owner.select('h2,h3,h4,h5,h6,.r1-task-label,p > strong')
             title=next((n for n in candidates if n.get_text(' ',strip=True)==unit['title']),None)
@@ -127,7 +129,7 @@ def require_editorial_policy(document):
     require(lesson_display_checks(document,binding_path.parent.parent.name),"G03 graph layout HTML")
     for number,example in enumerate(examples,1):
         node=root.find(id=example['anchor'])
-        title=re.search(r'Ví dụ\s+(\d{2})\s+—\s+([^\n]+)',node.get_text(' ',strip=True)) if node else None
+        title=re.search(r'Ví dụ\s+(\d{2})(?:\s+\([^()]+\))?\s+—\s+([^\n]+)',node.get_text(' ',strip=True)) if node else None
         if not title or int(title.group(1))!=number:
             raise ValueError('Example title/continuous numbering differs from source binding: '+example['anchor'])
 
@@ -153,18 +155,100 @@ def separate_foundation_resources(document):
         if not paper.get_text(strip=True) and not paper.find('img'):paper.decompose()
 
 
+def prose_review_calendar_valid(owner, spec):
+    """Validate legacy prose and both authored placements of the shared guide."""
+    if owner is None:
+        return False
+    placement = spec.get('placement')
+    container = owner
+    if placement == 'bat-dau':
+        reader = owner.find_parent(class_='reader-content')
+        container = reader.find(id=placement) if reader is not None else None
+    elif placement not in (None, 'on-lai'):
+        return False
+    prose = container.find(id=spec.get('anchor', '')) if container is not None else None
+    rounds = spec.get('rounds', [])
+    if (prose is None or prose.get('data-zo-review-calendar') != 'prose'
+            or len(rounds) != 3 or len(set(rounds)) != 3
+            or any(owner.find(id=x) is None for x in rounds)):
+        return False
+    expected = ['#' + x for x in rounds]
+    links = prose.select('a[href]')
+    old = prose.get_text(' ', strip=True)
+    if placement == 'bat-dau':
+        return ([a.get('href') for a in links] == ['#nhat-ky', *expected]
+                and 'ngày hoàn tất lượt chính' in old and 'ngày thực tế' in old
+                and all(f'{days} ngày' in link.get_text(' ', strip=True)
+                        for days, link in zip((2, 7, 28), links[1:])))
+    if ([a.get('href') for a in links] == expected
+            and 'ngày hoàn tất lượt chính' in old and 'ngày thực tế' in old):
+        return True
+    enclosed = prose.select('.zo-reader-guidance')
+    guide_owner = owner.find(id='cach-thuc-hien-on-lai')
+    if enclosed:
+        guides = enclosed
+    elif guide_owner is not None and prose.find_parent(id='cach-thuc-hien-on-lai') is guide_owner:
+        guides = guide_owner.select('.zo-reader-guidance')
+    else:
+        return False
+    if len(guides) != 1:
+        return False
+    guide = guides[0]
+    text = guide.get_text(' ', strip=True)
+    if ('ngày hoàn tất lượt học chính' not in text
+            or 'ngày ôn thực tế' not in text or '2, 7 và 28 ngày' not in text
+            or guide.select_one('a[href="#nhat-ky"]') is None):
+        return False
+    if enclosed:
+        # Only the validated guide's own links are separate from the round list.
+        links = [a for a in links if a.find_parent(class_='zo-reader-guidance') is not guide]
+    return (
+        [a.get('href') for a in links] == expected
+        and all(f'{days} ngày' in link.get_text(' ', strip=True)
+                for days, link in zip((2, 7, 28), links))
+    )
+
+
+def review_round_heading_has_body(paper, review):
+    """A review heading may own a separate paper when its group has work."""
+    heading = paper.find('h3', recursive=False)
+    owner = paper.parent
+    if (review is None or owner.parent is not review or not owner.get('id')
+            or owner.name != 'section'
+            or owner.get('data-zo-context') not in {'round:1', 'round:2', 'round:3'}
+            or heading is None or heading.get('data-anchor-id') != owner['id']
+            or heading.get('data-zo-context') != owner['data-zo-context']
+            or paper.get_text(' ', strip=True) != heading.get_text(' ', strip=True)):
+        return False
+    following = paper.find_next_siblings('section')
+    return all(any(
+        n.get('data-zo-type') == kind and n.get('id') and n.select_one('p,li,figure,table')
+        for n in following
+    ) for kind in ('task', 'checkpoint'))
+
+
 def presentation_checks(doc,data):
     """Four-page consistency contract, activated by its explicit package binding."""
     if not data.get('descriptive_task_titles'):return {}
     root=doc.select_one('.reader-content');checks={}
+    package=data['package'].lower().replace('-','_')
+    interface=ROOT/'content/thpt/on_thi_toan_thpt/hoc_lieu'/package/'giao_dien/html.json'
+    settings=json.loads(interface.read_text(encoding='utf-8')) if interface.is_file() else {}
+    presentation=settings.get('reading_presentation',{})
     from zo_course_reading_regions import require as require_reading_regions
     require_reading_regions(doc,data)
+    from zo_course_labels import is_guided_lead, guided_lead_html
     for unit in data['units']:
         if unit['function'] not in {'function.guided_thinking','function.self_check','function.warmup'}:continue
-        owner=root.find(id=unit['question']);title=owner.select_one('.zo-task-title') if owner else None
-        checks[unit['id']+' shared visible question title']=bool(title and title.get_text(' ',strip=True)==unit['title'])
+        owner=root.find(id=unit['question'])
+        if is_guided_lead(unit):
+            checks[unit['id']+' title-free lesson lead']=guided_lead_html(owner)
+        else:
+            title=owner.select_one('.zo-task-title') if owner else None
+            checks[unit['id']+' shared visible question title']=bool(title and title.get_text(' ',strip=True)==unit['title'])
         if unit['function']=='function.guided_thinking':
-            checks[unit['id']+' invitation before explanation']=bool(owner and (('?' in owner.get_text(' ',strip=True)) if data.get('guided_prompt_contract')=='source-owned-question' else 'Thử trả lời trước khi đọc tiếp.' in owner.get_text(' ',strip=True)))
+            prompt_contract=presentation.get('guided_prompt_contract',data.get('guided_prompt_contract'))
+            if not is_guided_lead(unit):checks[unit['id']+' invitation before explanation']=bool(owner and (('?' in owner.get_text(' ',strip=True)) if prompt_contract=='source-owned-question' else 'Thử trả lời trước khi đọc tiếp.' in owner.get_text(' ',strip=True)))
             checks[unit['id']+' local lesson prompt']=bool(owner and owner.find_parent(id='bai-hoc')) and not unit.get('answer')
             if unit.get('question_owner'):checks[unit['id']+' knowledge owner']=bool(owner and owner.find_parent(id=unit['question_owner']))
     for n,spec in enumerate(data.get('heading_context',[]),1):
@@ -175,23 +259,27 @@ def presentation_checks(doc,data):
     checks.update(media_html_checks(doc))
     from zo_course_labels import answer_action_html_checks
     checks.update(answer_action_html_checks(doc,data))
+    from zo_course_presentation import section_presentation_html_checks
+    checks.update(section_presentation_html_checks(root))
     checks['cross-package references use the current bundle']=not any(re.match(r'https?://(?:www\.)?zomath\.vn/content/thpt/on_thi_toan_thpt/hoc_lieu/r1_g0[1-4](?:/|$)',a['href']) for a in root.select('a[href]'))
     notes=root.select('.zo-source-note')
     checks['source notes separate from prose']=bool(notes) and all(n.name=='p' or (n.name=='div' and bool(n.find_all(recursive=False)) and all(child.name=='p' for child in n.find_all(recursive=False))) or (n.parent.name=='p' and n.parent.get_text(' ',strip=True)==n.get_text(' ',strip=True)) for n in notes)
     checks['source notes readable at the point of use']=not root.select('a.footnote-ref,section.footnotes') and all(n.get_text(' ',strip=True).startswith(tuple(data.get('source_note_prefixes',['Nguồn đối chiếu']))) and n.get_text(' ',strip=True).endswith('.') and not re.search(r'\b(?:SGK|KNTT|CTGDPT)\b|\btr\.',n.get_text(' ',strip=True)) for n in notes)
     checks['no bibliographic writing narration']=not any(re.search(r'Theo định nghĩa trong SGK|Theo phần .Chú ý. của SGK|Sách giáo khoa trình bày|Bản này dùng',p.get_text()) for p in root.select('#bai-hoc p') if not p.select('.zo-source-note'))
-    calendar=root.find(id='on-lai').find('table')
-    calendar_spec=data.get('review_calendar',{})
+    review = root.find(id='on-lai')
+    calendar = review.find('table') if review is not None else None
+    calendar_spec=presentation.get('review_calendar',data.get('review_calendar',{}))
     if calendar_spec.get('format')=='prose':
-        prose=root.find(id=calendar_spec.get('anchor',''))
-        rounds=calendar_spec.get('rounds',[])
-        checks['prose review calendar has three linked rounds']=bool(
-            prose is not None and prose.get('data-zo-review-calendar')=='prose'
-            and len(rounds)==3 and len(set(rounds))==3
-            and [a.get('href') for a in prose.select('a[href]')]==['#'+x for x in rounds]
-            and all(root.find(id=x) is not None for x in rounds)
-            and 'ngày hoàn tất lượt chính' in prose.get_text(' ',strip=True)
-            and 'ngày thực tế' in prose.get_text(' ',strip=True))
+        checks['prose review calendar has three linked rounds'] = prose_review_calendar_valid(review, calendar_spec)
+    elif calendar_spec.get('format')=='round-intro':
+        intro=root.find(id=calendar_spec['anchor'])
+        rounds=calendar_spec.get('rounds',settings.get('review_rounds',[]))
+        checkpoint=calendar_spec.get('checkpoint','cp-kt')
+        headings={h.get('data-anchor-id'):h.get_text(' ',strip=True) for h in root.select('#on-lai h3[data-anchor-id]')}
+        checks['review calendar introduction and three round headings']=bool(
+            intro and len(rounds)==3 and len({r['view'] for r in rounds})==3
+            and {'#'+checkpoint,'#nhat-ky'}<={a['href'] for a in intro.select('a[href]')}
+            and all(headings.get(r['view'])==r['label'] for r in rounds))
     else:
         checks['review calendar has three functional columns']=bool(calendar) and len(calendar.select('thead th'))==3 and len(calendar.select('tbody tr'))==3
     resources=[n for n in root.select('#on-nen details.r1-foundation-unit') if not n.find_parent('details')]
@@ -203,5 +291,19 @@ def presentation_checks(doc,data):
         checks['independent foundation resources have distinct papers']=bool(resources) and all(n is not None and n.get('data-zo-foundation')=='local' and len(n.select('.reading-region'))>=1 for n in resources) and len({id(n.select_one('.reading-region')) for n in resources if n is not None})==len(resources)
     else:
         checks['independent foundation resources have distinct papers']=bool(resources) and len({id(n.find_parent(class_='reading-region')) for n in resources})==len(resources)
-    checks['no authored heading-only reading paper']=all(p.select('p,li,table,figure,details,.zo-learning-task') for p in root.select('.reading-region'))
+    def has_reading_content(paper):
+        if paper.select_one('p,li,table,figure,details,.zo-learning-task'):
+            return True
+        if review_round_heading_has_body(paper, review):
+            return True
+        heading = paper.find('h3', recursive=False)
+        owner = paper.parent
+        return (
+            heading is not None
+            and owner.has_attr('data-zo-outline-group')
+            and heading.get('data-anchor-id') == owner.get('id')
+            and paper.find_next_sibling() is not None
+            and not paper.get_text(' ', strip=True).removeprefix(heading.get_text(' ', strip=True))
+        )
+    checks['no authored heading-only reading paper']=all(has_reading_content(p) for p in root.select('.reading-region'))
     return checks

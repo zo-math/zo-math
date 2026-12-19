@@ -120,17 +120,26 @@ def media_html_checks(doc):
 def media_style_checks(css=None):
     css=(KIT/'course-tables.css').read_text(encoding='utf-8') if css is None else css
     def declarations(selector):
-        match=re.search(r'(?m)^'+re.escape(selector)+r'\{([^}]+)\}',css)
-        return dict(item.split(':',1) for item in match[1].split(';') if ':' in item) if match else {}
-    table=declarations('.reader-content table.zo-course-table.zo-math-grid')
-    cells=declarations('.reader-content table.zo-course-table.zo-math-grid :is(th,td)')
-    excluded=declarations('.reader-content table.zo-course-table.zo-math-grid .excluded')
-    return {'math grid uses native surface':table.get('--zo-grid-paper')=='#FBFAF8' and table.get('background')=='var(--zo-grid-paper)',
-            'math grid uses native ink and line':table.get('--zo-grid-ink')=='#3E3A35' and table.get('--zo-grid-line')=='#DFD7CA',
-            'math grid uses body-size math':table.get('font-size')=='1em' and table.get('line-height')=='1.6',
-            'math grid cells use same stroke and padding':cells.get('border')=='1px solid var(--zo-grid-line)' and cells.get('padding')=='.65em .8em' and cells.get('min-width')=='2.4em',
-            'excluded columns retain double boundary':excluded.get('border-left')=='3px double #766F66' and excluded.get('border-right')=='3px double #766F66',
-            'table names below': 'caption-side:bottom' in css and not re.search(r'caption-side\s*:\s*top',css)}
+        match = re.search(r'(?m)^' + re.escape(selector) + r'\s*\{([^}]+)\}', css)
+        return {key.strip(): value.strip()
+                for item in match[1].split(';') if ':' in item
+                for key, value in [item.split(':', 1)]} if match else {}
+
+    scope = (':is(.reader-content, .site-reader #main-content .reader-content, '
+             '.site-reader #main-content .course-overview, #main-content .course-material) table')
+    math_scope = ':is(.reader-content, .site-reader #main-content .reader-content, #main-content .course-material) table'
+    table = declarations(scope)
+    cells = declarations(scope + ' :is(th, td)')
+    math_cells = declarations(math_scope + '.zo-math-grid :is(th, td)')
+    excluded = declarations(':is(.reader-content, .site-reader #main-content .reader-content) table .excluded')
+    return {
+        'tables share a white surface': all(d.get('background') == 'white' for d in (table, cells, math_cells)),
+        'tables share ink and line': table.get('color') == 'var(--ink)' and cells.get('border') == '1px solid var(--line)',
+        'tables use reading size': table.get('font-size') == 'var(--zo-course-table-font-size)' and '--zo-course-table-font-size: 1em' in css,
+        'math grid compact cells': math_cells.get('padding-block') == '.35em' and math_cells.get('min-width') == '2.4em',
+        'excluded columns retain double boundary': excluded.get('border-left') == '3px double #766F66' and excluded.get('border-right') == '3px double #766F66',
+        'table names below': 'caption-side: bottom' in css and not re.search(r'caption-side\s*:\s*top', css),
+    }
 
 
 def media_source_checks(source,repo=ROOT,text=None):
@@ -178,14 +187,17 @@ def promote_d0_grid(doc):
         figure.select_one('.visually-hidden').decompose()
         viewport.append(native)
 
-def bind(doc,page_key):
+def bind(doc,page_key,*,only=None):
     root=doc.select_one('.reader-content')
     if root is None:raise ValueError('Missing course reader root')
-    from zo_course_math_assets import apply_native
-    apply_native(doc,page_key)
+    if only is None:
+        from zo_course_math_assets import apply_native
+        apply_native(doc,page_key)
     contract=load_contract();specs=table_specs(page_key);seen=set()
     from zo_course_table_roles import function_profile,apply_function
     for entry in contract['pages'][page_key]:
+        if only is not None and entry['selector'] != only:
+            continue
         matches=root.select(entry['selector'])
         if len(matches)!=1:raise ValueError('Missing or ambiguous table role: '+entry['selector'])
         table=matches[0]
@@ -245,6 +257,10 @@ def bind(doc,page_key):
         if function:
             apply_function(table,function,entry['function'],doc)
             frame['aria-label']=entry['role']+(' ; cuộn ngang khi cần' if function['responsive']=='scroll' else '')
+    if only is not None:
+        if len(seen) != 1:
+            raise ValueError('Missing scoped table role: '+only)
+        return len(seen)
     records=native_records(page_key);native_seen=set()
     for table in root.select('table.zo-variation-native'):
         rid=table['data-bbt'];record=records.get(rid)
@@ -280,7 +296,7 @@ def apply(doc,page_key,page,runtime):
 
 def self_test():
     data=load_contract();checks={}
-    checks['eight supported 0.4 types']=len(set(data['types']))==8
+    checks['eight supported table functions']=len(set(data['types']))==8
     checks['column headers follow body contract']=data.get('column_header_alignment')=='match_body_column'
     fixture=BeautifulSoup('<main class="reader-content"><table data-table-kind="frequency"><thead><tr><th>Loại</th><th class="zo-numeric-cell">Lãi</th></tr></thead><tbody><tr><th>A</th><td class="zo-numeric-cell">30</td></tr></tbody></table></main>','html.parser')
     checks['aligned numerical header accepted']=all(media_html_checks(fixture).values())
@@ -312,7 +328,7 @@ def self_test():
     omitted.img.attrs.pop('data-zo-caption-reason')
     checks['unexplained missing graph caption rejected']=not all(media_html_checks(omitted).values())
     css=(KIT/'course-tables.css').read_text(encoding='utf-8')
-    for old,new in [('font-size:1em;line-height:1.6','font-size:.88em;line-height:1.6'),('padding:.65em .8em','padding:12px 15px'),('caption-side:bottom','caption-side:top'),('border-left:3px double #766F66','border-left:1px solid #766F66')]:
+    for old,new in [('font-size: var(--zo-course-table-font-size)','font-size: .88em'),('padding-block: .35em','padding-block: 12px'),('caption-side: bottom','caption-side: top'),('border-left: 3px double #766F66','border-left: 1px solid #766F66')]:
         checks['reject CSS regression '+new]=not all(media_style_checks(css.replace(old,new)).values())
     source=BASE/'hoc_lieu/r1_g03/index.qmd';text=source.read_text(encoding='utf-8')
     checks['source missing graph-caption reason rejected']=not all(media_source_checks(source,text=text.replace('data-zo-caption-reason=', 'data-omitted-reason=',1)).values())
@@ -321,7 +337,12 @@ def self_test():
         checks[key+' explicit valid roles']=all(e['kind'] in data['types'] and e.get('role') for e in entries)
     for key in ['r1_g01','r1_g02']:
         specs=table_specs(key)
-        checks[key+' all ordinary sources typed']=set(specs)=={e['selector'][1:].split()[0] for e in data['pages'][key]}
+        owners={e['selector'][1:].split()[0] for e in data['pages'][key]}
+        source=(BASE/'hoc_lieu'/key/'index.qmd').read_text(encoding='utf-8')
+        checks[key+' all ordinary sources typed']=set(specs)<=owners and all(
+            re.search(r'(?m)^:{3,}\s+\{#'+re.escape(owner)+r'(?:\s|\})',source)
+            for owner in owners-set(specs)
+        )
     # A table not in the contract must fail, even on a page that currently has none.
     bad=BeautifulSoup('<main class="reader-content"><table><tr><td>x</td></tr></table></main>','html.parser')
     try:bind(bad,'home')

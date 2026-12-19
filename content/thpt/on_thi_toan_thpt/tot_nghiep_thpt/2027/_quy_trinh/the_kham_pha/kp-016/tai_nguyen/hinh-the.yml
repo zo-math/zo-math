@@ -1,0 +1,87 @@
+id: KP-016-ART
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: A
+  coordinates:
+  - 0
+  - 0
+  draw: false
+- id: B
+  coordinates:
+  - 6.35
+  - 0
+  draw: false
+- id: C
+  coordinates:
+  - 0
+  - 2.18
+  draw: false
+- id: D
+  coordinates:
+  - 6.35
+  - 2.18
+  draw: false
+- id: E
+  coordinates:
+  - 2.57
+  - -1.05
+  draw: false
+- id: F
+  coordinates:
+  - 2.57
+  - 3.23
+  draw: false
+- id: G
+  coordinates:
+  - 2.57
+  - 0
+  draw: false
+- id: H
+  coordinates:
+  - 2.57
+  - 2.18
+  draw: false
+objects:
+- type: segment
+  endpoints:
+  - A
+  - B
+  role: visible
+- type: segment
+  endpoints:
+  - C
+  - D
+  role: visible
+- type: segment
+  endpoints:
+  - E
+  - F
+  role: emphasized
+- type: right_angle_mark
+  points:
+  - B
+  - G
+  - F
+  size: 0.32
+  role: visible
+- type: right_angle_mark
+  points:
+  - D
+  - H
+  - F
+  size: 0.32
+  role: visible
+labels:
+- target: B
+  text: $b$
+  anchor: right=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: D
+  text: $a$
+  anchor: right=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: F
+  text: $d$
+  anchor: above=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none

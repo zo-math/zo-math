@@ -1,0 +1,136 @@
+# K is the midpoint of BC and GL. G divides the median AK in the ratio 2:1.
+id: R3G01-CENTROID
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: A
+  coordinates: [-1.2, 3.45]
+- id: B
+  coordinates: [-2.6, 0]
+- id: C
+  coordinates: [2.6, 0]
+- id: G
+  coordinates: [-0.4, 1.15]
+- id: K
+  coordinates: [0, 0]
+- id: L
+  coordinates: [0.4, -1.15]
+- id: GBLeft
+  coordinates: [-2.352159, 0.022357]
+  draw: false
+- id: GBRight
+  coordinates: [-2.440177, 0.19074]
+  draw: false
+- id: GCLeft
+  coordinates: [2.419242, 0.171031]
+  draw: false
+- id: GCRight
+  coordinates: [2.351234, -0.006381]
+  draw: false
+- id: GALeft
+  coordinates: [-1.214167, 3.201556]
+  draw: false
+- id: GARight
+  coordinates: [-1.034713, 3.263975]
+  draw: false
+- id: GLLeft
+  coordinates: [0.414167, -0.901556]
+  draw: false
+- id: GLRight
+  coordinates: [0.234713, -0.963975]
+  draw: false
+- id: BKTickTop
+  coordinates: [-1.3, 0.09]
+  draw: false
+- id: BKTickBottom
+  coordinates: [-1.3, -0.09]
+  draw: false
+- id: KCTickTop
+  coordinates: [1.3, 0.09]
+  draw: false
+- id: KCTickBottom
+  coordinates: [1.3, -0.09]
+  draw: false
+objects:
+- type: segment
+  endpoints: [B, L]
+  role: auxiliary
+- type: segment
+  endpoints: [C, L]
+  role: auxiliary
+- type: segment
+  endpoints: [A, B]
+  role: visible
+- type: segment
+  endpoints: [A, C]
+  role: visible
+- type: segment
+  endpoints: [B, C]
+  role: visible
+- type: segment
+  endpoints: [G, B]
+  role: visible
+- type: segment
+  endpoints: [B, GBLeft]
+  role: visible
+- type: segment
+  endpoints: [B, GBRight]
+  role: visible
+- type: segment
+  endpoints: [G, C]
+  role: visible
+- type: segment
+  endpoints: [C, GCLeft]
+  role: visible
+- type: segment
+  endpoints: [C, GCRight]
+  role: visible
+- type: segment
+  endpoints: [G, A]
+  role: emphasized
+- type: segment
+  endpoints: [A, GALeft]
+  role: emphasized
+- type: segment
+  endpoints: [A, GARight]
+  role: emphasized
+- type: segment
+  endpoints: [G, L]
+  role: emphasized
+- type: segment
+  endpoints: [L, GLLeft]
+  role: emphasized
+- type: segment
+  endpoints: [L, GLRight]
+  role: emphasized
+- type: segment
+  endpoints: [BKTickTop, BKTickBottom]
+  role: visible
+- type: segment
+  endpoints: [KCTickTop, KCTickBottom]
+  role: visible
+labels:
+- target: A
+  text: $A$
+  anchor: above=4pt
+  mask: none
+- target: B
+  text: $B$
+  anchor: left=5pt
+  mask: none
+- target: C
+  text: $C$
+  anchor: right=5pt
+  mask: none
+- target: G
+  text: $G$
+  anchor: above right=3pt and 4pt
+  mask: none
+- target: K
+  text: $K$
+  anchor: below left=3pt and 5pt
+  mask: none
+- target: L
+  text: $L$
+  anchor: below=5pt
+  mask: none

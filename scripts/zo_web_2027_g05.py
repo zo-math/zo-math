@@ -69,6 +69,8 @@ def adapt(path,output_root):
   section=root.find('section',id=ident,recursive=False)
   if section is None:raise ValueError('Missing source area '+ident)
   regions(section)
+ downloads=root.find('section',id='tai-tai-lieu',recursive=False)
+ if downloads is not None:regions(downloads)
  if inv(root)!=baseline:raise ValueError('Reading projection changed content, mathematics or IDs')
  from zo_g05_revision_contract import settings_for
  revision=settings_for(REPO/PACKAGE/'index.qmd')
@@ -91,6 +93,7 @@ def adapt(path,output_root):
   if not target.is_relative_to(output_root):raise ValueError('Link escapes output root')
   link['href']=builder.href(target,split.query,split.fragment)
  for details in root.select('details'):
+  if 'zo-learning-video' in details.get('class',[]):continue
   details.attrs.pop('open',None);guidance='zo-learning-guidance' in details.get('class',[])
   details['class']=list(dict.fromkeys(details.get('class',[])+(['r1-details','zo-block','zo-block-gray'] if guidance else ['r1-details','r1-solution','zo-learning-solution','solution','zo-block','zo-block-gray'])))
   summary=details.find('summary',recursive=False)
@@ -123,9 +126,6 @@ def adapt(path,output_root):
  from zo_web_2027_downloads import apply_from_metadata
  apply_from_metadata(result,path,output_root,PACKAGE,create_missing=True)
  if revision:
-  note=result.select_one('#tai-tai-lieu .zo-pdf-current-note')
-  if note is None:raise ValueError('Missing PDF version warning')
-  note.string='Các PDF đang giữ bản cũ, chưa phản ánh bản sửa R01. Chỉ xem và góp ý HTML trong 10 đợt sửa; PDF sẽ được xây dựng sau khi toàn bộ kết quả đạt yêu cầu.'
   style=builder.output/'r01-reader.css'
   style.write_bytes((REPO/PACKAGE/'giao_dien/r01-reader.css').read_bytes())
   result.head.append(result.new_tag('link',rel='stylesheet',href=os.path.relpath(style,path.parent).replace(chr(92),'/')))

@@ -1,0 +1,76 @@
+% One bisector of x=1 and y=x+1 for v(x)=x+1-1/(x-1).
+% P=(3/2,1/2), P'=(1+sqrt(2),2+1/sqrt(2)).
+% The short perpendiculars have length 1/2 and the long ones sqrt(2).
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{backgrounds,arrows.meta,angles}
+\input{zo_graph_v02.tex}
+\input{zo_course_2027_graph_approved.tex}
+
+\begin{document}
+\begin{tikzpicture}[zo graph v02 field,
+    short distance/.style={draw=zoGraphVTwoAxis,line width=0.9pt},
+    long distance/.style={draw=zoGraphVTwoStrong,line width=0.9pt},
+    point label/.style={zo graph v02 protected label,fill=none,font=\fontsize{14.4}{17}\selectfont}]
+\zoGraphVTwoLayers
+\begin{axis}[
+    zo graph v02 axis,axis equal image,
+    width=11cm,height=7cm,
+    xmin=-2.1,xmax=5.05,ymin=-0.65,ymax=3.9,
+    restrict y to domain=-0.65:3.9,unbounded coords=jump,
+    xtick=\empty,ytick=\empty,xlabel={$x$},ylabel={$y$},
+    every axis x label/.append style={at={(axis cs:5.05,0)},anchor=west,inner sep=0pt,xshift=4pt},
+    every axis y label/.append style={at={(axis cs:0,3.9)},anchor=south,inner sep=0pt,yshift=4pt}
+]
+\node[zo graph v02 font sentinel] at (axis cs:0,0) {x};
+\addplot[zo graph v02 asymptote,forget plot] coordinates {(1,-0.65) (1,3.9)};
+\addplot[zo graph v02 asymptote,forget plot] coordinates {(-1.65,-0.65) (2.9,3.9)};
+\addplot[zo graph v02 auxiliary,forget plot,domain=-2.1:5.05] {2+(1-sqrt(2))*(x-1)};
+\addplot[zo graph v02 curve solid,forget plot,domain=-2.1:0.99,samples=401] {x+1-1/(x-1)};
+\addplot[zo graph v02 curve solid,forget plot,domain=1.01:5.05,samples=401] {x+1-1/(x-1)};
+
+\pgfmathsetmacro{\reflectedX}{1+sqrt(2)}
+\pgfmathsetmacro{\reflectedY}{2+1/sqrt(2)}
+\pgfmathsetmacro{\slantFootX}{1+3/(2*sqrt(2))}
+\pgfmathsetmacro{\slantFootY}{2+3/(2*sqrt(2))}
+\coordinate (I) at (axis cs:1,2);
+\coordinate (P) at (axis cs:1.5,0.5);
+\coordinate (R) at (axis cs:\reflectedX,\reflectedY);
+\coordinate (PV) at (axis cs:1,0.5);
+\coordinate (PS) at (axis cs:0.5,1.5);
+\coordinate (RV) at (axis cs:1,\reflectedY);
+\coordinate (RS) at (axis cs:\slantFootX,\slantFootY);
+
+\begin{pgfonlayer}{zoGraphVTwoAuxLayer}
+\draw[short distance] (P) -- (PV);
+\draw[short distance] (R) -- (RS);
+\draw[long distance] (P) -- (PS);
+\draw[long distance] (R) -- (RV);
+\pic[short distance,angle radius=3.5pt] {right angle=P--PV--I};
+\pic[short distance,angle radius=3.5pt] {right angle=R--RS--I};
+\pic[long distance,angle radius=3.5pt] {right angle=P--PS--I};
+\pic[long distance,angle radius=3.5pt] {right angle=R--RV--I};
+\end{pgfonlayer}
+
+\addplot[only marks,mark=*,mark size=1.8pt,mark options={draw=none,fill=zoSampleInk},on layer=zoGraphVTwoMarkerLayer,forget plot] coordinates {(1,2)};
+\begin{pgfonlayer}{zoGraphVTwoMarkerLayer}
+\fill[zoGraphVTwoMain] (P) circle[radius=2.3pt] (R) circle[radius=2.3pt];
+\end{pgfonlayer}
+\begin{pgfonlayer}{zoGraphVTwoTextLayer}
+\node[point label,anchor=north west,xshift=4pt,yshift=-3pt] at (P) {$P$};
+\node[point label,anchor=north west,xshift=6pt,yshift=-2pt] at (R) {$P'$};
+\node[point label,anchor=south east,xshift=-4pt,yshift=3pt] at (I) {$I$};
+\node[point label,anchor=north,yshift=-3pt] at (axis cs:1.25,0.5) {$a$};
+\node[point label,anchor=south west,xshift=4pt,yshift=1pt] at (axis cs:2.2374,2.8839) {$a$};
+\node[point label,anchor=north east,xshift=-3pt] at (axis cs:1,1) {$b$};
+\node[point label,anchor=south,yshift=3pt] at (axis cs:1.7,\reflectedY) {$b$};
+\node[point label,anchor=east,xshift=-0.818pt,yshift=-10.539pt] at (axis cs:1,-0.39) {$x=1$};
+\node[point label,anchor=east,xshift=-1.027pt,yshift=6.491pt] at (axis cs:2.74,3.74) {$y=x+1$};
+\node[point label,anchor=south west] at (axis cs:4.3,0.63) {$\Delta$};
+\end{pgfonlayer}
+\end{axis}
+\end{tikzpicture}
+\end{document}

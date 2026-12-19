@@ -1,0 +1,169 @@
+id: KP-047-ART
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: O
+  coordinates:
+  - 0
+  - 0
+  draw: true
+- id: X
+  coordinates:
+  - 2.95
+  - 0
+  draw: false
+- id: L
+  coordinates:
+  - -2.95
+  - 0
+  draw: false
+- id: D
+  coordinates:
+  - 0
+  - -2.95
+  draw: false
+- id: Y
+  coordinates:
+  - 0
+  - 2.95
+  draw: false
+- id: T
+  coordinates:
+  - 0
+  - 2.5
+  draw: false
+- id: M
+  coordinates:
+  - 2.1650635094610964
+  - 1.25
+  draw: true
+- id: H
+  coordinates:
+  - 0
+  - 1.25
+  draw: false
+- id: N
+  coordinates:
+  - -2.1650635094610964
+  - 1.25
+  draw: true
+- id: Xa
+  coordinates:
+  - 2.78
+  - 0.09
+  draw: false
+- id: Xb
+  coordinates:
+  - 2.78
+  - -0.09
+  draw: false
+- id: Ya
+  coordinates:
+  - 0.09
+  - 2.78
+  draw: false
+- id: Yb
+  coordinates:
+  - -0.09
+  - 2.78
+  draw: false
+- id: Turn
+  coordinates:
+  - -1.767767
+  - -1.767767
+  draw: false
+- id: WingA
+  coordinates:
+  - -1.8319868
+  - -1.5426761
+  draw: false
+- id: WingB
+  coordinates:
+  - -1.9926202
+  - -1.6779421
+  draw: false
+objects:
+- type: segment
+  endpoints:
+  - L
+  - X
+  role: visible
+- type: segment
+  endpoints:
+  - D
+  - Y
+  role: visible
+- type: segment
+  endpoints:
+  - M
+  - N
+  role: emphasized
+- type: segment
+  endpoints:
+  - O
+  - M
+  role: visible
+- type: circle
+  center: O
+  through: T
+  role: visible
+- type: segment
+  endpoints:
+  - O
+  - N
+  role: visible
+- type: segment
+  role: visible
+  endpoints:
+  - Xa
+  - X
+- type: segment
+  role: visible
+  endpoints:
+  - Xb
+  - X
+- type: segment
+  role: visible
+  endpoints:
+  - Ya
+  - Y
+- type: segment
+  role: visible
+  endpoints:
+  - Yb
+  - Y
+- type: segment
+  role: visible
+  endpoints:
+  - WingA
+  - Turn
+- type: segment
+  role: visible
+  endpoints:
+  - WingB
+  - Turn
+labels:
+- target: X
+  text: $x$
+  anchor: right=8pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: Y
+  text: $y$
+  anchor: above=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: O
+  text: $O$
+  anchor: below left=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: H
+  text: $\dfrac12$
+  anchor: above left=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: M
+  text: $\dfrac{\pi}{6}$
+  anchor: right=8pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: N
+  text: $\dfrac{5\pi}{6}$
+  anchor: left=8pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none

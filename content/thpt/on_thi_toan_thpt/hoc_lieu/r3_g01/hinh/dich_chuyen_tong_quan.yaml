@@ -1,0 +1,78 @@
+id: R3G01-OVERVIEW-DISPLACEMENT
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: A
+  coordinates: [0, 0]
+- id: C
+  coordinates: [4.6, 0]
+- id: C1
+  coordinates: [4.6, 2.8]
+- id: ACTip
+  coordinates: [4.495, 0]
+  draw: false
+- id: ACLeft
+  coordinates: [4.265, 0.105]
+  draw: false
+- id: ACRight
+  coordinates: [4.265, -0.105]
+  draw: false
+- id: CC1Tip
+  coordinates: [4.6, 2.695]
+  draw: false
+- id: CC1Left
+  coordinates: [4.495, 2.465]
+  draw: false
+- id: CC1Right
+  coordinates: [4.705, 2.465]
+  draw: false
+- id: AC1Tip
+  coordinates: [4.5103, 2.7454]
+  draw: false
+- id: AC1Left
+  coordinates: [4.2592, 2.7155]
+  draw: false
+- id: AC1Right
+  coordinates: [4.3684, 2.5361]
+  draw: false
+objects:
+- type: segment
+  endpoints: [A, C]
+  role: visible
+- type: segment
+  endpoints: [ACTip, ACLeft]
+  role: visible
+- type: segment
+  endpoints: [ACTip, ACRight]
+  role: visible
+- type: segment
+  endpoints: [C, C1]
+  role: visible
+- type: segment
+  endpoints: [CC1Tip, CC1Left]
+  role: visible
+- type: segment
+  endpoints: [CC1Tip, CC1Right]
+  role: visible
+- type: segment
+  endpoints: [A, C1]
+  role: emphasized
+- type: segment
+  endpoints: [AC1Tip, AC1Left]
+  role: emphasized
+- type: segment
+  endpoints: [AC1Tip, AC1Right]
+  role: emphasized
+labels:
+- target: A
+  text: $A$
+  anchor: below left=4pt and 4pt
+  mask: none
+- target: C
+  text: $C$
+  anchor: below right=4pt and 4pt
+  mask: none
+- target: C1
+  text: $C_1$
+  anchor: above=6pt
+  mask: none

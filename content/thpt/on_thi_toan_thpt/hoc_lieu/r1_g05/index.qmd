@@ -16,6 +16,8 @@ format:
     anchor-sections: false
     fig-responsive: false
 resources:
+- ../r1_g01/giao_dien/video.css
+- ../r1_g01/giao_dien/video.js
 - hinh/*.svg
 - index_hoc_sinh.pdf
 - index.pdf
@@ -29,17 +31,17 @@ filters:
 - ../../../../../assets/lua/zo_course_package_pdf.lua
 r1-download-files:
 - href: index_hoc_sinh.pdf
-  download: Ung_dung_dao_ham_trong_thuc_tien_g05_hoc_sinh_v0.1.pdf
-  title: Bản học và bài tập
-  description: Dùng để tự học và làm bài; không có phần lời giải.
+  download: R1-G05_ban_hoc_sinh_v0.1.pdf
+  title: Bản học sinh
+  description: Bài học và bài tập để tự làm. Mở lời giải của các nhiệm vụ chính trên trang học liệu.
 - href: index.pdf
-  download: Ung_dung_dao_ham_trong_thuc_tien_g05_v0.1.pdf
+  download: R1-G05_ban_day_du_v0.1.pdf
   title: Bản đầy đủ
   description: Dùng để đọc toàn bộ bài học, nhiệm vụ, hỗ trợ và lời giải.
 r1-section-download-files:
 - variant: bai_hoc
   href: index_bai_hoc.pdf
-  download: Ung_dung_dao_ham_trong_thuc_tien_g05_bai_hoc_v0.1.pdf
+  download: R1-G05_bai_hoc_v0.1.pdf
   title: Bài học
   description: Kiến thức, ví dụ và câu hỏi tự kiểm tra.
   start: bai-hoc
@@ -47,7 +49,7 @@ r1-section-download-files:
   view: bai-hoc
 - variant: luyen_tap
   href: index_luyen_tap.pdf
-  download: Ung_dung_dao_ham_trong_thuc_tien_g05_luyen_tap_v0.1.pdf
+  download: R1-G05_luyen_tap_v0.1.pdf
   title: Luyện tập
   description: Các nhiệm vụ luyện tập, không kèm lời giải.
   start: phieu-luyen
@@ -55,7 +57,7 @@ r1-section-download-files:
   view: luyen-tap
 - variant: kiem_tra
   href: index_kiem_tra.pdf
-  download: Ung_dung_dao_ham_trong_thuc_tien_g05_kiem_tra_v0.1.pdf
+  download: R1-G05_kiem_tra_v0.1.pdf
   title: Kiểm tra
   description: Nhiệm vụ kiểm tra và tiêu chí tự đánh giá; không kèm đáp án.
   start: tu-kiem-tra
@@ -63,7 +65,7 @@ r1-section-download-files:
   view: kiem-tra
 - variant: sua_loi
   href: index_sua_loi.pdf
-  download: Ung_dung_dao_ham_trong_thuc_tien_g05_sua_loi_v0.1.pdf
+  download: R1-G05_sua_loi_v0.1.pdf
   title: Sửa lỗi
   description: Danh mục nút thắt nhận thức và các nhiệm vụ sửa lỗi.
   start: sua-loi
@@ -71,7 +73,7 @@ r1-section-download-files:
   view: sua-loi
 - variant: on_lai
   href: index_on_lai.pdf
-  download: Ung_dung_dao_ham_trong_thuc_tien_g05_on_lai_v0.1.pdf
+  download: R1-G05_on_lai_v0.1.pdf
   title: Ôn lại
   description: Các lượt ôn lại và nhiệm vụ tự kiểm tra; Ôn nền được gọi riêng trên trang học liệu.
   start: on-lai
@@ -79,9 +81,9 @@ r1-section-download-files:
   view: on-lai
 - variant: loi_giai
   href: index_loi_giai.pdf
-  download: Ung_dung_dao_ham_trong_thuc_tien_g05_loi_giai_v0.1.pdf
+  download: R1-G05_loi_giai_v0.1.pdf
   title: Lời giải
-  description: Lời giải, đáp án và hướng dẫn chấm.
+  description: Lời giải và tiêu chí đối chiếu theo từng phần.
   start: loi-giai
   end-before: nguon
   view: loi-giai
@@ -94,12 +96,6 @@ r1-tables:
   row_header: true
 - id: g05-table-05
   label: Khi em vướng · Nguồn và việc làm sau đó
-  row_header: true
-- id: g05-table-04
-  label: Mục tiêu cần kiểm · Bài làm cần đối chiếu · Biểu hiện cần có
-  row_header: true
-- id: g05-table-03
-  label: Chặng · Trọng tâm luyện tập · Nhiệm vụ và Điểm dừng
   row_header: true
 - id: g05-table-02
   label: Khi cần · Mở phần nào? · Sau đó làm gì?
@@ -119,9 +115,17 @@ r1-tables:
 
 ## Bắt đầu {#bat-dau}
 
-Một phép tính đạo hàm đúng chưa chắc trả lời đúng câu hỏi thực tế. Em còn cần biết mình đang tính đại lượng nào, những giá trị nào được phép chọn và vì sao phương án cuối cùng tốt hơn các phương án còn lại.
+**Từ một tình huống thực tế, em chọn biến và lập hàm số cần xét như thế nào?**\
+**Dựa vào hàm số và các ràng buộc, em chứng minh phương án nào tốt nhất bằng cách nào?**
 
-Gói này giúp em đi từ lời văn và hình minh họa đến mô hình một biến, giải bài toán rồi kiểm tra kết luận trong bối cảnh. Các số liệu dưới đây là **tình huống giả định phục vụ học toán**, không phải dữ liệu khảo sát thực tế. Hình phối cảnh giúp hình dung; dữ kiện chính xác nằm trong đề và nhãn kích thước, không suy số đo bằng mắt.
+Từ số liệu, hình minh họa và điều kiện của tình huống, em sẽ lập mô hình một biến, dùng đạo hàm để đọc tốc độ thay đổi hoặc xét phương án tối ưu, rồi trả lời bằng đúng đại lượng và đơn vị.
+
+**Chọn phần học**
+
+- [Bài học](#bai-hoc) — Cách đọc đạo hàm, lập mô hình và chứng minh phương án tối ưu, kèm ví dụ.
+- [Luyện tập](#phieu-luyen) — Bài tập về chi phí, chuyển động, kích thước và phương án nguyên.
+- [Kiểm tra](#tu-kiem-tra) — Lập mô hình, phân biệt các loại chi phí và chọn phương án tối ưu.
+- [Ôn lại](#on-lai) — Ba lượt ôn sau 2, 7 và 28 ngày, tính từ ngày hoàn tất lượt học chính.
 
 [**Học xong, em cần làm được gì?**]{#muc-tieu .r1-orientation-label}
 
@@ -136,13 +140,13 @@ Gói này giúp em đi từ lời văn và hình minh họa đến mô hình m�
 | Kiểm tra kết luận | Trả lời đúng đại lượng, đơn vị và phạm vi; nhận ra khi đổi giả thiết phải xét lại mô hình. |
 :::
 
-### Tiên quyết và cách chọn điểm vào {#diem-vao}
+**Kiến thức cần dùng.** Em cần biết biến đổi biểu thức, tính và xét dấu đạo hàm, tìm giá trị lớn nhất và nhỏ nhất. Nếu còn vướng một thao tác, xem [Ôn nền](#on-nen).
 
-Em cần biến đổi biểu thức đơn giản, tính đạo hàm và đọc dấu đạo hàm. Công thức hình học cần thiết được nhắc tại chỗ. Phương pháp xét giá trị lớn nhất, nhỏ nhất có trong [gói đã học](../r1_g02/index.qmd#bai-hoc).
+### Cách chọn phần học {#diem-vao}
 
-Có thể vào [Bài học](#bai-hoc), [Luyện tập](#phieu-luyen), [Kiểm tra](#tu-kiem-tra) hoặc [Ôn lại](#on-lai) theo nhu cầu. Thứ tự này gợi ý cách tra đọc, không buộc em hoàn thành từng khu vực mới được sang khu vực khác. Nếu đã chuẩn bị hoặc đủ tự tin, em được bắt đầu Kiểm tra; sự tự tin chưa phải bằng chứng đã hiểu.
+Các bài toán dùng số liệu giả định. Hình phối cảnh giúp em hình dung tình huống. Khi lập mô hình, lấy kích thước từ đề và nhãn trên hình.
 
-Giữ bài ban đầu trước khi tra. Ngoài lượt Kiểm tra, em có thể gọi hỗ trợ khi cần rồi trở lại chỗ đang làm. Trong lượt Kiểm tra, làm độc lập đến khi kết thúc; sau đó mới xem lời giải hoặc nhận trợ giúp.
+Bắt đầu ở phần phù hợp với việc em cần làm. Khi đã chuẩn bị kĩ, em có thể làm Kiểm tra. Giữ bài làm trước khi xem hỗ trợ. Trong một lượt Kiểm tra, làm độc lập cho đến khi kết thúc.
 
 ::: {#g05-table-02 .table-scroll}
 | Khi cần | Mở phần nào? | Sau đó làm gì? |
@@ -155,23 +159,26 @@ Giữ bài ban đầu trước khi tra. Ngoài lượt Kiểm tra, em có thể 
 
 ### Khi nào hoàn tất lượt chính? {#hoan-tat}
 
-Đối chiếu sáu mục tiêu với [bảng bằng chứng sau Kiểm tra](#cp-05). Mục tiêu có lỗi thiết yếu hoặc thiếu giải thích vẫn ghi chưa xác nhận, dù nhiều đáp số khác đúng. Bài làm có trợ giúp giúp em học; muốn xác nhận tự làm cần một nhiệm vụ phù hợp chưa xem đề hoặc lời giải. Khi đủ bằng chứng cho lượt chính, ghi ngày hoàn tất và hẹn ba lượt Ôn lại. Chỉ ghi khả năng duy trì khi có kết quả thực sau khoảng trễ.
+Dùng [Điểm dừng 05](#cp-05) để đối chiếu bài làm với [sáu mục tiêu](#muc-tieu). Khi tự giải thích được các bước và đã kiểm lại lỗi còn vướng bằng một bài phù hợp chưa gặp, ghi ngày hoàn tất vào [Nhật kí](#nhat-ky) rồi hẹn ba lượt [Ôn lại](#on-lai).
 
 ## Bài học {#bai-hoc}
 
-<div class="lesson-toc"></div>
-
 ::: {#dinh-huong .zo-lesson-intro}
 
-Làm thế nào chuyển một tình huống thành hàm số trên đúng tập được phép, dùng đạo hàm để trả lời câu hỏi đặt ra, rồi kiểm tra kết luận trong bối cảnh?
+<!-- zo-section dinh-huong lesson-intro -->
 
-Hãy thử nói bằng lời: điều gì được thay đổi, điều gì phải giữ và đại lượng nào cần tốt nhất. Mô hình chỉ dùng được trong những điều kiện nhất định.
+Một quầy hàng tính ra giá bán có lợi nhất là 40 nghìn đồng một sản phẩm. Ở giá ấy, quầy dự kiến bán 150 sản phẩm mỗi ngày, nhưng chỉ có thể cung ứng 130. Có nên giữ giá vừa tìm được không?
 
+Em sẽ dùng tình huống này để tách hai việc: chọn đại lượng cần tối ưu và xác định những phương án thật sự được phép. Sau đó, em sẽ chứng minh phương án nào tốt nhất trong số những phương án còn lại.
+
+<!-- /zo-section -->
 :::
 
 ### Khởi động {#khoi-dong}
 
 Tự làm ba nhiệm vụ ngắn để chọn phần cần học. Chưa cần giải bài tối ưu hoàn chỉnh.
+
+<!-- zo-section khoi-dong block-warmup-actions -->
 
 :::::::::: {#nv-01 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV01" data-zo-function="function.warmup" data-zo-number="1" .zo-lesson-activity}
 
@@ -203,19 +210,34 @@ Một bạn giải $F'(x)=0$ được $x=5$ rồi kết luận “chọn $x=5$ l
 
 ::::::::::
 
-#### Điểm dừng 01 — Chọn chỗ cần làm rõ {#cp-01 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 01 — Chọn chỗ cần làm rõ"}
 
-Vướng Nhiệm vụ 01: đọc [mục 1.1](#bh-11), làm Nhiệm vụ 05. Vướng Nhiệm vụ 02: đọc [mục 2.1](#bh-21), làm Nhiệm vụ 06. Vướng Nhiệm vụ 03: đọc [mục 3](#bh-03), làm Nhiệm vụ 08. Đúng Khởi động chỉ xác nhận thao tác mở đầu. Nếu câu được chỉ định đã xem rồi, dùng để học tiếp nhưng không ghi là bằng chứng mới.
+<!-- /zo-section -->
+
+#### Điểm dừng 01 — Đối chiếu bài Khởi động {#cp-01 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 01 — Đối chiếu bài Khởi động"}
+
+<!-- zo-section cp-01 reading-body -->
+
+So bài làm với lời giải của ba nhiệm vụ. Nếu còn vướng, chọn mục tương ứng bên dưới.
+
+- **Nhiệm vụ 01.** Nếu chưa xác định được đại lượng cần tối ưu, xem [tên và đơn vị](#bh-11).
+- **Nhiệm vụ 02.** Nếu chưa tìm được điều kiện để hộp có kích thước dương, xem [cách chọn biến và lập ràng buộc](#bh-21).
+- **Nhiệm vụ 03.** Nếu chưa biết cách kiểm đã xét đủ phương án hay chưa, xem [cách chứng minh phương án tốt nhất](#bh-03).
+
+Nếu đã giải thích được cả ba nhiệm vụ, sang [mục 1](#bh-01). Nếu vừa ôn lại, quay về nhiệm vụ còn vướng và thử giải thích bước đó.
+
+<!-- /zo-section -->
 
 ### 1. Đại lượng đang xét và tốc độ thay đổi {#bh-01}
 
 #### 1.1. Đọc tên và đơn vị trước khi chọn công thức {#bh-11}
 
-:::: {#gm-01 .zo-learning-task data-zo-type="task" data-zo-task="G05-GM01" data-zo-function="function.guided_thinking" data-zo-number="1" .zo-lesson-activity}
+:::: {#gm-01 .zo-learning-task data-zo-type="task" data-zo-task="G05-GM01" data-zo-function="function.guided_thinking" data-zo-number="1" .zo-lesson-activity data-zo-lead="true"}
 
-**Gợi mở 01 — Bán nhiều hơn có chắc lãi nhiều hơn?**
+<!-- zo-section gm-01 lesson-lead -->
 
-Thử trả lời trước khi đọc tiếp. Một phương án có doanh thu lớn hơn nhưng tổng chi phí cũng lớn hơn. Hai nhận xét ấy đã đủ chọn phương án có lợi nhuận lớn hơn chưa?
+Phương án mới tăng doanh thu thêm 100 nghìn đồng, nhưng cũng tăng tổng chi phí thêm 120 nghìn đồng. Nếu chỉ nhìn doanh thu, em sẽ chọn phương án nào? Sau khi trừ phần chi phí tăng thêm, phương án ấy có còn lợi hơn không?
+
+<!-- /zo-section -->
 
 ::::
 
@@ -223,35 +245,36 @@ Chưa đủ. Cần so sánh phần doanh thu còn lại sau khi trừ tổng chi
 
 $$P(x)=R(x)-C(x).$$
 
-Nếu $G(x)$ là chi phí trung bình một sản phẩm và $x>0$, thì
+Gọi $G(x)$ là chi phí trung bình trên một đơn vị của biến sản lượng $x$. Khi $x>0$,
 
 $$G(x)=\frac{C(x)}{x},\qquad C(x)=xG(x).$$
 
-Nếu $x$ đo bằng nghìn sản phẩm thì $x=2$ nghĩa là $2\,000$ sản phẩm. Không thay số sản phẩm thực vào công thức trước khi kiểm đơn vị của biến.
+Nếu $x$ đếm từng sản phẩm, $G(x)$ là chi phí trung bình một sản phẩm. Nếu $x$ đo bằng nghìn sản phẩm, $G(x)$ là chi phí trung bình trên một nghìn sản phẩm. Chẳng hạn, $x=2$ biểu thị $2\,000$ sản phẩm.
 
-<p class="zo-source-note">Nguồn đối chiếu về doanh thu, chi phí và lợi nhuận: Sách giáo khoa Toán 12, tập một, bộ Kết nối tri thức với cuộc sống, Bài 5, trang 38–40. Chi phí trung bình dẫn lại gói Giá trị lớn nhất và giá trị nhỏ nhất, mục 5.1.</p>
+<p class="zo-source-note">Nguồn đối chiếu về doanh thu, chi phí và lợi nhuận: Sách giáo khoa Toán 12, tập một, bộ Kết nối tri thức với cuộc sống, Bài 5, trang 38–40. Chi phí trung bình dẫn lại gói Giá trị lớn nhất và giá trị nhỏ nhất của hàm số, mục 5.1.</p>
 
 #### 1.2. Thay đổi trên một khoảng và tại một thời điểm {#bh-12}
 
-:::: {#gm-02 .zo-learning-task data-zo-type="task" data-zo-task="G05-GM02" data-zo-function="function.guided_thinking" data-zo-number="2" .zo-lesson-activity}
+:::: {#gm-02 .zo-learning-task data-zo-type="task" data-zo-task="G05-GM02" data-zo-function="function.guided_thinking" data-zo-number="2" .zo-lesson-activity data-zo-lead="true"}
 
-**Gợi mở 02 — Cùng nói về chuyển động nhưng khác câu hỏi**
+<!-- zo-section gm-02 lesson-lead -->
 
-Thử trả lời trước khi đọc tiếp.
+Trong giây đầu, vật ở Ví dụ 01 tăng độ cao từ $0$ m lên $15$ m. Nếu báo “$15$ m/s” cho cả giây ấy, con số này so sánh những thời điểm nào? Khi muốn biết vật đang đi lên nhanh đến đâu đúng lúc $t=1$, em phải thu hẹp khoảng đo về đâu? ***Một khoảng thời gian và một thời điểm đòi hỏi hai phép tính khác nhau.***
 
-“Trong một giây vừa qua, độ cao tăng trung bình bao nhiêu mét mỗi giây?” và “Đúng lúc này, vật đang đi lên nhanh bao nhiêu?” có phải luôn cho cùng một số không?
+<!-- /zo-section -->
 
 ::::
 
-Câu thứ nhất xét một khoảng, câu thứ hai xét một thời điểm. Với $a<b$, tốc độ thay đổi trung bình của $f$ trên $[a;b]$ là
+:::: {.zo-block .zo-block-red}
+::: {.zo-block-title}
+Tốc độ thay đổi trung bình và tức thời
+:::
 
-$$\frac{f(b)-f(a)}{b-a}.$$
+- **Trung bình trên đoạn $[a;b]$** ($a<b$): lấy độ thay đổi của $f$ chia cho độ dài khoảng đo, $\frac{f(b)-f(a)}{b-a}$.
+- **Tức thời tại $a$**: nếu $f$ có đạo hàm tại $a$, tốc độ thay đổi là $f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}$.
+::::
 
-Nếu $f$ có đạo hàm tại $a$, tốc độ thay đổi tức thời là
-
-$$f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}.$$
-
-Đơn vị đạo hàm là đơn vị đại lượng chia cho đơn vị biến. Nếu $s(t)$ là tọa độ theo mét, $t$ theo giây, thì vận tốc $v(t)=s'(t)$ có đơn vị m/s; gia tốc $a(t)=v'(t)=s''(t)$ có đơn vị m/s$^2$. Vận tốc có dấu theo chiều chọn; tốc độ chuyển động là $|v(t)|$, không có “tốc độ âm”.
+***Đơn vị đạo hàm là đơn vị đại lượng chia cho đơn vị biến.*** Nếu $s(t)$ là tọa độ theo mét, $t$ theo giây, thì vận tốc $v(t)=s'(t)$ có đơn vị m/s; gia tốc $a(t)=v'(t)=s''(t)$ có đơn vị m/s$^2$. Vận tốc có dấu theo chiều chọn; tốc độ chuyển động là $|v(t)|$, không có “tốc độ âm”.
 
 <p class="zo-source-note">Nguồn đối chiếu: Chương trình giáo dục phổ thông môn Toán 2018, trang 95–96; Sách giáo khoa Toán 12, tập một, bộ Kết nối tri thức với cuộc sống, Bài 5, trang 33–34.</p>
 
@@ -265,7 +288,26 @@ Vận tốc dương trước $t=2$, bằng $0$ tại $t=2$, âm sau $t=2$ trong 
 
 ::::
 
+<!-- zo-section video-h02 video-card -->
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<details class="zo-block zo-block-gray zo-learning-video" id="video-h02" data-youtube-id="yexpm6Wh2hU" data-scheduled-at="2026-11-21T19:00:00+07:00" data-public-playback="pending">
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Ở điểm cao nhất, vật đi lên nhanh nhất?</summary>
+<div class="zo-block-body">
+<div class="zo-video-player"></div>
+</div>
+</details>
+```
+
+:::
+
+<!-- /zo-section -->
+
 :::::::::: {#nv-04 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV04" data-zo-function="function.self_check" data-zo-number="4" .zo-lesson-activity}
+
+<!-- zo-section nv-04 lesson-activity -->
 
 **Nhiệm vụ 04 — Đại lượng và thời điểm**
 
@@ -273,25 +315,35 @@ Cho tọa độ $s(t)=t^2+2t$ mét, $0\le t\le3$ giây. Tính vận tốc trung 
 
 [Xem lời giải](#lg-04)
 
+<!-- /zo-section -->
+
 ::::::::::
 
 #### 1.3. Chi phí biên và mức tăng chính xác {#bh-13}
 
-:::: {#gm-03 .zo-learning-task data-zo-type="task" data-zo-task="G05-GM03" data-zo-function="function.guided_thinking" data-zo-number="3" .zo-lesson-activity}
+:::: {#gm-03 .zo-learning-task data-zo-type="task" data-zo-task="G05-GM03" data-zo-function="function.guided_thinking" data-zo-number="3" .zo-lesson-activity data-zo-lead="true"}
 
-**Gợi mở 03 — Thêm một sản phẩm**
+<!-- zo-section gm-03 lesson-lead -->
 
-Thử trả lời trước khi đọc tiếp.
+Gọi $C(x)$ là tổng chi phí khi làm $x$ sản phẩm. Chi phí để tăng từ $50$ lên $51$ sản phẩm dùng hai giá trị nào của $C$? Còn $C'(50)$ mô tả tốc độ thay đổi tại mức nào? Hãy dùng ***hai đầu của một khoảng*** và ***một điểm*** để phân biệt mức tăng chính xác với giá trị ước lượng.
 
-Biết $C'(50)$ đã đủ biết chính xác $C(51)-C(50)$ chưa?
+<!-- /zo-section -->
 
 ::::
 
-Đạo hàm mô tả tốc độ thay đổi tức thời của mô hình liên tục. Chi phí biên tại mức sản lượng $x$ là $C'(x)$. Khi dùng để ước lượng chi phí thêm một sản phẩm, thường viết
+<!-- zo-section bh-13 block-red-copy -->
 
-$$C(x+1)-C(x)\approx C'(x).$$
+:::: {.zo-block .zo-block-red}
+::: {.zo-block-title}
+Chi phí biên và chi phí tăng chính xác
+:::
 
-Đây không phải đẳng thức đúng với mọi hàm. Nếu cần mức tăng chính xác, tính hiệu hai giá trị. Độ chính xác của xấp xỉ cần được kiểm khi tình huống đòi hỏi.
+Nếu mô hình chi phí $C$ có đạo hàm tại $x$, **chi phí biên** tại mức sản lượng $x$ là $C'(x)$, có đơn vị chi phí trên một đơn vị sản lượng. Khi làm thêm một sản phẩm, gọi $\Delta x$ là mức tăng của biến sản lượng: $\Delta x=1$ nếu $x$ đếm từng sản phẩm, còn $\Delta x=0{,}001$ nếu $x$ đo bằng nghìn sản phẩm. Nếu cả hai mức sản lượng đều khả thi, chi phí tăng chính xác là $C(x+\Delta x)-C(x)$; dùng $C'(x)\Delta x$ để ước lượng mức tăng ấy.
+::::
+
+<!-- /zo-section -->
+
+Độ chính xác của xấp xỉ cần được kiểm khi tình huống đòi hỏi.
 
 <p class="zo-source-note">Nguồn đối chiếu: Sách giáo khoa Toán 12, tập một, bộ Kết nối tri thức với cuộc sống, Bài 5, trang 34–35 và bài 1.27, trang 41.</p>
 
@@ -307,7 +359,26 @@ nghìn đồng. Xấp xỉ thấp hơn mức tăng chính xác $0{,}02$ nghìn �
 
 ::::
 
+<!-- zo-section video-h03 video-card -->
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<details class="zo-block zo-block-gray zo-learning-video" id="video-h03" data-youtube-id="TLjPSEwDzCs" data-scheduled-at="2026-11-22T19:00:00+07:00" data-public-playback="pending">
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Chi phí biên: Ước tính tiền làm món thứ 51?</summary>
+<div class="zo-block-body">
+<div class="zo-video-player"></div>
+</div>
+</details>
+```
+
+:::
+
+<!-- /zo-section -->
+
 :::::::::: {#nv-05 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV05" data-zo-function="function.self_check" data-zo-number="5" .zo-lesson-activity}
+
+<!-- zo-section nv-05 lesson-activity -->
 
 **Nhiệm vụ 05 — Đơn vị quyết định cách thay số**
 
@@ -315,19 +386,21 @@ Tổng chi phí $C(x)=2x^2+30x+100$ triệu đồng, trong đó $x$ đo bằng n
 
 [Xem lời giải](#lg-05)
 
+<!-- /zo-section -->
+
 ::::::::::
 
 ### 2. Từ tình huống đến hàm một biến {#bh-02}
 
 #### 2.1. Chọn biến, dùng ràng buộc và giữ đúng điều kiện của biến {#bh-21}
 
-:::: {#gm-04 .zo-learning-task data-zo-type="task" data-zo-task="G05-GM04" data-zo-function="function.guided_thinking" data-zo-number="4" .zo-lesson-activity}
+:::: {#gm-04 .zo-learning-task data-zo-type="task" data-zo-task="G05-GM04" data-zo-function="function.guided_thinking" data-zo-number="4" .zo-lesson-activity data-zo-lead="true"}
 
-**Gợi mở 04 — Một thay đổi kéo theo những thay đổi nào?**
+<!-- zo-section gm-04 lesson-lead -->
 
-Thử trả lời trước khi đọc tiếp.
+Trong hình tấm bìa, hãy lần theo một cạnh dài $30$ cm: mỗi đầu bị cắt mất một đoạn $x$. Đoạn nằm giữa hai nếp gấp sẽ thành cạnh nào trên hình hộp? Còn cạnh $x$ của phần cắt trở thành kích thước nào? Từ hai hình, hãy chỉ ra kích thước nào bằng $0$ khi cắt đến $x=15$.
 
-Nhìn hình dưới. Khi tăng cạnh phần cắt, chiều cao hộp tăng. Hai kích thước đáy có giữ nguyên không? Chỉ tối đa chiều cao có làm thể tích lớn nhất không?
+<!-- /zo-section -->
 
 ::::
 
@@ -339,7 +412,7 @@ Nhìn hình dưới. Khi tăng cạnh phần cắt, chiều cao hộp tăng. Hai
 
 <figcaption>
 
-Hình 01 — Cùng một biến quyết định phần cắt, chiều cao và hai kích thước đáy. Phối cảnh không dùng để đo độ dài.
+Cùng một biến quyết định phần cắt, chiều cao và hai kích thước đáy. Phối cảnh không dùng để đo độ dài.
 
 </figcaption>
 
@@ -349,7 +422,24 @@ Tăng phần cắt làm hộp cao hơn nhưng đáy nhỏ đi. Với tấm bìa 
 
 $$V(x)=x(30-2x)^2,\qquad 0<x<15.$$
 
-Đa thức tính được với mọi số thực, nhưng mô hình hộp chỉ nhận $(0;15)$. Hai đầu mút cho hình suy biến, không phải hộp có ba kích thước dương.
+***Đa thức tính được với mọi số thực, nhưng mô hình hộp chỉ nhận $(0;15)$.*** Hai đầu mút cho hình suy biến, không phải hộp có ba kích thước dương.
+
+<!-- zo-section video-h04 video-card -->
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<details class="zo-block zo-block-gray zo-learning-video" id="video-h04" data-youtube-id="FqwvQ5w39yk" data-scheduled-at="2026-11-23T19:00:00+07:00" data-public-playback="pending">
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Cắt bao nhiêu thì còn gấp được hộp?</summary>
+<div class="zo-block-body">
+<div class="zo-video-player"></div>
+</div>
+</details>
+```
+
+:::
+
+<!-- /zo-section -->
 
 :::: {#vd-03 data-zo-type="example" data-zo-unit="G05-VD03" .zo-lesson-activity}
 
@@ -367,29 +457,33 @@ Hai biểu thức khác nhau vì biến biểu thị đại lượng khác nhau.
 
 :::::::::: {#nv-06 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV06" data-zo-function="function.self_check" data-zo-number="6" .zo-lesson-activity}
 
+<!-- zo-section nv-06 lesson-activity -->
+
 **Nhiệm vụ 06 — Tấm bìa không còn vuông**
 
-Tấm bìa chữ nhật có kích thước $24$ cm và $18$ cm. Cắt mỗi góc một hình vuông cạnh $x$ cm rồi gấp thành hộp không nắp. Lập hàm thể tích và điều kiện của $x$, chưa cần tối ưu. Vì sao phải xét điều kiện từ cả hai kích thước tấm bìa?
+Tấm bìa chữ nhật có kích thước $24$ cm và $18$ cm. Cắt mỗi góc một hình vuông cạnh $x$ cm rồi gấp thành hộp không nắp. Lập hàm thể tích và điều kiện của $x$, chưa cần tối ưu. Vì sao phải xét điều kiện từ cả hai kích thước tấm bìa? Tập giá trị này khác tập xác định của biểu thức thể tích như thế nào?
 
 [Xem lời giải](#lg-06)
+
+<!-- /zo-section -->
 
 ::::::::::
 
 #### 2.2. Từ giá bán và số lượng đến lợi nhuận {#bh-22}
 
-:::: {#gm-05 .zo-learning-task data-zo-type="task" data-zo-task="G05-GM05" data-zo-function="function.guided_thinking" data-zo-number="5" .zo-lesson-activity}
+:::: {#gm-05 .zo-learning-task data-zo-type="task" data-zo-task="G05-GM05" data-zo-function="function.guided_thinking" data-zo-number="5" .zo-lesson-activity data-zo-lead="true"}
 
-**Gợi mở 05 — Dữ kiện hay giả thiết thêm?**
+<!-- zo-section gm-05 lesson-lead -->
 
-Thử trả lời trước khi đọc tiếp.
+Giảm giá có thể khiến khách mua nhiều hơn, nhưng tiền thu trên mỗi sản phẩm lại ít đi. Để biết lợi nhuận tăng hay giảm, hãy tìm đủ ***giá của một sản phẩm, số sản phẩm dự kiến bán và tổng chi phí***. Một lần giảm giá có đủ để dự đoán cứ giảm thêm $1$ nghìn đồng thì lượng bán lại tăng đúng như lần trước không?
 
-Chỉ biết một lần giảm giá làm số người mua tăng, em có được kết luận mọi lần giảm sau đều tăng cùng một số người mua không?
+<!-- /zo-section -->
 
 ::::
 
 Không. Quan hệ ấy chỉ dùng được khi đề cung cấp hoặc chấp nhận mô hình như vậy trong một khoảng xác định. Cần nói rõ quan hệ giá–lượng nào đang được giả định.
 
-![Hình 02 — Giá bán, số lượng dự kiến và chi phí là các đại lượng khác nhau; hình không cung cấp dữ liệu doanh số.](hinh/quay_ban_hang.svg){fig-alt="Quầy bán hàng và thẻ giá; số sản phẩm vẽ chỉ minh họa bối cảnh, không biểu thị sản lượng hoặc nhu cầu trong bài."}
+![Giá bán, số lượng dự kiến và chi phí là các đại lượng khác nhau; hình không cung cấp dữ liệu doanh số.](hinh/quay_ban_hang.svg){fig-alt="Quầy bán hàng và thẻ giá; số sản phẩm vẽ chỉ minh họa bối cảnh, không biểu thị sản lượng hoặc nhu cầu trong bài."}
 
 :::: {#vd-04 data-zo-type="example" data-zo-unit="G05-VD04" .zo-lesson-activity}
 
@@ -417,29 +511,67 @@ Không chỉ báo “$k=10$”: người thực hiện cần giá bán và lợi
 
 ::::
 
+<!-- zo-section video-h01 video-card -->
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<details class="zo-block zo-block-gray zo-learning-video" id="video-h01" data-youtube-id="GTvU4ckSUCA" data-scheduled-at="2026-11-20T19:00:00+07:00" data-public-playback="pending">
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Doanh thu tối đa, lợi nhuận cũng tối đa?</summary>
+<div class="zo-block-body">
+<div class="zo-video-player"></div>
+</div>
+</details>
+```
+
+:::
+
+<!-- /zo-section -->
+
 :::::::::: {#nv-07 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV07" data-zo-function="function.self_check" data-zo-number="7" .zo-lesson-activity}
+
+<!-- zo-section nv-07 lesson-activity -->
 
 **Nhiệm vụ 07 — Công suất thêm một ràng buộc**
 
-Giữ mô hình Ví dụ 04 nhưng quầy chỉ cung ứng tối đa $130$ sản phẩm/ngày. Xác định lại tập giá trị được phép của $k$ và giá bán cho lợi nhuận lớn nhất. Có thể giữ ngay $k=10$ không?
+Giữ mô hình [Ví dụ 04](#vd-04), nhưng loại những mức giá có lượng bán dự kiến vượt $130$ sản phẩm/ngày. Xác định lại tập giá trị được phép của $k$ và giá bán cho lợi nhuận lớn nhất. Có thể giữ ngay $k=10$ không?
 
 [Xem lời giải](#lg-07)
 
+<!-- /zo-section -->
+
 ::::::::::
+
+<!-- zo-section video-h05 video-card -->
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<details class="zo-block zo-block-gray zo-learning-video" id="video-h05" data-youtube-id="q2SwTTFI3a4" data-scheduled-at="2026-11-24T19:00:00+07:00" data-public-playback="pending">
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Giới hạn công suất có đổi giá tối ưu?</summary>
+<div class="zo-block-body">
+<div class="zo-video-player"></div>
+</div>
+</details>
+```
+
+:::
+
+<!-- /zo-section -->
 
 ### 3. Chứng minh phương án tốt nhất {#bh-03}
 
-:::: {#gm-06 .zo-learning-task data-zo-type="task" data-zo-task="G05-GM06" data-zo-function="function.guided_thinking" data-zo-number="6" .zo-lesson-activity}
+:::: {#gm-06 .zo-learning-task data-zo-type="task" data-zo-task="G05-GM06" data-zo-function="function.guided_thinking" data-zo-number="6" .zo-lesson-activity data-zo-lead="true"}
 
-**Gợi mở 06 — Tìm ứng viên khác với xét đủ**
+<!-- zo-section gm-06 lesson-lead -->
 
-Thử trả lời trước khi đọc tiếp.
+Quay lại [bài toán giá bán](#vd-04). Giá $40$ nghìn đồng tương ứng với $k=10$ và nhu cầu dự kiến $150$ sản phẩm. Nếu chỉ cung ứng được $130$, điều gì thay đổi trước: công thức lợi nhuận dùng để xét các phương án còn lại, hay tập giá trị được phép của $k$? ***Một điểm cho giá trị tốt chỉ là một phương án nếu nó thỏa ràng buộc.***
 
-Hai bài có cùng công thức nhưng tập giá trị được phép khác nhau có nhất thiết cho cùng phương án tối ưu không? Nếu một hàm tiến gần một mức mà không bao giờ nhận mức ấy, có thể gọi đó là giá trị nhỏ nhất không?
+<!-- /zo-section -->
 
 ::::
 
-Tập giá trị được phép của biến là một phần của bài toán. Đạo hàm giúp xét biến thiên; kết luận còn phải kiểm biên và sự đạt được. Với hàm liên tục trên đoạn đóng và chỉ có hữu hạn điểm bên trong mà đạo hàm bằng $0$ hoặc không tồn tại, ta so sánh giá trị hàm tại hai đầu mút và tất cả các điểm bên trong ấy. Với tập đang xét là khoảng mở hoặc không bị chặn, không tự dùng cách “thế hai đầu mút” như với đoạn đóng.
+***Tập giá trị được phép của biến là một phần của bài toán.*** Đạo hàm giúp xét biến thiên; kết luận còn phải kiểm biên và sự đạt được. Với hàm liên tục trên đoạn đóng và chỉ có hữu hạn điểm bên trong mà đạo hàm bằng $0$ hoặc không tồn tại, ta so sánh giá trị hàm tại hai đầu mút và tất cả các điểm bên trong ấy. Với tập đang xét là khoảng mở hoặc không bị chặn, không tự dùng cách “thế hai đầu mút” như với đoạn đóng.
 
 Xem [phương pháp giá trị lớn nhất, nhỏ nhất](../r1_g02/index.qmd#bai-hoc) khi cần. Hãy tự hỏi: những giá trị nào của biến được phép, vì sao đã xét đủ, có phương án nào đạt giá trị kết luận không?
 
@@ -465,11 +597,30 @@ Cho chi phí trung bình $A(x)=2+\frac{12}{x}$, $x\ge1$. Ta có $A'(x)=-\frac{12
 
 $$\lim_{x\to+\infty}A(x)=2.$$
 
-Không có sản lượng hữu hạn được phép nào cho $A(x)=2$, nên không có chi phí trung bình nhỏ nhất trên $[1;+\infty)$. Nếu thêm công suất $x\le6$, tập giá trị là $[1;6]$ và chi phí trung bình nhỏ nhất là $A(6)=4$. Hai tập giá trị tạo hai bài toán khác nhau. Đối chiếu [diễn giải mô hình trong bài Khảo sát](../r1_g04/index.qmd#bh-05) khi cần.
+Không có sản lượng hữu hạn được phép nào cho $A(x)=2$, nên không có chi phí trung bình nhỏ nhất trên $[1;+\infty)$. Nếu thêm công suất $x\le6$, tập giá trị là $[1;6]$ và chi phí trung bình nhỏ nhất là $A(6)=4$. Đối chiếu [diễn giải mô hình trong bài Khảo sát](../r1_g04/index.qmd#bh-05) khi cần.
 
 ::::
 
+<!-- zo-section video-h06 video-card -->
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<details class="zo-block zo-block-gray zo-learning-video" id="video-h06" data-youtube-id="zLPKP1ea4oQ" data-scheduled-at="2026-11-25T19:00:00+07:00" data-public-playback="pending">
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Chi phí trung bình có đạt mức giới hạn?</summary>
+<div class="zo-block-body">
+<div class="zo-video-player"></div>
+</div>
+</details>
+```
+
+:::
+
+<!-- /zo-section -->
+
 :::::::::: {#nv-08 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV08" data-zo-function="function.self_check" data-zo-number="8" .zo-lesson-activity}
+
+<!-- zo-section nv-08 lesson-activity -->
 
 **Nhiệm vụ 08 — Giới hạn của một kết luận**
 
@@ -477,21 +628,31 @@ Cho $B(x)=3+\frac{18}{x}$, $x\ge2$. Một bạn viết “chi phí nhỏ nhất 
 
 [Xem lời giải](#lg-08)
 
+<!-- /zo-section -->
+
 ::::::::::
 
 ### 4. Khi chỉ được chọn những giá trị rời rạc {#bh-04}
 
-:::: {#gm-07 .zo-learning-task data-zo-type="task" data-zo-task="G05-GM07" data-zo-function="function.guided_thinking" data-zo-number="7" .zo-lesson-activity}
+:::: {#gm-07 .zo-learning-task data-zo-type="task" data-zo-task="G05-GM07" data-zo-function="function.guided_thinking" data-zo-number="7" .zo-lesson-activity data-zo-lead="true"}
 
-**Gợi mở 07 — Gần nhất theo biến có chắc tốt nhất?**
+<!-- zo-section gm-07 lesson-lead -->
 
-Thử trả lời trước khi đọc tiếp.
+Trong ví dụ dưới đây, mô hình biến thực cho điểm đổi chiều gần $2{,}47$. Làm tròn sẽ chọn $2$ lô. Trước khi chấp nhận, hãy so $F(2)$ với $F(3)$, rồi dùng chiều biến thiên để giải thích vì sao không cần thử cả $6$ phương án. ***Gần hơn theo số lô không có nghĩa là rẻ hơn.***
 
-Nghiệm tối ưu liên tục nằm giữa hai số nguyên. Khoảng cách tới nghiệm có phải đại lượng đang cần tối ưu không?
+<!-- /zo-section -->
 
 ::::
 
-Không. Cần so giá trị hàm mục tiêu tại phương án được phép. Nếu đã chứng minh hàm giảm rồi tăng và điểm đổi chiều nằm giữa hai số nguyên liên tiếp đều khả thi, hai số đó là ứng viên cho giá trị nhỏ nhất trên tập các giá trị nguyên liên tiếp đang xét. Nếu thiếu điều kiện này hoặc có ràng buộc loại ứng viên, phải xác định lại tập so sánh. Không dùng quy tắc hai số kề cho mọi bài toán nguyên.
+:::: {.zo-block .zo-block-red}
+::: {.zo-block-title}
+Tìm giá trị nhỏ nhất trong các phương án nguyên
+:::
+
+Giả sử các phương án là một dãy số nguyên liên tiếp. Nếu hàm mục tiêu giảm đến điểm đổi chiều rồi tăng trên khoảng xét và điểm đổi chiều nằm giữa hai số nguyên liên tiếp khả thi, chỉ cần so giá trị hàm tại hai số nguyên đó để tìm giá trị nhỏ nhất.
+::::
+
+Nếu thiếu điều kiện này, hãy xác định lại tập ứng viên từ các ràng buộc và chiều biến thiên. Không chọn bằng cách làm tròn.
 
 :::: {#vd-07 data-zo-type="example" data-zo-unit="G05-VD07" .zo-lesson-activity}
 
@@ -505,35 +666,56 @@ Hàm cùng công thức với biến thực $x>0$ có $F'(x)=10-\frac{61}{x^2}$,
 
 $$F(2)=\frac{101}{2},\quad F(3)=\frac{151}{3},\quad \frac{101}{2}-\frac{151}{3}=\frac{1}{6}>0.$$
 
-Chọn $3$ lô dù $2$ gần nghiệm liên tục hơn. Biến thiên chứng minh các số nguyên còn lại không tốt hơn hai ứng viên này.
+Chọn $3$ lô. Số $2$ gần $2{,}47$ hơn, nhưng chi phí ở $3$ lô thấp hơn. Do hàm giảm trước điểm đổi chiều và tăng sau đó, các số nguyên còn lại đều cho chi phí cao hơn ứng viên cùng phía.
 
-<p class="zo-source-note">Nguồn đối chiếu về điều kiện biến nguyên: gói Giá trị lớn nhất và giá trị nhỏ nhất, mục 5.1; bối cảnh số lượng và giá thuê đối chiếu Sách giáo khoa Toán 12, tập một, bộ Kết nối tri thức với cuộc sống, Bài 5, trang 38–41. Hàm biến thực là công cụ phụ, không biến số sản phẩm nguyên thành đại lượng liên tục.</p>
+<p class="zo-source-note">Nguồn đối chiếu về điều kiện biến nguyên: gói Giá trị lớn nhất và giá trị nhỏ nhất của hàm số, mục 5.1; bối cảnh số lượng và giá thuê đối chiếu Sách giáo khoa Toán 12, tập một, bộ Kết nối tri thức với cuộc sống, Bài 5, trang 38–41. Hàm biến thực là công cụ phụ, không biến số sản phẩm nguyên thành đại lượng liên tục.</p>
 
 ::::
 
+<!-- zo-section video-h07 video-card -->
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<details class="zo-block zo-block-gray zo-learning-video" id="video-h07" data-youtube-id="TMidKKYpZko" data-scheduled-at="2026-11-26T19:00:00+07:00" data-public-playback="pending">
+<summary class="zo-block-title zo-video-card-title"><span class="zo-video-play-icon" aria-hidden="true"></span>Chọn số lô tối ưu, làm tròn được không?</summary>
+<div class="zo-block-body">
+<div class="zo-video-player"></div>
+</div>
+</details>
+```
+
+:::
+
+<!-- /zo-section -->
+
 :::::::::: {#nv-09 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV09" data-zo-function="function.self_check" data-zo-number="9" .zo-lesson-activity}
+
+<!-- zo-section nv-09 lesson-activity -->
 
 **Nhiệm vụ 09 — Một ứng viên bị loại**
 
-Trong Ví dụ 07, nếu chỉ được chọn số lô chẵn thì tập được phép là gì? Phương án tối ưu có còn là $3$ không? So sánh đủ hoặc dùng biến thiên để giải thích việc loại bớt.
+Trong [Ví dụ 07](#vd-07), nếu chỉ được chọn số lô chẵn thì tập được phép là gì? Phương án tối ưu có còn là $3$ không? So sánh đủ hoặc dùng biến thiên để giải thích việc loại bớt.
 
 [Xem lời giải](#lg-09)
+
+<!-- /zo-section -->
 
 ::::::::::
 
 ### 5. Trả kết quả về tình huống {#bh-05}
 
-:::: {#gm-08 .zo-learning-task data-zo-type="task" data-zo-task="G05-GM08" data-zo-function="function.guided_thinking" data-zo-number="8" .zo-lesson-activity}
+:::: {#gm-08 .zo-learning-task data-zo-type="task" data-zo-task="G05-GM08" data-zo-function="function.guided_thinking" data-zo-number="8" .zo-lesson-activity data-zo-lead="true"}
 
-**Gợi mở 08 — Đáp số nào người hỏi cần?**
+<!-- zo-section gm-08 lesson-lead -->
 
-Thử trả lời trước khi đọc tiếp.
+Một người cầm kéo chỉ đọc được kết quả “$5$”. Hãy trở lại [bài toán chiếc hộp](#vd-05): $5$ đo cạnh nào, cần cắt ở đâu và thể tích đạt được là bao nhiêu? Điều kiện nào của tấm bìa và cách gấp phải còn đúng thì kết luận đó mới dùng được?
 
-Trong bài hộp, “đáp số $5$” và “thể tích lớn nhất $2000$ cm$^3$, khi cắt cạnh $5$ cm, tạo đáy cạnh $20$ cm và chiều cao $5$ cm” khác nhau ở điều gì?
+<!-- /zo-section -->
 
 ::::
 
-Câu sau cho phép thực hiện và kiểm phương án. Kết luận cần đại lượng được hỏi, phương án, đơn vị và điều kiện áp dụng. Thế lại vào ràng buộc ban đầu. Nếu mô hình bỏ qua một yếu tố, nói rõ phạm vi thay vì biến kết quả toán thành cam kết thực tế.
+Cắt ở mỗi góc một hình vuông cạnh $5$ cm thì thể tích hộp lớn nhất, bằng $2\,000$ cm$^3$. Khi kết luận, nêu cách thực hiện, kết quả và đơn vị. ***Kiểm lại phương án bằng ràng buộc ban đầu và nêu giả thiết ảnh hưởng đến kết luận.***
 
 :::: {#vd-08 data-zo-type="example" data-zo-unit="G05-VD08" .zo-lesson-activity}
 
@@ -545,40 +727,59 @@ Kết quả chiếc hộp bỏ qua độ dày và mép dán. Nếu thiết kế 
 
 :::::::::: {#nv-10 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV10" data-zo-function="function.self_check" data-zo-number="10" .zo-lesson-activity}
 
+<!-- zo-section nv-10 lesson-activity -->
+
 **Nhiệm vụ 10 — Trả về đúng kích thước**
 
 Một khu đất chữ nhật tựa tường, chỉ rào ba cạnh bằng $30$ m hàng rào. Chọn $x$ là cạnh vuông góc tường; một lời giải đã chứng minh $x=7{,}5$ cho diện tích lớn nhất $112{,}5$ m$^2$. Viết kết luận đầy đủ và kiểm cạnh còn lại. Nếu rào cả cạnh sát tường, có giữ ngay kết luận cũ không?
 
 [Xem lời giải](#lg-10)
 
+<!-- /zo-section -->
+
 ::::::::::
 
 ### Khép lại bài học {#khep-bai-hoc}
 
-Tự giải thích vì sao chọn hàm này, tập giá trị này và các ứng viên này; kết luận có nghĩa gì trong tình huống. Làm đúng ngay sau ví dụ chưa chứng minh em tự chọn được phương pháp trong bối cảnh mới. Dùng Luyện tập hoặc bắt đầu Kiểm tra khi thấy phù hợp.
+<!-- zo-section khep-bai-hoc reading-body -->
+
+Trở lại [bài toán giá bán](#vd-04) và [giới hạn công suất](#nv-07). Hãy dùng bài làm của em để giải thích:
+
+- Khi chỉ có thể cung ứng $130$ sản phẩm, em thêm bất đẳng thức nào? Vì sao phải loại $k=10$ trước khi so lợi nhuận?
+- Kết quả cần báo cho người bán là số lần giảm giá hay giá bán? Em còn phải ghi đơn vị và mức lợi nhuận nào?
+- Nếu điểm tốt nhất của mô hình liên tục không phải số nguyên, em dùng điều kiện gì để chọn đủ ứng viên rồi so sánh? Đối chiếu [bài toán số lô](#vd-07) nếu cần.
+
+Sau khi giải thích được các ý trên, em có thể sang [Luyện tập](#phieu-luyen).
+
+<!-- /zo-section -->
+
 
 ## Luyện tập {#phieu-luyen}
 
 []{#luyen-tap}
 
 
-Tự làm trước khi xem lời giải. Có thể dùng hỗ trợ theo nhu cầu; ghi phần được giúp để không lẫn với phần tự làm. Không lấy đáp số đúng thay giải thích điều kiện của biến và sự tối ưu.
+::: {#dinh-huong-luyen-tap}
+<!-- zo-section dinh-huong-luyen-tap lesson-intro -->
 
-::: {#g05-table-03 .table-scroll}
-| Chặng | Trọng tâm luyện tập | Nhiệm vụ và Điểm dừng |
-| --- | --- | --- |
-| Lập mô hình | Biến, ràng buộc, hàm mục tiêu | [Nhiệm vụ 11](#nv-11)–[12](#nv-12); [Điểm dừng 02](#cp-02) |
-| Đại lượng và đạo hàm | Chi phí trung bình; vận tốc, gia tốc | [Nhiệm vụ 13](#nv-13)–[14](#nv-14); [Điểm dừng 03](#cp-03) |
-| Kiểm phương án | Điều kiện nguyên, sự đạt được, giới hạn | [Nhiệm vụ 15](#nv-15)–[16](#nv-16); [Điểm dừng 04](#cp-04) |
+{{< include ../_dung_chung/huong_dan_luyen_tap.qmd >}}
+
+Chọn [Chặng 1](#chang-1) để tập lập hàm từ ràng buộc và giả thiết, [Chặng 2](#chang-2) để phân biệt các đại lượng và tốc độ thay đổi, hoặc [Chặng 3](#chang-3) để kiểm một phương án có được phép và có đạt giá trị tốt nhất không.
+
+Chỉ dùng bài em chưa làm và chưa xem lời giải để tự kiểm. Nếu hết bài phù hợp, ghi bước còn cần thử vào [Nhật kí](#nhat-ky).
+
+<!-- /zo-section -->
 :::
 
-### Chặng 1 — Lập mô hình từ tình huống {#chang-1 data-zo-context="stage:1"}
+[]{#g05-table-03}
+
+### Chặng 1 — Lập mô hình từ tình huống {#chang-1 data-zo-context="stage:1" data-zo-outline-group="true"}
+
+Lập hàm diện tích từ chiều dài hàng rào, rồi lập hàm lợi nhuận từ giá bán và lượng bán dự kiến.
 
 #### Nhiệm vụ 11 — Khu trồng cây sát tường {#nv-11 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV11" data-zo-function="function.practice" data-zo-number="11"}
 
-Dùng $48$ m hàng rào cho ba cạnh khu đất hình chữ nhật; cạnh thứ tư dựa vào tường đủ dài, không cần rào. Bỏ qua bề dày hàng rào. Chọn kích thước để diện tích lớn nhất. Tự chọn biến, lập điều kiện của biến, hàm mục tiêu, chứng minh rồi kiểm tổng chiều dài hàng rào.
-
-![Hình 03 — Cạnh sát tường không dùng hàng rào. Phối cảnh không thể hiện tỉ lệ của phương án tối ưu.](hinh/khu_dat_sat_tuong.svg){fig-alt="Khu đất tựa tường; hai cạnh vuông góc tường ký hiệu x, cạnh đối diện tường ký hiệu y; chỉ ba cạnh dùng hàng rào."}
+Dùng $48$ m hàng rào cho ba cạnh khu đất hình chữ nhật; cạnh thứ tư dựa vào tường đủ dài, không cần rào. Bỏ qua bề dày hàng rào. Phác sơ đồ khu đất, đánh dấu các cạnh cần rào rồi chọn biến và viết điều kiện của biến. Lập hàm diện tích, chứng minh kích thước nào cho diện tích lớn nhất và kiểm lại tổng chiều dài hàng rào.
 
 [Xem lời giải](#lg-11)
 
@@ -600,11 +801,31 @@ Chi phí biến đổi $12$ nghìn đồng/sản phẩm; chi phí cố định $
 
 [Xem lời giải](#lg-12)
 
-### Điểm dừng 02 — Kiểm mô hình trước đáp số {#cp-02 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 02 — Kiểm mô hình trước đáp số"}
+#### Điểm dừng 02 — Kiểm mô hình trước đáp số {#cp-02 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 02 — Kiểm mô hình trước đáp số"}
 
-Nhiệm vụ 11: kiểm quan hệ ba cạnh, điều kiện các kích thước dương, biến thiên và kích thước trả về. Nhiệm vụ 12: kiểm bước giá, lượng, tổng chi phí, điều kiện biến nhận giá trị nguyên và đơn vị. Sai quan hệ hoặc điều kiện của biến: xem [mục 2](#bh-02), dùng phần mô hình của [Nhiệm vụ 26](#nv-24) nếu chưa xem đề hoặc lời giải. Sai phương pháp tối ưu: [mục 3](#bh-03). Sai nguyên: [Nhiệm vụ 27](#nv-25). Câu hình học không xác nhận riêng lỗi lập quan hệ giá–lượng; nếu thiếu câu phù hợp chưa xem đề hoặc lời giải, ghi chưa xác nhận. Sau hỗ trợ trở về đây, kiểm các tiêu chí còn thiếu.
+<!-- zo-section cp-02 reading-body -->
 
-### Chặng 2 — Đại lượng và đạo hàm {#chang-2 data-zo-context="stage:2"}
+Mở lại hình phác và dòng xác định các giá trị được phép của biến.
+
+**Nhiệm vụ 11**
+
+- Trên hình em phác, cạnh nào không dùng hàng rào? Đoạn nào được tính hai lần? Điều kiện nào loại hình chữ nhật có một cạnh bằng $0$?
+
+**Nhiệm vụ 12**
+
+- Dòng nào trong đề cho phép viết quan hệ giá và lượng sau nhiều lần giảm? Vì sao chỉ dùng ba hàng trong bảng thì chưa đủ? Trong hàm lợi nhuận, em đã trừ riêng khoản nào còn phải trả dù sản lượng thay đổi?
+
+Khi giải thích được biến, điều kiện và giả thiết dùng trong hai bài, sang [Chặng 2](#chang-2). Nếu còn vướng, xem lại mục tương ứng rồi chọn một ý em chưa làm và chưa xem lời giải.
+
+- Nếu chưa viết đúng ràng buộc ba cạnh hoặc chưa biết vì sao đã xét đủ kích thước, xem [cách chọn biến và giữ điều kiện](#bh-21) rồi thử ý 1 của [Nhiệm vụ 26](#nv-24).
+- Nếu vướng cách lập hàm lợi nhuận hoặc tập giá được phép, xem [Ví dụ 04](#vd-04) rồi thử [Nhiệm vụ 25](#N02-Q). Bài này kiểm việc lập mô hình, chưa kiểm việc tìm giá tối ưu hay phản biện việc kéo dài quy luật từ ba dòng dữ liệu.
+- Nếu còn vướng phần phản biện, trở lại [câu hỏi ở mục 2.2](#gm-05) và viết lại căn cứ trong bài làm của em; chưa có bài cùng lượt để thử lại riêng bước đó.
+
+<!-- /zo-section -->
+
+### Chặng 2 — Đại lượng và đạo hàm {#chang-2 data-zo-context="stage:2" data-zo-outline-group="true"}
+
+Chọn đúng công thức cho chi phí trung bình, vận tốc và gia tốc, rồi giải thích đơn vị của kết quả.
 
 #### Nhiệm vụ 13 — Tổng chi phí và chi phí trung bình {#nv-13 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV13" data-zo-function="function.practice" data-zo-number="13"}
 
@@ -618,11 +839,32 @@ Cho $s(t)=t^3-3t^2+4t$ mét trên $0\le t\le3$ giây. Tính vận tốc trung b�
 
 [Xem lời giải](#lg-14)
 
-### Điểm dừng 03 — Giải thích ý nghĩa {#cp-03 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 03 — Giải thích ý nghĩa"}
+#### Điểm dừng 03 — Giải thích ý nghĩa {#cp-03 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 03 — Giải thích ý nghĩa"}
 
-Nhiệm vụ 13 cần đúng đại lượng, đơn vị; Nhiệm vụ 14 cần phân biệt trung bình/tức thời và giải thích dấu trên cả khoảng thời gian đang xét. Sai đại lượng: trở lại [mục 1.1](#bh-11). Sai ý nghĩa đạo hàm: [mục 1.2](#bh-12), rồi phần đạo hàm của [Nhiệm vụ 26](#nv-24) nếu chưa xem đề hoặc lời giải. Câu chi phí không xác nhận đầy đủ riêng chuyển động; giữ ghi chú đó và xin câu mới đúng nội dung khi cần. Không làm trước câu Ôn lại để lấp phần thiếu.
+<!-- zo-section cp-03 reading-body -->
 
-### Chặng 3 — Phương án và giới hạn {#chang-3 data-zo-context="stage:3"}
+Nhìn lại tên và đơn vị của từng đại lượng em đã tính.
+
+**Nhiệm vụ 13**
+
+- Trong bài làm, đơn vị của tổng chi phí là gì? Chia cho đại lượng nào thì được chi phí một tấn? Hai mục tiêu có nhất thiết cho cùng mức sản lượng không?
+
+**Nhiệm vụ 14**
+
+- Con số nào của em dùng hai đầu mút của khoảng? Con số nào dùng đạo hàm tại một thời điểm? Em dựa vào dấu của vận tốc hay dấu của gia tốc để kết luận tọa độ không giảm?
+
+Khi đã giải thích được các phép tính và đơn vị, sang [Chặng 3](#chang-3). Nếu còn vướng, xem lại mục tương ứng rồi chọn một ý em chưa làm và chưa xem lời giải.
+
+- Nếu tối ưu tổng chi phí thay vì chi phí một tấn, xem [cách chọn đại lượng và đơn vị](#bh-11) rồi thử ý 2 của [Nhiệm vụ 26](#nv-24) để kiểm cách lập và diễn giải chi phí trung bình. Ý ấy không yêu cầu tìm sản lượng tối ưu.
+- Nếu lẫn hai loại vận tốc hoặc lẫn vận tốc với gia tốc, xem [Ví dụ 01](#vd-01).
+- Nếu còn chưa làm và chưa xem lời giải của [Nhiệm vụ 04](#nv-04), dùng bài ấy để kiểm công thức tại một thời điểm và trên một khoảng; bài ấy không kiểm việc chứng minh dấu vận tốc trên cả khoảng.
+- Nếu đã gặp bài, ghi rõ bước còn cần tự kiểm, không lấy bài dành cho Sau Kiểm tra để thay.
+
+<!-- /zo-section -->
+
+### Chặng 3 — Phương án và giới hạn {#chang-3 data-zo-context="stage:3" data-zo-outline-group="true"}
+
+So sánh các phương án nguyên và kiểm tra khi nào giá trị nhỏ nhất thực sự đạt được.
 
 #### Nhiệm vụ 15 — Chi phí trên một lô {#nv-15 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV15" data-zo-function="function.practice" data-zo-number="15"}
 
@@ -636,93 +878,182 @@ Chi phí trung bình $A(x)=4+\frac{24}{x}$ triệu đồng/tấn, $x\ge2$ tấn/
 
 [Xem lời giải](#lg-16)
 
-### Điểm dừng 04 — Xét đủ và có điểm đạt {#cp-04 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 04 — Xét đủ và có điểm đạt"}
+#### Điểm dừng 04 — Xét đủ và có điểm đạt {#cp-04 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 04 — Xét đủ và có điểm đạt"}
 
-Nhiệm vụ 15 sai: xem [mục 4](#bh-04), dùng ý nguyên của [Nhiệm vụ 27](#nv-25). Nhiệm vụ 16 sai: xem [mục 3](#bh-03), dùng ý sự đạt được của Nhiệm vụ 27. Chỉ dùng ý chưa xem đề hoặc lời giải và đúng lỗi. Nếu đã đọc cả lời giải, các ý đó không còn dùng để kiểm tra việc tự làm lần đầu. Hết câu phù hợp: ghi chưa xác nhận, nhờ giáo viên giao câu khác; không đổi tên câu cũ thành bài mới.
+<!-- zo-section cp-04 reading-body -->
+
+Đối chiếu các phương án em đã giữ lại và căn cứ để loại những phương án khác.
+
+**Nhiệm vụ 15**
+
+- Em đã xét đủ các số lô được phép bằng cách nào? Em đã so chi phí trung bình một lô ở những phương án nào trước khi chọn đáp án?
+
+**Nhiệm vụ 16**
+
+- Với một sản lượng hữu hạn bất kì trong mô hình chưa giới hạn công suất, em có thể chọn sản lượng khác cho chi phí thấp hơn không?
+- Khi có công suất, điều gì chặn cách chọn ấy? Giá trị kết luận được đạt ở đâu và còn dựa vào giả thiết nào?
+
+Khi đã chuẩn bị kĩ hoặc đủ tự tin, em có thể sang [Kiểm tra](#tu-kiem-tra). Nếu còn vướng, xem lại mục tương ứng rồi chọn một ý em chưa làm và chưa xem lời giải.
+
+- Nếu chỉ làm tròn số lô, xem [Ví dụ 07](#vd-07) rồi thử ý 1 của [Nhiệm vụ 27](#nv-25).
+- Nếu gọi mức tiến tới là giá trị nhỏ nhất, xem [Ví dụ 06](#vd-06) rồi thử ý 2 của [Nhiệm vụ 27](#nv-25). Với mỗi ý, ghi riêng vì sao đã loại được các phương án khác hoặc vì sao không tồn tại phương án đạt.
+
+<!-- /zo-section -->
+
 
 ## Kiểm tra {#tu-kiem-tra}
 
 []{#kiem-tra}
 
 
-Được bắt đầu khi đã chuẩn bị hoặc đủ tự tin, kể cả chưa có bài Luyện tập. Dành khoảng **75 phút cho một lượt liên tục**, tự lực, không chia đợt. Đây là thời lượng đề xuất của gói, không phải cấu hình đề thi quốc gia. Có thể dùng máy tính để tính toán; vẫn trình bày quan hệ, điều kiện của biến và căn cứ tối ưu. Kết thúc lượt, giữ bài ban đầu trước khi tra hoặc nhận trợ giúp. Dùng tiêu chí theo mục tiêu, không dùng tổng điểm che phần thiếu.
+:::: {#dinh-huong-kiem-tra}
+<!-- zo-section dinh-huong-kiem-tra lesson-intro -->
+
+::: {#cach-thuc-hien-kiem-tra data-zo-instructions="required"}
+{{< include ../_dung_chung/huong_dan_kiem_tra.qmd >}}
+
+Đề có bốn nhiệm vụ. Em làm trên giấy và có thể dùng máy tính. Ghi rõ điều kiện của biến và căn cứ cho kết luận.
+:::
+
+<!-- /zo-section -->
+::::
+
+### Đề bài {#de-kiem-tra data-zo-test-layout="paper" data-zo-outline-group="true"}
+
+::: {#thong-tin-de-kiem-tra}
+**Thời gian đề xuất: 75 phút · 20 điểm**
+:::
 
 #### Nhiệm vụ 17 — Hộp từ tấm bìa chữ nhật {#nv-17 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV17" data-zo-function="function.test" data-zo-number="17"}
 
-Tấm bìa $32$ cm và $20$ cm. Cắt mỗi góc hình vuông cạnh $x$ cm, gấp thành hộp không nắp, bỏ qua độ dày và mép dán. Tìm cách cắt cho thể tích lớn nhất. Lập mô hình, chứng minh và nêu đủ ba kích thước hộp.
+**5 điểm.**
+
+Một tấm bìa hình chữ nhật dài $32$ cm, rộng $20$ cm. Cắt mỗi góc hình vuông cạnh $x$ cm, gấp thành hộp không nắp, bỏ qua độ dày và mép dán. Tìm cách cắt cho thể tích lớn nhất. Lập mô hình, chứng minh và nêu đủ ba kích thước hộp.
 
 #### Nhiệm vụ 18 — Đọc báo cáo chi phí {#nv-18 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV18" data-zo-function="function.test" data-zo-number="18"}
+
+**4 điểm.**
 
 Tổng chi phí $C(x)=\frac{1}{10}x^2+5x+80$ nghìn đồng, $x$ là số sản phẩm; mô hình biến thực dùng để tính đạo hàm.
 
 1. Tính chi phí trung bình một sản phẩm tại $x=20$ và chi phí biên tại mức ấy, ghi đơn vị.
-2. Tính chính xác chi phí tăng khi sản lượng từ $20$ lên $21$, so với chi phí biên.
+2. Tính chính xác mức tăng chi phí khi sản lượng từ $20$ lên $21$ sản phẩm. So sánh với mức tăng ước tính bằng chi phí biên ở $20$ sản phẩm và giải thích vì sao đó chỉ là giá trị xấp xỉ.
 3. Sửa câu “$C'(20)$ là tổng chi phí khi làm $20$ sản phẩm”.
 
 #### Nhiệm vụ 19 — Giá bán và giới hạn cung ứng {#nv-19 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV19" data-zo-function="function.test" data-zo-number="19"}
 
-Ở giá $60$ nghìn đồng/sản phẩm, dự kiến bán $60$ sản phẩm/ngày. Trong phạm vi không quá $12$ lần giảm, mỗi lần giảm $2$ nghìn đồng làm số lượng dự kiến tăng $5$ sản phẩm/ngày. Chi phí mỗi sản phẩm $20$ nghìn đồng, chi phí cố định $300$ nghìn đồng/ngày. Số lần giảm nguyên; cửa hàng chỉ đáp ứng tối đa $75$ sản phẩm/ngày. Chọn giá bán, số lượng và lợi nhuận tối ưu theo mô hình. Giải thích tác động của giới hạn cung ứng.
+**6 điểm.**
+
+Ở giá $60$ nghìn đồng/sản phẩm, dự kiến bán $60$ sản phẩm/ngày. Trong phạm vi không quá $12$ lần giảm, mỗi lần giảm $2$ nghìn đồng làm số lượng dự kiến tăng $5$ sản phẩm/ngày. Chi phí mỗi sản phẩm $20$ nghìn đồng, chi phí cố định $300$ nghìn đồng/ngày. Số lần giảm giá là số nguyên. Cửa hàng loại các mức giá có lượng bán dự kiến vượt $75$ sản phẩm/ngày.
+
+1. Khi giữ giới hạn $75$ sản phẩm/ngày, tìm giá bán, lượng bán và lợi nhuận lớn nhất. Nêu tập số lần giảm giá được phép và giải thích vì sao đã xét đủ.
+2. Bỏ riêng giới hạn $75$ sản phẩm/ngày và giữ các giả thiết còn lại. Tìm lại giá bán, lượng bán và lợi nhuận lớn nhất. So sánh lợi nhuận lớn nhất của hai trường hợp.
 
 #### Nhiệm vụ 20 — Hai cách hiểu nhỏ nhất {#nv-20 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV20" data-zo-function="function.test" data-zo-number="20"}
+
+**5 điểm.**
 
 1. Chọn $n\in\{1;2;\ldots;7\}$ lô; chi phí trung bình $F(n)=6n+\frac{40}{n}$ triệu đồng/lô. Tìm lựa chọn tối ưu, chứng minh xét đủ.
 2. Mô hình khác: $B(x)=3+\frac{12}{x}$ triệu đồng/tấn, $x\ge1$ tấn/ngày, chưa giới hạn công suất. Có chi phí trung bình nhỏ nhất không? Nêu điều chưa thể kết luận về thực tế từ mô hình này.
 
-### Điểm dừng 05 — Sau khi kết thúc lượt Kiểm tra {#cp-05 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 05 — Sau khi kết thúc lượt Kiểm tra"}
+### Sau khi hoàn thành bài kiểm tra {#sau-khi-hoan-thanh-kiem-tra data-zo-outline-group="true"}
 
-Ghi ngày, mức hỗ trợ, giữ bài gốc rồi đối chiếu từng bài: [Xem lời giải](#lg-17) của Nhiệm vụ 17; [Xem lời giải](#lg-18) của Nhiệm vụ 18; [Xem lời giải](#lg-19) của Nhiệm vụ 19; [Xem lời giải](#lg-20) của Nhiệm vụ 20.
+::: {#cach-thuc-hien-sau-kiem-tra data-zo-instructions="required"}
+<!-- zo-section cach-thuc-hien-sau-kiem-tra markdown -->
 
-::: {#g05-table-04 .table-scroll}
-| Mục tiêu cần kiểm | Bài làm cần đối chiếu | Biểu hiện cần có |
-| --- | --- | --- |
-| Đại lượng, đơn vị | Nhiệm vụ [18](#nv-18),[19](#nv-19) | Không lẫn tổng/trung bình/biên/lợi nhuận; đơn vị đúng |
-| Ý nghĩa đạo hàm | Nhiệm vụ [18](#nv-18).2–3 | Phân biệt xấp xỉ với mức tăng chính xác |
-| Lập mô hình, điều kiện | Nhiệm vụ [17](#nv-17),[19](#nv-19) | Quan hệ, điều kiện, bước giá và công suất đúng |
-| Chứng minh tối ưu | Nhiệm vụ [17](#nv-17),[19](#nv-19),[20](#nv-20).2 | Xét đủ, đúng biên và sự đạt được |
-| Lựa chọn rời rạc | Nhiệm vụ [19](#nv-19),[20](#nv-20).1 | Tập giá trị nguyên đúng, đủ ứng viên và so giá trị |
-| Kết luận | Nhiệm vụ [17](#nv-17),[19](#nv-19),[20](#nv-20).2 | Đúng đối tượng, đơn vị, ràng buộc, giới hạn |
+Khi làm xong cả đề, em hãy giữ nguyên bài làm, kể cả những ý bỏ trống. Bấm [Xem lời giải](#lg-kiem-tra) để đối chiếu cách làm và tự chấm từng ý theo căn cứ cho điểm.
+
+Ghi riêng điểm bài làm ban đầu và kết quả sau khi sửa. Đánh dấu những ý em đã xem lời giải hoặc dùng hỗ trợ, rồi đọc [Điểm dừng 05](#cp-05).
+
+<!-- /zo-section -->
 :::
 
-**Nếu còn vướng:**
+#### Điểm dừng 05 — Sau khi kết thúc lượt Kiểm tra {#cp-05 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 05 — Sau khi kết thúc lượt Kiểm tra"}
 
-- Đại lượng, đơn vị: Mục 1; Nhiệm vụ 29.1 hoặc 26 theo lỗi.
-- Ý nghĩa đạo hàm: Mục 1.2–1.3; Nhiệm vụ 29.1.
-- Lập mô hình, điều kiện: Mục 2; Nhiệm vụ 28; lỗi riêng giá–lượng dùng [Nhiệm vụ 31](#SK-GL) nếu chưa gặp.
-- Chứng minh tối ưu: Mục 3; Nhiệm vụ 28; lỗi không đạt được dùng [Nhiệm vụ 33](#SK-GH) nếu chưa gặp.
-- Lựa chọn rời rạc: Mục 4; Nhiệm vụ 29.2.
-- Kết luận: Mục 5; Nhiệm vụ 28–29 theo ý.
+::: {#doi-chieu-sau-kiem-tra .zo-post-test-review data-zo-test-review="visible"}
 
-Lượt này **không trực tiếp kiểm vận tốc và gia tốc**. Cần bằng chứng tự làm Nhiệm vụ 14 khi chưa có trợ giúp; nếu đã xem đề hoặc lời giải, dùng [Nhiệm vụ 32](#SK-CD) sau khi kết thúc Kiểm tra nếu chưa xem đề hoặc lời giải của câu này. Kết quả ấy ghi riêng, không đổi phạm vi hay điểm của lượt Kiểm tra gốc. Nếu cũng đã gặp thì ghi phần chuyển động chưa xác nhận và xin câu khác. Nhiệm vụ 23 dành cho Ôn lại, không kéo lên làm trước. Bài sửa chỉ xác nhận phần đã kiểm, không thay một lượt Kiểm tra độc lập mới. Đủ bằng chứng lượt chính thì ghi ngày và hẹn các lượt sau.
+Sau khi tự chấm, nhìn lại bài làm ban đầu. Chọn câu hỏi ứng với ý em làm sai, bỏ trống hoặc chưa giải thích được.
+
+**[Nhiệm vụ 17](#nv-17) — Hộp từ tấm bìa chữ nhật**
+
+- Em đã suy ra mỗi kích thước đáy từ thao tác cắt ở bao nhiêu đầu? Điều kiện để chiều cao và hai cạnh đáy đều dương giới hạn $x$ thế nào?
+- Trong các nghiệm của đạo hàm, em nhận nghiệm nào để xét tiếp? Dấu đạo hàm ở hai phía của nghiệm được nhận cho biết gì trên toàn khoảng?
+- **Nếu còn vướng:** Xem [cách lập ràng buộc từ hình](#bh-21) và [cách chứng minh phương án tốt nhất](#bh-03). [Nhiệm vụ 28](#nv-26) kiểm cách đổi kích thước theo ràng buộc, nhưng không kiểm riêng thể tích hộp và việc loại nghiệm ngoài khoảng.
+
+**[Nhiệm vụ 18](#nv-18) — Đọc báo cáo chi phí**
+
+- **Ý 1.** Khi tính trung bình, em chia tổng chi phí cho số nào? Đạo hàm theo biến nào và vì sao hai kết quả có cùng đơn vị nhưng không cùng nghĩa?
+- **Ý 2.** Hiệu nào cho mức tăng chính xác? Khi dùng đạo hàm để ước tính, em đã nhân với mức tăng của biến chưa? Vì sao hai cách không bắt buộc cho cùng số?
+- **Ý 3.** Kí hiệu nào là tổng chi phí, kí hiệu nào là tốc độ thay đổi của tổng chi phí tại $20$ sản phẩm?
+- **Nếu còn vướng:** Xem [chi phí biên và mức tăng chính xác](#bh-13), rồi thử [Nhiệm vụ 29, ý 1](#nv-27). Khi vướng cách đổi đơn vị của số sản phẩm, thử thêm [Nhiệm vụ 30](#SK-DV).
+
+**[Nhiệm vụ 19](#nv-19) — Giá bán và giới hạn cung ứng**
+
+- **Ý 1.** Từ mỗi lần giảm, em viết giá và lượng thế nào? Số lần giảm nào bị loại bởi giới hạn lượng bán? Em đã trừ cả chi phí theo từng sản phẩm và chi phí cố định chưa?
+- **Ý 2.** Khi bỏ giới hạn cung ứng, hàm lợi nhuận hay tập lựa chọn thay đổi? Phương án tốt nhất ở ý 2 có hợp lệ ở ý 1 không? Em đã tính mức chênh lệch bằng cùng đơn vị chưa?
+- **Nếu còn vướng:** Xem [cách lập hàm lợi nhuận từ giá và lượng](#bh-22), rồi thử [Nhiệm vụ 31](#SK-GL). Bài này kiểm cách chọn từ tập khả thi, chưa yêu cầu so hai lợi nhuận tối ưu trước và sau khi bỏ giới hạn cung ứng.
+
+**[Nhiệm vụ 20](#nv-20) — Hai cách hiểu nhỏ nhất**
+
+- **Ý 1.** Sau khi tìm mốc đổi chiều của hàm biến thực, em so những số nguyên nào và vì sao không cần so những số nguyên còn lại?
+- **Ý 2.** Có $x$ hữu hạn nào làm số hạng $\frac{12}{x}$ bằng $0$ không? Từ giới hạn của biểu thức, mô hình có khẳng định nhà máy thật tăng sản lượng tùy ý không?
+- **Nếu còn vướng:** Với ý 1, xem [cách chọn giá trị rời rạc](#bh-04), rồi thử [Nhiệm vụ 29, ý 2](#nv-27). Với ý 2, xem [trả kết quả về tình huống](#bh-05), rồi thử [Nhiệm vụ 33](#SK-GH).
+
+Thiếu kiến thức thì xem [Ôn nền](#on-nen). Nếu sai một bước làm, mở [Sửa lỗi sau Kiểm tra](#sua-sau-kiem). Chỉ chọn bài hoặc ý em chưa làm và chưa xem lời giải. Nếu chưa có bài mới phù hợp, ghi riêng bước cần kiểm.
+
+Đề này chưa kiểm vận tốc và gia tốc. Dùng bài tự làm ở [Nhiệm vụ 14](#nv-14), hoặc tự làm [Nhiệm vụ 32](#SK-CD) nếu chưa làm và chưa xem lời giải. Ghi kết quả này riêng với bài Kiểm tra. Khi đã đối chiếu đủ [sáu mục tiêu](#muc-tieu) và kiểm lại lỗi còn vướng, ghi ngày hoàn tất vào [Nhật kí](#nhat-ky) để tính lịch [Ôn lại](#on-lai).
+
+:::
+
+[]{#g05-table-04}
 
 ## Ôn lại {#on-lai}
 
-Chỉ mở lượt đến ngày hẹn. Trước khi tự làm, chưa đọc lại Bài học và chưa mở đề lượt sau. Hẹn từ ngày hoàn tất lượt chính: sau khoảng **2–3 ngày**, **7 ngày**, **3–4 tuần**. Ghi ngày hẹn và ngày thực làm, khoảng trễ thực nếu đổi lịch. Đây là cách tổ chức của khóa, không phải cam kết hiệu quả cho mọi người. Không đọc trước đề lượt sau để làm đủ bài lượt trước.
+::: {#cach-thuc-hien-on-lai}
+<!-- zo-section cach-thuc-hien-on-lai lesson-intro -->
 
-::: {#g05-table-on-lai .table-scroll}
-| Thời điểm ôn | Nhiệm vụ cần tự làm | Điểm dừng |
-|---|---|---|
-| Sau khoảng 2–3 ngày | [Nhiệm vụ 21 — Bể đáy vuông không nắp](#nv-21) | [Điểm dừng 06](#cp-06) |
-| Sau khoảng 7 ngày | [Nhiệm vụ 22 — Giá thuê chỗ bán hàng](#nv-22) | [Điểm dừng 07](#cp-07) |
-| Sau khoảng 3–4 tuần | [Nhiệm vụ 23 — Chuyển động theo phương thẳng đứng](#nv-23) | [Điểm dừng 08](#cp-08) |
+{{< include ../_dung_chung/huong_dan_on_lai.qmd >}}
+
+Dùng [Điểm dừng 05](#cp-05) để xác nhận em đã hoàn tất lượt học chính. Giữ bài làm ban đầu và ghi phần hỗ trợ đã dùng ở mỗi lượt ôn.
+
+<!-- /zo-section -->
 :::
 
-### Lượt 1 — Sau khoảng 2–3 ngày {#on-luot-1 data-zo-context="round:1" data-zo-review-disclosure="closed"}
+[]{#g05-table-on-lai}[]{#g05-review-layout data-zo-review-layout="practice"}
+
+### Ôn lần 1 — Sau 2 ngày {#on-luot-1 data-zo-context="round:1"}
 
 #### Nhiệm vụ 21 — Bể đáy vuông không nắp {#nv-21 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV21" data-zo-function="function.review" data-zo-number="21"}
 
-Bể không nắp, đáy vuông, thể tích $32$ dm$^3$. Bỏ qua độ dày, hao hụt; đáy và thành cùng giá vật liệu trên đơn vị diện tích. Tìm kích thước dùng ít vật liệu nhất. Nếu đáy đắt hơn thành thì có giữ ngay hàm mục tiêu cũ không?
+Bể không nắp, đáy vuông, thể tích $32$ dm$^3$. Bỏ qua độ dày, hao hụt; đáy và thành cùng giá vật liệu trên đơn vị diện tích. Tìm kích thước để tổng diện tích đáy và bốn thành nhỏ nhất. Nếu giá vật liệu đáy trên mỗi dm$^2$ cao hơn giá vật liệu thành, chọn kích thước theo diện tích nhỏ nhất có còn bảo đảm tổng tiền vật liệu thấp nhất không? Giải thích.
 
-![Hình 04 — Vật liệu gồm một đáy và bốn thành.](hinh/be_khong_nap.svg){fig-alt="Bể mở có đáy vuông cạnh x và chiều cao h; không có mặt trên."}
+![Vật liệu gồm một đáy và bốn thành.](hinh/be_khong_nap.svg){fig-alt="Bể mở có đáy vuông cạnh x và chiều cao h; không có mặt trên."}
 
 **Câu ngắn cùng lượt.** Tổng chi phí $C(q)=0{,}1q^2+3q+20$ nghìn đồng, với $q$ là số sản phẩm. Tại $q=20$, giải thích ý nghĩa và đơn vị của $C'(20)$. Mức tăng chính xác khi làm thêm một sản phẩm có bằng giá trị đó không?
 
 [Xem lời giải](#lg-21)
 
-#### Điểm dừng 06 — Sau khoảng trễ thứ nhất {#cp-06 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 06 — Sau khoảng trễ thứ nhất"}
+::: {#cp-06 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 06" .zo-learning-checkpoint}
+<!-- zo-section cp-06 reading-body -->
 
-Kiểm quan hệ thể tích, diện tích, điều kiện của biến, tối ưu và giả thiết giá vật liệu. Đối chiếu riêng câu chi phí biên và mức tăng chính xác. Sai: xem mục 2–3–5 theo bước; dùng [Nhiệm vụ 34](#nv-28) nếu đúng phần cần xác nhận và chưa xem đề hoặc lời giải. Bài này không đo riêng công thức diện tích bể; lỗi ở phần ấy cần câu hình học khác. Đúng một bài không xác nhận mọi mục tiêu.
+**[Điểm dừng 06]{.zo-activity-label}**
 
-### Lượt 2 — Sau khoảng 7 ngày {#on-luot-2 data-zo-context="round:2" data-zo-review-disclosure="closed"}
+Sau khi đối chiếu lời giải, nhìn lại bài làm ban đầu của [Nhiệm vụ 21](#nv-21).
+
+- **Bài bể.** Em đã giữ $x>0$ và dùng thể tích để biểu diễn chiều cao chưa? Hàm mục tiêu đếm những mặt nào? Nếu đáy đắt hơn thành, hệ số nào trong hàm mục tiêu phải đổi?
+- **Câu chi phí.** Em đã ghi đúng đơn vị của đạo hàm tại 20 và hiệu khi sản lượng tăng thêm một đơn vị chưa? Hai giá trị em tính có cùng vai trò không?
+
+Nếu còn vướng, chọn bài hoặc ý em chưa làm và chưa xem lời giải.
+
+- Nếu vướng lập hàm, xem [Chọn biến và lập ràng buộc](#bh-21); hiện chưa có bài mới cùng lượt kiểm riêng cách đổi đơn giá từng mặt của bể.
+- Nếu vướng đạo hàm và hiệu, xem [Chi phí biên](#bh-13) rồi thử [Nhiệm vụ 24](#N01-Q) nếu chưa làm và chưa xem lời giải. Bài này kiểm thêm bước đổi đơn vị sản lượng.
+
+Ghi riêng vào [Nhật kí](#nhat-ky) điều em tự làm được và điều em làm được sau khi xem hỗ trợ. Nếu cần kiểm lại sớm một chỗ vướng, hẹn thêm một ngày và giữ ngày hẹn lượt 2.
+
+<!-- /zo-section -->
+:::
+
+### Ôn lần 2 — Sau 7 ngày {#on-luot-2 data-zo-context="round:2"}
 
 #### Nhiệm vụ 22 — Giá thuê chỗ bán hàng {#nv-22 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV22" data-zo-function="function.review" data-zo-number="22"}
 
@@ -732,48 +1063,96 @@ Có $12$ chỗ cho thuê; giá $100$ nghìn đồng/chỗ/ngày thì thuê hết
 
 [Xem lời giải](#lg-22)
 
-#### Điểm dừng 07 — Không ép dùng thao tác quen {#cp-07 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 07 — Không ép dùng thao tác quen"}
+::: {#cp-07 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 07" .zo-learning-checkpoint}
+<!-- zo-section cp-07 reading-body -->
 
-Kiểm tập giá trị, hàm lợi nhuận, lập luận so sánh mọi lựa chọn được phép, giá thuê và số chỗ trả về. Sai mô hình/biên: xem mục 2–3, dùng [Nhiệm vụ 34](#nv-28) nếu chưa dùng. Đã xem đề hoặc lời giải thì ghi cần câu mới. Câu ngắn kiểm thêm việc lập hàm chi phí bể khi đơn giá khác nhau. Lượt này không kiểm tốc độ thay đổi hay mọi bài toán trên khoảng mở.
+**[Điểm dừng 07]{.zo-activity-label}**
 
-### Lượt 3 — Sau khoảng 3–4 tuần {#on-luot-3 data-zo-context="round:3" data-zo-review-disclosure="closed"}
+Sau khi đối chiếu lời giải, nhìn lại bài làm ban đầu của [Nhiệm vụ 22](#nv-22).
+
+- **Bài giá thuê.** Số lần tăng được nhận những giá trị nào? Lập luận của em có chứng minh biên được chọn tốt hơn mọi phương án nguyên khác không? Có cần đạo hàm bằng $0$ tại phương án đó không?
+- **Câu bể.** Trong hàm chi phí, mỗi đơn giá nhân với diện tích nào? Em đã ghi điều kiện của cạnh đáy chưa?
+
+Nếu còn vướng, chọn ý em chưa làm và chưa xem lời giải.
+
+- Nếu vướng cách chọn giá trị nguyên, xem [Khi chỉ được chọn những giá trị rời rạc](#bh-04), rồi thử [Nhiệm vụ 35, ý 2](#nv-29-y2) nếu chưa làm và chưa xem lời giải; ý này kiểm tối ưu trên tập nguyên, không lặp trường hợp biên của bài giá thuê.
+- Nếu vướng hệ số chi phí, trở lại [Ràng buộc diện tích và thể tích](#bh-21). Chưa có ý mới cùng lượt kiểm riêng việc lập chi phí của bể có hai đơn giá.
+
+Ghi riêng vào [Nhật kí](#nhat-ky) điều em tự làm được và điều em làm được sau khi xem hỗ trợ. Giữ ngày hẹn lượt 3.
+
+<!-- /zo-section -->
+:::
+
+### Ôn lần 3 — Sau 28 ngày {#on-luot-3 data-zo-context="round:3"}
 
 #### Nhiệm vụ 23 — Chuyển động theo phương thẳng đứng {#nv-23 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV23" data-zo-function="function.review" data-zo-number="23"}
 
-Cho $h(t)=12t-t^2$ mét, $0\le t\le12$ giây. Tính tốc độ thay đổi trung bình trên $[2;4]$, vận tốc và gia tốc tại $t=4$, thời điểm độ cao lớn nhất. Có thể nói vật đi lên nhanh nhất ở thời điểm cao nhất không? Hiểu đi lên nhanh bằng vận tốc theo chiều đi lên.
+<!-- zo-section nv-23 block-reading-copy -->
 
-**Câu ngắn cùng lượt.** Một cửa hàng giảm $k$ nghìn đồng từ giá $25$ nghìn đồng/sản phẩm. Theo giả thiết, lượng bán mỗi ngày là $30+4k$ sản phẩm, chi phí $10$ nghìn đồng/sản phẩm và $60$ nghìn đồng/ngày cố định. Cho phép $k$ nguyên từ $0$ đến $6$, công suất $46$ sản phẩm/ngày. Chỉ lập hàm lợi nhuận và tập giá trị thực hiện được của $k$; chưa cần tối ưu. Với mô hình khác $A(x)=4+\frac{12}{x}$, $x\ge3$, có giá trị nhỏ nhất bằng $4$ không? Giải thích.
+Cho $h(t)=12t-t^2$ mét, $0\le t\le12$ giây. Tính tốc độ thay đổi trung bình trên $[2;4]$, vận tốc và gia tốc tại $t=4$, thời điểm độ cao lớn nhất. Vận tốc theo chiều đi lên lớn nhất vào lúc nào? Đó có phải lúc vật ở cao nhất không?
+
+**Câu ngắn cùng lượt.** Một cửa hàng giảm $k$ nghìn đồng từ giá $25$ nghìn đồng/sản phẩm. Theo giả thiết, lượng bán mỗi ngày là $30+4k$ sản phẩm, chi phí $10$ nghìn đồng/sản phẩm và $60$ nghìn đồng/ngày cố định. Cho phép $k$ nguyên từ $0$ đến $6$ và loại những mức giá có lượng bán dự kiến vượt $46$ sản phẩm/ngày. Chỉ lập hàm lợi nhuận và tập giá trị thực hiện được của $k$; chưa cần tối ưu. Với mô hình khác $A(x)=4+\frac{12}{x}$, $x\ge3$, có giá trị nhỏ nhất bằng $4$ không? Giải thích.
 
 [Xem lời giải](#lg-23)
 
-#### Điểm dừng 08 — Ghi đúng điều đã duy trì {#cp-08 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 08 — Ghi đúng điều đã duy trì"}
+<!-- /zo-section -->
 
-Tách trung bình, vận tốc tức thời, gia tốc và độ cao lớn nhất. Nếu còn lẫn, xem mục 1.2, dùng [Nhiệm vụ 35.1](#nv-29) nếu chưa xem đề hoặc lời giải. Câu ngắn kiểm thêm việc lập mô hình có công suất và phân biệt giới hạn với giá trị nhỏ nhất. Ghi riêng kết quả từng phần; các câu này vẫn chưa bao phủ mọi mục tiêu của gói sau khoảng trễ. Ghi bằng chứng thực, phần chưa kiểm và quyết định tiếp theo.
+::: {#cp-08 .r1-checkpoint data-zo-type="checkpoint" data-r1-return-label="Điểm dừng 08" .zo-learning-checkpoint}
+<!-- zo-section cp-08 reading-body -->
+
+**[Điểm dừng 08]{.zo-activity-label}**
+
+Sau khi đối chiếu lời giải, nhìn lại bài làm ban đầu của [Nhiệm vụ 23](#nv-23).
+
+- **Chuyển động.** Em dùng một khoảng hay một thời điểm cho từng giá trị? Đơn vị của vận tốc và gia tốc có khác nhau không? Em đã chỉ ra vì sao thời điểm vận tốc hướng lên lớn nhất khác thời điểm đạt độ cao lớn nhất chưa?
+- **Giá, lượng và công suất.** Em đã dùng điều kiện nguyên và công suất để loại đúng số lần giảm giá chưa? Trong hàm lợi nhuận, đâu là phần chi phí theo sản phẩm và đâu là phần cố định?
+- **Cận dưới.** Có sản lượng nào trong tập đang xét làm chi phí bằng mức em ghi không? Em dựa vào phép tính nào để phân biệt giới hạn với giá trị đạt được?
+
+Nếu còn vướng, chọn bài hoặc ý em chưa làm và chưa xem lời giải.
+
+- Xem [Thay đổi trên một khoảng và tại một thời điểm](#bh-12), rồi thử [Nhiệm vụ 35, ý 1](#nv-29-y1) nếu chưa gặp; ý này kiểm ba đại lượng chuyển động, chưa kiểm việc so hai thời điểm cực đại.
+- Với giá và lượng, xem [Từ giá bán và số lượng đến lợi nhuận](#bh-22) rồi làm [Nhiệm vụ 34, ý 1](#nv-28-y1).
+- Với cận dưới, xem [Trả kết quả về tình huống](#bh-05) rồi làm [Nhiệm vụ 34, ý 2](#nv-28-y2).
+
+Với từng phần, ghi riêng vào [Nhật kí](#nhat-ky) điều em tự làm được và điều em làm được sau khi xem hỗ trợ. Ghi thêm bước em cần kiểm lại nếu còn vướng.
+
+<!-- /zo-section -->
+:::
+
 
 ## Ôn nền {#on-nen}
 
-Chọn đúng thao tác đang vướng; không cần học tất cả trước khi trở lại bài. Hai thẻ tại đây giúp [đổi đơn vị khi dùng đạo hàm](#nen-don-vi) và [lập mô hình có công suất](#nen-mo-hinh). Nguồn chung dưới đây có giải thích và câu tự kiểm. Hoàn thành một câu nền chưa xác nhận được cả mục tiêu lập mô hình của gói này.
+::: {#huong-dan-on-nen}
+<!-- zo-section huong-dan-on-nen lesson-intro -->
+
+{{< include ../_dung_chung/huong_dan_on_nen.qmd >}}
+
+Trong từng mục, tự làm **Làm tiếp một bước** rồi mở **Đối chiếu bước vừa làm**. Làm nhiệm vụ trước khi bấm mắt **Xem lời giải**.
+
+<!-- /zo-section -->
+:::
+
+[]{#g05-foundation-layout data-zo-foundation-layout="nested-practice"}
 
 ::: {#g05-table-05 .table-scroll}
 | Khi em vướng | Nguồn và việc làm sau đó |
 | --- | --- |
-| Điều kiện của biểu thức | [Tập xác định](../r1_g01/index.qmd?r1-view=on-nen&r1-return-page=r1_g05&r1-return=on-nen&r1-return-view=on-nen&r1-return-label=%C3%94n+n%E1%BB%81n+%E2%80%94+%E1%BB%A8ng+d%E1%BB%A5ng+%C4%91%E1%BA%A1o+h%C3%A0m+trong+th%E1%BB%B1c+ti%E1%BB%85n#nen-n-txd-01). **Tự kiểm sau đó:** Nhiệm vụ 06 nếu chưa xem đề hoặc lời giải. **Trở lại:** Mục 2 hoặc bài đã dừng. |
-| Tính đạo hàm | [Đạo hàm cơ bản](../r1_g01/index.qmd?r1-view=on-nen&r1-return-page=r1_g05&r1-return=on-nen&r1-return-view=on-nen&r1-return-label=%C3%94n+n%E1%BB%81n+%E2%80%94+%E1%BB%A8ng+d%E1%BB%A5ng+%C4%91%E1%BA%A1o+h%C3%A0m+trong+th%E1%BB%B1c+ti%E1%BB%85n#nen-n-dh-01). **Tự kiểm sau đó:** Nhiệm vụ 04 nếu chưa xem đề hoặc lời giải. **Trở lại:** Mục 1 hoặc bài đang làm. |
-| Đọc dấu để kết luận biến thiên | [Dấu](../r1_g01/index.qmd?r1-view=on-nen&r1-return-page=r1_g05&r1-return=on-nen&r1-return-view=on-nen&r1-return-label=%C3%94n+n%E1%BB%81n+%E2%80%94+%E1%BB%A8ng+d%E1%BB%A5ng+%C4%91%E1%BA%A1o+h%C3%A0m+trong+th%E1%BB%B1c+ti%E1%BB%85n#nen-n-dau-01) và [bảng biến thiên](../r1_g01/index.qmd?r1-view=on-nen&r1-return-page=r1_g05&r1-return=on-nen&r1-return-view=on-nen&r1-return-label=%C3%94n+n%E1%BB%81n+%E2%80%94+%E1%BB%A8ng+d%E1%BB%A5ng+%C4%91%E1%BA%A1o+h%C3%A0m+trong+th%E1%BB%B1c+ti%E1%BB%85n#nen-n-bbt-01). **Tự kiểm sau đó:** Giải thích dấu trong Nhiệm vụ 13. **Trở lại:** Mục 3. |
-| Đại lượng, tổng và trung bình | [Mô hình và đơn vị](../r1_g02/index.qmd?r1-view=on-nen&r1-return-page=r1_g05&r1-return=on-nen&r1-return-view=on-nen&r1-return-label=%C3%94n+n%E1%BB%81n+%E2%80%94+%E1%BB%A8ng+d%E1%BB%A5ng+%C4%91%E1%BA%A1o+h%C3%A0m+trong+th%E1%BB%B1c+ti%E1%BB%85n#nen-n-mh-01). **Tự kiểm sau đó:** Nhiệm vụ 05 nếu chưa xem đề hoặc lời giải. **Trở lại:** Mục 1.1 hoặc 2.2. |
-| Chọn giá trị nguyên | [Ràng buộc nguyên](../r1_g02/index.qmd?r1-view=on-nen&r1-return-page=r1_g05&r1-return=on-nen&r1-return-view=on-nen&r1-return-label=%C3%94n+n%E1%BB%81n+%E2%80%94+%E1%BB%A8ng+d%E1%BB%A5ng+%C4%91%E1%BA%A1o+h%C3%A0m+trong+th%E1%BB%B1c+ti%E1%BB%85n#nen-n-nguyen-01). **Tự kiểm sau đó:** Nhiệm vụ 09 nếu chưa xem đề hoặc lời giải. **Trở lại:** Mục 4. |
-| Giới hạn và sự đạt được | [Đường tiệm cận — Bài học](../r1_g03/index.qmd#bai-hoc) và [Giá trị lớn nhất và giá trị nhỏ nhất — Bài học](../r1_g02/index.qmd#bai-hoc). **Tự kiểm sau đó:** Nhiệm vụ 08 nếu chưa xem đề hoặc lời giải. **Trở lại:** Mục 3. |
+| Điều kiện của biểu thức | [Tập xác định](../r1_g01/index.qmd?r1-view=on-nen&r1-return-page=r1_g05&r1-return=on-nen&r1-return-view=on-nen&r1-return-label=%C3%94n+n%E1%BB%81n+%E2%80%94+%E1%BB%A8ng+d%E1%BB%A5ng+%C4%91%E1%BA%A1o+h%C3%A0m+trong+th%E1%BB%B1c+ti%E1%BB%85n#nen-n-txd-01). **Tự kiểm sau đó:** Ở [Nhiệm vụ 06](#nv-06), phân biệt tập xác định của biểu thức thể tích với các giá trị của biến cho phép gấp được hộp. **Trở lại:** Mục 2 hoặc bài đã dừng. |
+| Tính đạo hàm | [Đạo hàm cơ bản](../r1_g01/index.qmd?r1-view=on-nen&r1-return-page=r1_g05&r1-return=on-nen&r1-return-view=on-nen&r1-return-label=%C3%94n+n%E1%BB%81n+%E2%80%94+%E1%BB%A8ng+d%E1%BB%A5ng+%C4%91%E1%BA%A1o+h%C3%A0m+trong+th%E1%BB%B1c+ti%E1%BB%85n#nen-n-dh-01). **Tự kiểm sau đó:** [Nhiệm vụ 04](#nv-04), tính vận tốc tức thời và gia tốc. **Trở lại:** Mục 1 hoặc bài đang làm. |
+| Đọc dấu để kết luận biến thiên | [Dấu](../r1_g01/index.qmd?r1-view=on-nen&r1-return-page=r1_g05&r1-return=on-nen&r1-return-view=on-nen&r1-return-label=%C3%94n+n%E1%BB%81n+%E2%80%94+%E1%BB%A8ng+d%E1%BB%A5ng+%C4%91%E1%BA%A1o+h%C3%A0m+trong+th%E1%BB%B1c+ti%E1%BB%85n#nen-n-dau-01) và [bảng biến thiên](../r1_g01/index.qmd?r1-view=on-nen&r1-return-page=r1_g05&r1-return=on-nen&r1-return-view=on-nen&r1-return-label=%C3%94n+n%E1%BB%81n+%E2%80%94+%E1%BB%A8ng+d%E1%BB%A5ng+%C4%91%E1%BA%A1o+h%C3%A0m+trong+th%E1%BB%B1c+ti%E1%BB%85n#nen-n-bbt-01). **Tự kiểm sau đó:** giải thích dấu của đạo hàm hàm chi phí trung bình trong [Nhiệm vụ 13](#nv-13). **Trở lại:** Mục 3. |
+| Đại lượng, tổng và trung bình | [Mô hình và đơn vị](../r1_g02/index.qmd?r1-view=on-nen&r1-return-page=r1_g05&r1-return=on-nen&r1-return-view=on-nen&r1-return-label=%C3%94n+n%E1%BB%81n+%E2%80%94+%E1%BB%A8ng+d%E1%BB%A5ng+%C4%91%E1%BA%A1o+h%C3%A0m+trong+th%E1%BB%B1c+ti%E1%BB%85n#nen-n-mh-01). **Tự kiểm sau đó:** [Nhiệm vụ 05](#nv-05), đổi đơn vị trước khi thay số và phân biệt chi phí tổng với chi phí trung bình. **Trở lại:** Mục 1.1 hoặc 2.2. |
+| Chọn giá trị nguyên | [Ràng buộc nguyên](../r1_g02/index.qmd?r1-view=on-nen&r1-return-page=r1_g05&r1-return=on-nen&r1-return-view=on-nen&r1-return-label=%C3%94n+n%E1%BB%81n+%E2%80%94+%E1%BB%A8ng+d%E1%BB%A5ng+%C4%91%E1%BA%A1o+h%C3%A0m+trong+th%E1%BB%B1c+ti%E1%BB%85n#nen-n-nguyen-01). **Tự kiểm sau đó:** [Nhiệm vụ 09](#nv-09), đổi tập các lựa chọn khi chỉ được chọn số chẵn. **Trở lại:** Mục 4. |
+| Giới hạn và sự đạt được | [Đường tiệm cận của đồ thị hàm số — Bài học](../r1_g03/index.qmd#bai-hoc) và [Giá trị lớn nhất và giá trị nhỏ nhất của hàm số — Bài học](../r1_g02/index.qmd#bai-hoc). **Tự kiểm sau đó:** [Nhiệm vụ 08](#nv-08), kiểm giá trị đạt được trước và sau khi đổi điều kiện. **Trở lại:** Mục 3. |
 :::
 
-Các đích này là nguồn đã có; phần nhiệm vụ ở gói này kiểm việc vận dụng sau khi đọc. Nếu đã xem câu hoặc lời giải, ghi rõ và dùng tuyến Sửa lỗi thích hợp; không giả một câu cũ thành câu mới.
+Nếu đã gặp nhiệm vụ trong bảng, dùng bài đó để đối chiếu, không tính là tự kiểm mới. Chỉ chọn bài phù hợp với lượt đang học trong [Sửa lỗi](#sua-loi).
 
 
-### Đổi đơn vị trước khi dùng đạo hàm {#nen-don-vi data-zo-foundation="local"}
+### Đổi đơn vị khi dùng đạo hàm {#nen-don-vi data-zo-foundation="local" data-zo-outline-group="true"}
 
-Mở thẻ này khi em biết tính đạo hàm nhưng chưa nối được đơn vị của biến với số sản phẩm thực. Nếu đang Kiểm tra, kết thúc lượt trước khi gọi hỗ trợ.
+**Dùng thẻ này khi** em tính được đạo hàm nhưng đang đọc giá trị đó như số tiền tăng khi làm thêm một sản phẩm. Nếu đang Kiểm tra, kết thúc lượt trước khi gọi hỗ trợ.
 
-<details class="zo-learning-guidance">
-<summary>Xem mẫu và hoàn thành bước còn thiếu</summary>
+**Nhớ lại.** Đạo hàm có đơn vị của chi phí chia cho đơn vị của biến. ***Đổi số sản phẩm tăng thêm sang đơn vị của biến trước khi nhân với đạo hàm.*** Phép nhân cho mức tăng xấp xỉ; hiệu hai giá trị chi phí cho mức tăng chính xác.
 
 **Mẫu có giải thích.** Cho $C(x)=2x^2+30x+100$ triệu đồng, $x$ đo bằng nghìn sản phẩm. Ở mức $2\,000$ sản phẩm, phải dùng $x=2$. Vì thêm một sản phẩm là $\Delta x=0{,}001$, ta có
 
@@ -781,30 +1160,28 @@ $$\Delta C\approx C'(2)\Delta x=38\cdot0{,}001=0{,}038$$
 
 triệu đồng, tức $38\,000$ đồng. $C'(2)$ có đơn vị triệu đồng trên một nghìn sản phẩm; không được đọc là $38$ triệu đồng cho một sản phẩm. Hiệu chính xác $C(2{,}001)-C(2)=0{,}038002$ triệu đồng, tức $38\,002$ đồng.
 
-**Em hoàn thành.** Với $C(x)=x^2+10x+20$ triệu đồng và $x$ vẫn đo bằng nghìn sản phẩm, đang làm $1\,000$ sản phẩm và thêm $2$ sản phẩm: điền $x=\ldots$, $\Delta x=\ldots$, rồi dùng $C'(1)=12$ để ước tính mức tăng chi phí, đổi ra đồng.
+**Làm tiếp một bước.** Với $C(x)=x^2+10x+20$ triệu đồng và $x$ vẫn đo bằng nghìn sản phẩm, đang làm $1\,000$ sản phẩm và thêm $2$ sản phẩm: xác định giá trị của $x$ và $\Delta x$. Dùng $C'(1)=12$ để ước tính mức tăng chi phí rồi đổi kết quả ra đồng.
 
-<details class="zo-learning-guidance">
-<summary>Đối chiếu phần hoàn thành</summary>
+<details id="g05-doi-chieu-don-vi" class="zo-learning-guidance">
+<summary>Đối chiếu bước vừa làm</summary>
 
 $x=1$, $\Delta x=0{,}002$. Mức tăng xấp xỉ $0{,}024$ triệu đồng, tức $24\,000$ đồng. Hiệu chính xác là $0{,}024004$ triệu đồng; hai kết quả không đồng nhất.
 
 </details>
-</details>
 
 #### Nhiệm vụ 24 — Tự đổi đơn vị và diễn giải {#N01-Q .zo-learning-task data-zo-type="task" data-zo-task="G05-N01-Q" data-zo-function="function.foundation_confirmation" data-zo-number="24"}
 
-Gấp phần mẫu. Cho $C(x)=3x^2+12x+40$ triệu đồng, $x$ đo bằng nghìn sản phẩm. Ở mức $2\,000$ sản phẩm, tính mức tăng chi phí xấp xỉ và chính xác khi thêm một sản phẩm. Viết rõ giá trị biến, số gia, đơn vị và ý nghĩa của đạo hàm.
+Cho $C(x)=3x^2+12x+40$ triệu đồng, $x$ đo bằng nghìn sản phẩm. Ở mức $2\,000$ sản phẩm, tính mức tăng chi phí xấp xỉ và chính xác khi thêm một sản phẩm. Viết rõ giá trị biến, số gia, đơn vị và ý nghĩa của đạo hàm.
 
 [Xem lời giải](#lg-N01)
 
-Sau đối chiếu, trở lại [1.3](#bh-13) hoặc bước đang vướng và Điểm dừng đã gọi. Làm ngay sau mẫu là bằng chứng sau hỗ trợ, chưa chứng minh duy trì lâu dài.
+**Khi quay lại bài đang làm,** kiểm số gia của biến và đơn vị của từng kết quả trước khi so hai mức tăng. Xem [Chi phí biên](#bh-13) hoặc quay về đúng Điểm dừng đã dẫn sang.
 
-### Từ quan hệ giá–lượng đến các lựa chọn thực hiện được {#nen-mo-hinh data-zo-foundation="local"}
+### Lập mô hình có công suất {#nen-mo-hinh data-zo-foundation="local" data-zo-outline-group="true"}
 
-Mở thẻ này khi em viết được công thức nhưng bỏ công suất hoặc không biết quan hệ giá–lượng dựa vào đâu.
+**Dùng thẻ này khi** em viết được công thức lợi nhuận nhưng còn giữ một phương án có lượng bán vượt công suất.
 
-<details class="zo-learning-guidance">
-<summary>Xem mẫu và hoàn thành bước còn thiếu</summary>
+**Nhớ lại.** ***Tập lựa chọn phải thỏa cả điều kiện nguyên của số lần giảm giá lẫn giới hạn công suất.*** Chỉ tính lợi nhuận cho một phương án sau khi biết phương án đó thực hiện được.
 
 **Mẫu có giải thích.** Giá ban đầu $30$ nghìn đồng/sản phẩm, lượng bán $40$ sản phẩm/ngày. Giả thiết mỗi lần giảm $1$ nghìn đồng làm lượng bán tăng đúng $2$ sản phẩm, chỉ dùng trong $0\le k\le8$ lần giảm nguyên. Chi phí $10$ nghìn đồng/sản phẩm và $100$ nghìn đồng/ngày cố định, công suất $50$ sản phẩm/ngày.
 
@@ -814,14 +1191,13 @@ $$P(k)=(30-k)(40+2k)-10(40+2k)-100=700-2k^2$$
 
 nghìn đồng/ngày. Công thức chỉ có nghĩa trong các giả thiết đã cho; việc tính được $P(8)$ không khiến $k=8$ khả thi.
 
-**Em hoàn thành.** Giữ các giả thiết, đổi công suất thành $49$ sản phẩm/ngày. Viết bất phương trình công suất, giới hạn trên của $k$ trong số thực, rồi liệt kê các giá trị nguyên được phép.
+**Làm tiếp một bước.** Giữ các giả thiết, đổi công suất thành $49$ sản phẩm/ngày. Viết bất phương trình công suất, giới hạn trên của $k$ trong số thực, rồi liệt kê các giá trị nguyên được phép.
 
-<details class="zo-learning-guidance">
-<summary>Đối chiếu phần hoàn thành</summary>
+<details id="g05-doi-chieu-cong-suat" class="zo-learning-guidance">
+<summary>Đối chiếu bước vừa làm</summary>
 
 $40+2k\le49$ cho $k\le4{,}5$. Kết hợp điều kiện nguyên và $0\le k\le8$, được $k\in\{0;1;2;3;4\}$. Không làm tròn $4{,}5$ lên $5$, vì $50>49$.
 
-</details>
 </details>
 
 #### Nhiệm vụ 25 — Tự lập mô hình có công suất {#N02-Q .zo-learning-task data-zo-type="task" data-zo-task="G05-N02-Q" data-zo-function="function.foundation_confirmation" data-zo-number="25"}
@@ -830,71 +1206,76 @@ Giá ban đầu $45$ nghìn đồng/sản phẩm, bán $30$ sản phẩm/ngày. 
 
 [Xem lời giải](#lg-N02)
 
-Đối chiếu rồi trở về [2.2](#bh-22) hoặc bài đang làm và Điểm dừng đã gọi. Bài này chỉ kiểm việc lập mô hình và điều kiện, không xác nhận được toàn bộ phương pháp tối ưu.
+**Khi quay lại bài đang làm,** thế số lần giảm định chọn vào bất phương trình công suất trước khi so lợi nhuận. Xem [Lập hàm lợi nhuận](#bh-22) hoặc quay về đúng Điểm dừng đã dẫn sang. Nhiệm vụ vừa làm kiểm việc lập mô hình, chưa kiểm tối ưu.
 
 ## Sửa lỗi {#sua-loi}
 
-Giữ bài ban đầu. Chỉ ra bước đầu tiên chưa có căn cứ; giữ phần đúng, giải thích và sửa bước ấy. Sau đó tự làm nhiệm vụ phù hợp **chưa xem đề hoặc lời giải trước đó**. Nếu giáo viên đã dùng câu này trên lớp, nó không còn là câu xác nhận mới của em. Hết câu phù hợp thì ghi “chưa xác nhận” và xin câu khác; không lấy câu Ôn lại của lượt sau để lấp thiếu.
+::: {#cach-thuc-hien-sua-loi data-zo-instructions="required"}
+<!-- zo-section cach-thuc-hien-sua-loi lesson-intro -->
 
-### Nút thắt nhận thức và cách tháo gỡ {#nut-that}
+{{< include ../_dung_chung/huong_dan_sua_loi.qmd >}}
 
-Các biểu hiện sau giúp em tự nhận ra chỗ cần làm rõ, không dùng để gán nhãn năng lực hay đánh đố.
+<!-- /zo-section -->
+:::
+
+### Tra lỗi {#nut-that data-zo-remediation-chooser="true"}
+
+Tìm dòng có **Biểu hiện dễ nhầm** khớp bước em vừa đánh dấu. Dùng câu hỏi để tìm nguyên nhân. Chỉ dùng ý chưa làm và chưa xem lời giải để tự kiểm; bài đã gặp dùng để đối chiếu. Nếu hết bài phù hợp, ghi bước cần thử lại vào [Nhật kí](#nhat-ky) và để dành đề của lượt sau.
 
 ::: {#g05-table-06 .table-scroll data-zo-remediation="bottlenecks-v1"}
 | Nút thắt nhận thức | Biểu hiện dễ nhầm | Câu hỏi và cách tháo gỡ | Tự kiểm tra |
 | --- | --- | --- | --- |
-| Chọn đại lượng | Lấy doanh thu thay lợi nhuận; tổng thay trung bình | “Đề hỏi gì, đơn vị gì?” Viết tên trước công thức; xem [1.1](#bh-11) | Sau Luyện tập: [Nhiệm vụ 26.2](#nv-24); Sau Kiểm tra: [Nhiệm vụ 29.1](#nv-27); Sau Ôn lại: [Nhiệm vụ 34.1](#nv-28) về lợi nhuận. Không thay các ý cho nhau nếu khác lỗi. |
-| Đơn vị của biến | Thay số sản phẩm vào biến nghìn sản phẩm | “Một đơn vị biến là bao nhiêu?” Đổi đơn vị trước khi thế; xem [1.1](#bh-11) | [Nhiệm vụ 05](#nv-05) kiểm trực tiếp quy mô nghìn sản phẩm. Nếu đã gặp, xem [thẻ đổi đơn vị](#nen-don-vi); sau Kiểm tra có [Nhiệm vụ 30](#SK-DV) nếu chưa gặp. Các giai đoạn khác vẫn cần câu phù hợp chưa xem đề hoặc lời giải, không lấy trước câu sau Kiểm tra. |
-| Trung bình/tức thời | Dùng đạo hàm cho mức tăng chính xác trên khoảng | “Trên khoảng hay tại thời điểm?” Xem [1.2](#bh-12) | Sau Luyện tập: [Nhiệm vụ 26.2](#nv-24); Sau Kiểm tra: [Nhiệm vụ 29.1](#nv-27); Sau Ôn lại: [Nhiệm vụ 35.1](#nv-29). |
-| Đại lượng và tốc độ | Lấy độ cao làm vận tốc; lẫn vận tốc/gia tốc | “Đang đọc giá trị hay tốc độ thay đổi?” Xem [1.2](#bh-12) | [Nhiệm vụ 14](#nv-14) nếu chưa gặp; sau Kiểm tra [Nhiệm vụ 32](#SK-CD); Sau Ôn lại [Nhiệm vụ 35.1](#nv-29). Câu chi phí không xác nhận trọn phần chuyển động. |
-| Chi phí biên | Viết đạo hàm bằng hiệu hữu hạn | “Chính xác hay xấp xỉ?” Tính cả hai để đối chiếu; xem [1.3](#bh-13) | Sau Luyện tập [Nhiệm vụ 26.2](#nv-24); Sau Kiểm tra [Nhiệm vụ 29.1](#nv-27). Sau Ôn lại nếu đã xem hết đề hoặc lời giải, cần câu mới đúng chi phí. |
-| Đại lượng phụ thuộc | Tăng chiều cao nhưng giữ nguyên đáy | “Điều gì buộc đổi theo?” Dùng ràng buộc; xem [2.1](#bh-21) | Sau Luyện tập [Nhiệm vụ 26.1](#nv-24); Sau Kiểm tra [Nhiệm vụ 28](#nv-26); lỗi riêng cắt hộp cần câu cắt hộp mới nếu [Nhiệm vụ 06](#nv-06) đã xem đề hoặc lời giải. |
-| Tập xác định của biểu thức và các giá trị thực hiện được | Nhận kích thước không dương hoặc vượt công suất | “Tính được nhưng làm được không?” Xem [2.1](#bh-21), [2.2](#bh-22) | Sau Luyện tập [Nhiệm vụ 26.1](#nv-24); Sau Kiểm tra [Nhiệm vụ 28](#nv-26); Sau Ôn lại [Nhiệm vụ 34.1](#nv-28). |
-| Quan hệ chưa có căn cứ | Tự giả định giá–lượng luôn tuyến tính | “Dữ kiện nào cho phép viết?” Chỉ dùng quan hệ được cho; xem [2.2](#bh-22) | Sau Ôn lại [Nhiệm vụ 34.1](#nv-28), gồm câu về giới hạn. Sau Kiểm tra dùng [Nhiệm vụ 31](#SK-GL) nếu chưa gặp. Sau Luyện tập, xem [thẻ mô hình](#nen-mo-hinh); nếu đã xem đề hoặc lời giải của nhiệm vụ trong thẻ thì cần câu khác, không lấy câu sau Kiểm tra dùng trước. |
-| Ứng viên và tối ưu toàn tập đang xét | Giải đạo hàm bằng không rồi dừng | “Đã loại mọi phương án khác chưa?” Xem [3](#bh-03) | Sau Luyện tập [Nhiệm vụ 26.1](#nv-24); Sau Kiểm tra [Nhiệm vụ 28](#nv-26); Sau Ôn lại [Nhiệm vụ 34.1](#nv-28). |
-| Mức tiến tới và mức đạt | Gọi giới hạn là giá trị nhỏ nhất | “Có điểm được phép nào đạt đúng mức đó?” Xem [3](#bh-03) | Sau Luyện tập [Nhiệm vụ 27.2](#nv-25); Sau Ôn lại [Nhiệm vụ 34.2](#nv-28). Sau Kiểm tra dùng [Nhiệm vụ 33](#SK-GH) nếu chưa gặp, không dùng trước [Nhiệm vụ 34](#nv-28). |
-| Nghiệm liên tục và chọn nguyên | Làm tròn thay so giá trị | “Đang tối ưu khoảng cách hay hàm mục tiêu?” Xem [4](#bh-04) | Sau Luyện tập [Nhiệm vụ 27.1](#nv-25); Sau Kiểm tra [Nhiệm vụ 29.2](#nv-27); Sau Ôn lại [Nhiệm vụ 35.2](#nv-29). |
-| Đáp số và kết luận | Báo biến phụ, quên đơn vị, ngoại suy | “Người hỏi cần thực hiện gì?” Thế lại ràng buộc; xem [5](#bh-05) | Các bài [Nhiệm vụ 26](#nv-24)–35 theo ngữ cảnh; phải đọc phần kết luận, không chỉ đáp số. |
+| Chọn đại lượng | Ghi số tiền cả lô thay cho chi phí mỗi sản phẩm. | **Đề hỏi tổng hay trung bình?** Ghi tên và đơn vị như ở [Tên và đơn vị](#bh-11). | **Sau Luyện tập:** [Nhiệm vụ 26, ý 2](#nv-24-y2). **Sau Kiểm tra:** [Nhiệm vụ 29, ý 1](#nv-27-y1). |
+| Doanh thu và lợi nhuận | Dùng tiền thu được làm đáp số lợi nhuận, chưa trừ một khoản chi. | **Khoản nào đổi theo lượng bán, khoản nào cố định?** Đọc [cách lập hàm lợi nhuận](#bh-22) và viết hai khoản chi riêng. | **Sau Kiểm tra:** [Nhiệm vụ 31](#SK-GL). **Sau Ôn lại:** [Nhiệm vụ 34, ý 1](#nv-28-y1). |
+| Đơn vị của biến | Thế số sản phẩm trực tiếp vào biến đo bằng nghìn sản phẩm. | **Một đơn vị của biến ứng với bao nhiêu sản phẩm?** Đọc [Tên và đơn vị](#bh-11), đổi cả giá trị đang xét và số gia. | **Khi cần Ôn nền:** [Nhiệm vụ 24](#N01-Q). **Sau Kiểm tra:** [Nhiệm vụ 30](#SK-DV). |
+| Trung bình/tức thời | Lấy vận tốc tại một đầu đoạn làm vận tốc trung bình trên đoạn. | **Đề cho một thời điểm hay hai mốc?** Dùng hiệu tọa độ chia thời gian hoặc đạo hàm tại một mốc như ở [Tốc độ thay đổi](#bh-12). | **Trong hoặc sau Luyện tập:** [Nhiệm vụ 04](#nv-04) nếu chưa làm. **Sau Kiểm tra:** [Nhiệm vụ 32](#SK-CD). **Sau Ôn lại:** [Nhiệm vụ 35, ý 1](#nv-29-y1). |
+| Đại lượng và tốc độ | Ghi độ cao với đơn vị m/s hoặc lấy thời điểm cao nhất làm thời điểm đi lên nhanh nhất. | **Em đang tối ưu độ cao hay vận tốc?** Xem [Tốc độ thay đổi](#bh-12); đọc tên đại lượng trước khi dùng dấu đạo hàm. | **Trong hoặc sau Luyện tập:** [Nhiệm vụ 14](#nv-14) kiểm vị trí, vận tốc và gia tốc. **Sau Kiểm tra:** [Nhiệm vụ 32](#SK-CD) kiểm cả hai thời điểm. **Sau Ôn lại:** [Nhiệm vụ 35, ý 1](#nv-29-y1) chỉ kiểm ba đại lượng, chưa so hai thời điểm cực đại. |
+| Chi phí biên | Đặt dấu bằng giữa đạo hàm và hiệu chi phí khi tăng một đơn vị. | **Đang tìm tốc độ tại một mức hay hiệu giữa hai mức?** Tính cả hai như ở [Chi phí biên](#bh-13). | **Sau Luyện tập:** [Nhiệm vụ 26, ý 2](#nv-24-y2). **Sau Kiểm tra:** [Nhiệm vụ 29, ý 1](#nv-27-y1). Sau Ôn lại có thể dùng [Nhiệm vụ 24](#N01-Q) nếu chưa gặp; câu ngắn ở Nhiệm vụ 21 đã làm chỉ dùng đối chiếu. |
+| Đại lượng phụ thuộc | Đổi cạnh vuông góc tường mà vẫn giữ nguyên cạnh dọc tường dù tổng độ dài rào cố định. | **Phần còn lại của hàng rào thay đổi bao nhiêu?** Vẽ hoặc đếm các cạnh rồi dùng [ràng buộc](#bh-21). | **Sau Luyện tập:** [Nhiệm vụ 26, ý 1](#nv-24-y1). **Sau Kiểm tra:** [Nhiệm vụ 28](#nv-26), có thêm vách ngăn. Cần phân biệt các đoạn cùng chiều dài trước khi lập hàm. |
+| Tập xác định của biểu thức và các giá trị thực hiện được | Giữ kích thước không dương hoặc lượng vượt công suất. | **Giá trị thay vào được có thỏa điều kiện thực hiện không?** Đọc [Chọn biến và lập ràng buộc](#bh-21) hoặc [Lập hàm lợi nhuận](#bh-22). | Với kích thước: **Sau Luyện tập** [Nhiệm vụ 26, ý 1](#nv-24-y1), **Sau Kiểm tra** [Nhiệm vụ 28](#nv-26). Với công suất: **Khi cần Ôn nền** [Nhiệm vụ 25](#N02-Q), **Sau Ôn lại** [Nhiệm vụ 34, ý 1](#nv-28-y1). |
+| Quan hệ chưa có căn cứ | Từ vài cặp giá và lượng, áp dụng cùng quy luật cho mọi mức. | **Quy luật là giả thiết của đề hay suy ra chắc chắn từ những số đã đo?** Đối chiếu [Lập hàm lợi nhuận](#bh-22). | **Sau Kiểm tra:** [Nhiệm vụ 31](#SK-GL), bác việc suy quy luật từ ba cặp. **Sau Ôn lại:** [Nhiệm vụ 34, ý 1](#nv-28-y1), chỉ ra kết luận phải tính lại khi giả thiết đổi. |
+| Ứng viên và tối ưu toàn tập đang xét | Giải đạo hàm bằng 0 rồi gắn nhãn “tối ưu” mà chưa loại các phương án khác. | **Căn cứ nào loại được mọi phương án còn lại, kể cả biên được phép?** Xem [Chứng minh tối ưu](#bh-03). | **Sau Luyện tập:** [Nhiệm vụ 26, ý 1](#nv-24-y1). **Sau Kiểm tra:** [Nhiệm vụ 28](#nv-26). **Sau Ôn lại:** [Nhiệm vụ 34, ý 1](#nv-28-y1), nghiệm tốt nhất ở biên nguyên. |
+| Mức tiến tới và mức đạt | Gọi giới hạn là giá trị nhỏ nhất dù không đạt ở bất kì sản lượng được phép nào. | **Có giá trị của biến nào cho đúng mức đó?** Kiểm việc đạt và điều kiện về sản lượng như ở [Chứng minh tối ưu](#bh-03). | **Sau Luyện tập:** [Nhiệm vụ 27, ý 2](#nv-25-y2). **Sau Kiểm tra:** [Nhiệm vụ 33](#SK-GH). **Sau Ôn lại:** [Nhiệm vụ 34, ý 2](#nv-28-y2). |
+| Nghiệm liên tục và chọn nguyên | Làm tròn số lô tốt nhất trong bài liên tục mà không so chi phí hai phía. | **Hai ứng viên nguyên kề nhau cho cùng thứ tự như khoảng cách không?** Xem [Chọn phương án nguyên](#bh-04). | **Sau Luyện tập:** [Nhiệm vụ 27, ý 1](#nv-25-y1), làm tròn cho kết quả sai. **Sau Kiểm tra:** [Nhiệm vụ 29, ý 2](#nv-27-y2). **Sau Ôn lại:** [Nhiệm vụ 35, ý 2](#nv-29-y2). |
+| Đáp số và kết luận | Chỉ ghi số lần giảm, bỏ giá và lượng tương ứng hoặc khuyên dùng kết quả ngoài giả thiết. | **Người hỏi cần giá, lượng hay sản lượng? Kết luận còn đúng với điều kiện nào?** Thế lại và ghi đơn vị như ở [Kết luận theo tình huống](#bh-05). | **Sau Kiểm tra:** [Nhiệm vụ 31](#SK-GL) đọc giá/lượng và [Nhiệm vụ 33](#SK-GH) kiểm điều kiện khuyến nghị. **Sau Ôn lại:** [Nhiệm vụ 34, ý 1](#nv-28-y1) giải thích lại khi quan hệ giá–lượng đổi. |
 :::
 
-Chọn bài theo nơi phát hiện dưới đây; mỗi ý chỉ xác nhận phân biệt mà nó thực sự yêu cầu.
-
-### Sau Luyện tập {#sua-sau-luyen data-zo-context="after:area.practice"}
+### Sau Luyện tập {#sua-sau-luyen data-zo-context="after:area.practice" data-zo-review-disclosure="closed"}
 
 #### Nhiệm vụ 26 — Quan hệ và mức thay đổi {#nv-24 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV24" data-zo-function="function.remediation" data-zo-number="26"}
 
-1. Dùng $36$ m rào ba cạnh một hình chữ nhật tựa tường. Lập mô hình diện tích, điều kiện của biến và tìm kích thước tốt nhất. Nêu giả thiết của hình.
-2. Cho tổng chi phí $C(x)=\frac{1}{20}x^2+2x+60$ nghìn đồng. Tại $10$ sản phẩm, tính tổng chi phí, chi phí trung bình, chi phí biên và mức tăng chính xác khi làm thêm một sản phẩm; phân biệt đơn vị và nghĩa.
+1. []{#nv-24-y1}Dùng $36$ m rào ba cạnh một hình chữ nhật tựa tường. Lập mô hình diện tích, điều kiện của biến và tìm kích thước tốt nhất. Nêu giả thiết về cạnh sát tường và các đoạn hàng rào.
+2. []{#nv-24-y2}Cho tổng chi phí $C(x)=\frac{1}{20}x^2+2x+60$ nghìn đồng. Tại $10$ sản phẩm, tính tổng chi phí, chi phí trung bình, chi phí biên và mức tăng chính xác khi làm thêm một sản phẩm; phân biệt đơn vị và nghĩa.
 
 [Xem lời giải](#lg-24)
 
 #### Nhiệm vụ 27 — Nguyên và sự đạt được {#nv-25 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV25" data-zo-function="function.remediation" data-zo-number="27"}
 
-1. Chi phí trung bình $F(n)=5n+\frac{31}{n}$ triệu đồng/lô, $n\in\{1;2;\ldots;6\}$. Tìm tối ưu và kiểm xem làm tròn nghiệm liên tục có cho đúng không.
-2. Cho $A(x)=7+\frac{8}{x}$, $x\ge2$. Có giá trị nhỏ nhất không? Nếu giới hạn thêm $x\le8$ thì sao?
+1. []{#nv-25-y1}Chi phí trung bình $F(n)=5n+\frac{31}{n}$ triệu đồng/lô, $n\in\{1;2;\ldots;6\}$. Tìm số lô cho chi phí trung bình nhỏ nhất. Nếu trước hết cho số lô nhận giá trị thực trên $[1;6]$, làm tròn giá trị cho chi phí thấp nhất có cho đúng số lô cần chọn không?
+2. []{#nv-25-y2}Cho $A(x)=7+\frac{8}{x}$, $x\ge2$. Có giá trị nhỏ nhất không? Nếu giới hạn thêm $x\le8$ thì sao?
 
 [Xem lời giải](#lg-25)
 
 Sau khi tự làm và đối chiếu, quay về [Điểm dừng 02](#cp-02), [03](#cp-03) hoặc [04](#cp-04) đã gọi hỗ trợ. Chỉ ghi xác nhận cho ý đúng và tự lực, không chứng nhận cả chặng.
 
-### Sau Kiểm tra {#sua-sau-kiem data-zo-context="after:area.test"}
+### Sau Kiểm tra {#sua-sau-kiem data-zo-context="after:area.test" data-zo-review-disclosure="closed"}
 
 #### Nhiệm vụ 28 — Thêm một vách ngăn {#nv-26 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV26" data-zo-function="function.remediation" data-zo-number="28"}
 
 Một khu đất chữ nhật dựa vào tường được chia thành hai ô bằng một hàng rào bên trong vuông góc tường. Tổng hàng rào cho ba cạnh ngoài và một vách ngăn là $60$ m; không rào cạnh sát tường. Tìm kích thước ngoài cho tổng diện tích lớn nhất. Vì sao không dùng ngay quan hệ rào ba cạnh của bài không có vách ngăn?
 
-![Hình 05 — Vách ngăn làm thay đổi ràng buộc, dù hình ngoài vẫn là chữ nhật.](hinh/khu_dat_co_vach.svg){fig-alt="Khu đất sát tường có thêm một vách ngăn vuông góc tường; tổng cộng ba đoạn chiều x và một đoạn chiều y cần rào."}
+![Vách ngăn làm thay đổi ràng buộc, dù hình ngoài vẫn là chữ nhật.](hinh/khu_dat_co_vach.svg){fig-alt="Khu đất sát tường có thêm một vách ngăn vuông góc tường; tổng cộng ba đoạn chiều x và một đoạn chiều y cần rào."}
 
 [Xem lời giải](#lg-26)
 
 #### Nhiệm vụ 29 — Chi phí biên và lựa chọn nguyên {#nv-27 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV27" data-zo-function="function.remediation" data-zo-number="29"}
 
-1. Cho $C(x)=\frac{1}{4}x^2+6x+40$ nghìn đồng. Tính chi phí biên tại $x=8$, mức tăng chính xác từ $8$ lên $9$, tổng và trung bình tại $8$; diễn giải.
-2. Cho $F(n)=3n+\frac{19}{n}$ triệu đồng/lô, $n\in\{1;2;\ldots;6\}$. Tìm chi phí trung bình nhỏ nhất; chứng minh đã xét đủ ứng viên.
+1. []{#nv-27-y1}Cho $C(x)=\frac{1}{4}x^2+6x+40$ nghìn đồng. Tính chi phí biên tại $x=8$, mức tăng chính xác từ $8$ lên $9$, tổng và trung bình tại $8$; diễn giải.
+2. []{#nv-27-y2}Cho $F(n)=3n+\frac{19}{n}$ triệu đồng/lô, $n\in\{1;2;\ldots;6\}$. Tìm chi phí trung bình nhỏ nhất; chứng minh đã xét đủ ứng viên.
 
 [Xem lời giải](#lg-27)
 
-Chỉ dùng các câu bổ sung sau khi đã kết thúc lượt Kiểm tra và khi câu còn chưa gặp. Chọn đúng lỗi cần kiểm; không phải làm cả bốn. Kết quả ghi ở phần sau hỗ trợ, không cộng ngược vào lượt Kiểm tra.
+Sau khi kết thúc Kiểm tra, chọn bài em chưa gặp trong Nhiệm vụ 30–33 theo bước cần kiểm. Ghi kết quả riêng với bài Kiểm tra.
 
 #### Nhiệm vụ 30 — Quy mô sản xuất {#SK-DV .zo-learning-task data-zo-type="task" data-zo-task="G05-SK-DV" data-zo-function="function.remediation" data-zo-number="30"}
 
@@ -904,9 +1285,13 @@ Tổng chi phí $C(x)=x^2+20x+50$ triệu đồng, $x$ đo bằng nghìn sản p
 
 #### Nhiệm vụ 31 — Giá bán và năng lực cung ứng {#SK-GL .zo-learning-task data-zo-type="task" data-zo-task="G05-SK-GL" data-zo-function="function.remediation" data-zo-number="31"}
 
-Ở giá $50$ nghìn đồng/sản phẩm, dự kiến bán $24$ sản phẩm/ngày. Giả thiết mỗi lần giảm $2$ nghìn đồng làm lượng bán tăng $4$ sản phẩm; áp dụng tối đa $8$ lần giảm nguyên. Chi phí $20$ nghìn đồng/sản phẩm và $120$ nghìn đồng/ngày cố định; công suất $38$ sản phẩm/ngày. Lập mô hình và chọn phương án lợi nhuận lớn nhất. Một bạn cho rằng chỉ cần biết các cặp giá–lượng $(50;24)$, $(48;28)$, $(46;32)$ là đã chứng minh được quy luật ở mọi mức giá. Em có đồng ý không?
+<!-- zo-section SK-GL block-reading-copy -->
+
+Ở giá $50$ nghìn đồng/sản phẩm, dự kiến bán $24$ sản phẩm/ngày. Giả thiết mỗi lần giảm $2$ nghìn đồng làm lượng bán tăng $4$ sản phẩm; áp dụng tối đa $8$ lần giảm nguyên. Chi phí $20$ nghìn đồng/sản phẩm và $120$ nghìn đồng/ngày cố định. Loại những mức giá có lượng bán dự kiến vượt $38$ sản phẩm/ngày. Lập mô hình và chọn phương án lợi nhuận lớn nhất. Một bạn cho rằng chỉ cần biết các cặp giá–lượng $(50;24)$, $(48;28)$, $(46;32)$ là đã chứng minh được quy luật ở mọi mức giá. Em có đồng ý không?
 
 [Xem lời giải](#lg-SK-GL)
+
+<!-- /zo-section -->
 
 #### Nhiệm vụ 32 — Đọc mô hình chuyển động {#SK-CD .zo-learning-task data-zo-type="task" data-zo-task="G05-SK-CD" data-zo-function="function.remediation" data-zo-number="32"}
 
@@ -922,19 +1307,23 @@ Chi phí trung bình $A(x)=6+\frac{15}{x}$ triệu đồng/tấn, mô hình xét
 
 Quay về [Điểm dừng 05](#cp-05), giữ kết quả lượt Kiểm tra gốc riêng kết quả sau sửa. Chưa có câu mới đo đúng lỗi thì ghi chưa xác nhận; không sửa kết quả gốc thành đạt.
 
-### Sau Ôn lại {#sua-sau-on data-zo-context="after:area.review"}
+### Sau Ôn lại {#sua-sau-on data-zo-context="after:area.review" data-zo-review-disclosure="closed"}
 
 #### Nhiệm vụ 34 — Công suất và giới hạn mô hình {#nv-28 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV28" data-zo-function="function.remediation" data-zo-number="34"}
 
-1. Ở giá $30$ nghìn đồng/sản phẩm, dự kiến bán $40$ sản phẩm/ngày. Mỗi lần giảm $1$ nghìn đồng làm tăng $4$ sản phẩm/ngày theo mô hình, tối đa $10$ lần giảm nguyên. Chi phí mỗi sản phẩm $10$ nghìn đồng, chi phí cố định $80$ nghìn đồng/ngày; công suất $56$ sản phẩm/ngày. Chọn giá, lượng và lợi nhuận tối ưu. Nếu quan hệ giá–lượng thực khác giả thiết thì kết luận nào cần xem lại?
-2. Cho $A(x)=2+\frac{10}{x}$, $x\ge1$. Sửa kết luận “nhỏ nhất bằng $2$” và chỉ ra điều thiếu nếu muốn khuyến nghị một sản lượng cụ thể.
+<!-- zo-section nv-28 block-reading-copy -->
+
+1. []{#nv-28-y1}Ở giá $30$ nghìn đồng/sản phẩm, dự kiến bán $40$ sản phẩm/ngày. Mỗi lần giảm $1$ nghìn đồng làm tăng $4$ sản phẩm/ngày theo mô hình, tối đa $10$ lần giảm nguyên. Chi phí mỗi sản phẩm $10$ nghìn đồng, chi phí cố định $80$ nghìn đồng/ngày. Loại những mức giá có lượng bán dự kiến vượt $56$ sản phẩm/ngày. Chọn giá, lượng và lợi nhuận tối ưu. Nếu quan hệ giá–lượng thực khác giả thiết thì kết luận nào cần xem lại?
+2. []{#nv-28-y2}Cho $A(x)=2+\frac{10}{x}$, $x\ge1$. Sửa kết luận “nhỏ nhất bằng $2$” và chỉ ra điều thiếu nếu muốn khuyến nghị một sản lượng cụ thể.
 
 [Xem lời giải](#lg-28)
 
+<!-- /zo-section -->
+
 #### Nhiệm vụ 35 — Tự phân biệt và tự chọn {#nv-29 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV29" data-zo-function="function.remediation" data-zo-number="35"}
 
-1. Cho $s(t)=2t^2+t$ mét, $0\le t\le3$ giây. Tính vận tốc trung bình trên $[1;2]$, vận tốc và gia tốc tại $t=2$, giải thích sự khác nhau.
-2. Chi phí trung bình $F(n)=n+\frac{13}{n}$ triệu đồng/lô, $n\in\{1;2;\ldots;8\}$. Tìm lựa chọn tối ưu và giải thích.
+1. []{#nv-29-y1}Cho $s(t)=2t^2+t$ mét, $0\le t\le3$ giây. Tính vận tốc trung bình trên $[1;2]$, vận tốc và gia tốc tại $t=2$, giải thích sự khác nhau.
+2. []{#nv-29-y2}Chi phí trung bình $F(n)=n+\frac{13}{n}$ triệu đồng/lô, $n\in\{1;2;\ldots;8\}$. Tìm lựa chọn tối ưu và giải thích.
 
 [Xem lời giải](#lg-29)
 
@@ -942,241 +1331,305 @@ Quay về Điểm dừng [06](#cp-06), [07](#cp-07) hoặc [08](#cp-08) đã g�
 
 ## Nhật kí {#nhat-ky}
 
-[]{#nhat-ki}
+<!-- zo-section nhat-ky reading-structured -->
 
+<a id="nhat-ki"></a>
 
-Bản ghi ngắn dùng khi cần quyết định bước tiếp theo, không bắt ghi sau từng câu:
+::: {#huong-dan-ghi-nhat-ki}
 
-1. **Em đã tự làm gì?** Ghi nhiệm vụ, ngày làm và có xem trước hay dùng trợ giúp không.
-2. **Bước nào còn thiếu căn cứ?** Chép một dòng của bài gốc và nói vì sao cần sửa.
-3. **Em sửa gì và kiểm bằng câu nào?** Phân biệt đọc lời giải, làm lại câu cũ và tự làm câu phù hợp chưa gặp; chưa làm thì ghi kế hoạch.
-4. **Kết quả thực và hẹn tiếp theo?** Ghi điều đã xác nhận, điều chưa xác nhận và ngày kiểm lại; không điền trước là đạt.
+{{< include ../_dung_chung/huong_dan_ghi_nhat_ki.qmd >}}
 
-**Ví dụ giả lập của học liệu này.** “Nhiệm vụ 19: em đã chọn $k=4$ nhưng chưa kiểm công suất. Khi thế lại, lượng bán $80$ vượt giới hạn $75$, nên phải giữ $k\in\{0;1;2;3\}$. Em đã xem phần điều kiện của lời giải; kết quả này là sau hỗ trợ. Dự định tự làm Nhiệm vụ 31 nếu chưa gặp để kiểm lại lập quan hệ và công suất; chưa làm nên chưa xác nhận. Em sẽ ghi ngày kiểm thực tế và hẹn Ôn lại sau khi đủ bằng chứng cho lượt chính.” Đây là ví dụ cách ghi, không phải kết quả của em.
+:::
 
-<details class="zo-learning-guidance">
-<summary>Mẫu Nhật kí đầy đủ 14 trường khi cần lưu chi tiết</summary>
+<h3 id="ghi-nhanh-nhat-ki">Ghi nhanh</h3>
 
-[]{#mau-nhat-ki}
+**Ví dụ về một đoạn nhật kí.**
 
-{{< include ../_dung_chung/nhat_ki_hoc_tap.qmd >}}
+> Ngày 22/10, khi đối chiếu [Nhiệm vụ 19, ý 1](#nv-19) ở [Điểm dừng 05](#cp-05), mình thấy đã chọn giảm giá $4$ lần dù lượng bán dự kiến là $80$ sản phẩm/ngày, vượt công suất $75$. Mình đọc lại [cách lập hàm lợi nhuận](#bh-22) và bấm Xem lời giải sau khi kết thúc lượt. Dùng $60+5k\le75$ cùng điều kiện nguyên, mình sửa tập số lần giảm thành $\{0;1;2;3\}$ rồi mới so lợi nhuận. Mình giữ kết quả Kiểm tra cũ. Mình chưa thử bài mới: sẽ làm [Nhiệm vụ 31](#SK-GL), tự ghi các mức giá khả thi trước khi tính lợi nhuận. Ngày 25/10, mình hẹn kiểm riêng lỗi này bằng một bài tương đương chưa làm.
+
+<h3 id="ghi-chi-tiet-nhat-ki" data-anchor-id="mau-nhat-ki-chi-tiet">Ghi chi tiết</h3>
+
+<details id="mau-nhat-ki-chi-tiet" class="r1-details zo-learning-guidance zo-learning-disclosure zo-block zo-block-gray">
+<summary class="zo-block-title zo-learning-summary"><span id="mau-nhat-ki"></span>Xem mẫu và ví dụ</summary>
+
+:::: {.zo-block-body}
+
+**Mẫu trống**
+
+::: {#r1-table-t13 .table-scroll}
+
+| Trường | Em ghi |
+| --- | --- |
+| Ngày–giờ | … |
+| Gói / mục tiêu | … |
+| Nguồn phát hiện | … |
+| Bài làm ban đầu | … |
+| Mức hỗ trợ ban đầu | … |
+| Bằng chứng quan sát | … |
+| Phân loại | … |
+| Mã lỗi hoặc mã Nền | … |
+| Hành động | … |
+| Bài khắc phục mới | … |
+| Trạng thái sau sửa | … |
+| Hẹn Ôn lại | … |
+| Kết quả sau khoảng trễ | … |
+| Quyết định tiếp theo | … |
+
+:::
+
+**Ví dụ điền mẫu**
+
+::: {#r1-table-t18 .table-scroll}
+
+| Trường | Ví dụ ghi |
+| --- | --- |
+| Ngày–giờ | 22/10/2026, 19:40 |
+| Gói / mục tiêu | Ứng dụng đạo hàm trong thực tiễn: dùng công suất để lọc phương án trước khi so lợi nhuận. |
+| Nguồn phát hiện | [Nhiệm vụ 19, ý 1](#nv-19), khi đối chiếu ở [Điểm dừng 05](#cp-05) sau Kiểm tra. |
+| Bài làm ban đầu | “Giảm giá $4$ lần là phương án tốt nhất.” |
+| Mức hỗ trợ ban đầu | Tự làm; chưa xem gợi ý hoặc lời giải khi nộp bài. |
+| Bằng chứng quan sát | Thay $k=4$ vào $60+5k$ cho $80$ sản phẩm/ngày, trong khi giới hạn là $75$. |
+| Phân loại | Đã dùng điều kiện nguyên nhưng chưa kiểm công suất. |
+| Mã lỗi hoặc mã Nền | [Tra lỗi: Tập xác định của biểu thức và các giá trị thực hiện được](#g05-table-06). |
+| Hành động | Đọc lại [Lập hàm lợi nhuận](#bh-22) và bấm Xem lời giải sau khi kết thúc lượt. Dùng $60+5k\le75$ và điều kiện nguyên để sửa tập lựa chọn thành $\{0;1;2;3\}$, rồi chỉ so các lựa chọn ấy ở ý 1. |
+| Bài khắc phục mới | [Nhiệm vụ 31](#SK-GL), nhóm Sau Kiểm tra: tự lập bất phương trình công suất, liệt kê các số lần giảm được phép rồi mới so lợi nhuận. Chỉ tính là tự kiểm nếu chưa làm và chưa xem lời giải. |
+| Trạng thái sau sửa | Chưa thử lại. |
+| Hẹn Ôn lại | 25/10/2026: kiểm riêng việc xét công suất bằng bài tương đương chưa làm. Lịch Ôn lại toàn chuyên đề tính riêng. |
+| Kết quả sau khoảng trễ | Chưa kiểm lại. |
+| Quyết định tiếp theo | Quay về [Điểm dừng 05](#cp-05) rà ý 1, giữ kết quả Kiểm tra ban đầu, rồi tự làm Nhiệm vụ 31. |
+
+:::
+
+::::
 
 </details>
 
-## Lời giải {#loi-giai}
+<!-- /zo-section -->
 
-Chỉ đối chiếu sau khi tự làm; riêng Kiểm tra, kết thúc toàn lượt trước khi đọc. Mỗi lời giải dưới đây nêu kết quả và phần giải thích cần có. Cách giải khác đúng điều kiện và chứng minh đủ vẫn được chấp nhận.
+## Lời giải {#loi-giai data-zo-solution-prompts="true"}
 
-### Bài học — Khởi động {#muc-phu-1}
+::: {#cach-thuc-hien-dung-loi-giai}
+<!-- zo-section cach-thuc-hien-dung-loi-giai solution-guide -->
 
-##### Nhiệm vụ 01 — Cần tối đa đại lượng nào? {#lg-01}
+{{< include ../_dung_chung/huong_dan_doi_chieu_loi_giai.qmd >}}
 
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<!-- /zo-section -->
+:::
+
+### Bài học {#muc-phu-1 data-zo-solution-group="true"}
+
+#### Khởi động {#lg-khoi-dong}
+
+<details id="lg-01" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 01 — Cần tối đa đại lượng nào?</summary>
 
 
 Tối đa $P(x)=R(x)-C(x)$. Với $x>0$, $G(x)=\frac{C(x)}{x}$ nên $C(x)=xG(x)$. $R,C,P$ có đơn vị nghìn đồng, $G$ nghìn đồng/sản phẩm nếu $x$ là số sản phẩm. Đúng công thức nhưng không phân biệt tổng và trung bình thì chưa đủ giải thích.
 
+::: {.answer-link}
+[Xem đề bài](#nv-01)
+:::
+
 </details>
 
-[Xem đề bài](#nv-01)
-
-##### Nhiệm vụ 02 — Tính được nhưng có làm được không? {#lg-02}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-02" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 02 — Tính được nhưng có làm được không?</summary>
 
 
 Cần $x>0$ và $24-2x>0$, do đó $0<x<12$. Với $x=0$ không có chiều cao; với $x=12$ đáy có cạnh bằng $0$. Cả hai đều không tạo hộp có ba kích thước dương dù đa thức vẫn tính được.
 
+::: {.answer-link}
+[Xem đề bài](#nv-02)
+:::
+
 </details>
 
-[Xem đề bài](#nv-02)
-
-##### Nhiệm vụ 03 — Một phương trình đã đủ chưa? {#lg-03}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-03" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 03 — Một phương trình đã đủ chưa?</summary>
 
 
 Cần biết $x$ được phép nhận giá trị nào, có phải nguyên không, $F$ biểu thị gì, đang tìm lớn nhất hay nhỏ nhất. Phải kiểm $5$ khả thi và chứng minh tính tốt nhất bằng biến thiên hoặc xét đủ ứng viên phù hợp, kể cả biên. Phương trình đạo hàm chỉ cho ứng viên, không tự chứng minh tối ưu.
 
+::: {.answer-link}
+[Xem đề bài](#nv-03)
+:::
+
 </details>
 
-[Xem đề bài](#nv-03)
+[]{#muc-phu-2}
 
-### Bài học — Nhiệm vụ tự làm {#muc-phu-2}
-
-##### Nhiệm vụ 04 — Đại lượng và thời điểm {#lg-04}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-04" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 04 — Đại lượng và thời điểm</summary>
 
 
 $s(0)=0$, $s(2)=8$, vận tốc trung bình $\frac{8-0}{2-0}=4$ m/s. $v(t)=2t+2$, $v(2)=6$ m/s; $a(t)=2$, nên gia tốc $2$ m/s$^2$. $s(2)=8$ m là tọa độ, khác cả nghĩa và đơn vị với vận tốc.
 
+::: {.answer-link}
+[Xem đề bài](#nv-04)
+:::
+
 </details>
 
-[Xem đề bài](#nv-04)
-
-##### Nhiệm vụ 05 — Đơn vị quyết định cách thay số {#lg-05}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-05" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 05 — Đơn vị quyết định cách thay số</summary>
 
 
 $G(x)=\frac{C(x)}{x}=2x+30+\frac{100}{x}$ triệu đồng/nghìn sản phẩm, $x>0$. Sản xuất $2\,000$ sản phẩm tương ứng $x=2$. $C(2)=168$ triệu đồng, $G(2)=84$ triệu đồng/nghìn sản phẩm, tức $84\,000$ đồng/sản phẩm. Thay $x=2\,000$ sẽ mô tả $2\,000\,000$ sản phẩm, sai quy mô.
 
-</details>
-
+::: {.answer-link}
 [Xem đề bài](#nv-05)
-
-##### Nhiệm vụ 06 — Tấm bìa không còn vuông {#lg-06}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
-
-
-$V(x)=x(24-2x)(18-2x)$ cm$^3$. Điều kiện $x>0$, $24-2x>0$, $18-2x>0$ cho $0<x<9$. Cạnh ngắn tạo giới hạn chặt hơn; chỉ xét cạnh dài sẽ nhận những phương án không có đáy dương.
+:::
 
 </details>
 
+<details id="lg-06" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 06 — Tấm bìa không còn vuông</summary>
+
+
+$V(x)=x(24-2x)(18-2x)$ cm$^3$. Điều kiện $x>0$, $24-2x>0$, $18-2x>0$ cho $0<x<9$. Cạnh ngắn tạo giới hạn chặt hơn. Đa thức tính được với mọi số thực, còn hộp có ba kích thước dương chỉ khi $0<x<9$.
+
+::: {.answer-link}
 [Xem đề bài](#nv-06)
+:::
 
-##### Nhiệm vụ 07 — Công suất thêm một ràng buộc {#lg-07}
+</details>
 
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-07" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 07 — Công suất thêm một ràng buộc</summary>
 
 
 $100+5k\le130$ cho $k\le6$; kết hợp điều kiện ban đầu, $k\in\{0;1;\ldots;6\}$. $P'(k)=100-10k>0$ trên $[0;6]$, nên chọn $k=6$. Giá $44$ nghìn đồng/sản phẩm, số lượng $130$, lợi nhuận $P(6)=4020$ nghìn đồng/ngày. $k=10$ không khả thi.
 
+::: {.answer-link}
+[Xem đề bài](#nv-07)
+:::
+
 </details>
 
-[Xem đề bài](#nv-07)
-
-##### Nhiệm vụ 08 — Giới hạn của một kết luận {#lg-08}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-08" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 08 — Giới hạn của một kết luận</summary>
 
 
 $B'(x)=-\frac{18}{x^2}<0$, $B(x)>3$ và $\lim_{x\to+\infty}B(x)=3$. Không có giá trị nhỏ nhất trên $[2;+\infty)$. Trên $[2;9]$, hàm giảm nên nhỏ nhất $B(9)=5$, đạt tại $x=9$. Không gọi mức giới hạn $3$ là giá trị đạt được.
 
+::: {.answer-link}
+[Xem đề bài](#nv-08)
+:::
+
 </details>
 
-[Xem đề bài](#nv-08)
-
-##### Nhiệm vụ 09 — Một ứng viên bị loại {#lg-09}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-09" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 09 — Một ứng viên bị loại</summary>
 
 
 Tập là $\{2;4;6\}$. Ta có $F(2)=\frac{101}{2}$, $F(4)=\frac{221}{4}$, $F(6)=\frac{421}{6}$, nên chọn $2$ lô. Cũng có thể dùng hàm tăng với $x>\sqrt{\frac{61}{10}}$ để loại $6$ sau khi so $2,4$. $3$ bị loại bởi điều kiện chẵn, không phải do tính sai giá trị.
 
+::: {.answer-link}
+[Xem đề bài](#nv-09)
+:::
+
 </details>
 
-[Xem đề bài](#nv-09)
-
-##### Nhiệm vụ 10 — Trả về đúng kích thước {#lg-10}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-10" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 10 — Trả về đúng kích thước</summary>
 
 
 Cạnh dọc tường dài $30-2\cdot7{,}5=15$ m. Chọn hai cạnh vuông góc tường dài $7{,}5$ m và cạnh còn lại dài $15$ m, diện tích $112{,}5$ m$^2$; tổng rào $2\cdot7{,}5+15=30$ m. Nếu rào bốn cạnh, quan hệ thành $2x+2y=30$, nên không dùng ngay kết luận của mô hình ba cạnh.
 
+::: {.answer-link}
+[Xem đề bài](#nv-10)
+:::
+
 </details>
 
-[Xem đề bài](#nv-10)
+### Luyện tập {#muc-phu-3 data-zo-solution-group="true"}
 
-### Luyện tập {#muc-phu-3}
-
-##### Nhiệm vụ 11 — Khu trồng cây sát tường {#lg-11}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-11" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 11 — Khu trồng cây sát tường</summary>
 
 
 Gọi $x$ m là cạnh vuông góc tường, $y$ m là cạnh đối diện tường. $2x+y=48$, $x,y>0$, nên $y=48-2x$, $0<x<24$. Diện tích $A(x)=48x-2x^2$, $A'(x)=48-4x$, dương khi $x<12$, âm khi $x>12$. Vì vậy chọn $x=12$, $y=24$, diện tích lớn nhất $288$ m$^2$. Kiểm $2\cdot12+24=48$. Kết quả dùng giả thiết tường đủ dài, không hao chiều dài ở góc và không cần thêm cổng/vách.
 
+![Cạnh sát tường không dùng hàng rào. Phối cảnh không thể hiện tỉ lệ của phương án tối ưu.](hinh/khu_dat_sat_tuong.svg){fig-alt="Khu đất tựa tường; hai cạnh vuông góc tường ký hiệu x, cạnh đối diện tường ký hiệu y; chỉ ba cạnh dùng hàng rào."}
+
+::: {.answer-link}
+[Xem đề bài](#nv-11)
+:::
+
 </details>
 
-[Xem đề bài](#nv-11)
-
-##### Nhiệm vụ 12 — Giá bán thay đổi theo nấc {#lg-12}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-12" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 12 — Giá bán thay đổi theo nấc</summary>
 
 
 Chọn $k\in\{0;1;\ldots;8\}$ lần giảm; giá $40-2k$, lượng $80+10k$. Lợi nhuận theo nghìn đồng/ngày:
 
 $$P(k)=(28-2k)(80+10k)-240=2000+120k-20k^2.$$
 
-Hàm biến thực có $P'(k)=120-40k$, tăng đến $3$ rồi giảm. $3$ nguyên và khả thi, nên giá $34$ nghìn đồng/sản phẩm, lượng $110$ sản phẩm/ngày, lợi nhuận $2180$ nghìn đồng/ngày. Phải trừ cả chi phí biến đổi và cố định; kết luận có điều kiện theo mô hình nhu cầu.
+Hàm biến thực có $P'(k)=120-40k$, tăng đến $3$ rồi giảm. $3$ nguyên và khả thi, nên giá $34$ nghìn đồng/sản phẩm, lượng $110$ sản phẩm/ngày, lợi nhuận $2180$ nghìn đồng/ngày. ***Phải trừ cả chi phí biến đổi và cố định***; kết luận có điều kiện theo mô hình nhu cầu.
 
 Quan hệ $p=40-2k$, $q=80+10k$ dùng giả thiết mỗi bước giá làm lượng bán tăng đều trong phạm vi đã cho. Bảng ba mức giá giúp đọc dữ kiện; tự kéo dài xu hướng ngoài phạm vi ấy không có căn cứ. Nếu giả thiết giá–lượng thay đổi thì phải lập lại hàm lợi nhuận trước khi dùng kết luận tối ưu.
 
+::: {.answer-link}
+[Xem đề bài](#nv-12)
+:::
+
 </details>
 
-[Xem đề bài](#nv-12)
-
-##### Nhiệm vụ 13 — Tổng chi phí và chi phí trung bình {#lg-13}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-13" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 13 — Tổng chi phí và chi phí trung bình</summary>
 
 
 Hàm cần tối ưu là $G(x)=\frac{C(x)}{x}=\frac{1}{2}x+8+\frac{200}{x}$ triệu đồng/tấn, $x\in[10;40]$. Đạo hàm $G'(x)=\frac{1}{2}-\frac{200}{x^2}$ âm khi $10\le x<20$, bằng $0$ tại $20$, dương sau đó. Chọn $20$ tấn/ngày; nhỏ nhất $G(20)=28$ triệu đồng/tấn. Tổng chi phí tăng với $x$ trên đoạn đang xét nên tối thiểu hóa nó sẽ cho mục tiêu khác, không trả lời đề.
 
-</details>
-
+::: {.answer-link}
 [Xem đề bài](#nv-13)
-
-##### Nhiệm vụ 14 — Tọa độ, vận tốc, gia tốc {#lg-14}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
-
-
-$s(1)=2$, $s(2)=4$, vận tốc trung bình là $2$ m/s. $v(t)=3t^2-6t+4=3(t-1)^2+1$, nên $v(2)=4$ m/s; $a(t)=6t-6$, $a(2)=6$ m/s$^2$. Vì $v(t)>0$ trên $[0;3]$, tọa độ tăng suốt khoảng xét. Vận tốc dương không đồng nghĩa gia tốc luôn dương: $a(t)<0$ khi $0\le t<1$.
+:::
 
 </details>
 
+<details id="lg-14" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 14 — Tọa độ, vận tốc, gia tốc</summary>
+
+
+$s(1)=2$ và $s(2)=4$. Vận tốc trung bình trên $[1;2]$ là $\frac{s(2)-s(1)}{2-1}=2$ m/s. $v(t)=3t^2-6t+4=3(t-1)^2+1$, nên $v(2)=4$ m/s; $a(t)=6t-6$, $a(2)=6$ m/s$^2$. Vì $v(t)>0$ trên $[0;3]$, tọa độ tăng suốt khoảng xét. Vận tốc dương không đồng nghĩa gia tốc luôn dương: $a(t)<0$ khi $0\le t<1$.
+
+::: {.answer-link}
 [Xem đề bài](#nv-14)
+:::
 
-##### Nhiệm vụ 15 — Chi phí trên một lô {#lg-15}
+</details>
 
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-15" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 15 — Chi phí trên một lô</summary>
 
 
 $F(n)=8n+\frac{50}{n}$. Hàm biến thực có $F'(x)=8-\frac{50}{x^2}$, giảm đến $x=\frac{5}{2}$ rồi tăng. Trong tập các giá trị nguyên liên tiếp, chỉ cần so $2,3$: $F(2)=41$, $F(3)=\frac{122}{3}<41$. Chọn $3$ lô; chi phí trung bình nhỏ nhất $\frac{122}{3}$ triệu đồng/lô. Các số nguyên nhỏ hơn $2$ hoặc lớn hơn $3$ bị loại bằng biến thiên, không chỉ vì xa nghiệm.
 
-</details>
-
+::: {.answer-link}
 [Xem đề bài](#nv-15)
-
-##### Nhiệm vụ 16 — Thêm công suất thì kết luận đổi {#lg-16}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
-
-
-$A'(x)=-\frac{24}{x^2}<0$, $A(x)>4$ và $\lim_{x\to+\infty}A(x)=4$. Không đạt $4$ ở sản lượng hữu hạn nên không có giá trị nhỏ nhất trên $[2;+\infty)$. Trên $[2;8]$, chọn $x=8$, nhỏ nhất $A(8)=7$ triệu đồng/tấn. Không khuyến nghị tăng vô hạn ngoài khả năng nhà máy; kết luận chỉ đúng khi công thức và giới hạn công suất còn phù hợp.
+:::
 
 </details>
 
+<details id="lg-16" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 16 — Thêm công suất thì kết luận đổi</summary>
+
+
+$A'(x)=-\frac{24}{x^2}<0$, $A(x)>4$ và $\lim_{x\to+\infty}A(x)=4$. Không có sản lượng hữu hạn nào đạt $4$. Hơn nữa, với mỗi $x\ge2$, sản lượng $x+1$ cũng được phép và $A(x+1)<A(x)$ vì $A$ giảm nghiêm ngặt. Vậy trên $[2;+\infty)$, không có sản lượng nào cho chi phí trung bình nhỏ nhất. Trên $[2;8]$, chọn $x=8$, nhỏ nhất $A(8)=7$ triệu đồng/tấn. Không khuyến nghị tăng vô hạn ngoài khả năng nhà máy; kết luận chỉ đúng khi công thức và giới hạn công suất còn phù hợp.
+
+::: {.answer-link}
 [Xem đề bài](#nv-16)
+:::
 
-### Kiểm tra {#muc-phu-4}
+</details>
 
-##### Nhiệm vụ 17 — Hộp từ tấm bìa chữ nhật {#lg-17}
+### Kiểm tra {#lg-kiem-tra data-zo-solution-group="true"}
 
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+[]{#muc-phu-4}
+
+<details id="lg-17" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 17 — Hộp từ tấm bìa chữ nhật</summary>
 
 
 Chiều cao $x$, cạnh đáy $32-2x$ và $20-2x$, điều kiện $0<x<10$. Thể tích
@@ -1185,63 +1638,98 @@ $$V(x)=x(32-2x)(20-2x)=640x-104x^2+4x^3.$$
 
 $$V'(x)=640-208x+12x^2=4(3x-40)(x-4).$$
 
-Trên $(0;4)$ hai thừa số sau cùng đều âm nên đạo hàm dương; trên $(4;10)$ đạo hàm âm. Chọn $x=4$ cm, đáy $24$ cm và $12$ cm, cao $4$ cm, thể tích lớn nhất $1152$ cm$^3$. Nghiệm $\frac{40}{3}$ của đạo hàm không thuộc tập giá trị được phép. Cần đủ lập mô hình, tập giá trị được phép, dấu và kích thước; chỉ ghi $4$ chưa đủ.
+Trên $(0;4)$ hai thừa số sau cùng đều âm nên đạo hàm dương; trên $(4;10)$ đạo hàm âm. Chọn $x=4$ cm, đáy $24$ cm và $12$ cm, cao $4$ cm, thể tích lớn nhất $1152$ cm$^3$. Nghiệm $\frac{40}{3}$ của đạo hàm không thuộc tập giá trị được phép.
+
+**Căn cứ cho điểm (5 điểm)**
+
+- **1 điểm.** Từ điều kiện ba kích thước dương, suy ra $0<x<10$.
+- **1 điểm.** Lập đúng hàm thể tích.
+- **2 điểm.** 1 điểm nếu tìm được ứng viên $x=4$ và loại nghiệm ngoài khoảng, hoặc làm bước tương đương. Thêm 1 điểm nếu chứng minh được thể tích lớn nhất trên toàn khoảng.
+- **1 điểm.** Nêu cạnh hình vuông cần cắt là $4$ cm và ba kích thước của hộp là $24$ cm, $12$ cm, $4$ cm.
+
+::: {.answer-link}
+[Xem đề bài](#nv-17)
+:::
 
 </details>
 
-[Xem đề bài](#nv-17)
-
-##### Nhiệm vụ 18 — Đọc báo cáo chi phí {#lg-18}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-18" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 18 — Đọc báo cáo chi phí</summary>
 
 
 $C(20)=220$ nghìn đồng; chi phí trung bình $\frac{220}{20}=11$ nghìn đồng/sản phẩm. $C'(x)=\frac{x}{5}+5$, nên chi phí biên $C'(20)=9$ nghìn đồng/sản phẩm.
 
 $$C(21)-C(20)=\frac{1}{10}(21^2-20^2)+5=9{,}1$$
 
-nghìn đồng. $9$ là xấp xỉ cho chi phí thêm một sản phẩm, không bằng mức tăng chính xác $9{,}1$. Câu sửa: “$C'(20)$ là tốc độ thay đổi tức thời của tổng chi phí theo sản lượng tại mức $20$ sản phẩm trong mô hình liên tục; tổng chi phí tại mức ấy là $C(20)$.”
+nghìn đồng. Chi phí biên đo tốc độ thay đổi ngay tại mức $20$ sản phẩm. Nhân tốc độ này với mức tăng một sản phẩm cho ước tính $9$ nghìn đồng. Hiệu $C(21)-C(20)$ cho mức tăng chính xác trên cả bước từ $20$ lên $21$. Câu sửa: “$C'(20)$ là tốc độ thay đổi tức thời của tổng chi phí theo sản lượng tại mức $20$ sản phẩm trong mô hình liên tục; tổng chi phí tại mức ấy là $C(20)$.”
+
+**Căn cứ cho điểm (4 điểm)**
+
+- **1 điểm.** Tính đúng chi phí trung bình $11$ nghìn đồng/sản phẩm.
+- **1 điểm.** Tính đúng chi phí biên $9$ nghìn đồng/sản phẩm.
+- **1 điểm.** 0,5 điểm nếu tính đúng mức tăng $9{,}1$ nghìn đồng. Thêm 0,5 điểm nếu giải thích vì sao chi phí biên nhân với mức tăng một sản phẩm chỉ cho mức tăng xấp xỉ.
+- **1 điểm.** 0,5 điểm nếu nêu đúng $C'(20)$ là tốc độ thay đổi tức thời của tổng chi phí theo sản lượng tại mức $20$ sản phẩm. Thêm 0,5 điểm nếu xác định tổng chi phí ở mức đó là $C(20)$.
+
+::: {.answer-link}
+[Xem đề bài](#nv-18)
+:::
 
 </details>
 
-[Xem đề bài](#nv-18)
-
-##### Nhiệm vụ 19 — Giá bán và giới hạn cung ứng {#lg-19}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-19" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 19 — Giá bán và giới hạn cung ứng</summary>
 
 
 Gọi $k$ là số lần giảm: $p=60-2k$, $q=60+5k$. Điều kiện công suất $60+5k\le75$ cho $k\le3$, nên tập giá trị thực hiện được là $\{0;1;2;3\}$. Lợi nhuận:
 
-$$P(k)=(40-2k)(60+5k)-300=2100+80k-10k^2.$$
+$$
+\begin{aligned}
+P(k)&=(40-2k)(60+5k)-300\\
+    &=2100+80k-10k^2.
+\end{aligned}
+$$
 
-$P'(k)=80-20k>0$ trên $[0;3]$, chọn $k=3$. Giá $54$ nghìn đồng/sản phẩm, lượng $75$, lợi nhuận $2250$ nghìn đồng/ngày. Không có giới hạn công suất thì ứng viên $k=4$ cho $80$ sản phẩm, nhưng phương án ấy không được phép trong bài này. Quan hệ giá–lượng vẫn là giả thiết.
+$P'(k)=80-20k>0$ trên $[0;3]$, chọn $k=3$. Giá $54$ nghìn đồng/sản phẩm, lượng $75$, lợi nhuận $2250$ nghìn đồng/ngày. Nếu bỏ giới hạn công suất, tập lựa chọn là các số nguyên từ $0$ đến $12$. Vì $P(k)=2260-10(k-4)^2$, lợi nhuận đạt lớn nhất tại $k=4$. Mức giá khi đó là $52$ nghìn đồng/sản phẩm, dự kiến bán $80$ sản phẩm/ngày và lợi nhuận lớn nhất là $2260$ nghìn đồng/ngày. Mức này cao hơn $2250$ nghìn đồng/ngày đúng $10$ nghìn đồng/ngày. Khi có giới hạn $75$, phương án bán $80$ sản phẩm/ngày bị loại. Hàm lợi nhuận không đổi; điều đổi là tập số lần giảm giá được phép.
+
+**Căn cứ cho điểm (6 điểm)**
+
+- **1 điểm.** Lập đúng quan hệ giá bán và lượng bán theo số lần giảm giá.
+- **1 điểm.** Kết hợp công suất và điều kiện nguyên để xác định $k\in\{0;1;2;3\}$.
+- **1 điểm.** Lập hàm lợi nhuận, trừ cả chi phí trên mỗi sản phẩm và chi phí cố định.
+- **1 điểm.** Chứng minh $k=3$ tối ưu trên tập khả thi bằng biến thiên, so sánh giá trị hoặc cách tương đương.
+- **1 điểm.** Nêu đủ giá $54$ nghìn đồng/sản phẩm, lượng $75$ sản phẩm/ngày và lợi nhuận $2250$ nghìn đồng/ngày.
+- **Ý 2, 1 điểm.** 0,5 điểm nếu chứng minh $k=4$ tối ưu khi bỏ giới hạn và giải thích vì sao phương án này bị loại khi có giới hạn. Thêm 0,5 điểm nếu nêu đúng giá, lượng, lợi nhuận sau khi bỏ giới hạn và so đúng mức chênh $10$ nghìn đồng/ngày.
+
+::: {.answer-link}
+[Xem đề bài](#nv-19)
+:::
 
 </details>
 
-[Xem đề bài](#nv-19)
-
-##### Nhiệm vụ 20 — Hai cách hiểu nhỏ nhất {#lg-20}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-20" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 20 — Hai cách hiểu nhỏ nhất</summary>
 
 
 1. Hàm biến thực $F(x)=6x+\frac{40}{x}$ có đạo hàm $6-\frac{40}{x^2}$, giảm đến $\sqrt{\frac{20}{3}}\approx2{,}58$ rồi tăng. So $F(2)=32$ và $F(3)=\frac{94}{3}<32$. Chọn $3$ lô, nhỏ nhất $\frac{94}{3}$ triệu đồng/lô. Biến thiên chứng minh xét đủ.
 2. $B'(x)=-\frac{12}{x^2}<0$, $B(x)>3$, $\lim_{x\to+\infty}B(x)=3$. Không có giá trị nhỏ nhất trên tập giá trị đã cho. Mô hình chưa cho giới hạn công suất và chưa bảo đảm công thức đúng với sản lượng tùy lớn; không suy một nhà máy thật có thể tăng vô hạn hoặc đạt đúng mức $3$.
 
+**Căn cứ cho điểm (5 điểm)**
+
+- **Ý 1, 1,5 điểm.** Chứng minh đã xét đủ lựa chọn nguyên, chẳng hạn dùng biến thiên để thu hẹp về hai ứng viên rồi so sánh, hoặc so trực tiếp cả bảy phương án.
+- **Ý 1, 1 điểm.** Kết luận chọn $3$ lô, chi phí trung bình nhỏ nhất là $\frac{94}{3}$ triệu đồng/lô.
+- **Ý 2, 1,5 điểm.** Chứng minh chi phí tiến tới $3$ triệu đồng/tấn nhưng luôn lớn hơn $3$ ở mọi sản lượng trong mô hình, rồi kết luận không có giá trị nhỏ nhất.
+- **Ý 2, 1 điểm.** Nêu rõ mô hình chưa cho phép kết luận cơ sở có thể tăng sản lượng tùy ý hoặc đạt chi phí $3$ triệu đồng/tấn trong thực tế.
+
+::: {.answer-link}
+[Xem đề bài](#nv-20)
+:::
+
 </details>
 
-[Xem đề bài](#nv-20)
+### Ôn lại {#muc-phu-5 data-zo-solution-group="true"}
 
-### Ôn lại {#muc-phu-5}
-
-##### Nhiệm vụ 21 — Bể đáy vuông không nắp {#lg-21}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-21" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 21 — Bể đáy vuông không nắp</summary>
 
 
 Chọn cạnh đáy $x>0$ dm, chiều cao $h>0$ dm. $x^2h=32$, nên $h=\frac{32}{x^2}$. Diện tích vật liệu
@@ -1250,20 +1738,20 @@ $$S(x)=x^2+4xh=x^2+\frac{128}{x},\qquad x>0.$$
 
 $$S'(x)=2x-\frac{128}{x^2}=\frac{2(x^3-64)}{x^2}.$$
 
-Dấu âm trên $(0;4)$, dương trên $(4;+\infty)$. Bể có cạnh đáy $4$ dm, cao $2$ dm, diện tích nhỏ nhất $48$ dm$^2$; thể tích kiểm lại $4^2\cdot2=32$ dm$^3$. Nếu đáy đắt hơn thành, tối thiểu diện tích không còn đồng nghĩa tối thiểu chi phí; phải đưa đơn giá khác nhau vào hàm mục tiêu.
+Dấu âm trên $(0;4)$, dương trên $(4;+\infty)$. Bể có cạnh đáy $4$ dm, cao $2$ dm, diện tích nhỏ nhất $48$ dm$^2$; thể tích kiểm lại $4^2\cdot2=32$ dm$^3$. Nếu đơn giá đáy là $p$ và đơn giá thành là $q$ (cùng đơn vị tiền trên dm$^2$), hàm chi phí là $T(x)=px^2+\frac{128q}{x}$. Tại cạnh đáy $4$ dm, $T^\prime(4)=8(p-q)>0$ khi $p>q$. Giảm cạnh đáy một chút từ $4$ làm chi phí giảm, nên phương án ít diện tích nhất không còn tối ưu về tiền.
 
 **Câu ngắn.** $C'(q)=0{,}2q+3$, nên $C'(20)=7$ nghìn đồng/sản phẩm. Đây là tốc độ thay đổi của tổng chi phí theo sản lượng ở mức $20$ sản phẩm. Làm thêm một sản phẩm có mức tăng xấp xỉ $7$ nghìn đồng; mức tăng chính xác $C(21)-C(20)=7{,}1$ nghìn đồng, khác $7$.
 
-Ghi riêng kết quả bài bể và câu chi phí. Câu chi phí sai thì xem lại [1.3](#bh-13); chưa có câu chi phí sau Ôn lại chưa gặp để kiểm lại thì ghi chưa xác nhận, không lấy câu của lượt sau.
+Ghi riêng kết quả bài bể và câu chi phí. Câu chi phí sai thì xem lại [Chi phí biên](#bh-13); chưa có câu chi phí sau Ôn lại chưa gặp để kiểm lại thì ghi chưa xác nhận, không lấy câu của lượt sau.
+
+::: {.answer-link}
+[Xem đề bài](#nv-21)
+:::
 
 </details>
 
-[Xem đề bài](#nv-21)
-
-##### Nhiệm vụ 22 — Giá thuê chỗ bán hàng {#lg-22}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-22" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 22 — Giá thuê chỗ bán hàng</summary>
 
 
 Giá $100+5k$, số chỗ thuê $12-k$. Lợi nhuận theo nghìn đồng/ngày:
@@ -1274,193 +1762,278 @@ Với biến thực trên $[0;11]$, $P'(k)=-20-10k<0$. Hàm giảm nên tối ư
 
 Có thể chứng minh trực tiếp: với mọi $k$ được phép, $P(k)-P(0)=-20k-5k^2\le0$, dấu bằng chỉ khi $k=0$. Cách này đủ chứng minh tối ưu mà không cần đạo hàm. Đạo hàm bằng $0$ không phải điều kiện bắt buộc của phương án tối ưu ở biên.
 
-**Câu ngắn.** $h=\frac{18}{x^2}$, $x>0$. Chi phí $T(x)=2x^2+4xh=2x^2+\frac{72}{x}$ nghìn đồng. Tối thiểu tổng diện tích không tự cho tối thiểu chi phí khi đơn giá đáy và thành khác nhau. Câu này chỉ xác nhận lập hàm và điều kiện, chưa kiểm tối ưu; nếu sai thì xem lại [2.1](#bh-21) và ghi riêng phần chưa xác nhận.
+**Câu ngắn.** $h=\frac{18}{x^2}$, $x>0$. Chi phí $T(x)=2x^2+4xh=2x^2+\frac{72}{x}$ nghìn đồng. Tối thiểu tổng diện tích không tự cho tối thiểu chi phí khi đơn giá đáy và thành khác nhau. Câu này chỉ xác nhận lập hàm và điều kiện, chưa kiểm tối ưu; nếu sai thì xem lại [Chọn biến và lập ràng buộc](#bh-21) và ghi riêng phần chưa xác nhận.
+
+::: {.answer-link}
+[Xem đề bài](#nv-22)
+:::
 
 </details>
 
-[Xem đề bài](#nv-22)
-
-##### Nhiệm vụ 23 — Chuyển động theo phương thẳng đứng {#lg-23}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-23" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 23 — Chuyển động theo phương thẳng đứng</summary>
 
 
 $h(2)=20$, $h(4)=32$; trung bình trên $[2;4]$ là $\frac{32-20}{4-2}=6$ m/s. $v(t)=12-2t$, nên $v(4)=4$ m/s; gia tốc $-2$ m/s$^2$. Độ cao tăng đến $t=6$ rồi giảm, lớn nhất $h(6)=36$ m. Vận tốc theo chiều lên lớn nhất tại $t=0$, bằng $12$ m/s, trong khi $v(6)=0$. Cao nhất không phải đi lên nhanh nhất.
 
 **Câu ngắn.** Công suất cho $30+4k\le46$, nên $k\in\{0;1;2;3;4\}$. Lợi nhuận $P(k)=(15-k)(30+4k)-60=390+30k-4k^2$ nghìn đồng/ngày. Phải dùng cả bước giá, lượng thay đổi và công suất; không chỉ điều kiện $0\le k\le6$.
 
-Với $x\ge3$, $A(x)>4$ và tiến đến $4$ khi $x\to+\infty$, nên $4$ là cận dưới đúng nhưng không phải giá trị nhỏ nhất. Đối chiếu từng phần; sai giá–lượng hoặc sự đạt được thì dùng đúng ý [Nhiệm vụ 34](#nv-28) nếu chưa gặp, không coi phần chuyển động đúng là đã xác nhận các phần này.
+Với $x\ge3$, $A(x)>4$ và tiến đến $4$ khi $x\to+\infty$, nên $4$ là cận dưới đúng nhưng không phải giá trị nhỏ nhất. Đối chiếu từng phần; sai giá–lượng hoặc sự đạt được thì dùng [Nhiệm vụ 34, ý 1](#nv-28-y1) cho công suất hoặc [ý 2](#nv-28-y2) cho cận dưới, nếu chưa gặp, không coi phần chuyển động đúng là đã xác nhận các phần này.
+
+::: {.answer-link}
+[Xem đề bài](#nv-23)
+:::
 
 </details>
 
-[Xem đề bài](#nv-23)
+### Ôn nền {#lg-on-nen-r01 data-zo-solution-group="true"}
 
-### Sửa lỗi — Sau Luyện tập {#muc-phu-6}
+<details id="lg-N01" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 24 — Tự đổi đơn vị và diễn giải</summary>
 
-##### Nhiệm vụ 26 — Quan hệ và mức thay đổi {#lg-24}
+$x=2$, $\Delta x=0{,}001$. $C'(x)=6x+12$, nên $C'(2)=24$ triệu đồng trên một nghìn sản phẩm. Mức tăng xấp xỉ $0{,}024$ triệu đồng, tức $24\,000$ đồng; hiệu chính xác $C(2{,}001)-C(2)=0{,}024003$ triệu đồng, tức $24\,003$ đồng. Chỉ viết đúng $C'(2)=24$ mà không đổi số gia chưa trả lời câu hỏi về thêm một sản phẩm.
 
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+::: {.answer-link}
+[Xem đề bài](#N01-Q)
+:::
+
+</details>
+
+<details id="lg-N02" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 25 — Tự lập mô hình có công suất</summary>
+
+Đặt $k$ là số lần giảm giá. Giá $45-2k$, lượng $30+3k$. $30+3k\le43$ cho $k\le\frac{13}{3}$. Cùng điều kiện nguyên và $0\le k\le8$, được $k\in\{0;1;2;3;4\}$. Lợi nhuận $P(k)=(30-2k)(30+3k)-90=810+30k-6k^2$ nghìn đồng/ngày. $k=5$ cho lượng $45>43$, vượt công suất. Quan hệ giá–lượng dùng giả thiết tăng đều trong phạm vi đã nêu.
+
+::: {.answer-link}
+[Xem đề bài](#N02-Q)
+:::
+
+</details>
+
+### Sửa lỗi {#muc-phu-6 data-zo-solution-group="true"}
+
+#### Sau Luyện tập {#loi-giai-sau-luyen-tap}
+
+<details id="lg-24" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 26 — Quan hệ và mức thay đổi</summary>
 
 
 1. Chọn $x$ là cạnh vuông góc tường. $y=36-2x$, $0<x<18$, $A(x)=36x-2x^2$. $A'(x)=36-4x$ đổi từ dương sang âm tại $9$. Chọn $x=9$ m, $y=18$ m, diện tích $162$ m$^2$. Giả thiết tường đủ dài và chỉ ba cạnh cần rào; kiểm $2\cdot9+18=36$.
 2. $C(10)=85$ nghìn đồng; trung bình $8{,}5$ nghìn đồng/sản phẩm. $C'(x)=\frac{x}{10}+2$, nên chi phí biên $3$ nghìn đồng/sản phẩm. Mức tăng chính xác $C(11)-C(10)=\frac{21}{20}+2=3{,}05$ nghìn đồng. Phân biệt tổng, trung bình, tốc độ và mức tăng; không dùng dấu bằng giữa $3$ và $3{,}05$.
 
+::: {.answer-link}
+[Xem đề bài](#nv-24)
+:::
+
 </details>
 
-[Xem đề bài](#nv-24)
-
-##### Nhiệm vụ 27 — Nguyên và sự đạt được {#lg-25}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-25" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 27 — Nguyên và sự đạt được</summary>
 
 
-1. $F'(x)=5-\frac{31}{x^2}$, giảm đến $\sqrt{\frac{31}{5}}\approx2{,}49$ rồi tăng. So $F(2)=\frac{51}{2}$ và $F(3)=\frac{76}{3}$; hiệu bằng $\frac{1}{6}>0$. Chọn $3$ lô; làm tròn về $2$ sẽ sai. Cần nêu lí do hai ứng viên đã đủ.
+1. $F'(x)=5-\frac{31}{x^2}$. Trên đoạn $[1;6]$, hàm $F$ giảm đến $\sqrt{\frac{31}{5}}\approx2{,}49$ rồi tăng. Vì vậy, trong các số nguyên không quá $2$, số $2$ cho giá trị nhỏ nhất; trong các số nguyên từ $3$ trở lên, số $3$ cho giá trị nhỏ nhất. Chỉ cần so hai giá trị ấy: $F(2)-F(3)=\frac{51}{2}-\frac{76}{3}=\frac{1}{6}>0$. Chọn $3$ lô; làm tròn về $2$ sẽ sai.
 2. $A'(x)=-\frac{8}{x^2}<0$, $A(x)>7$ và $\lim_{x\to+\infty}A(x)=7$, nên không có nhỏ nhất trên $[2;+\infty)$. Trên $[2;8]$, nhỏ nhất $A(8)=8$.
 
+::: {.answer-link}
+[Xem đề bài](#nv-25)
+:::
+
 </details>
 
-[Xem đề bài](#nv-25)
+#### Sau Kiểm tra {#muc-phu-7}
 
-### Sửa lỗi — Sau Kiểm tra {#muc-phu-7}
-
-##### Nhiệm vụ 28 — Thêm một vách ngăn {#lg-26}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-26" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 28 — Thêm một vách ngăn</summary>
 
 
 Chọn $x$ là chiều vuông góc tường và $y$ là chiều dọc tường. Có ba đoạn chiều $x$ cần rào, nên $3x+y=60$, $0<x<20$. Diện tích $A(x)=x(60-3x)$, đạo hàm $60-6x$, dương trước $10$, âm sau $10$. Chọn $x=10$ m, $y=30$ m, diện tích $300$ m$^2$; kiểm $3\cdot10+30=60$. Quan hệ $2x+y=60$ bỏ quên vách ngăn. Vị trí vách ở giữa giúp chia đều hai ô nhưng không đổi tổng diện tích hoặc chiều dài vách.
 
+::: {.answer-link}
+[Xem đề bài](#nv-26)
+:::
+
 </details>
 
-[Xem đề bài](#nv-26)
-
-##### Nhiệm vụ 29 — Chi phí biên và lựa chọn nguyên {#lg-27}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-27" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 29 — Chi phí biên và lựa chọn nguyên</summary>
 
 
 1. $C'(x)=\frac{x}{2}+6$, $C'(8)=10$ nghìn đồng/sản phẩm. Mức tăng chính xác $C(9)-C(8)=\frac{17}{4}+6=10{,}25$ nghìn đồng. Tổng $C(8)=104$ nghìn đồng; trung bình $13$ nghìn đồng/sản phẩm. Đạo hàm là tốc độ của mô hình, dùng xấp xỉ cho mức tăng thêm một sản phẩm.
-2. $F'(x)=3-\frac{19}{x^2}$, giảm đến $\sqrt{\frac{19}{3}}\approx2{,}52$ rồi tăng. $F(2)=\frac{31}{2}$, $F(3)=\frac{46}{3}$, hiệu $\frac{1}{6}>0$. Chọn $3$ lô, nhỏ nhất $\frac{46}{3}$ triệu đồng/lô. Biến thiên loại các số nguyên khác.
+2. $F'(x)=3-\frac{19}{x^2}$. Hàm $F$ giảm đến $\sqrt{\frac{19}{3}}\approx2{,}52$ rồi tăng trên đoạn đang xét. Vậy $F(1)>F(2)$, còn với $n=4,5,6$ thì $F(n)>F(3)$. So $F(2)=\frac{31}{2}$ và $F(3)=\frac{46}{3}$, có $F(2)-F(3)=\frac{1}{6}>0$. Chọn $3$ lô, nhỏ nhất $\frac{46}{3}$ triệu đồng/lô.
+
+::: {.answer-link}
+[Xem đề bài](#nv-27)
+:::
 
 </details>
 
-[Xem đề bài](#nv-27)
+[]{#lg-bo-sung-r01}
 
-### Sửa lỗi — Sau Ôn lại {#muc-phu-8}
+<details id="lg-SK-DV" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 30 — Quy mô sản xuất</summary>
 
-##### Nhiệm vụ 34 — Công suất và giới hạn mô hình {#lg-28}
+$x=3$, $\Delta x=0{,}005$; $C'(x)=2x+20$, nên $C'(3)=26$ triệu đồng trên một nghìn sản phẩm. Mức tăng xấp xỉ $26\cdot0{,}005=0{,}13$ triệu đồng, tức $130\,000$ đồng. Hiệu chính xác $C(3{,}005)-C(3)=0{,}130025$ triệu đồng, tức $130\,025$ đồng. Nhân với $5$ đã coi thêm $5$ nghìn sản phẩm, sai quy mô. Phải phân biệt đơn vị của tốc độ và đơn vị của mức tăng.
 
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+::: {.answer-link}
+[Xem đề bài](#SK-DV)
+:::
+
+</details>
+
+<details id="lg-SK-GL" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 31 — Giá bán và năng lực cung ứng</summary>
+
+Đặt $k$ là số lần giảm. $p=50-2k$, $q=24+4k$. Công suất cho $k\le3{,}5$, nên $k\in\{0;1;2;3\}$. $P(k)=(30-2k)(24+4k)-120=600+72k-8k^2$ nghìn đồng/ngày. $P'(k)=72-16k>0$ trên $[0;3]$, nên lớn nhất tại $k=3$: giá $44$ nghìn đồng, lượng $36$ sản phẩm/ngày, lợi nhuận $744$ nghìn đồng/ngày. Có thể so bốn giá trị $600$, $664$, $712$, $744$ để chứng minh. Ba cặp số chỉ mô tả ba mức giá; quan hệ ở các mức khác là giả thiết của đề, không phải hệ quả tất yếu. Nếu bỏ công suất, nghiệm tối ưu có thể khác; không được bỏ ràng buộc vì công thức vẫn tính được.
+
+::: {.answer-link}
+[Xem đề bài](#SK-GL)
+:::
+
+</details>
+
+<details id="lg-SK-CD" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 32 — Đọc mô hình chuyển động</summary>
+
+$h(1)=9$, $h(3)=21$, nên tốc độ thay đổi trung bình là $6$ m/s. $v(t)=10-2t$, $v(3)=4$ m/s; $a(t)=-2$ m/s$^2$. Độ cao lớn nhất $25$ m tại $t=5$. Vận tốc theo chiều đi lên lớn nhất là $10$ m/s tại $t=0$, vì $v$ giảm trên $[0;10]$. Ở thời điểm cao nhất, vận tốc bằng $0$. Không lấy độ cao (m) thay vận tốc (m/s), không lấy vận tốc thay gia tốc (m/s$^2$).
+
+::: {.answer-link}
+[Xem đề bài](#SK-CD)
+:::
+
+</details>
+
+<details id="lg-SK-GH" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 33 — Khuyến nghị sản lượng</summary>
+
+Với $x\ge2$, $A(x)>6$, $A'(x)=-\frac{15}{x^2}<0$ và $A(x)\to6$ khi $x\to+\infty$. Không có giá trị nhỏ nhất trên $[2;+\infty)$; $6$ là cận dưới đúng không đạt được. Thêm công suất $x\le10$ thì tập xét là $[2;10]$, nhỏ nhất tại $x=10$ và bằng $7{,}5$ triệu đồng/tấn. Khuyến nghị $10$ tấn chỉ đúng trong mô hình có công suất ấy và các giả thiết chi phí; không thể chọn một sản lượng hữu hạn đạt $6$.
+
+::: {.answer-link}
+[Xem đề bài](#SK-GH)
+:::
+
+</details>
+
+#### Sau Ôn lại {#muc-phu-8}
+
+<details id="lg-28" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 34 — Công suất và giới hạn mô hình</summary>
 
 
 1. Chọn số lần giảm $k$: giá $30-k$, lượng $40+4k$. Công suất cho $k\le4$, nên $k\in\{0;1;2;3;4\}$. Lợi nhuận $P(k)=(20-k)(40+4k)-80=720+40k-4k^2$. Đạo hàm $40-8k>0$ trên $[0;4]$, chọn $k=4$. Giá $26$ nghìn đồng/sản phẩm, lượng $56$, lợi nhuận $816$ nghìn đồng/ngày. Nếu quan hệ nhu cầu thực khác giả thiết, cần lập lại lượng theo giá, hàm lợi nhuận và kiểm phương án; kết quả cũ không tự chứng minh tối ưu thực tế.
 2. $A(x)>2$, $A'(x)=-\frac{10}{x^2}<0$, $\lim_{x\to+\infty}A(x)=2$. Không có nhỏ nhất trên tập giá trị đã cho. Muốn khuyến nghị sản lượng thực cần giới hạn khả thi và phạm vi công thức còn phù hợp.
 
+::: {.answer-link}
+[Xem đề bài](#nv-28)
+:::
+
 </details>
 
-[Xem đề bài](#nv-28)
-
-##### Nhiệm vụ 35 — Tự phân biệt và tự chọn {#lg-29}
-
-<details class="zo-block zo-block-gray zo-learning-solution" data-reading-disclosure="solution">
-<summary class="zo-block-title">Lời giải và tiêu chí đối chiếu</summary>
+<details id="lg-29" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
+<summary class="zo-block-title">Nhiệm vụ 35 — Tự phân biệt và tự chọn</summary>
 
 
 1. $s(1)=3$, $s(2)=10$, trung bình $7$ m/s. $v(t)=4t+1$, $v(2)=9$ m/s, gia tốc $4$ m/s$^2$. Từng kết quả trả lời câu hỏi khác nhau; tọa độ $10$ m không phải vận tốc.
-2. $F'(x)=1-\frac{13}{x^2}$, giảm đến $\sqrt{13}\approx3{,}61$ rồi tăng. So $F(3)=\frac{22}{3}$ và $F(4)=\frac{29}{4}$, hiệu $\frac{1}{12}>0$. Chọn $4$ lô, nhỏ nhất $\frac{29}{4}$ triệu đồng/lô.
+2. $F'(x)=1-\frac{13}{x^2}$. Hàm $F$ giảm đến $\sqrt{13}\approx3{,}61$ rồi tăng. Trong các số $1,2,3$, số $3$ cho giá trị nhỏ nhất; trong các số $4,5,\ldots,8$, số $4$ cho giá trị nhỏ nhất. Vì $F(3)-F(4)=\frac{22}{3}-\frac{29}{4}=\frac{1}{12}>0$, chọn $4$ lô, nhỏ nhất $\frac{29}{4}$ triệu đồng/lô.
 
-</details>
-
+::: {.answer-link}
 [Xem đề bài](#nv-29)
-
-### Tự kiểm Ôn nền {#lg-on-nen-r01}
-
-##### Nhiệm vụ 24 — Tự đổi đơn vị và diễn giải {#lg-N01}
-
-<details class="zo-learning-solution" data-reading-disclosure="solution">
-<summary>Lời giải và tiêu chí đối chiếu</summary>
-
-$x=2$, $\Delta x=0{,}001$. $C'(x)=6x+12$, nên $C'(2)=24$ triệu đồng trên một nghìn sản phẩm. Mức tăng xấp xỉ $0{,}024$ triệu đồng, tức $24\,000$ đồng; hiệu chính xác $C(2{,}001)-C(2)=0{,}024003$ triệu đồng, tức $24\,003$ đồng. Chỉ viết đúng $C'(2)=24$ mà không đổi số gia chưa trả lời câu hỏi về thêm một sản phẩm.
+:::
 
 </details>
 
-[Xem đề bài](#N01-Q)
+## Tài liệu {#nguon}
 
-##### Nhiệm vụ 25 — Tự lập mô hình có công suất {#lg-N02}
+<!-- zo-section nguon reading-body -->
 
-<details class="zo-learning-solution" data-reading-disclosure="solution">
-<summary>Lời giải và tiêu chí đối chiếu</summary>
+::: {#tai-lieu-doi-chieu}
+- **Chương trình giáo dục phổ thông môn Toán.** Bộ Giáo dục và Đào tạo, ban hành kèm Thông tư 32/2018/TT-BGDĐT ngày 26/12/2018.
+  - **Lớp 11, trang in 95–96.** Đối chiếu ý nghĩa của đạo hàm qua vận tốc tức thời và gia tốc ở mục 1.2.
+  - **Lớp 12, trang in 106–107.** Đối chiếu yêu cầu tìm giá trị lớn nhất, giá trị nhỏ nhất và vận dụng đạo hàm để giải bài toán thực tiễn.
+- **Toán 12, tập một, bộ Kết nối tri thức với cuộc sống.** Nhà xuất bản Giáo dục Việt Nam, bản mẫu tháng 1/2024, bản quyền năm 2024.
+  - **Bài 2, Giá trị lớn nhất và giá trị nhỏ nhất của hàm số, trang in 15–19 (PDF 17–21).** Đối chiếu cách chứng minh phương án tốt nhất; ví dụ cắt hộp ở trang in 17 (PDF 19) giúp kiểm bước xác định điều kiện của biến.
+  - **Bài 5, Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn, trang in 33–41 (PDF 35–43).** Đối chiếu tốc độ thay đổi, chi phí biên, quy trình lập hàm mục tiêu, doanh thu và lợi nhuận. Bài 1.27 ở trang in 41 (PDF 43) dùng để đối chiếu chi phí biên với mức tăng chi phí chính xác.
+- **[Tính đơn điệu và cực trị của hàm số](../r1_g01/index.qmd).** Dấu đạo hàm, biến thiên và cực trị.
+- **[Giá trị lớn nhất và giá trị nhỏ nhất của hàm số](../r1_g02/index.qmd).** Điều kiện để một giá trị đạt được trên tập đang xét.
+- **[Đường tiệm cận của đồ thị hàm số](../r1_g03/index.qmd).** Phân biệt giới hạn với giá trị hàm số có thể đạt.
+- **[Khảo sát sự biến thiên và vẽ đồ thị của hàm số](../r1_g04/index.qmd).** Đối chiếu công thức, bảng biến thiên và đồ thị trong phạm vi của mô hình.
 
-Đặt $k$ là số lần giảm giá. Giá $45-2k$, lượng $30+3k$. $30+3k\le43$ cho $k\le\frac{13}{3}$. Cùng điều kiện nguyên và $0\le k\le8$, được $k\in\{0;1;2;3;4\}$. Lợi nhuận $P(k)=(30-2k)(30+3k)-90=810+30k-6k^2$ nghìn đồng/ngày. $k=5$ cho lượng $45>43$, vượt công suất. Quan hệ giá–lượng dùng giả thiết tăng đều trong phạm vi đã nêu.
+ZO Math biên soạn tình huống có số liệu giả định, hình minh họa, nhiệm vụ và lời giải.
+:::
 
-</details>
+<!-- /zo-section -->
 
-[Xem đề bài](#N02-Q)
+## Tải PDF {#tai-tai-lieu}
 
-### Bổ sung sau Kiểm tra {#lg-bo-sung-r01}
+::: {#huong-dan-tai-pdf}
+<!-- zo-section huong-dan-tai-pdf lesson-intro -->
 
-##### Nhiệm vụ 30 — Quy mô sản xuất {#lg-SK-DV}
+<!-- Mốc bố cục thẻ Tải PDF. -->
 
-<details class="zo-learning-solution" data-reading-disclosure="solution">
-<summary>Lời giải và tiêu chí đối chiếu</summary>
+<!-- /zo-section -->
+:::
 
-$x=3$, $\Delta x=0{,}005$; $C'(x)=2x+20$, nên $C'(3)=26$ triệu đồng trên một nghìn sản phẩm. Mức tăng xấp xỉ $26\cdot0{,}005=0{,}13$ triệu đồng, tức $130\,000$ đồng. Hiệu chính xác $C(3{,}005)-C(3)=0{,}130025$ triệu đồng, tức $130\,025$ đồng. Nhân với $5$ đã coi thêm $5$ nghìn sản phẩm, sai quy mô. Phải phân biệt đơn vị của tốc độ và đơn vị của mức tăng.
+::: r1-downloads
+:::
 
-</details>
+::: r1-section-downloads
+:::
 
-[Xem đề bài](#SK-DV) · Trở về [Điểm dừng 05](#cp-05).
-
-##### Nhiệm vụ 31 — Giá bán và năng lực cung ứng {#lg-SK-GL}
-
-<details class="zo-learning-solution" data-reading-disclosure="solution">
-<summary>Lời giải và tiêu chí đối chiếu</summary>
-
-Đặt $k$ là số lần giảm. $p=50-2k$, $q=24+4k$. Công suất cho $k\le3{,}5$, nên $k\in\{0;1;2;3\}$. $P(k)=(30-2k)(24+4k)-120=600+72k-8k^2$ nghìn đồng/ngày. $P'(k)=72-16k>0$ trên $[0;3]$, nên lớn nhất tại $k=3$: giá $44$ nghìn đồng, lượng $36$ sản phẩm/ngày, lợi nhuận $744$ nghìn đồng/ngày. Có thể so bốn giá trị $600$, $664$, $712$, $744$ để chứng minh. Ba cặp số chỉ mô tả ba mức giá; quan hệ ở các mức khác là giả thiết của đề, không phải hệ quả tất yếu. Nếu bỏ công suất, nghiệm tối ưu có thể khác; không được bỏ ràng buộc vì công thức vẫn tính được.
-
-</details>
-
-[Xem đề bài](#SK-GL) · Trở về [Điểm dừng 05](#cp-05).
-
-##### Nhiệm vụ 32 — Đọc mô hình chuyển động {#lg-SK-CD}
-
-<details class="zo-learning-solution" data-reading-disclosure="solution">
-<summary>Lời giải và tiêu chí đối chiếu</summary>
-
-$h(1)=9$, $h(3)=21$, nên tốc độ thay đổi trung bình là $6$ m/s. $v(t)=10-2t$, $v(3)=4$ m/s; $a(t)=-2$ m/s$^2$. Độ cao lớn nhất $25$ m tại $t=5$. Vận tốc theo chiều đi lên lớn nhất là $10$ m/s tại $t=0$, vì $v$ giảm trên $[0;10]$. Ở thời điểm cao nhất, vận tốc bằng $0$. Không lấy độ cao (m) thay vận tốc (m/s), không lấy vận tốc thay gia tốc (m/s$^2$).
-
-</details>
-
-[Xem đề bài](#SK-CD) · Trở về [Điểm dừng 05](#cp-05).
-
-##### Nhiệm vụ 33 — Khuyến nghị sản lượng {#lg-SK-GH}
-
-<details class="zo-learning-solution" data-reading-disclosure="solution">
-<summary>Lời giải và tiêu chí đối chiếu</summary>
-
-Với $x\ge2$, $A(x)>6$, $A'(x)=-\frac{15}{x^2}<0$ và $A(x)\to6$ khi $x\to+\infty$. Không có giá trị nhỏ nhất trên $[2;+\infty)$; $6$ là cận dưới đúng không đạt được. Thêm công suất $x\le10$ thì tập xét là $[2;10]$, nhỏ nhất tại $x=10$ và bằng $7{,}5$ triệu đồng/tấn. Khuyến nghị $10$ tấn chỉ đúng trong mô hình có công suất ấy và các giả thiết chi phí; không thể chọn một sản lượng hữu hạn đạt $6$.
-
-</details>
-
-[Xem đề bài](#SK-GH) · Trở về [Điểm dừng 05](#cp-05).
-
-## Nguồn và phạm vi đối chiếu {#nguon}
-
-- **Chương trình giáo dục phổ thông môn Toán 2018**, Bộ Giáo dục và Đào tạo: tr.95–96 về đạo hàm, vận tốc, gia tốc; tr.106–107 về ứng dụng đạo hàm, giá trị lớn nhất, nhỏ nhất trên tập đang xét và ứng dụng thực tiễn.
-- **Toán 12 — Tập Một, Kết nối tri thức với cuộc sống**, bản mẫu tháng 1-2024 đã đăng ký của dự án: Bài 2 tr.15–19; Bài 5 tr.33–41. Định nghĩa và quy trình được đối chiếu ở các chú thích tại chỗ; số liệu, lời văn bài tập ở đây do ZO Math biên soạn, không chép bài nguyên văn.
-- Các gói [Đơn điệu và cực trị](../r1_g01/index.qmd), [Giá trị lớn nhất và giá trị nhỏ nhất](../r1_g02/index.qmd), [Đường tiệm cận](../r1_g03/index.qmd), [Khảo sát sự biến thiên và vẽ đồ thị](../r1_g04/index.qmd) là nguồn dẫn lại trong khóa.
-- Hình minh họa giúp hình dung tình huống; nhãn hình không thay dữ kiện đề. Hình quầy hàng chỉ là bối cảnh. Chưa có bằng chứng quan sát học sinh để khẳng định tần suất các hiểu sai hoặc hiệu quả của cách tháo gỡ.
-
-
-
-
-
-
-
+::: r1-download-support
+:::
 
 ::::::::::::
+
+::::: {.content-visible when-format="markdown"}
+
+<!-- zo-section tong-quan overview -->
+
+:::: {.zo-overview-opening data-zo-overview-opening-title="Mở đầu" data-zo-full-text-overview="true"}
+
+**_Trước khi dùng đạo hàm để tìm phương án tốt nhất, em chọn đại lượng nào làm biến và xác định các giá trị được phép của biến ra sao?_**
+
+**_Nếu mô hình cho chi phí thấp nhất ở một số lô nằm giữa hai số nguyên, em dựa vào đâu để chọn số lô thực sự nên sản xuất?_**
+
+::: {.zo-overview-illustrations style="border: 1px solid var(--line); border-radius: 8px; margin-block-start: 1.25rem; padding: clamp(1rem, 3vw, 1.5rem)"}
+
+<style>
+.r1g05-overview-scroll { container-type: inline-size; overflow-x: auto; }
+.r1g05-overview-hint { display: none; position: sticky; inset-inline-start: 0; font-size: .875em; }
+@container (width < 18.32em) {
+  .r1g05-overview-hint { display: block; }
+}
+</style>
+
+<figure class="zo-geometry-figure" style="margin: 0 0 1rem">
+<div class="r1g05-overview-scroll" role="region" tabindex="0" aria-label="Sơ đồ cắt và gấp tấm bìa">
+<div class="r1g05-overview-hint">Cuộn ngang để xem hết hình.</div>
+<img src="hinh/hop_cat_gap_a.svg" alt="Tấm bìa vuông cạnh 30 cm, cắt bốn góc hình vuông cạnh x. Các nét đứt là nếp gấp quanh đáy." style="display: block; width: 18.31972em; max-width: none; height: auto; margin-inline: auto;">
+</div>
+</figure>
+
+Từ tấm bìa vuông cạnh $30$ cm, cắt bốn hình vuông cạnh $x$ cm rồi gấp thành hộp không nắp. Hãy nhìn các nét đứt và chỉ ra phần làm đáy. Khi tăng $x$, thành hộp cao hơn nhưng cạnh đáy thay đổi thế nào? Trước khi tìm cách cắt cho thể tích lớn nhất, em thử xác định các giá trị của $x$ để cả chiều cao lẫn cạnh đáy đều dương.
+
+:::
+
+::::
+
+**Kiến thức cần dùng.** Em cần biết biến đổi biểu thức, tính và xét dấu đạo hàm, tìm giá trị lớn nhất và nhỏ nhất. Nếu còn vướng một thao tác, xem [Ôn nền](#on-nen).
+
+**Chọn phần học** [Nếu chưa chắc cách chọn biến, đọc đơn vị hoặc kiểm điều kiện của biến, em hãy thử [Khởi động](#khoi-dong). Nếu đã quen lập mô hình và dùng đạo hàm để so các phương án, em có thể vào [Luyện tập](#phieu-luyen) hoặc làm trọn bài [Kiểm tra](#tu-kiem-tra).]{.zo-overview-choice-intro}
+
+- [Bài học](#bai-hoc) — Cách đọc đạo hàm, lập mô hình và chứng minh phương án tối ưu, kèm ví dụ.
+- [Luyện tập](#phieu-luyen) — Lập công thức từ ràng buộc, đọc vận tốc và chi phí, so sánh các phương án được phép.
+- [Kiểm tra](#tu-kiem-tra) — Tự kiểm cách lập mô hình, phân biệt các loại chi phí và chứng minh phương án tối ưu.
+- [Ôn lại](#on-lai) — Ba lượt ôn sau 2, 7 và 28 ngày, tính từ ngày hoàn tất lượt học chính.
+
+**Học xong, em cần làm được gì?**
+
+- Nói rõ biến, đơn vị, đại lượng cần tìm; phân biệt doanh thu, tổng chi phí, chi phí trung bình và lợi nhuận.
+- Phân biệt tốc độ thay đổi trung bình và tức thời; diễn giải vận tốc, gia tốc, đơn vị; phân biệt chi phí biên với mức tăng chính xác.
+- Từ dữ kiện, lập quan hệ, chọn biến, viết hàm mục tiêu và xác định các giá trị được phép của biến.
+- Dùng biến thiên hoặc so sánh đủ ứng viên phù hợp; kiểm biên và sự đạt được.
+- Xử lí điều kiện nguyên hoặc bước lựa chọn cho phép; so giá trị thực, không làm tròn máy móc.
+- Trả lời đúng đại lượng, đơn vị và phạm vi; nhận ra khi đổi giả thiết phải xét lại mô hình.
+
+<!-- /zo-section -->
+
+:::::

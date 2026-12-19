@@ -1,0 +1,58 @@
+% Canonical TikZ source. The YAML records the original geometry.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{tkz-euclide}
+\input{assets/tex/zo-geometry-styles.tex}
+
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoint(-1.2,3.45){A}
+  \tkzDefPoint(-2.6,0){B}
+  \tkzDefPoint(2.6,0){C}
+  \tkzDefPoint(-0.4,1.15){G}
+  \tkzDefPoint(0,0){K}
+  \tkzDefPoint(0.4,-1.15){L}
+  \tkzDefPoint(-2.352159,0.022357){GBLeft}
+  \tkzDefPoint(-2.440177,0.19074){GBRight}
+  \tkzDefPoint(2.419242,0.171031){GCLeft}
+  \tkzDefPoint(2.351234,-0.006381){GCRight}
+  \tkzDefPoint(-1.214167,3.201556){GALeft}
+  \tkzDefPoint(-1.034713,3.263975){GARight}
+  \tkzDefPoint(0.414167,-0.901556){GLLeft}
+  \tkzDefPoint(0.234713,-0.963975){GLRight}
+  \tkzDefPoint(-1.3,0.09){BKTickTop}
+  \tkzDefPoint(-1.3,-0.09){BKTickBottom}
+  \tkzDefPoint(1.3,0.09){KCTickTop}
+  \tkzDefPoint(1.3,-0.09){KCTickBottom}
+
+  \draw[zo geometry auxiliary,line width=.48pt,dash pattern=on 1.3pt off 1.15pt] (B)--(L);
+  \draw[zo geometry auxiliary,line width=.48pt,dash pattern=on 1.3pt off 1.15pt] (C)--(L);
+  \tkzDrawSegment[zo geometry visible](A,B)
+  \tkzDrawSegment[zo geometry visible](A,C)
+  \tkzDrawSegment[zo geometry visible](B,C)
+  \tkzDrawSegment[zo geometry visible](G,B)
+  \tkzDrawSegment[zo geometry visible](B,GBLeft)
+  \tkzDrawSegment[zo geometry visible](B,GBRight)
+  \tkzDrawSegment[zo geometry visible](G,C)
+  \tkzDrawSegment[zo geometry visible](C,GCLeft)
+  \tkzDrawSegment[zo geometry visible](C,GCRight)
+  \tkzDrawSegment[zo geometry visible](G,A)
+  \tkzDrawSegment[zo geometry visible](A,GALeft)
+  \tkzDrawSegment[zo geometry visible](A,GARight)
+  \tkzDrawSegment[zo geometry main hidden](G,L)
+  \tkzDrawSegment[zo geometry main](L,GLLeft)
+  \tkzDrawSegment[zo geometry main](L,GLRight)
+  \tkzDrawSegment[zo geometry visible](BKTickTop,BKTickBottom)
+  \tkzDrawSegment[zo geometry visible](KCTickTop,KCTickBottom)
+  \tkzDrawPoints[zo geometry point](A,B,C,G,K,L)
+
+  \tkzLabelPoint[zo geometry label,above=4pt](A){$A$}
+  \tkzLabelPoint[zo geometry label,left=5pt](B){$B$}
+  \tkzLabelPoint[zo geometry label,right=5pt](C){$C$}
+  \tkzLabelPoint[zo geometry label,above right=3pt and 4pt](G){$G$}
+  \tkzLabelPoint[zo geometry label,below left=3pt and 5pt](K){$K$}
+  \tkzLabelPoint[zo geometry label,below=5pt](L){$L$}
+  \node[opacity=0] at (A) {x};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+\input{lg_figures.tex}
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (S) at (0,0);
+  \coordinate (Q) at (2.1,1.75);
+  \coordinate (R) at (3.7,0);
+  \draw[vector] (S)--(Q);
+  \draw[vector] (Q)--(R);
+  \draw[result] (S)--(R);
+  \node[dot,label={[point label]below:$S$}] at (S) {};
+  \node[dot,label={[point label]above:$Q$}] at (Q) {};
+  \node[dot,label={[point label]below:$R$}] at (R) {};
+  \node[zo graph v02 font sentinel] at (S) {x};
+\end{tikzpicture}
+\end{document}

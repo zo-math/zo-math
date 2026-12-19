@@ -1,0 +1,43 @@
+topic: r3_g14
+source:
+  anchor: hai-goc-cung-sin
+  label: 4.2. Hai cạnh và một góc không xen giữa
+  presentation: restatement
+  problem: |-
+    Trong tam giác $ABC$, biết $A=30^\circ$, $BC=4\sqrt2$ và $CA=8$. Dùng định lí sin, một bạn tính được $\sin B=\frac{\sqrt2}{2}$ rồi kết luận $B=45^\circ$.
+
+    Góc $B$ có được xác định duy nhất không? Với mỗi giá trị tìm được, hãy kiểm tra xem còn tạo được một tam giác hay không.
+reading: hai-goc-cung-sin
+focus: Hai ứng viên cùng sin
+scenario: Tam giác $ABC$ có $A=30^\circ$, $BC=4\sqrt2$, $CA=8$ nên $\sin B=\frac{\sqrt2}{2}$. Hình vẽ ứng với $B=45^\circ$.
+question: Có thể kết luận ngay $B=45^\circ$ không?
+full_image: tai_nguyen/05_hai_tam_giac.svg
+image_source: hinh/05_hai_tam_giac.svg
+alt: Trên tia xuất phát từ A có B1 và B2; AC cố định, CB1 bằng CB2; hai tam giác AB1C và AB2C có cùng góc A nhưng hai góc B bù nhau.
+image_width_em: 19.2
+exploration:
+  type: investigation
+  lead: Tam giác $ABC$ có $A=30^\circ$, $BC=4\sqrt2$, $CA=8$. Định lí sin cho $\sin B=\frac{\sqrt2}{2}$.
+  observe: Giữ nguyên $A,C$. Cả $B_1$ và $B_2$ đều cách $C$ một khoảng $4\sqrt2$. Thử từng góc $B$.
+  first: |-
+    **Một giá trị sin, hai góc**
+
+    Định lí sin cho $\sin B=\frac{8\sin30^\circ}{4\sqrt2}=\frac{\sqrt2}{2}$.
+
+    Hai góc bù nhau có cùng sin. Trong khoảng từ $0^\circ$ đến $180^\circ$, cả $45^\circ$ và $135^\circ$ đều thỏa mãn.
+  second: |-
+    **Kiểm tra hai tam giác**
+
+    Cả hai cách chọn đều cho $C>0$. Biết hai góc và cạnh $BC$, ta dựng được một tam giác trong mỗi trường hợp.
+
+    Tính ngược lại, cả hai đều cho $CA=BC\cdot\frac{\sin B}{\sin A}=8$.
+  conclusion: '**Góc $B$ có thể bằng $45^\circ$ hoặc $135^\circ$.** Nếu chỉ lấy góc nhọn, ta sẽ bỏ sót một tam giác.'
+  trials:
+    B = 45°: Góc còn lại là $C=180^\circ-30^\circ-45^\circ=105^\circ$. Góc tù ở đỉnh $C$.
+    B = 135°: Góc còn lại là $C=180^\circ-30^\circ-135^\circ=15^\circ$. Góc tù ở đỉnh $B$.
+short_image: tai_nguyen/de-bai.svg
+short_width_em: 23.8
+short_alt: Một tam giác ABC có góc B bằng 45 độ, cạnh CA dài 8 và cạnh BC dài 4 căn 2.
+resources:
+  - title: Nguồn hình bản ngắn
+    path: tai_nguyen/de-bai.yml

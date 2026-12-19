@@ -1,0 +1,118 @@
+id: KP-018-ART
+dimension: 3d
+backend: tikz-3dplot
+solid_type: convex_polyhedron
+camera:
+  azimuth: 23
+  elevation: 64
+  scale: 1.06
+vertices:
+- id: A
+  coordinates:
+  - -3
+  - 0
+  - 0
+- id: B
+  coordinates:
+  - 3
+  - 0
+  - 0
+- id: C
+  coordinates:
+  - 2.4
+  - 4
+  - 0
+- id: S
+  coordinates:
+  - 0
+  - 0
+  - 4
+- id: H
+  coordinates:
+  - 0
+  - 0
+  - 0
+edges:
+- id: A_B
+  endpoints:
+  - A
+  - B
+  visibility: auto
+- id: B_C
+  endpoints:
+  - B
+  - C
+  visibility: auto
+- id: C_A
+  endpoints:
+  - C
+  - A
+  visibility: auto
+- id: S_A
+  endpoints:
+  - S
+  - A
+  visibility: auto
+- id: S_B
+  endpoints:
+  - S
+  - B
+  visibility: auto
+- id: S_C
+  endpoints:
+  - S
+  - C
+  visibility: auto
+faces:
+- id: f0
+  points:
+  - A
+  - B
+  - C
+  render: false
+- id: f1
+  points:
+  - S
+  - A
+  - B
+  render: false
+- id: f2
+  points:
+  - S
+  - B
+  - C
+  render: false
+- id: f3
+  points:
+  - S
+  - C
+  - A
+  render: false
+segments:
+- id: SH
+  endpoints:
+  - S
+  - H
+  visibility: visible
+  emphasized: true
+labels:
+- target: A
+  text: $A$
+  anchor: left=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: B
+  text: $B$
+  anchor: below=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: C
+  text: $C$
+  anchor: right=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: S
+  text: $S$
+  anchor: above=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: H
+  text: $H$
+  anchor: below=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none

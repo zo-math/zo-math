@@ -1,0 +1,150 @@
+id: KP-011-SHORT
+dimension: 3d
+backend: tikz-3dplot
+solid_type: convex_polyhedron
+camera:
+  elevation: 68
+  azimuth: 118
+  scale: 1.1
+vertices:
+- id: A
+  coordinates:
+  - 0
+  - 0
+  - 0
+- id: B
+  coordinates:
+  - 4
+  - 0
+  - 0
+- id: C
+  coordinates:
+  - 4
+  - 3
+  - 0
+- id: D
+  coordinates:
+  - 0
+  - 3
+  - 0
+- id: S
+  coordinates:
+  - 1.6
+  - 1.2
+  - 3.5
+- id: O
+  coordinates:
+  - 2
+  - 1.5
+  - 0
+edges:
+- id: AB
+  endpoints:
+  - A
+  - B
+  visibility: auto
+- id: BC
+  endpoints:
+  - B
+  - C
+  visibility: auto
+- id: CD
+  endpoints:
+  - C
+  - D
+  visibility: auto
+- id: DA
+  endpoints:
+  - D
+  - A
+  visibility: auto
+- id: SA
+  endpoints:
+  - S
+  - A
+  visibility: auto
+- id: SB
+  endpoints:
+  - S
+  - B
+  visibility: auto
+- id: SC
+  endpoints:
+  - S
+  - C
+  visibility: auto
+- id: SD
+  endpoints:
+  - S
+  - D
+  visibility: auto
+faces:
+- id: base
+  points:
+  - A
+  - B
+  - C
+  - D
+  render: false
+- id: sab
+  points:
+  - S
+  - A
+  - B
+  render: false
+- id: sbc
+  points:
+  - S
+  - B
+  - C
+  render: false
+- id: scd
+  points:
+  - S
+  - C
+  - D
+  render: false
+- id: sda
+  points:
+  - S
+  - D
+  - A
+  render: false
+segments:
+- id: AC
+  endpoints:
+  - A
+  - C
+  visibility: hidden
+  emphasized: true
+- id: BD
+  endpoints:
+  - B
+  - D
+  visibility: hidden
+  emphasized: true
+labels:
+- target: A
+  text: $A$
+  anchor: above left=5pt and 5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: B
+  text: $B$
+  anchor: below left=3pt and 2pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: C
+  text: $C$
+  anchor: below right=3pt and 2pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: D
+  text: $D$
+  anchor: right=4pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: S
+  text: $S$
+  anchor: above=4pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: O
+  text: $O$
+  anchor: below left=5pt and 5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none

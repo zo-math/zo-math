@@ -1,0 +1,15 @@
+\input{lg_figures.tex}
+\begin{document}
+\begin{tikzpicture}[box view,scale=.64]
+  \BoxVertices{2}{5}{3}
+  \draw[hidden edge] (B)--(A)--(A1);
+  \BoxVisibleEdges
+  \draw[edge line] (C)--(C1);
+  \BoxAxes{2.85}{5.85}{3.80}
+  \draw[hidden edge,line width=.83pt] (A)--(D);
+  \draw[edge line,line width=.83pt] (D)--(D1);
+  \draw[emphasis,hidden pattern] (A)--(D1);
+  \BoxLabelVertices
+  \node[zo graph v02 font sentinel] at (A) {x};
+\end{tikzpicture}
+\end{document}

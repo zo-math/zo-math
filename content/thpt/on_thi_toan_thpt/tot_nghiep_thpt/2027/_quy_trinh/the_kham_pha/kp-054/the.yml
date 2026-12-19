@@ -1,0 +1,36 @@
+topic: r8_g01
+source:
+  anchor: tong-quan
+  label: Tổng quan — Mở đầu về giờ công và số sản phẩm nguyên chiếc
+  presentation: restatement
+  problem: |-
+    Một nhóm có tối đa $8$ giờ công và đóng gói được nhiều nhất $6$ sản phẩm nguyên chiếc. Mỗi sản phẩm A cần $2$ giờ công, mỗi sản phẩm B cần $1$ giờ công. Gọi $x,y$ lần lượt là số sản phẩm A và B.
+
+    Hai phương án được đề xuất là $(3;3)$ và $(1{,}5;2)$. Một bạn chỉ kiểm tra $x+y\le6$, bạn khác kiểm thêm $2x+y\le8$. Đã đủ để quyết định chưa? Phương án nào thực hiện được?
+reading: hoc-5
+focus: Điều kiện nguyên khi đếm sản phẩm
+image: tai_nguyen/do-thi.svg
+image_width_em: 21.7
+alt: Trục x đếm sản phẩm A, trục y đếm sản phẩm B. Các chấm đỏ chỉ điểm nguyên trong miền thỏa hai giới hạn. Hai điểm (1,5; 2) và (3; 3) được đánh dấu riêng.
+scenario: Nhóm có 8 giờ công và chỉ đóng gói được tối đa 6 sản phẩm nguyên chiếc. Mỗi sản phẩm A cần 2 giờ, mỗi sản phẩm B cần 1 giờ.
+question: Với số sản phẩm A và B lần lượt là $(3;3)$ hoặc $(1{,}5;2)$, phương án nào thực hiện được?
+exploration:
+  type: investigation
+  lead: Nhóm có 8 giờ công và chỉ đóng gói được tối đa 6 sản phẩm nguyên chiếc. Mỗi sản phẩm A cần 2 giờ, mỗi sản phẩm B cần 1 giờ.
+  observe: Điểm nào trong miền tô màu cũng được chọn sao?
+  first: |-
+    **Vừa đủ chỗ, nhưng thiếu giờ**
+
+    Gọi $x,y$ là số sản phẩm A và B. Ở $(3;3)$, ta có $x+y=6$, vừa đủ chỗ đóng gói.
+
+    Nhưng số giờ cần là $2x+y=9$, vượt quá $8$ giờ cho phép.
+  second: |-
+    **Đủ giờ, nhưng không nguyên chiếc**
+
+    Ở $(1{,}5;2)$, tổng hai tọa độ bằng $3{,}5$ và số giờ cần là $2\cdot1{,}5+2=5$. Cả hai bất đẳng thức đều đúng.
+
+    Tuy nhiên, $1{,}5$ không thể là số sản phẩm A nguyên chiếc.
+  conclusion: '**Cả hai phương án đều bị loại.** Cần đủ giờ, đủ chỗ đóng gói và số sản phẩm phải nguyên.'
+resources:
+  - title: Nguồn đồ thị
+    path: tai_nguyen/do-thi.tex

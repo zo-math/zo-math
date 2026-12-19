@@ -1,0 +1,36 @@
+topic: r6_g05
+source:
+  anchor: r6g05-kien-thuc-tan-tang
+  label: Tan đồng biến trên từng nhánh
+  presentation: restatement
+  problem: |-
+    Trên đồ thị $y=\tan x$, mỗi nhánh đều đi lên từ trái sang phải. Một bạn kết luận rằng cứ hai số $a<b$ thuộc tập xác định thì $\tan a<\tan b$.
+
+    Hãy thử $a=\frac{\pi}{4}$ và $b=\frac{3\pi}{4}$. Kết luận trên có đúng không? Điều kiện nào cho phép dùng tính đồng biến để so sánh?
+reading: r6g05-kien-thuc-tan-tang
+focus: Gộp các nhánh để nói đơn điệu
+image: tai_nguyen/do-thi.svg
+image_width_em: 21.7
+alt: Hai điểm của đồ thị tan có hoành độ π/4 và 3π/4 nằm trên hai nhánh khác nhau, ngăn cách bởi tiệm cận x = π/2.
+scenario: Đồ thị $y=\tan x$ đi lên trên từng nhánh. Xét hai góc $\frac\pi4$ và $\frac{3\pi}4$.
+question: Góc lớn hơn có nhất thiết cho giá trị tan lớn hơn không?
+exploration:
+  type: investigation
+  lead: Đồ thị $y=\tan x$ đi lên trên từng nhánh. Xét hai góc $\frac\pi4$ và $\frac{3\pi}4$.
+  observe: Từ $\frac\pi4$ sang $\frac{3\pi}4$, có thể đi liên tục trên cùng một nhánh của đồ thị không?
+  first: |-
+    **So sánh hai giá trị cụ thể**
+
+    Tại $\frac\pi4$, sin và cos bằng nhau. Tại $\frac{3\pi}4$, sin và cos đối nhau.
+
+    Do đó $\tan\frac\pi4=1$ và $\tan\frac{3\pi}4=-1$.
+  second: |-
+    **Điều gì xảy ra ở giữa?**
+
+    Ta có $\frac\pi4<\frac\pi2<\frac{3\pi}4$. Tại $\frac\pi2$, cos bằng $0$ nên tan không xác định. Hai góc thuộc hai nhánh khác nhau.
+
+    Trên mỗi nhánh, đồ thị đi lên. Ta không thể nối hai nhánh thành một khoảng đồng biến.
+  conclusion: '**Góc lớn hơn trong ví dụ này cho giá trị tan nhỏ hơn.** Muốn dùng tính đồng biến, hãy kiểm tra hai góc có cùng thuộc một khoảng xác định của tan hay không.'
+resources:
+  - title: Nguồn đồ thị
+    path: tai_nguyen/do-thi.tex

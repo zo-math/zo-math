@@ -1,0 +1,74 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{fontspec,amsmath,unicode-math,pgfplots}
+\usetikzlibrary{arrows.meta,backgrounds,calc}
+\input{zo_graph_v02.tex}
+\tikzset{
+  vector axis/.style={draw=zoGraphVTwoAxis,line width=.65pt,-{Latex[length=5pt,width=4pt]}},
+  vector tip/.style={-{Straight Barb[length=6pt,width=4.8pt]},shorten >=1.6pt},
+  component/.style={vector tip,draw=zoGraphVTwoAxis,line width=.83pt},
+  vector main/.style={vector tip,draw=zoGraphVTwoMain,line width=1.32pt},
+  projection guide/.style={draw=zoGraphVTwoAxis!52,line width=.36pt,densely dashed},
+  label text/.style={text=zoGraphVTwoText,inner sep=.65pt}
+}
+\begin{document}
+% One orthographic projection, with equal coordinate units before projection.
+\pgfmathsetmacro{\projectXX}{cos(25)}
+\pgfmathsetmacro{\projectXY}{-sin(25)*cos(72)}
+\pgfmathsetmacro{\projectYX}{-sin(25)}
+\pgfmathsetmacro{\projectYY}{-cos(25)*cos(72)}
+\pgfmathsetmacro{\projectZZ}{sin(72)}
+\begin{tikzpicture}
+\begin{scope}[x={(\projectXX cm,\projectXY cm)},y={(\projectYX cm,\projectYY cm)},z={(0cm,\projectZZ cm)}]
+  \coordinate (O) at (0,0,0);
+  \coordinate (A) at (4,1,0);
+  \coordinate (C) at (1,1,0);
+  \coordinate (D) at (1,5,0);
+  \coordinate (B) at (1,5,3);
+  \coordinate (ZT) at (0,0,3);
+
+  \fill[zoGraphVTwoBackground] (O) -- (5,0,0) -- (5,6,0) -- (0,6,0) -- cycle;
+  \foreach \i in {0,...,5}
+    \draw[draw=zoGraphVTwoGridMajor,line width=.35pt] (\i,0,0) -- (\i,6,0);
+  \foreach \j in {0,...,6}
+    \draw[draw=zoGraphVTwoGridMajor,line width=.35pt] (0,\j,0) -- (5,\j,0);
+
+  \draw[vector axis] (O) -- (5.4,0,0) node[label text,right=1pt] {$x$};
+  \draw[vector axis] (O) -- (0,6.35,0) node[label text,below left=1pt] {$y$};
+  \draw[vector axis] (O) -- (0,0,3.6) node[label text,above=1pt] {$z$};
+  \node[label text,anchor=south east,xshift=-1.8pt] at (O) {$O$};
+  \foreach \i in {1,4} {
+    \draw[draw=zoGraphVTwoAxis,line width=.45pt] (\i,-.085,0) -- (\i,.085,0);
+    \node[label text,above=1.5pt] at (\i,0,0) {$\i$};
+  }
+  \foreach \j in {1,5} {
+    \draw[draw=zoGraphVTwoAxis,line width=.45pt] (-.06,\j,0) -- (.06,\j,0);
+    \node[label text,anchor=south east,xshift=-1.5pt,yshift=1pt] at (0,\j,0) {$\j$};
+  }
+  \draw[draw=zoGraphVTwoAxis,line width=.45pt] ([xshift=-1.8pt]ZT) -- ([xshift=1.8pt]ZT);
+  \node[label text,left=2pt] at (ZT) {$3$};
+
+  \draw[projection guide] (4,0,0) -- (A) (0,5,0) -- (D) (ZT) -- (B);
+  \foreach \start/\target in {A/C,C/D,D/B}
+    \draw[component] (\start) -- (\target);
+  \draw[vector main] (A) -- (B);
+
+  \foreach \name in {A,B,C,D}
+    \node[circle,fill=zoGraphVTwoTextStrong,inner sep=1.6pt,outer sep=0pt] at (\name) {};
+  \node[label text,right=2pt] at (A) {$A$};
+  \node[label text,anchor=south east,xshift=-1.8pt,yshift=.5pt] at (B) {$B$};
+  \node[label text,anchor=south east,xshift=-1.8pt,yshift=.5pt] at (C) {$C$};
+  \node[label text,anchor=south east,xshift=-1.8pt] at (D) {$D$};
+\end{scope}
+
+\node[label text,anchor=north west,inner sep=0pt] at (5.68,2.91) {$
+  \begin{aligned}
+    \overrightarrow{AB}&=(-3;4;3).\\[7pt]
+    \overrightarrow{AC}&=(-3;0;0),\\
+    \overrightarrow{CD}&=(0;4;0),\\
+    \overrightarrow{DB}&=(0;0;3),\\
+    \overrightarrow{AB}&=\overrightarrow{AC}+\overrightarrow{CD}+\overrightarrow{DB}.
+  \end{aligned}
+$};
+\node[zo graph v02 font sentinel] at (O) {x};
+\end{tikzpicture}
+\end{document}

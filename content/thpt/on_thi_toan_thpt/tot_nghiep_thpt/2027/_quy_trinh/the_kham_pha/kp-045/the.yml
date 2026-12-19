@@ -1,0 +1,36 @@
+topic: r6_g04
+source:
+  anchor: chu-ki-co-ban
+  label: 3.2. Vì sao không có chu kì dương nhỏ hơn?
+  presentation: restatement
+  problem: |-
+    Vì $\sin 0=\sin\pi=0$, một bạn đoán $\pi$ là chu kì của hàm số $y=\sin x$. Hãy thử cùng phép dịch ấy tại $x=\frac{\pi}{2}$.
+
+    Dự đoán trên có đúng không? Nếu $T>0$ là một chu kì, điểm trên cùng của đường tròn lượng giác phải đi đến đâu sau khi quay thêm góc $T$? Từ đó, tìm chu kì dương nhỏ nhất.
+reading: chu-ki-co-ban
+focus: Giá trị lặp lại tại một điểm và chu kì của hàm số
+image: tai_nguyen/do-thi.svg
+image_width_em: 21.7
+alt: Trên đồ thị sin, hai điểm tại 0 và π nằm trên trục hoành. Hai điểm tại π/2 và 3π/2 nằm ở hai phía của trục hoành.
+scenario: Ta có $\sin 0=\sin\pi=0$. Trên đồ thị, hai điểm có hoành độ cách nhau $\pi$ có luôn cùng tung độ không?
+question: Liệu $\pi$ có phải là chu kì của $y=\sin x$? Chu kì dương nhỏ nhất là bao nhiêu?
+exploration:
+  type: investigation
+  lead: Dịch từ $0$ đến $\pi$ thì tung độ không đổi vì $\sin0=\sin\pi=0$. Điều này có còn đúng khi bắt đầu từ một đỉnh của đồ thị?
+  observe: So sánh hai cặp điểm. Cả hai lần đều dịch sang phải một đoạn $\pi$.
+  first: |-
+    **Chỉ cần một cặp không khớp**
+
+    Nếu $\pi$ là chu kì thì $\sin(x+\pi)=\sin x$ phải đúng với mọi $x$.
+
+    Nhưng $\sin\frac\pi2=1$, trong khi $\sin\frac{3\pi}2=-1$. Từ một đỉnh, ta đã đi tới một đáy.
+  second: |-
+    **Khi nào trở lại đỉnh?**
+
+    Chu kì $T>0$ phải thỏa $\sin\left(\frac\pi2+T\right)=1$. Trên đường tròn lượng giác chỉ có một điểm có tung độ $1$. Muốn trở lại đó phải quay trọn một số nguyên vòng.
+
+    Quay đúng một vòng giữ nguyên tung độ của mọi điểm.
+  conclusion: '**Chu kì dương nhỏ nhất của hàm sin là $2\pi$.** Khớp tại một điểm chưa đủ để khẳng định một số là chu kì.'
+resources:
+  - title: Nguồn đồ thị
+    path: tai_nguyen/do-thi.tex

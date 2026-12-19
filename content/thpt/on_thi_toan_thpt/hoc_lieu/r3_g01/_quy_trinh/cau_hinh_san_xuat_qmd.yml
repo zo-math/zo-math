@@ -1,0 +1,150 @@
+schema_version: 1
+project:
+  id: on_thi_r3_g01
+  name: Vectơ và tọa độ
+  root: content/thpt/on_thi_toan_thpt/hoc_lieu/r3_g01
+discovery:
+  article_types:
+  - id: on_thi_package
+    include:
+    - index.qmd
+    exclude: []
+profiles:
+  directory: _quy_trinh/ho_so
+  naming: by_article_stem
+  required: true
+modules:
+  required:
+  - qmd-core
+  - zo-html-pdf
+  optional: []
+metadata:
+  core_required:
+  - title
+  - draft
+  project_required: []
+  body_classes_required:
+  - zo-page-article
+  placeholders: []
+publication:
+  production_states:
+  - draft
+  - in_production
+  - validated
+  - accepted
+  publication_states:
+  - pending
+  - published
+  user_confirmation_required: true
+references:
+  controlling_documents:
+  - _quy_trinh/README.md
+  templates: []
+  theory_sources: []
+  quality_exemplars: []
+regression:
+  articles:
+  - index.qmd
+  expected_checker_version: 2.6.0
+  preserve_cli: true
+extensions:
+  artifact_identity: path
+  artifact_inputs:
+  - giao_dien/he_nhan.json
+  - giao_dien/html.json
+  - hinh/vecto_mat_phang_nhan_gon.tex
+  - hinh/vecto_mat_phang_nhan_gon.svg
+  - hinh/vecto_khong_gian_nhan_gon.tex
+  - hinh/vecto_khong_gian_nhan_gon.svg
+  - hinh/vecto_hai_vi_tri_he_truc.tex
+  - hinh/vecto_hai_vi_tri_he_truc.svg
+  - hinh/vecto_cung_phuong_oyz.tex
+  - hinh/vecto_cung_phuong_oyz.svg
+  - hinh/hai_diem_chung_hinh_chieu.tex
+  - hinh/hai_diem_chung_hinh_chieu.svg
+  - hinh/chuyen_dong_mot_giay_vd08.tex
+  - hinh/chuyen_dong_mot_giay_vd08.svg
+  - hinh/nua_duong_tron_goc_bu.tex
+  - hinh/nua_duong_tron_goc_bu.svg
+  - hinh/hinh_hop_hai_goc_vuong.tex
+  - hinh/hinh_hop_hai_goc_vuong.svg
+  - hinh/nv10_hai_duong_cheo.tex
+  - hinh/nv10_hai_duong_cheo.svg
+  - hinh/nv10_tong_tu_b.tex
+  - hinh/nv10_tong_tu_b.svg
+  - hinh/lg_figures.tex
+  - hinh/lg_nv04_huong.tex
+  - hinh/lg_nv04_huong.svg
+  - hinh/lg_nv21_duong_cheo.tex
+  - hinh/lg_nv21_duong_cheo.svg
+  - hinh/lg_nv11_hai_chang.tex
+  - hinh/lg_nv11_hai_chang.svg
+  - hinh/lg_nv16_hinh_hop_xien.tex
+  - hinh/lg_nv16_hinh_hop_xien.svg
+  - hinh/lg_nv16_tong.tex
+  - hinh/lg_nv16_tong.svg
+  - hinh/lg_nv17_doc_toa_do.tex
+  - hinh/lg_nv17_doc_toa_do.svg
+  - hinh/lg_nv23_duong_cheo.tex
+  - hinh/lg_nv23_duong_cheo.svg
+  - hinh/lg_nv25_mat_ben.tex
+  - hinh/lg_nv25_mat_ben.svg
+  - hinh/lg_nv26_nguoc_huong.tex
+  - hinh/lg_nv26_nguoc_huong.svg
+  - hinh/lg_nv27_tu_dien.tex
+  - hinh/lg_nv27_tu_dien.svg
+  - hinh/lg_nv27_quang_duong.tex
+  - hinh/lg_nv27_quang_duong.svg
+  - hinh/lg_nv32_hinh_hop_xien.tex
+  - hinh/lg_nv32_hinh_hop_xien.svg
+  - hinh/lg_nv12_trung_diem.tex
+  - hinh/lg_nv12_trung_diem.svg
+  - hinh/lg_nv15_hai_lo_trinh.tex
+  - hinh/lg_nv15_hai_lo_trinh.svg
+  - hinh/lg_nv27_hieu.tex
+  - hinh/lg_nv27_hieu.svg
+  - hinh/lg_nv30_chieu_hinh_hop.tex
+  - hinh/lg_nv30_chieu_hinh_hop.svg
+  - hinh/lg_nv33_hai_tam_giac.tex
+  - hinh/lg_nv33_hai_tam_giac.svg
+  - hinh/lg_nv33_hinh_hop.tex
+  - hinh/lg_nv33_hinh_hop.svg
+  - hinh/lg_nv34_dao_chieu.tex
+  - hinh/lg_nv34_dao_chieu.svg
+  - hinh/lg_nv34_goc_tu.tex
+  - hinh/lg_nv34_goc_tu.svg
+  - hinh/lg_nv35_quay_lai.tex
+  - hinh/lg_nv35_quay_lai.svg
+  - hinh/nv10_noi_duoi_tro_ve.tex
+  - hinh/nv10_noi_duoi_tro_ve.svg
+  # These three reviewed figures use TeX as their canonical drawing source.
+  - hinh/hanh_trinh_bai_hoc.tex
+  - hinh/hanh_trinh_bai_hoc.svg
+  - hinh/hinh_hop_xien.tex
+  - hinh/hinh_hop_xien.svg
+  - hinh/trung_tuyen_trong_tam.tex
+  - hinh/trung_tuyen_trong_tam.svg
+  geometry:
+    assets:
+    - source: hinh/dich_chuyen_tong_quan.yaml
+      output: hinh/dich_chuyen_tong_quan.svg
+    - source: hinh/goc_vecto.yaml
+      output: hinh/goc_vecto.svg
+    - source: hinh/hinh_binh_hanh.yaml
+      output: hinh/hinh_binh_hanh.svg
+    - source: hinh/hinh_hop.yaml
+      output: hinh/hinh_hop.svg
+    - source: hinh/tong_hinh_binh_hanh.yaml
+      output: hinh/tong_hinh_binh_hanh.svg
+    - source: hinh/tong_duong_di.yaml
+      output: hinh/tong_duong_di.svg
+    - source: hinh/hieu_duong_di.yaml
+      output: hinh/hieu_duong_di.svg
+    - source: hinh/tam_giac_cosin.yaml
+      output: hinh/tam_giac_cosin.svg
+    - source: hinh/hinh_hop_nv06.yaml
+      output: hinh/hinh_hop_nv06.svg
+    - source: hinh/tu_dien_nv05.yaml
+      output: hinh/tu_dien_nv05.svg
+    - source: hinh/chuyen_dong_vd08.yaml
+      output: hinh/chuyen_dong_vd08.svg

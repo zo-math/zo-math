@@ -1,0 +1,37 @@
+topic: r5_g07
+source:
+  anchor: tong-quan
+  label: Tổng quan — Mở đầu về vị trí của đồ thị mũ và lôgarit
+  presentation: excerpt
+  problem: |-
+    Vì sao đồ thị $y=4^x$ nằm phía trên trục hoành, còn đồ thị $y=\log_4x$ nằm bên phải trục tung, dù lôgarit có thể cho kết quả âm?
+reading: ham-log
+focus: Đầu vào dương và giá trị âm của lôgarit
+scenario: Đồ thị $y=4^x$ nằm phía trên trục hoành. Đồ thị $y=\log_4x$ nằm bên phải trục tung.
+question: Vì sao lôgarit vẫn có thể nhận giá trị âm?
+exploration:
+  type: investigation
+  lead: Đồ thị $y=4^x$ nằm phía trên trục hoành. Đồ thị $y=\log_4x$ nằm bên phải trục tung.
+  observe: Ở $A$, số $-1$ là hoành độ. Khi hai tọa độ đổi chỗ cho nhau, $-1$ là tọa độ nào của $B$?
+  first: |-
+    **Đọc từ số mũ đến kết quả**
+
+    Vì $4^{-1}=\frac14$ nên đồ thị $y=4^x$ đi qua $A\left(-1;\frac14\right)$. Ở đây $-1$ là số mũ. Dù số mũ âm, kết quả vẫn dương.
+  second: |-
+    **Đọc ngược lại**
+
+    Muốn được $\frac14$, ta phải nâng $4$ lên lũy thừa nào? Câu trả lời là $-1$, tức $\log_4\frac14=-1$.
+
+    Trên đồ thị $y=\log_4x$, ta được $B\left(\frac14;-1\right)$ đối xứng với $A$ qua đường $y=x$. Điều kiện $x>0$ chỉ buộc $B$ ở bên phải trục tung.
+  conclusion: '**Lôgarit của một số dương vẫn có thể âm.** Với cơ số $4$, điều đó xảy ra khi $0<x<1$ vì $4^0=1$ và hàm mũ này đồng biến.'
+short_image: tai_nguyen/do-thi.svg
+short_width_em: 21.7
+short_alt: Đồ thị y = log cơ số 4 của x nằm bên phải trục tung, qua các điểm (1; 0) và (1/4; −1).
+resources:
+  - title: Nguồn đồ thị
+    path: tai_nguyen/do-thi.tex
+  - title: Nguồn đồ thị hàm mũ và hàm lôgarit trên cùng hệ trục
+    path: tai_nguyen/doi-vai.tex
+full_image: tai_nguyen/doi-vai.svg
+image_width_em: 21.7
+alt: Hai đồ thị đối xứng qua đường y bằng x. Điểm A có hoành độ âm một và tung độ một phần tư trên đồ thị hàm mũ. Điểm B trên đồ thị lôgarit có hai tọa độ theo thứ tự ngược lại.

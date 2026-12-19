@@ -1,0 +1,38 @@
+topic: r5_g05
+source:
+  anchor: hai-cach-doc-mu-huu-ti
+  label: Hai cách đọc số mũ hữu tỉ
+  presentation: restatement
+  problem: |-
+    Hai phân số $\frac13$ và $\frac26$ bằng nhau. Tính $\sqrt[3]{(-8)^1}$ và $\sqrt[6]{(-8)^2}$. Hai phép lấy căn đó có thể cùng dùng để định nghĩa một giá trị cho lũy thừa có cơ số $-8$ và số mũ $\frac13$ không?
+reading: hai-cach-doc-mu-huu-ti
+focus: Căn lẻ âm và mũ hữu tỉ
+scenario: Vì $\frac13=\frac26$, một bạn dùng $\sqrt[3]{-8}$ và $\sqrt[6]{(-8)^2}$ để tính cùng một lũy thừa.
+question: Hai cách tính có cho cùng kết quả không? Vì sao?
+exploration:
+  type: investigation
+  lead: Vì $\frac13=\frac26$, một bạn dùng $\sqrt[3]{-8}$ và $\sqrt[6]{(-8)^2}$ để tính cùng một lũy thừa.
+  observe: Đổi phân số $\frac13$ thành $\frac26$ không đổi số mũ. Hãy xem việc đổi bậc của căn có giữ nguyên dấu không.
+  first: |-
+    **Căn bậc lẻ giữ dấu**
+
+    Số $-2$ có lập phương bằng $-8$. Vì hàm lập phương tăng trên toàn trục số, đây là nghiệm duy nhất của phương trình $t^3=-8$. Do đó $\sqrt[3]{-8}=-2$.
+  second: |-
+    **Căn bậc chẵn chọn giá trị không âm**
+
+    Bình phương $-8$ trước, ta được $64$. Cả $2$ và $-2$ đều có lũy thừa bậc sáu bằng $64$, nhưng $\sqrt[6]{64}$ chỉ nhận giá trị $2$.
+  conclusion: '**Hai phép căn cho hai kết quả trái dấu.** Để kết quả không phụ thuộc cách viết phân số, bài học định nghĩa lũy thừa với số mũ hữu tỉ không nguyên cho cơ số dương.'
+  trials:
+    Căn bậc ba: $\sqrt[3]{-8}=-2$ vì $(-2)^3=-8$.
+    Căn bậc sáu: $\sqrt[6]{(-8)^2}=\sqrt[6]{64}=2$.
+preview:
+  prompt: Thử nâng từng số lên lũy thừa bậc 3 và bậc 6.
+  trials:
+    '−2': |-
+      | $a$ | $a^3$ | $a^6$ |
+      |---|---|---|
+      | −2 | −8 | 64 |
+    '2': |-
+      | $a$ | $a^3$ | $a^6$ |
+      |---|---|---|
+      | 2 | 8 | 64 |

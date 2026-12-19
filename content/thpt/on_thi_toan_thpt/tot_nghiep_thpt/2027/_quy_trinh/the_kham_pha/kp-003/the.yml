@@ -1,0 +1,56 @@
+topic: r1_g03
+source:
+  anchor: H01
+  label: Ví dụ 01 — Cùng loại một điểm, hành vi khác nhau
+  presentation: restatement
+  problem: |-
+    Hai hàm số $u(x)=\dfrac{x^2-4}{x-2}$ và $v(x)=\dfrac{x+2}{x-2}$ đều không xác định tại $x=2$. Một bạn kẻ đường thẳng $x=2$ làm tiệm cận đứng cho cả hai đồ thị vì cả hai mẫu số đều bằng $0$ tại đó.
+
+    Cách làm ấy có đúng với từng đồ thị không? Hãy xét giá trị của mỗi hàm số khi $x$ tiến đến $2$ từ bên trái và từ bên phải.
+reading: H01
+focus: Điểm bị loại và tiệm cận đứng
+full_image: tai_nguyen/cung-loai-diem.svg
+alt: Trên cùng hệ trục, đồ thị của u là đường thẳng khuyết điểm (2; 4). Khi tiến sát đường x = 2, nhánh trái của v đi xuống, nhánh phải đi lên.
+image_width_em: 21.695
+resources:
+  - title: Nguồn đồ thị
+    path: tai_nguyen/cung-loai-diem.tex
+scenario: |-
+  Cả hai hàm số đều không xác định tại $x=2$.
+  $u(x)=\dfrac{x^2-4}{x-2}$ và $v(x)=\dfrac{x+2}{x-2}$
+question: Đồ thị nào có tiệm cận đứng $x=2$? Vì sao?
+exploration:
+  type: investigation
+  lead: $u(x)=\dfrac{x^2-4}{x-2}$ và $v(x)=\dfrac{x+2}{x-2}$ đều không xác định tại $x=2$.
+  observe: Lần theo từng đồ thị khi $x$ tiến sát $2$ từ hai phía. Vòng tròn rỗng trên đồ thị của $u$ cho biết điều gì?
+  first: |-
+    **Điểm khuyết của $u$**
+
+    Với $x\ne 2$, ta rút gọn được $u(x)=\frac{(x-2)(x+2)}{x-2}=x+2$.
+
+    Từ cả hai phía, $u(x)$ tiến tới $4$. Trên đường thẳng $y=x+2$ chỉ thiếu điểm $(2;4)$.
+  second: |-
+    **Hai nhánh của đồ thị $v$**
+
+    Khi $x$ tiến tới $2$, tử số $x+2$ tiến tới $4$ còn mẫu số $x-2$ tiến về $0$.
+
+    Từ bên trái, mẫu âm nên $v(x)$ tiến tới $-\infty$. Từ bên phải, mẫu dương nên $v(x)$ tiến tới $+\infty$.
+  conclusion: '**Chỉ đồ thị của $v$ có tiệm cận đứng $x=2$.** Chỉ cần một giới hạn một phía là vô cực. Việc mẫu bằng $0$ chưa đủ.'
+preview:
+  prompt: Chọn khoảng cách từ $x$ đến $2$ rồi so sánh hai hàng.
+  trials:
+    0,1: |-
+      | $x$ | $u(x)$ | $v(x)$ |
+      |---|---:|---:|
+      | 1,9 | 3,9 | −39 |
+      | 2,1 | 4,1 | 41 |
+    0,01: |-
+      | $x$ | $u(x)$ | $v(x)$ |
+      |---|---:|---:|
+      | 1,99 | 3,99 | −399 |
+      | 2,01 | 4,01 | 401 |
+    0,001: |-
+      | $x$ | $u(x)$ | $v(x)$ |
+      |---|---:|---:|
+      | 1,999 | 3,999 | −3 999 |
+      | 2,001 | 4,001 | 4 001 |

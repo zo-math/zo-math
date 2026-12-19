@@ -1,0 +1,39 @@
+% R1-G01, Nhiem vu 57: do thi ham so.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{backgrounds,arrows.meta}
+\input{zo_graph_v02.tex}
+\input{zo_course_2027_graph_approved.tex}
+
+\begin{document}
+\begin{tikzpicture}[zo graph v02 field]
+\zoGraphVTwoLayers
+\begin{axis}[
+  width=70mm,height=52mm,
+  zo graph v02 axis,
+  xmin=-0.65,xmax=4.35,xtick={1,3},
+  xlabel={$x$},
+  every axis x label/.append style={at={(axis description cs:1,0.272727273)},anchor=west,inner sep=0pt,xshift=4pt},
+  ymin=-3,ymax=8,ytick={1,5},ylabel={$y$},
+  every axis y label/.append style={at={(axis description cs:0.13,1)},anchor=south,inner sep=0pt,yshift=4pt}
+]
+
+  \node[zo graph v02 font sentinel] at (axis cs:0,0) {x};
+  \addplot[zo graph v02 curve solid,domain=-0.65:4.35,samples=251,forget plot]
+    {(x-2)^3-3*(x-2)+3};
+  \addplot[zo graph v02 auxiliary,forget plot] coordinates {(0,5) (1,5) (1,0)};
+  \addplot[zo graph v02 auxiliary,forget plot] coordinates {(0,1) (3,1) (3,0)};
+  \addplot[zo graph v02 point emphasized,forget plot] coordinates {(1,5) (3,1)};
+  \begin{pgfonlayer}{zoGraphVTwoTextLayer}
+    \node[zo graph v02 protected label,anchor=east,xshift=-4.35pt,yshift=0.25pt] at (axis cs:4.15,6.488375) {$y=f(x)$};
+    \node[zo graph v02 tick label,anchor=south west,xshift=3pt,yshift=3pt] at (axis cs:1,5) {$A$};
+    \node[zo graph v02 tick label,anchor=north west,xshift=3pt,yshift=-3pt] at (axis cs:3,1) {$B$};
+    \node[zo graph v02 tick label,anchor=north west,xshift=2pt,yshift=-2pt] at (axis cs:0,0) {$O$};
+  \end{pgfonlayer}
+\end{axis}
+
+\end{tikzpicture}
+\end{document}

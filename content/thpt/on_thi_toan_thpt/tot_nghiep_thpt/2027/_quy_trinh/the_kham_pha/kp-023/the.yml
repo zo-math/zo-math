@@ -1,0 +1,42 @@
+topic: r3_g16
+source:
+  anchor: ba-diem
+  label: 2.3. Ba điểm không thẳng hàng
+  presentation: restatement
+  problem: |-
+    Cho ba điểm phân biệt $A,B,C$ trong không gian $Oxyz$. Khi nào ba điểm ấy xác định duy nhất một mặt phẳng? Nếu chúng thẳng hàng thì có bao nhiêu mặt phẳng đi qua cả ba điểm?
+reading: ba-diem
+focus: Khi nào ba điểm xác định duy nhất một mặt phẳng?
+scenario: Trong không gian $Oxyz$, cho ba điểm phân biệt $A,B,C$. Thử giữ $A(0;0;0)$ và $B(1;0;0)$ cố định.
+question: Khi nào chỉ có một mặt phẳng đi qua cả ba điểm? Nếu ba điểm thẳng hàng thì sao?
+exploration:
+  type: investigation
+  lead: Trong không gian $Oxyz$, cho ba điểm phân biệt $A,B,C$.
+  observe: Giữ cố định $A(0;0;0)$ và $B(1;0;0)$. Thử dời $C$ ra khỏi trục $Ox$ rồi đưa trở lại.
+  first: |-
+    **Khi $C$ nằm ngoài $AB$**
+
+    Hai đường thẳng $AB$ và $AC$ phân biệt và cắt nhau tại $A$. Chúng xác định duy nhất một mặt phẳng. Mọi mặt phẳng qua ba điểm đều phải chứa cả hai đường ấy.
+  second: |-
+    **Khi $C$ nằm trên $AB$**
+
+    Lúc này $AC$ trùng với $AB$. Hãy tưởng tượng quay một trang sách quanh gáy sách là đường thẳng $AB$.
+
+    Mỗi vị trí của trang sách vẫn cho một mặt phẳng chứa cả ba điểm.
+  conclusion: '**Ba điểm xác định duy nhất một mặt phẳng khi và chỉ khi chúng không thẳng hàng.** Nếu thẳng hàng, có vô số mặt phẳng đi qua cả ba.'
+  trials:
+    C(0; 1; 0): Điểm $C$ ở ngoài $Ox$. Cả ba điểm xác định mặt phẳng $(Oxy)$.
+    C(2; 0; 0): Bây giờ cả $y=0$ lẫn $z=0$ đều là phương trình của một mặt phẳng qua ba điểm.
+preview:
+  prompt: Dời $C$ rồi xét các mặt phẳng đi qua ba điểm.
+  trials:
+    C(0; 1; 0): |-
+      | Mặt phẳng | Chứa $A,B$ | Chứa $C$ |
+      |---|---|---|
+      | $z=0$ | Có | Có |
+      | $y=0$ | Có | Không |
+    C(2; 0; 0): |-
+      | Mặt phẳng | Chứa $A,B$ | Chứa $C$ |
+      |---|---|---|
+      | $z=0$ | Có | Có |
+      | $y=0$ | Có | Có |

@@ -9,6 +9,7 @@
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{backgrounds,arrows.meta}
 \input{zo_graph_v02.tex}
+\input{zo_course_2027_graph_approved.tex}
 
 \begin{document}
 \begin{tikzpicture}[zo graph v02 field]
@@ -17,10 +18,10 @@
   zo graph v02 axis,
   xmin=-3,xmax=2.8,ymin=-12,ymax=13,
   restrict y to domain=-12:13,
-  xtick={-2,-1,1,2},ytick={-10,-5,5,10},
+  xtick={-2,-1,1,2},xticklabels={{},$-1$,$1$,$2$},ytick={-10,-5,5,10},
   xlabel={$x$},ylabel={$y$},
-  every axis x label/.append style={at={(axis description cs:0.985,0.495)},anchor=south east},
-  every axis y label/.append style={at={(axis description cs:0.535,0.985)},anchor=north west}
+  every axis x label/.append style={at={(axis description cs:1,0.48)},anchor=west,inner sep=0pt,xshift=4pt},
+  every axis y label/.append style={at={(axis description cs:0.517241379,1)},anchor=south,inner sep=0pt,yshift=4pt}
 ]
   \node[zo graph v02 font sentinel] at (axis cs:0,0) {x};
 
@@ -36,13 +37,10 @@
     coordinates {(-2,0) (1,0)};
 
   \begin{pgfonlayer}{zoGraphVTwoTextLayer}
-    \node[zo graph v02 tick label,anchor=south east]
-      at (axis cs:-2.10,0.78) {$(-2;0)$};
-    \node[zo graph v02 tick label,anchor=north west]
-      at (axis cs:1.10,-1.35) {$(1;0)$};
-    % Dau phai: duong cong cham canh duoi-phai cua nen nhan roi di ra bien tren.
-    \node[zo graph v02 tick label,anchor=north west]
-      at (axis cs:-2.8,12.5) {$y=h^\prime(x)=(x+2)(x-1)^2$};
+    \node[zo graph v02 tick label,anchor=north west,xshift=2pt,yshift=-2pt] at (axis cs:-2,0) {\ensuremath{-2}};
+    % Chi ghi ten do thi de hoc sinh doc dau truc tiep tu hinh.
+    \node[zo graph v02 tick label,anchor=north east,xshift=-2.775pt,yshift=-0.107pt]
+      at (axis cs:2.52,12.1) {$y=h^\prime(x)$};
     \node[zo graph v02 tick label,anchor=north east,xshift=-2pt,yshift=-2pt]
       at (axis cs:0,0) {$O$};
   \end{pgfonlayer}

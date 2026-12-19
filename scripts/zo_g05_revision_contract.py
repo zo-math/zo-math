@@ -14,11 +14,14 @@ def settings_for(path):
     return data
 
 def review_for(path,root):
-    if settings_for(path) is None:return None
-    review_path=Path(path).parent/'_quy_trinh/ho_so/independent_figures_20261103_review.json'
-    if not review_path.is_file():review_path=Path(path).parent/'_quy_trinh/ho_so/course_format_20261103_review.json'
-    if not review_path.is_file():review_path=Path(path).parent/'_quy_trinh/ho_so/lesson_titles_20261103_review.json'
-    if not review_path.is_file():review_path=Path(path).parent/'_quy_trinh/ho_so/r01_editorial_review.json'
+    from zo_course_editorial import package_review_path
+    settings = settings_for(path)
+    if settings is None:
+        return None
+    review_path = package_review_path(Path(path).parent, settings, (
+        'toan_goi_editorial_review.json', 'video_titles_review.json', 'video_editorial_review.json',
+        'independent_figures_20261103_review.json', 'course_format_20261103_review.json',
+        'lesson_titles_20261103_review.json', 'r01_editorial_review.json'))
     review=json.loads(review_path.read_text(encoding='utf-8'))
     if review.get('revision')!='R01-DOT05' or review.get('package')!='r1_g05':raise ValueError('G05 source review mismatch')
     if review.get('owner_HTML_acceptance') is not False:raise ValueError('Source review is not owner acceptance')

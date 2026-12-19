@@ -1,0 +1,50 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{fontspec,amsmath,unicode-math,pgfplots}
+\usetikzlibrary{arrows.meta,positioning}
+\input{zo_graph_v02.tex}
+\tikzset{
+  cosine axis/.style={draw=zoGraphVTwoAxis,line width=.65pt,-{Latex[length=5pt,width=4pt]}},
+  cosine tick/.style={draw=zoGraphVTwoAxis,line width=.45pt},
+  cosine guide/.style={draw=zoGraphVTwoAxis!64,line width=.4pt,densely dashed},
+  cosine line/.style={draw=zoGraphVTwoAxis,line width=.7pt},
+  cosine angle/.style={draw=zoGraphVTwoMain,line width=.8pt},
+  cosine leader/.style={draw=zoGraphVTwoMain!65,line width=.4pt},
+  cosine label/.style={text=zoGraphVTwoText,inner sep=1pt}
+}
+\begin{document}
+\begin{tikzpicture}[x=2.9cm,y=2.9cm]
+  \coordinate (O) at (0,0);
+  \coordinate (M) at (40:1);
+  \coordinate (N) at (140:1);
+  \coordinate (H) at ({cos(40)},0);
+  \coordinate (K) at ({cos(140)},0);
+
+  \draw[cosine guide] (K) -- (N) -- (M) -- (H);
+  \draw[cosine line,line cap=butt] (1,0) arc[start angle=0,end angle=180,radius=2.9cm];
+  \draw[cosine line] (M) -- (O) -- (N);
+  \draw[cosine axis] (-1.13,0) -- (1.19,0) node[cosine label,right=3pt] {$x$};
+  \draw[cosine axis] (O) -- (0,1.15) node[cosine label,above=2pt] {$y$};
+  \node[cosine label,above left=2pt and 2pt] at (-1,0) {$-1$};
+  \node[cosine label,above right=2pt and 2pt] at (1,0) {$1$};
+  \draw[cosine tick] (-.018,1) -- (.018,1);
+  \node[cosine label,above left=1pt and 4pt] at (0,1) {$1$};
+
+  % Both arcs begin on the positive x-axis. A short leader attaches the
+  % supplementary-angle label to the outer arc clear of the y-axis.
+  \draw[cosine line] (.17,0) arc[start angle=0,end angle=40,radius=.493cm];
+  \node[cosine label] at (20:.23) {$\alpha$};
+  \draw[cosine angle] (.34,0) arc[start angle=0,end angle=140,radius=.986cm];
+  \draw[cosine leader] (120:.34) -- (120:.55);
+  \node[cosine label,text=zoGraphVTwoMain,anchor=east] at (-.085,.55)
+    {$180^\circ-\alpha$};
+
+  \foreach \point in {O,M,N,H,K}
+    \fill[zoGraphVTwoTextStrong] (\point) circle[radius=1.45pt];
+  \node[cosine label,below=4pt] at (O) {$O$};
+  \node[cosine label,above right=2pt and 3pt] at (M) {$M$};
+  \node[cosine label,above left=2pt and 3pt] at (N) {$N$};
+  \node[cosine label,below=4pt] at (H) {$\cos\alpha$};
+  \node[cosine label,below=4pt] at (K) {$\cos(180^\circ-\alpha)$};
+  \node[zo graph v02 font sentinel] at (O) {x};
+\end{tikzpicture}
+\end{document}

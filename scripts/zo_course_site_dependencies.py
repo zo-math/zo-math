@@ -3,6 +3,19 @@ import ast
 from pathlib import Path
 
 
+def discovery_home_sources(root, context):
+    from zo_discovery_cards import LIBRARY, image_sources, load_home_cards
+    import yaml
+
+    opening = root / context.HOME / '_data/trang_gioi_thieu.yml'
+    if not opening.is_file():
+        return set()
+    settings = yaml.safe_load(opening.read_text(encoding='utf-8'))
+    cards = load_home_cards(root, settings['discovery_cards'])
+    return {opening, *(root / LIBRARY / card_id / 'the.yml' for card_id in cards),
+            *image_sources(root, cards).values()}
+
+
 def python_sources(root, entries):
     root = Path(root).resolve()
     pending = [root / p for p in entries]
@@ -31,9 +44,21 @@ def python_sources(root, entries):
 
 
 def build_sources(root, context):
+    from zo_course_cover import WEBSITE_LIBRARY, website_cover_file, website_library
     from zo_course_editorial import closure
+    from zo_course_site_sources.course_palette import PALETTE_SOURCE
     root = Path(root).resolve()
-    files = {context.DATA, root / context.HOME / '_data/minh_hoa_chuyen_de.json'}
+    files = {context.DATA, root / context.HOME / '_data/minh_hoa_chuyen_de.json',
+             root / PALETTE_SOURCE}
+    files.update(discovery_home_sources(root, context))
+    # Home resolves its three study routes from the course-materials map.
+    files.add(root / context.HOME / '_data/luyen_de_va_on_cuoi.yml')
+    library = website_library(root)
+    if library:
+        files.add(root / WEBSITE_LIBRARY / 'manifest.json')
+        files.update(website_cover_file(root, key, ratio, suffix, library)
+                     for key in library for ratio in ('1x1', '16x9')
+                     for suffix in ('.svg', '.png'))
     files.update(python_sources(root, [
         'scripts/zo_course_site.py', 'scripts/zo_qmd.py',
         'scripts/zo_check_repo.py', 'scripts/zo_quarto.py',
@@ -54,8 +79,9 @@ def build_sources(root, context):
     for name in ['BeVietnamPro_Regular.ttf', 'BeVietnamPro_SemiBold.ttf',
                  'STIXTwoMath.ttf', 'OFL_BeVietnamPro.txt', 'OFL_STIX.txt']:
         files.add(design / '07_mau_thi_giac/assets' / name)
-    files.add(design / '07_mau_thi_giac/logos/horizontal_color.svg')
+    files.add(context.HEADER_LOGO)
     files.add(root / 'assets/images/qr_bao_tro_zo_math_vietcombank.jpg')
+    files.add(context.TEA_ICON)
     for page in [*context.PAGES.values(), context.FOUNDATION]:
         source = root / page.with_suffix('.qmd')
         files.update(closure(source, root))
@@ -75,7 +101,12 @@ def build_sources(root, context):
             files.update(p for p in contracts.glob(pattern)
                          if p.name != 'ban_dang_duyet.json')
         files.update(p for p in contracts.rglob('*.yml')
-                     if 'lich_su' not in p.parts)
+                     if not {'lich_su', 'ban_thao'}.intersection(p.parts))
         files.update(p for p in contracts.rglob('*.yaml')
-                     if 'lich_su' not in p.parts)
-    return files
+                     if not {'lich_su', 'ban_thao'}.intersection(p.parts))
+    # TeX build intermediates may appear and disappear while another page is
+    # compiling. They are never source dependencies or delivered figures.
+    transient_suffixes = {'.aux', '.log', '.fls', '.fdb_latexmk', '.out', '.tmp', '.synctex'}
+    return {path for path in files
+            if path.suffix.lower() not in transient_suffixes
+            and not path.name.lower().endswith('.synctex.gz')}

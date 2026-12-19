@@ -90,7 +90,12 @@ def main(argv=None) -> int:
         print(str(exc), file=sys.stderr)
         return 1
     forwarded = args[1:]
-    return subprocess.run([sys.executable, '-B', str(script), *forwarded], check=False).returncode
+    env = None
+    if args[0] == 'graph':
+        # Hand-authored TikZ figures can share the geometry engine's base styles.
+        env = os.environ.copy()
+        env['TEXINPUTS'] = str(base) + os.pathsep + env.get('TEXINPUTS', '')
+    return subprocess.run([sys.executable, '-B', str(script), *forwarded], env=env, check=False).returncode
 
 if __name__ == '__main__':
     raise SystemExit(main())

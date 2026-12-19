@@ -1,0 +1,57 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{fontspec,amsmath,unicode-math,pgfplots}
+\usetikzlibrary{arrows.meta,positioning}
+\input{zo_graph_v02.tex}
+\pgfplotsset{compat=1.18}
+\tikzset{
+  position axis/.style={draw=zoGraphVTwoAxis,line width=.65pt,-{Latex[length=5pt,width=4pt]}},
+  position tick/.style={draw=zoGraphVTwoAxis,line width=.45pt},
+  projection guide/.style={draw=zoGraphVTwoAxis!64,line width=.4pt,densely dashed},
+  position label/.style={text=zoGraphVTwoText,inner sep=.65pt}
+}
+\begin{document}
+% Equal units in space, seen in an orthographic projection.
+\pgfmathsetmacro{\projectXX}{0.84*cos(29)}
+\pgfmathsetmacro{\projectXY}{-0.84*sin(29)*cos(74)}
+\pgfmathsetmacro{\projectYX}{-0.84*sin(29)}
+\pgfmathsetmacro{\projectYY}{-0.84*cos(29)*cos(74)}
+\pgfmathsetmacro{\projectZZ}{0.84*sin(74)}
+\begin{tikzpicture}[x={(\projectXX cm,\projectXY cm)},y={(\projectYX cm,\projectYY cm)},z={(0cm,\projectZZ cm)}]
+  \coordinate (O) at (0,0,0);
+  \coordinate (H) at (3,2,0);
+  \coordinate (A) at (3,2,1);
+  \coordinate (B) at (3,2,3);
+  \coordinate (ZOne) at (0,0,1);
+  \coordinate (ZThree) at (0,0,3);
+
+  \filldraw[fill=zoGraphVTwoBackground,draw=zoGraphVTwoGridMajor,line width=.35pt]
+    (O) -- (4.2,0,0) -- (4.2,4.2,0) -- (0,4.2,0) -- cycle;
+  \draw[projection guide] (3,0,0) -- (H) -- (0,2,0);
+  \draw[projection guide] (ZOne) -- (A);
+  \draw[projection guide] (ZThree) -- (B);
+  \draw[projection guide] (H) -- (A);
+  \draw[draw=zoGraphVTwoMain,line width=.95pt] (A) -- (B);
+
+  \draw[position axis] (O) -- (4.65,0,0) node[position label,right=2pt] {$x$};
+  \draw[position axis] (O) -- (0,4.65,0) node[position label,left=2pt] {$y$};
+  \draw[position axis] (O) -- (0,0,3.65) node[position label,above=1pt] {$z$};
+  \draw[position tick] (3,-.09,0) -- (3,.09,0);
+  \draw[position tick] (-.09,2,0) -- (.09,2,0);
+  \node[position label,above right=1pt] at (3,0,0) {$3$};
+  \node[position label,above left=1pt] at (0,2,0) {$2$};
+  \foreach \point/\value in {ZOne/1,ZThree/3} {
+    \draw[position tick] ([xshift=-1.5pt]\point) -- ([xshift=1.5pt]\point);
+    \node[position label,left=3pt] at (\point) {$\value$};
+  }
+
+  \foreach \point in {O,H,A,B} {
+    \fill[zoGraphVTwoTextStrong] (\point) circle[radius=1.5pt];
+  }
+  \node[position label,above left=2pt] at (O) {$O$};
+  \node[position label,below=3pt] at (H) {$H$};
+  \node[position label,right=3pt] at (A) {$A$};
+  \node[position label,right=3pt] at (B) {$B$};
+  \node[position label,below=1pt] at (1.3,3.45,0) {$Oxy$};
+  \node[zo graph v02 font sentinel] at (O) {x};
+\end{tikzpicture}
+\end{document}

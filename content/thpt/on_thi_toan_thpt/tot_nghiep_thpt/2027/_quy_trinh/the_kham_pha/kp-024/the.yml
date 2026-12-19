@@ -1,0 +1,54 @@
+topic: r3_g17
+source:
+  anchor: vd05
+  label: Ví dụ 05 — Hai tọa độ khớp chưa đủ
+  presentation: restatement
+  problem: |-
+    Xét hai đường thẳng $d:\ (x;y;z)=(t;1+t;2-t)$ và $e:\ (x;y;z)=(2+s;1-s;s)$ trong không gian $Oxyz$. Hai tọa độ đầu khớp khi $t=1$, $s=-1$. Hai đường thẳng có cắt nhau không?
+reading: vd05
+focus: Điểm chung qua đủ ba tọa độ
+scenario: |-
+  Trong $Oxyz$, điểm trên $d$ có tọa độ $(t;1+t;2-t)$, điểm trên $e$ có tọa độ $(2+s;1-s;s)$.
+  Với $t=1$ và $s=-1$, hai tọa độ đầu trùng nhau.
+question: Hai đường thẳng có cắt nhau trong không gian không?
+exploration:
+  type: investigation
+  lead: Trong $Oxyz$, xét $M(t;1+t;2-t)$ trên $d$ và $N(2+s;1-s;s)$ trên $e$. Khi $t=1$ và $s=-1$, hai điểm này có cùng hoành độ $1$ và tung độ $2$.
+  observe: Hình chiếu $d'$ và $e'$ của hai đường lên $(Oxy)$ cắt nhau tại $H$. Nhìn dọc theo $Oz$, ta đã bỏ qua tọa độ nào?
+  first: |-
+    **Có thể gặp nhau ở chỗ khác không?**
+
+    Muốn $M$ trùng $N$, trước hết phải có $t=2+s$ và $1+t=1-s$. Từ đẳng thức thứ hai, $s=-t$. Thế vào đẳng thức đầu được $2t=2$.
+
+    Chỉ còn một cặp cần kiểm tra là $t=1$, $s=-1$.
+  second: |-
+    **So cao độ trên đường thẳng qua $H$**
+
+    Ta được $M(1;2;1)$ và $N(1;2;-1)$. Điểm $M$ ở trên $H$ một đơn vị, còn $N$ ở dưới $H$ một đơn vị. Hai đường không cắt nhau.
+
+    Chúng cũng không song song vì hai vectơ chỉ phương $(1;1;-1)$ và $(1;-1;1)$ không cùng phương.
+  conclusion: '**Hai đường thẳng chéo nhau.** Hai điểm $M$ và $N$ cùng chiếu xuống $H$ nhưng cách nhau $2$ đơn vị theo phương $Oz$.'
+preview:
+  prompt: Giữ $s=-t$ rồi so từng cặp tọa độ.
+  trials:
+    t = 0: |-
+      | Đường | $x$ | $y$ | $z$ |
+      |---|---|---|---|
+      | $d$ | 0 | 1 | 2 |
+      | $e$ | 2 | 1 | 0 |
+    t = 1: |-
+      | Đường | $x$ | $y$ | $z$ |
+      |---|---|---|---|
+      | $d$ | 1 | 2 | 1 |
+      | $e$ | 1 | 2 | −1 |
+    t = 2: |-
+      | Đường | $x$ | $y$ | $z$ |
+      |---|---|---|---|
+      | $d$ | 2 | 3 | 0 |
+      | $e$ | 0 | 3 | −2 |
+full_image: tai_nguyen/do-thi.svg
+image_width_em: 21.7
+alt: Bên trái, hai hình chiếu trên mặt phẳng Oxy gặp nhau ở H có hoành độ 1 và tung độ 2. Bên phải, trên đường thẳng đứng qua H, cao độ của M là 1 còn của N là âm 1.
+resources:
+  - title: Nguồn hình chiếu và thang cao độ trên đường qua H
+    path: tai_nguyen/do-thi.tex

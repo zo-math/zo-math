@@ -1,0 +1,39 @@
+topic: r3_g18
+source:
+  anchor: mo-hinh
+  label: 4. Độ nghiêng trong một mô hình
+  presentation: restatement
+  problem: |-
+    Trong hệ tọa độ vuông góc $Oxyz$ tính bằng mét, nền nhà là mặt phẳng $(Oxy)$, trục $Oz$ hướng lên. Ba cột thẳng đứng tại $(0;0;0)$, $(4;0;0)$ và $(0;3;0)$ cao lần lượt $2$, $4$ và $3$ m. Các đỉnh cột $A,B,C$ đỡ một tấm mái phẳng.
+
+    Một người đo góc giữa $AB$ và nền rồi dùng số đo đó làm góc nghiêng của cả mái so với nền. Cách đo ấy có đúng trong trường hợp này không?
+reading: vd07
+focus: Một cạnh và cả tấm mái
+scenario: Trong hệ trục vuông góc tính bằng mét, nền là mặt phẳng $(Oxy)$. Mái phẳng đi qua $A(0;0;2)$, $B(4;0;4)$ và $C(0;3;3)$.
+question: Đo góc giữa $AB$ và nền có cho đúng góc nghiêng của mái so với nền không?
+exploration:
+  type: investigation
+  lead: Trong $Oxyz$ (đơn vị mét), nền là $(Oxy)$. Mái phẳng qua $A(0;0;2)$, $B(4;0;4)$ và $C(0;3;3)$.
+  observe: Hai cạnh $AB$ và $AC$ có dốc như nhau?
+  first: |-
+    **Độ dốc theo một cạnh**
+
+    Từ $A$ đến $B$, độ cao tăng $2$ m trên quãng ngang $4$ m. Góc $\alpha$ giữa $AB$ và nền thỏa $\tan\alpha=\frac24$, nên $\alpha\approx26{,}6^\circ$.
+
+    Đi theo $AC$ lại cho độ dốc khác. Vậy muốn đo độ nghiêng của cả mái, ta phải dựa vào đâu?
+  second: |-
+    **So hai pháp tuyến**
+
+    Vectơ $\vec n=(-3;-2;6)$ vuông góc với cả $\overrightarrow{AB}=(4;0;2)$ và $\overrightarrow{AC}=(0;3;1)$ nên là pháp tuyến của mái. Độ dài của nó bằng $7$.
+
+    Góc giữa mái và nền là góc nhọn giữa $\vec n$ và pháp tuyến $(0;0;1)$ của nền. Ta có $\cos\theta=\frac67$, suy ra $\theta\approx31{,}0^\circ$.
+  conclusion: '**Mái nghiêng khoảng $31{,}0^\circ$, còn $AB$ chỉ nghiêng khoảng $26{,}6^\circ$.** Đo theo một cạnh có thể cho góc nhỏ hơn góc giữa hai mặt phẳng.'
+  trials:
+    Theo AB: Mỗi mét theo phương ngang, ta lên $0{,}5$ m.
+    Theo AC: Mỗi mét theo phương ngang, ta lên $\frac13$ m.
+image: tai_nguyen/de-bai.svg
+image_width_em: 23.08
+alt: Ba cột cao 2 m, 4 m, 3 m đỡ mái tại A, B, C. Hai cạnh AB và AC đi theo hai hướng khác nhau từ A.
+resources:
+  - title: Nguồn hình dùng chung cho hai bản
+    path: tai_nguyen/de-bai.yml

@@ -1,0 +1,172 @@
+# Parallel projection: the directed edges of the solid project to
+# AB = (3.45, -0.33), AD = (1.58, 1.37), AA1 = (0.45, 2.62).
+# Black arrows show the three summands; red arrows show the grouped path
+# and its resultant. Both diagonals lie on hidden parts of this projection.
+id: R3G01-OBLIQUE-BOX
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: A
+  coordinates: [0, 0]
+- id: B
+  coordinates: [3.45, -0.33]
+- id: C
+  coordinates: [5.03, 1.04]
+- id: D
+  coordinates: [1.58, 1.37]
+- id: A1
+  coordinates: [0.45, 2.62]
+- id: B1
+  coordinates: [3.9, 2.29]
+- id: C1
+  coordinates: [5.48, 3.66]
+- id: D1
+  coordinates: [2.03, 3.99]
+- id: ABLeft
+  coordinates: [3.20070, -0.20570]
+  draw: false
+- id: ABRight
+  coordinates: [3.18166, -0.40479]
+  draw: false
+- id: ADLeft
+  coordinates: [1.31805, 1.27522]
+  draw: false
+- id: ADRight
+  coordinates: [1.44907, 1.12412]
+  draw: false
+- id: AA1Left
+  coordinates: [0.30743, 2.38068]
+  draw: false
+- id: AA1Right
+  coordinates: [0.50454, 2.34682]
+  draw: false
+- id: ACLeft
+  coordinates: [4.75412, 1.09019]
+  draw: false
+- id: ACRight
+  coordinates: [4.79664, 0.88454]
+  draw: false
+- id: CC1Left
+  coordinates: [5.33251, 3.42153]
+  draw: false
+- id: CC1Right
+  coordinates: [5.53948, 3.38598]
+  draw: false
+- id: AC1Left
+  coordinates: [5.20547, 3.60291]
+  draw: false
+- id: AC1Right
+  coordinates: [5.32211, 3.42828]
+  draw: false
+objects:
+- type: segment
+  endpoints: [A, D]
+  role: auxiliary
+- type: segment
+  endpoints: [D, C]
+  role: auxiliary
+- type: segment
+  endpoints: [D, D1]
+  role: auxiliary
+- type: segment
+  endpoints: [A, B]
+  role: visible
+- type: segment
+  endpoints: [B, C]
+  role: visible
+- type: segment
+  endpoints: [A, A1]
+  role: visible
+- type: segment
+  endpoints: [B, B1]
+  role: visible
+- type: segment
+  endpoints: [A1, B1]
+  role: visible
+- type: segment
+  endpoints: [B1, C1]
+  role: visible
+- type: segment
+  endpoints: [C1, D1]
+  role: visible
+- type: segment
+  endpoints: [D1, A1]
+  role: visible
+- type: segment
+  endpoints: [ABLeft, B]
+  role: visible
+- type: segment
+  endpoints: [ABRight, B]
+  role: visible
+- type: segment
+  endpoints: [ADLeft, D]
+  role: visible
+- type: segment
+  endpoints: [ADRight, D]
+  role: visible
+- type: segment
+  endpoints: [AA1Left, A1]
+  role: visible
+- type: segment
+  endpoints: [AA1Right, A1]
+  role: visible
+- type: segment
+  endpoints: [A, C]
+  role: emphasized_hidden
+- type: segment
+  endpoints: [ACLeft, C]
+  role: emphasized
+- type: segment
+  endpoints: [ACRight, C]
+  role: emphasized
+- type: segment
+  endpoints: [C, C1]
+  role: emphasized
+- type: segment
+  endpoints: [CC1Left, C1]
+  role: emphasized
+- type: segment
+  endpoints: [CC1Right, C1]
+  role: emphasized
+- type: segment
+  endpoints: [A, C1]
+  role: emphasized_hidden
+- type: segment
+  endpoints: [AC1Left, C1]
+  role: emphasized
+- type: segment
+  endpoints: [AC1Right, C1]
+  role: emphasized
+labels:
+- target: A
+  text: $A$
+  anchor: below left=3pt and 3pt
+  mask: none
+- target: B
+  text: $B$
+  anchor: below=5pt
+  mask: none
+- target: C
+  text: $C$
+  anchor: right=5pt
+  mask: none
+- target: D
+  text: $D$
+  anchor: above right=6pt and 3pt
+  mask: none
+- target: A1
+  text: $A_1$
+  anchor: above left=3pt and 3pt
+  mask: none
+- target: B1
+  text: $B_1$
+  anchor: below right=3pt and 3pt
+  mask: none
+- target: C1
+  text: $C_1$
+  anchor: above right=3pt and 3pt
+  mask: none
+- target: D1
+  text: $D_1$
+  anchor: above=5pt
+  mask: none

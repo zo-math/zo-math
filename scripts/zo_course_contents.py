@@ -10,7 +10,8 @@ def apply_contents(root, settings):
     def resolve(node):
         target=root.find(id=node['target'])
         if target is None: raise ValueError('Missing contents target: '+node['target'])
-        heading=target.find(re.compile('^h[2-6]$'))
+        heading=(target.find(re.compile('^h[2-6]$'))
+                 or target.select_one(':scope > p .zo-activity-label, :scope > .zo-activity-label'))
         label=node.get('label') or (heading.get_text(' ',strip=True) if heading else '')
         if not label: raise ValueError('Missing contents title: '+node['target'])
         result={'target':node['target'],'label':label}

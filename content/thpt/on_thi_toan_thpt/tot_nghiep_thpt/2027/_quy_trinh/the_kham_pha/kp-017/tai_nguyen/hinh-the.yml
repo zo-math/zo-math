@@ -1,0 +1,87 @@
+id: KP-017-ART
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: S
+  coordinates:
+  - 0
+  - 5.5
+  draw: true
+- id: H
+  coordinates:
+  - 0
+  - 0
+  draw: true
+- id: A
+  coordinates:
+  - 2.924401874138133
+  - 0
+  draw: true
+- id: P
+  coordinates:
+  - 0.43
+  - 3.85
+  draw: false
+- id: Q
+  coordinates:
+  - 1.894401874138133
+  - 0.58
+  draw: false
+objects:
+- type: segment
+  endpoints:
+  - S
+  - H
+  role: visible
+- type: segment
+  endpoints:
+  - H
+  - A
+  role: visible
+- type: segment
+  endpoints:
+  - S
+  - A
+  role: emphasized
+- type: right_angle_mark
+  points:
+  - A
+  - H
+  - S
+  size: 0.27
+  role: visible
+- type: angle_mark
+  points:
+  - S
+  - A
+  - H
+  size: 0.63
+  role: visible
+- type: angle_mark
+  points:
+  - H
+  - S
+  - A
+  size: 1.07
+  role: visible
+labels:
+- target: S
+  text: $S$
+  anchor: above=5pt,font={\fontsize{11.6bp}{14bp}\selectfont}
+  mask: none
+- target: H
+  text: $H$
+  anchor: below=5pt,font={\fontsize{11.6bp}{14bp}\selectfont}
+  mask: none
+- target: A
+  text: $A$
+  anchor: below=5pt,font={\fontsize{11.6bp}{14bp}\selectfont}
+  mask: none
+- target: P
+  text: $\beta$
+  anchor: below=5pt,font={\fontsize{11.6bp}{14bp}\selectfont}
+  mask: none
+- target: Q
+  text: $\alpha$
+  anchor: left=5pt,font={\fontsize{11.6bp}{14bp}\selectfont}
+  mask: none

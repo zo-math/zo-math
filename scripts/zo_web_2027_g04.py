@@ -11,7 +11,8 @@ from zo_web_2027_g02 import canonical_math_matches, inv
 PACKAGE = Path("content/thpt/on_thi_toan_thpt/hoc_lieu/r1_g04")
 ROLES = {"bat-dau":"Bắt đầu", "bai-hoc":"Bài học", "phieu-luyen":"Luyện tập",
          "tu-kiem-tra":"Kiểm tra", "on-lai":"Ôn lại", "on-nen":"Ôn nền",
-         "sua-loi":"Sửa lỗi", "nhat-ky":"Nhật kí", "loi-giai":"Lời giải", "nguon":"Nguồn"}
+         "sua-loi":"Sửa lỗi", "nhat-ky":"Nhật kí", "loi-giai":"Lời giải", "nguon":"Tài liệu",
+         "tai-tai-lieu":"Tải PDF"}
 
 class Builder(HomeBuilder):
     def __init__(self, output_root, runtime="g04"):
@@ -111,24 +112,33 @@ def adapt(path, output_root):
     separate_foundation_resources(root)
     if inv(root)!=baseline:raise ValueError("G04 reading projection changed content, mathematics or IDs")
     if root.select(".reading-region .reading-region"):raise ValueError("Nested reading regions")
-    from zo_g04_revision_contract import settings_for
+    from zo_g04_revision_contract import (apply_graph_description, graph_descriptions,
+                                          require_graph_descriptions_used, settings_for)
     revision=settings_for(REPO/PACKAGE/"index.qmd")
+    descriptions=graph_descriptions(REPO/PACKAGE/"index.qmd")
     builder=Builder(output_root,revision["runtime"] if revision else "g04");builder.output.mkdir(parents=True,exist_ok=True)
     builder.common_assets()
     from zo_course_cover import load_cover
     builder.materialize(load_cover(REPO, PACKAGE.name), "assets/g04-cover.svg")
     for name in ["r1-g02-adapter.css","site-footer.css","r1-consistency.css"]:builder.materialize(KIT/name,name)
     for img in root.select("img[src]"):
+        apply_graph_description(img, descriptions)
         target=(path.parent/unquote(urlsplit(img["src"]).path)).resolve()
         relative=target.relative_to(output_root)
         source=REPO/relative
         if not source.is_file():raise ValueError("Missing official figure: "+str(source))
+        if img.find_parent('figure', class_='zo-geometry-figure') is not None:
+            # An authored geometry figure already owns its dimensions and scroll
+            # region. Resolve its URL without applying the lesson graph profile.
+            img['src']=builder.href(target)
+            continue
         img["src"]=builder.materialize(source,"assets/content/"+source.name)
         img["class"]=img.get("class",[])+["math-illustration"]
         import xml.etree.ElementTree as ET
         width=float(ET.parse(source).getroot().attrib["viewBox"].split()[2])
         img["style"]=f"--figure-em:{width/16.5:.5f}em"
         viewport=doc.new_tag("div",attrs={"class":"figure-viewport","tabindex":"0","role":"region","aria-label":img.get("alt","Hình đồ thị")+"; cuộn ngang khi cần"});img.wrap(viewport)
+    require_graph_descriptions_used(descriptions)
     for link in root.select("a[href]"):
         value=link["href"];split=urlsplit(value)
         if split.scheme or split.netloc or not split.path:continue
@@ -141,6 +151,9 @@ def adapt(path, output_root):
         details.attrs.pop("open",None)
         if "zo-learning-video" in details.get("class", []):
             # Optional media keeps its own body and is not answer feedback.
+            continue
+        if "zo-learning-context-note" in details.get("class", []):
+            # The source already supplies the summary and the reading body.
             continue
         guidance=any(c in details.get("class",[]) for c in ["zo-learning-guidance","r1-foundation-unit"])
         details["class"]=list(dict.fromkeys(details.get("class",[])+
@@ -167,7 +180,7 @@ def adapt(path, output_root):
     result=BeautifulSoup(rendered,"html.parser")
     apply_labels(result,binding,{})
     fallback=result.new_tag("noscript");nav=result.new_tag("nav",attrs={"aria-label":"Các phần của học liệu"})
-    for anchor,label in {**ROLES,"tai-tai-lieu":"Tải tài liệu"}.items():
+    for anchor,label in ROLES.items():
         para=result.new_tag("p");a=result.new_tag("a",href="#"+anchor);a.string=label;para.append(a);nav.append(para)
     fallback.append(nav);result.find(id="rail-content").append(fallback)
     for node in result.select("[src],link[href],a[href]"):
@@ -179,11 +192,8 @@ def adapt(path, output_root):
     from zo_course_tables import apply as apply_tables
     apply_tables(result,"r1_g04",path,builder.output)
     from zo_web_2027_downloads import apply_from_metadata
-    apply_from_metadata(result,path,output_root,PACKAGE,create_missing=True)
+    apply_from_metadata(result,path,output_root,PACKAGE)
     if revision:
-        note=result.select_one('#tai-tai-lieu .zo-pdf-current-note')
-        if note is None:raise ValueError('Missing PDF version warning')
-        note.string='Các PDF đang giữ bản cũ, chưa phản ánh bản sửa R01. Chỉ xem và góp ý HTML trong 10 đợt sửa; PDF sẽ được xây dựng sau khi toàn bộ kết quả đạt yêu cầu.'
         style=builder.output/'r01-reader.css'
         style.write_bytes((REPO/PACKAGE/'giao_dien/r01-reader.css').read_bytes())
         result.head.append(result.new_tag('link',rel='stylesheet',href=os.path.relpath(style,path.parent).replace('\\','/')))

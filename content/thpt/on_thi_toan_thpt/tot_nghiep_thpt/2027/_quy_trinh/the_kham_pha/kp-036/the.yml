@@ -1,0 +1,31 @@
+topic: r5_g04
+source:
+  anchor: vd08
+  label: Ví dụ 08 — Còn cách giới hạn dưới một mức cho trước
+  presentation: restatement
+  problem: |-
+    Một bình ban đầu rỗng, đủ lớn và không bị thất thoát nước. Lần đầu ta rót $24$ lít, mỗi lần sau rót bằng một nửa lần ngay trước. Dù lượng rót thêm nhỏ dần, tổng lượng nước trong bình vẫn tăng.
+
+    Tổng ấy tiến tới bao nhiêu lít? Có lần nào đạt đúng mức đó không? Sau ít nhất bao nhiêu lần rót thì lượng nước còn thiếu dưới $0{,}1$ lít so với mức ấy?
+reading: vd08
+focus: Số hạng và dãy tổng riêng
+image: tai_nguyen/so-do.svg
+alt: Ba thanh cùng gốc biểu diễn lượng nước trong bình sau mỗi lần rót. Phần đỏ mới thêm lần lượt là 24 lít, 12 lít và 6 lít.
+scenario: Bình rỗng, đủ lớn, không mất nước. Lần đầu rót 24 lít, mỗi lần sau rót bằng nửa lần trước.
+question: Tổng lượng nước tiến tới mức nào? Có lần nào đạt đúng mức ấy không?
+image_width_em: 21
+exploration:
+  type: investigation
+  lead: Bình ban đầu rỗng, đủ lớn và không mất nước. Lần đầu rót $24$ lít, mỗi lần sau rót bằng nửa lần trước. Khi nào lượng còn thiếu so với giới hạn xuống dưới $0{,}1$ lít?
+  observe: Thử lấy $48$ lít làm mốc. Sau ba lần rót, phần còn thiếu lần lượt là $24$, $12$ và $6$ lít.
+  first: |-
+    **Mỗi lần rót bù một nửa phần thiếu**
+
+    Sau $n$ lần, tổng cấp số nhân là $S_n=24\cdot\frac{1-2^{-n}}{1-1/2}=48(1-2^{-n})$ lít.
+
+    Phần còn thiếu $\frac{48}{2^n}$ luôn dương nhưng tiến về $0$ khi $n$ tăng mãi.
+  second: |-
+    **Khi nào thiếu dưới $0{,}1$ lít?**
+
+    Sau $8$ lần, bình còn thiếu $0{,}1875$ lít. Sau $9$ lần, chỉ còn thiếu $0{,}09375$ lít. Vì phần thiếu giảm sau mỗi lần rót, đây là lần đầu tiên đạt yêu cầu.
+  conclusion: '**Tổng tiến tới $48$ lít nhưng không đạt đúng $48$ lít sau hữu hạn lần rót.** Chỉ cần $9$ lần để còn thiếu dưới $0{,}1$ lít.'

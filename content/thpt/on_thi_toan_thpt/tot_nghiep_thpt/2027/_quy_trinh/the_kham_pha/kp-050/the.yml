@@ -1,0 +1,34 @@
+topic: r7_g02
+source:
+  anchor: dinh-nghia
+  label: 1.1. Định nghĩa và sự độc lập với hằng số
+  presentation: restatement
+  problem: |-
+    Hai bạn tính $\int_1^2 2x\,\mathrm{d}x$. Một bạn chọn nguyên hàm $F(x)=x^2$, bạn kia chọn $G(x)=x^2+3$.
+
+    Hai bạn có được cùng kết quả không? Nếu được chọn bất kì nguyên hàm nào, ta có thể dùng $G$ ở cận trên và $F$ ở cận dưới rồi lấy $G(2)-F(1)$ không? Hãy giải thích.
+reading: gm01
+focus: Một hiệu từ cùng nguyên hàm
+image: tai_nguyen/do-thi.svg
+image_width_em: 21.7
+alt: Trên hai đồ thị F(x) = x² và G(x) = x² + 3, các đường gióng tại 1 và 2 cho thấy hai cặp giá trị tương ứng là 1 và 4, 4 và 7.
+scenario: $F(x)=x^2$ và $G(x)=x^2+3$ đều là nguyên hàm của $2x$.
+question: Có thể lấy $G(2)-F(1)$ để tính $\int_1^2 2x\,\mathrm{d}x$ không?
+exploration:
+  type: investigation
+  lead: Hai bạn cùng tính $\int_1^2 2x\,\mathrm{d}x$. Một bạn dùng $F(x)=x^2$, bạn kia dùng $G(x)=x^2+3$. Cả hai đều có đạo hàm bằng $2x$.
+  observe: Đọc độ tăng từ $x=1$ đến $x=2$ trên từng đồ thị. Nếu chuyển sang đồ thị khác giữa chừng thì sao?
+  first: |-
+    **Đi theo cùng một đồ thị**
+
+    Với $F$, độ tăng là $F(2)-F(1)=4-1=3$. Với $G$, ta có $G(2)-G(1)=7-4=3$.
+
+    Cả hai đầu của đồ thị $G$ đều được nâng lên $3$ đơn vị. Khi trừ, hai số cộng thêm triệt tiêu nhau.
+  second: |-
+    **Đổi đồ thị ở cận trên**
+
+    Nếu lấy $G(2)-F(1)$, ta được $7-1=6$. Lần này chỉ giá trị ở cận trên được cộng thêm $3$. Vì thế kết quả lớn hơn độ tăng cần tính đúng $3$ đơn vị.
+  conclusion: '**Tích phân bằng $3$. Phải lấy hai giá trị của cùng một nguyên hàm.** Có thể chọn $F$ hoặc $G$ ngay từ đầu và dùng nhất quán ở cả hai cận.'
+resources:
+  - title: Nguồn đồ thị
+    path: tai_nguyen/do-thi.tex

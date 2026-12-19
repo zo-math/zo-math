@@ -7,6 +7,7 @@
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{backgrounds,arrows.meta}
 \input{zo_graph_v02.tex}
+\input{zo_course_2027_graph_approved.tex}
 
 \begin{document}
 \begin{tikzpicture}[zo graph v02 field]
@@ -16,9 +17,9 @@
   xmin=-5,xmax=7,ymin=-22,ymax=13,
   restrict y to domain=-22:13,
   xtick={-2,5},ytick=\empty,
-  xlabel={$x$},ylabel={$f^\prime(x)$},
-  every axis x label/.append style={at={(axis description cs:0.985,0.63)},anchor=south east},
-  every axis y label/.append style={at={(axis description cs:0.42,0.985)},anchor=north west}
+  xlabel={$x$},ylabel={$y$},
+  every axis x label/.append style={at={(axis description cs:1,0.628571429)},anchor=west,inner sep=0pt,xshift=4pt},
+  every axis y label/.append style={at={(axis description cs:0.416666667,1)},anchor=south,inner sep=0pt,yshift=4pt}
 ]
   \node[zo graph v02 font sentinel] at (axis cs:0,0) {x};
   \addplot[zo graph v02 curve solid,domain=-5:-2,samples=121,forget plot]
@@ -29,6 +30,8 @@
     {-(x+2)^2*(x-5)/8};
   \addplot[zo graph v02 point emphasized,forget plot] coordinates {(-2,0) (5,0)};
   \begin{pgfonlayer}{zoGraphVTwoTextLayer}
+    \node[zo graph v02 tick label,anchor=north west,xshift=2.953pt,yshift=0.986pt]
+      at (axis cs:-4.56,10.92) {$y=f^\prime(x)$};
     \node[zo graph v02 tick label,anchor=north east,xshift=-2pt,yshift=-2pt]
       at (axis cs:0,0) {$O$};
   \end{pgfonlayer}

@@ -1,0 +1,138 @@
+id: R3G01-PARALLELOGRAM-SUM
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: A
+  coordinates:
+  - 0
+  - 0
+- id: B
+  coordinates:
+  - 4
+  - 0
+- id: C
+  coordinates:
+  - 5
+  - 2
+- id: D
+  coordinates:
+  - 1
+  - 2
+- id: ABTip
+  coordinates:
+  - 3.9
+  - 0.0
+  draw: false
+- id: ABLeft
+  coordinates:
+  - 3.65
+  - -0.105
+  draw: false
+- id: ABRight
+  coordinates:
+  - 3.65
+  - 0.105
+  draw: false
+- id: ADTip
+  coordinates:
+  - 0.955279
+  - 1.910557
+  draw: false
+- id: ADLeft
+  coordinates:
+  - 0.93739
+  - 1.639993
+  draw: false
+- id: ADRight
+  coordinates:
+  - 0.74956
+  - 1.733908
+  draw: false
+- id: ACTip
+  coordinates:
+  - 4.907152
+  - 1.962861
+  draw: false
+- id: ACLeft
+  coordinates:
+  - 4.714029
+  - 1.772523
+  draw: false
+- id: ACRight
+  coordinates:
+  - 4.636037
+  - 1.967503
+  draw: false
+objects:
+- type: segment
+  endpoints:
+  - D
+  - C
+  role: auxiliary
+- type: segment
+  endpoints:
+  - B
+  - C
+  role: auxiliary
+- type: segment
+  endpoints:
+  - A
+  - B
+  role: visible
+- type: segment
+  endpoints:
+  - ABTip
+  - ABLeft
+  role: visible
+- type: segment
+  endpoints:
+  - ABTip
+  - ABRight
+  role: visible
+- type: segment
+  endpoints:
+  - A
+  - D
+  role: visible
+- type: segment
+  endpoints:
+  - ADTip
+  - ADLeft
+  role: visible
+- type: segment
+  endpoints:
+  - ADTip
+  - ADRight
+  role: visible
+- type: segment
+  endpoints:
+  - A
+  - C
+  role: emphasized
+- type: segment
+  endpoints:
+  - ACTip
+  - ACLeft
+  role: emphasized
+- type: segment
+  endpoints:
+  - ACTip
+  - ACRight
+  role: emphasized
+labels:
+- target: A
+  text: $A$
+  anchor: below left=3pt and 3pt
+  mask: none
+- target: B
+  text: $B$
+  anchor: below right=3pt and 3pt
+  mask: none
+- target: C
+  text: $C$
+  anchor: above right=3pt and 3pt
+  mask: none
+- target: D
+  text: $D$
+  anchor: above left=3pt and 3pt
+  mask: none

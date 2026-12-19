@@ -1,0 +1,53 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{fontspec,amsmath,unicode-math,pgfplots}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\input{zo_graph_v02.tex}
+\pgfplotsset{compat=1.18}
+\tikzset{
+  displacement axis/.style={draw=zoGraphVTwoAxis,line width=.65pt,-{Latex[length=5pt,width=4pt]}},
+  displacement tick/.style={draw=zoGraphVTwoAxis,line width=.45pt},
+  displacement guide/.style={draw=zoGraphVTwoAxis!64,line width=.4pt,densely dashed},
+  displacement vector/.style={draw=zoGraphVTwoMain,line width=1.2pt,-{Straight Barb[length=6pt,width=4.8pt]}},
+  displacement label/.style={text=zoGraphVTwoText,inner sep=.65pt}
+}
+\begin{document}
+% The plotted coordinates are changes relative to the original position A.
+\pgfmathsetmacro{\projectXX}{1.13*cos(27)}
+\pgfmathsetmacro{\projectXY}{-1.13*sin(27)*cos(55)}
+\pgfmathsetmacro{\projectYX}{1.13*sin(27)}
+\pgfmathsetmacro{\projectYY}{1.13*cos(27)*cos(55)}
+\pgfmathsetmacro{\projectZZ}{1.13*sin(55)}
+\begin{tikzpicture}[x={(\projectXX cm,\projectXY cm)},y={(\projectYX cm,\projectYY cm)},z={(0cm,\projectZZ cm)}]
+  \coordinate (A) at (0,0,0);
+  \coordinate (P) at (2,-1,2);
+  \coordinate (H) at (2,-1,0);
+  \coordinate (XT) at (2,0,0);
+  \coordinate (YT) at (0,-1,0);
+  \coordinate (ZT) at (0,0,2);
+
+  \draw[displacement guide] (XT) -- (H) -- (YT);
+  \draw[displacement guide] (H) -- (P) -- (ZT);
+
+  \draw[displacement axis] (A) -- (2.75,0,0)
+    node[displacement label,right=3pt] {$\Delta x$};
+  \coordinate (YTip) at (0,1.3,0);
+  \draw[displacement axis] (0,-1.45,0) -- (YTip);
+  \node[displacement label,anchor=west] at ($(YTip)!-5pt!(A)$) {$\Delta y$};
+  \draw[displacement axis] (A) -- (0,0,2.52)
+    node[displacement label,above=2pt] {$\Delta z$};
+  \foreach \point in {XT,YT,ZT} {
+    \draw[displacement tick] ($(\point)!1.5pt!90:(A)$) -- ($(\point)!1.5pt!-90:(A)$);
+  }
+  \node[displacement label,above=3pt] at (XT) {$+2$};
+  \node[displacement label,above left=2pt and 3pt] at (YT) {$-1$};
+  \node[displacement label,left=5pt] at (ZT) {$+2$};
+
+  \draw[displacement vector] (A) -- (P);
+  \foreach \point in {A,P} {
+    \fill[zoGraphVTwoTextStrong] (\point) circle[radius=1.6pt];
+  }
+  \node[displacement label,above left=4pt and 4pt] at (A) {$A$};
+  \node[displacement label,above right=3pt and 3pt] at (P) {$M(1)$};
+  \node[zo graph v02 font sentinel] at (A) {x};
+\end{tikzpicture}
+\end{document}

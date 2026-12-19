@@ -1,0 +1,37 @@
+topic: r6_g02
+source:
+  anchor: vd02
+  label: Ví dụ 02 — Không phải thương nào cũng có số nghịch đảo
+  presentation: restatement
+  problem: |-
+    Hai góc $\alpha=\frac{\pi}{2}$ và $\alpha=\frac{5\pi}{2}$ đều có điểm biểu diễn $(0;1)$ trên đường tròn lượng giác. Tìm $\tan\alpha$ và $\cot\alpha$ nếu có nghĩa. Có thể dùng $\cot\alpha=\frac1{\tan\alpha}$ ở những góc này không?
+reading: vd02
+focus: Điểm trên trục
+scenario: Hai góc $\frac{\pi}{2}$ và $\frac{5\pi}{2}$ cùng có điểm biểu diễn $(0;1)$ trên đường tròn lượng giác.
+question: Ở hai góc này, có thể tính cot bằng cách lấy nghịch đảo của tan không?
+exploration:
+  type: investigation
+  lead: Hai góc $\frac{\pi}{2}$ và $\frac{5\pi}{2}$ cùng có điểm biểu diễn $(0;1)$ trên đường tròn lượng giác.
+  observe: Tại điểm $(0;1)$, hoành độ là cos, tung độ là sin. Khi đổi chỗ tử và mẫu, số $0$ chuyển đi đâu?
+  first: |-
+    **Tính trực tiếp $\cot\alpha$**
+
+    Hai góc hơn kém nhau đúng $2\pi$. Với mỗi góc, $\cos\alpha=0$ và $\sin\alpha=1$.
+
+    Mẫu số của $\cot\alpha=\frac{\cos\alpha}{\sin\alpha}$ bằng $1$. Ta tính được $\cot\alpha=0$.
+  second: |-
+    **Thử đi qua $\tan\alpha$**
+
+    Bây giờ $\cos\alpha$ nằm ở mẫu số. Phép chia $1$ cho $0$ không có nghĩa nên $\tan\alpha$ không xác định.
+
+    Chưa có giá trị của tan để lấy nghịch đảo.
+  conclusion: '**Ở cả hai góc, cot bằng $0$ còn tan không xác định.** Chỉ dùng $\cot\alpha=\frac1{\tan\alpha}$ khi cả sin và cos đều khác $0$.'
+  trials:
+    cos chia sin: Tử bằng $0$, mẫu bằng $1$. Thương bằng $0$.
+    sin chia cos: Tử bằng $1$, mẫu bằng $0$. Không có thương.
+short_image: tai_nguyen/de-bai.svg
+short_width_em: 18.65
+short_alt: Bán kính nối tâm O đến điểm (0; 1) trên trục tung. Mũi tên trên đường tròn chỉ chiều dương, ngược chiều kim đồng hồ.
+resources:
+  - title: Nguồn hình bản ngắn
+    path: tai_nguyen/de-bai.yml

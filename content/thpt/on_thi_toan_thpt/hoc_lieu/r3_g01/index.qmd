@@ -1,0 +1,2782 @@
+---
+title: Vectơ và tọa độ trong mặt phẳng và trong không gian
+lang: vi
+draft: true
+toc: false
+sidebar: false
+number-sections: false
+page-layout: article
+body-classes: zo-page-article zo-meta-hidden zo-on-thi-package-page zo-web-2027-r3-g01
+format:
+  html:
+    html-math-method: mathml
+    anchor-sections: false
+    fig-responsive: false
+filters:
+- ../../../../../assets/lua/zo_course_learning.lua
+r1-tables:
+- id: r3g01-table-01
+  label: Mục tiêu · Việc em cần làm được
+  row_header: true
+- id: r3g01-table-04
+  label: Nút thắt · Biểu hiện trong bài làm · Câu hỏi và cách tháo gỡ · Tự kiểm tra phù hợp
+  row_header: true
+- id: r3g01-table-05
+  label: Mẫu nhật kí học tập
+  row_header: true
+- id: r3g01-table-nhat-ki-vi-du
+  label: Ví dụ ghi nhật kí học tập
+  row_header: true
+---
+
+:::::::::::: {.zo-on-thi-package data-r1-code="R3-G01" data-r1-title="Vectơ và tọa độ trong mặt phẳng và trong không gian"}
+
+## Tổng quan {#bat-dau}
+
+<!-- zo-section tong-quan overview reading-body=bat-dau -->
+
+:::: {.zo-overview-opening data-zo-overview-opening-title="Mở đầu" data-zo-full-text-overview="true"}
+
+**_Khi đi qua nhiều chặng, em ghép các vectơ của từng chặng như thế nào để tìm vectơ dịch chuyển từ điểm xuất phát đến điểm cuối?_**
+
+**_Với hai vectơ khác vectơ không, em dùng tọa độ thế nào để xét chúng có cùng phương hay vuông góc, và để tính góc giữa chúng?_**
+
+::: {.zo-overview-illustrations style="border: 1px solid var(--line); border-radius: 8px; margin-block-start: 1.25rem; padding: clamp(1rem, 3vw, 1.5rem)"}
+
+<style>
+.r3g01-overview-figure { margin: 1rem 0; }
+.r3g01-figure-scroll {
+  container-type: inline-size;
+  font-size: var(--overview-prose, inherit);
+  max-width: 100%;
+  overflow-x: auto;
+}
+.r3g01-figure-scroll-hint {
+  display: none;
+  position: sticky;
+  inset-inline-start: 0;
+  margin-block-end: .5em;
+  font-size: .875em;
+}
+/* Match the image widths below in units of the inherited figure font size. */
+@container r3g01-plane (width < 24.06792em) {
+  .r3g01-figure-scroll-hint { display: block; }
+}
+@container r3g01-space (width < 35.04182em) {
+  .r3g01-figure-scroll-hint { display: block; }
+}
+</style>
+
+<!-- The approved SVG uses 10 TeX pt (9.96264 SVG units) for its labels. -->
+<figure class="zo-geometry-figure r3g01-overview-figure" style="--figure-width: 23.978em" data-zo-role="context-illustration">
+<div class="r3g01-figure-scroll" tabindex="0" role="region" aria-label="Hình vectơ trong mặt phẳng" style="container-name: r3g01-plane; --figure-width: 24.06792em;">
+<div class="r3g01-figure-scroll-hint">Vuốt ngang để xem các biểu thức.</div>
+<img src="hinh/vecto_mat_phang_nhan_gon.svg" width="320" height="222" alt="Trên lưới tọa độ, từ A đi ba ô sang trái đến C, rồi bốn ô lên trên đến B. Vectơ AB biểu diễn độ dịch chuyển từ A đến B. Có thể tính vectơ AB bằng cách cộng AC với CB hoặc lấy OB trừ OA. Cả hai cho tọa độ âm ba, bốn." style="display: block; width: var(--figure-width); max-width: none; height: auto; margin-inline: auto; font-size: var(--overview-prose, 1em);">
+</div>
+<figcaption>
+
+*Trong mặt phẳng.* Chặng $AC$ dài $3$ đơn vị. Vì sao tọa độ thứ nhất của $\overrightarrow{AC}$ lại là $-3$? Em hãy nhìn chiều mũi tên từ $A$ đến $C$.
+
+</figcaption>
+</figure>
+
+<figure class="zo-geometry-figure r3g01-overview-figure" style="--figure-width: 34.9109em" data-zo-role="context-illustration">
+<div class="r3g01-figure-scroll" tabindex="0" role="region" aria-label="Hình vectơ trong không gian" style="container-name: r3g01-space; --figure-width: 35.04182em;">
+<div class="r3g01-figure-scroll-hint">Vuốt ngang để xem các biểu thức.</div>
+<img src="hinh/vecto_khong_gian_nhan_gon.svg" width="465" height="241" alt="Trong không gian, từ A đi đến C theo chiều âm của trục x, đến D theo chiều dương của trục y, rồi đi lên đến B theo chiều dương của trục z. Tổng ba vectơ AC, CD và DB là vectơ AB, có tọa độ âm ba, bốn, ba." style="display: block; width: var(--figure-width); max-width: none; height: auto; margin-inline: auto; font-size: var(--overview-prose, 1em);">
+</div>
+<figcaption>
+
+*Trong không gian.* So sánh hai chặng trên mặt phẳng $Oxy$ với chặng đi từ $D$ lên $B$. Vì sao $\overrightarrow{DB}=(0;0;3)$?
+
+</figcaption>
+</figure>
+
+**Điểm $A$ và vectơ $\overrightarrow{OA}$.** Trong hình phẳng, $A(4;1)$ là một điểm, còn $\overrightarrow{OA}=(4;1)$ là vectơ từ gốc $O$ đến $A$. Hai bộ tọa độ trùng nhau vì lấy tọa độ của $A$ trừ tọa độ của $O(0;0)$ vẫn được $(4;1)$. Viết $A=\overrightarrow{OA}$ là sai vì một vế là điểm, một vế là vectơ.
+
+Để tính $\overrightarrow{AB}$, em lấy tọa độ điểm cuối $B$ trừ tọa độ điểm đầu $A$. Nếu đổi thứ tự thành $\overrightarrow{OA}-\overrightarrow{OB}$, mũi tên kết quả sẽ đi từ đâu đến đâu? Trong Bài học, em sẽ dùng tọa độ để tính độ dài, xét hai vectơ có cùng phương hay vuông góc và tìm góc giữa chúng.
+
+:::
+
+::::
+
+**Kiến thức cần dùng.** Em cần biết đọc tọa độ điểm trên mặt phẳng, nhận ra các cạnh đối song song trong hình bình hành và dùng định lí Pythagore để tính độ dài. Khi học về góc và tọa độ trong không gian, em sẽ dùng cosin của một góc và tính chất ba cạnh gặp nhau tại một đỉnh của hình hộp chữ nhật vuông góc từng đôi. Em có thể xem lại hai nội dung này ở phần [Ôn nền](#on-nen).
+
+**Chọn phần học** [Nếu chưa biết mình cần ôn gì, hãy thử ba nhiệm vụ ở [Khởi động](#khoi-dong). Nếu đã chuẩn bị kĩ hoặc thấy mình sẵn sàng, em có thể vào [Kiểm tra](#tu-kiem-tra) ngay.]{.zo-overview-choice-intro}
+
+- [Bài học](#bai-hoc) — Kiến thức và ví dụ về phép toán vectơ, hệ trục tọa độ và tích vô hướng.
+- [Luyện tập](#phieu-luyen) — Ba chặng về phép toán vectơ, quan hệ điểm và góc, mô hình chuyển động.
+- [Kiểm tra](#tu-kiem-tra) — Tự kiểm cách chọn hệ trục từ hình vẽ, lập luận về góc và tính vị trí trong bài toán chuyển động.
+- [Ôn lại](#on-lai) — Ba lượt ôn sau 2, 7 và 28 ngày, tính từ ngày hoàn tất lượt học chính.
+
+[**Học xong, em cần làm được gì?**]{#muc-tieu .r1-orientation-label}
+
+::: {#r3g01-table-01 .table-scroll}
+| Mục tiêu | Việc em cần làm được |
+| --- | --- |
+| Hiểu vectơ và hướng | Phân biệt điểm, vectơ và độ dài của vectơ. Nhận ra vectơ bằng nhau, vectơ đối nhau và vectơ không. |
+| Phối hợp phép toán | Dựa vào hình vẽ hoặc đường đi để giải thích và thực hiện phép cộng, phép trừ vectơ và phép nhân vectơ với một số trong mặt phẳng và trong không gian. |
+| Đọc và chọn hệ trục | Chọn gốc tọa độ, các trục đôi một vuông góc, chiều dương và đơn vị trên từng trục. Đọc tọa độ điểm và lấy tọa độ điểm cuối trừ tọa độ điểm đầu để tìm tọa độ vectơ. |
+| Tìm quan hệ giữa các điểm | Xét hai vectơ có cùng phương hay không bằng cách kiểm tra xem có thể nhân một vectơ với một số để được vectơ kia hay không, kể cả khi có thành phần bằng không. Tìm trung điểm của đoạn thẳng. Kiểm tra ba điểm có tạo thành tam giác rồi mới tính tọa độ trọng tâm. |
+| Tính độ dài và góc | Tính độ dài vectơ từ tọa độ. Khi dùng tích vô hướng để tìm góc, kiểm tra cả hai vectơ đều khác vectơ không. Để tính góc tại một đỉnh tam giác, chọn hai vectơ cùng xuất phát từ đỉnh đó và đối chiếu kết quả với hình vẽ. |
+| Lập mô hình có đơn vị | Dùng vectơ để mô tả chuyển động thẳng đều, tính vị trí và tốc độ. Nêu đơn vị, giả thiết và khoảng thời gian mà mô hình áp dụng. |
+:::
+
+<!-- /zo-section -->
+
+## Bài học {#bai-hoc}
+
+::: {#dinh-huong .zo-lesson-intro}
+<!-- zo-section dinh-huong markdown -->
+
+Đi từ $A$ qua $B$ và $C$ rồi đến $D$. Làm thế nào để ghép ba vectơ của từng chặng thành vectơ dịch chuyển $\overrightarrow{AD}$?
+
+<figure class="zo-geometry-figure" style="--figure-width: 15.64880em" id="figure-hanh-trinh-bai-hoc" data-zo-role="context-illustration">
+<img src="hinh/hanh_trinh_bai_hoc.svg" alt="Ba vectơ lần lượt đi từ A đến B, từ B đến C và từ C đến D. Vectơ dịch chuyển cần tìm đi từ điểm đầu A đến điểm cuối D." width="266" height="204" loading="lazy">
+<figcaption>
+
+Ba chặng lần lượt được biểu diễn bởi các vectơ $\overrightarrow{AB}$, $\overrightarrow{BC}$ và $\overrightarrow{CD}$. Vectơ dịch chuyển cần tìm của cả hành trình là $\overrightarrow{AD}$.
+
+</figcaption>
+</figure>
+
+Em sẽ ghép các chặng để tìm vectơ dịch chuyển rồi dùng tọa độ để tính độ dài của nó. Khi chuyển từ chặng $AB$ sang chặng $BC$, em có thể dùng góc giữa hai vectơ dịch chuyển để biết mình đã đổi hướng bao nhiêu.
+
+<!-- /zo-section -->
+:::
+
+### Khởi động {#khoi-dong data-zo-lesson="true"}
+
+<!-- zo-section khoi-dong block-warmup-actions -->
+
+Hãy thử ba nhiệm vụ dưới đây để biết em cần ôn lại cách ***đọc tọa độ***, ***dấu của cosin*** hay cách nhận ra ***các cạnh vuông góc*** của hình hộp.
+
+:::::::: {#nv01 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-NV01" data-zo-function="function.warmup" data-zo-number="1" .zo-lesson-activity}
+
+**[Nhiệm vụ 01]{.zo-activity-kind} — Từ vị trí đầu đến vị trí cuối**
+
+Trên mặt phẳng tọa độ, cho $A(-1;2)$ và $B(2;-2)$. Khi đi từ $A$ đến $B$, tọa độ thứ nhất và tọa độ thứ hai thay đổi bao nhiêu? Tính độ dài $AB$. Tìm số $k$ thỏa đồng thời $3k=6$ và $-4k=-8$.
+
+[Xem lời giải](#lg01)
+
+::::::::
+
+:::::::: {#nv02 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-NV02" data-zo-function="function.warmup" data-zo-number="2" .zo-lesson-activity}
+
+**[Nhiệm vụ 02]{.zo-activity-kind} — Góc nhọn và góc tù**
+
+Tính $\cos60^\circ$ và $\cos120^\circ$. Hai góc này có tổng bằng bao nhiêu và hai giá trị cosin khác nhau về dấu thế nào? Đối chiếu với độ dài của một đoạn thẳng: độ dài có thể âm không?
+
+[Xem lời giải](#lg02)
+
+::::::::
+
+:::::::: {#nv03 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-NV03" data-zo-function="function.warmup" data-zo-number="3" .zo-lesson-activity}
+
+**[Nhiệm vụ 03]{.zo-activity-kind} — Ba hướng trong một chiếc hộp**
+
+Một hình hộp chữ nhật có ba cạnh xuất phát từ $A$ là $AB,AD,AA_1$. Các cạnh ấy có vuông góc từng đôi không? Nếu chỉ biết đó là hình hộp, em còn có thể kết luận ba cạnh ấy vuông góc từng đôi không?
+
+[Xem lời giải](#lg03)
+
+::::::::
+
+<!-- /zo-section -->
+
+### 1. Vectơ biểu diễn sự dịch chuyển {#huong data-zo-lesson="true"}
+
+#### 1.1. Cùng độ dài chưa đủ để bằng nhau {#1-1-cung-do-dai-chua-du-de-bang-nhau}
+
+:::::::: {#gm01 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-GM01" data-zo-function="function.guided_thinking" data-zo-number="1" .zo-lesson-activity data-zo-lead="true"}
+
+<!-- zo-section gm01 markdown -->
+
+Ở hình bên trái, vectơ từ $A$ đến $B$ có bằng vectơ từ $D$ đến $C$ không? Sang hình bên phải, mũi tên trên cạnh $CD$ đã đổi chiều. Khi ấy độ dài và hướng của hai vectơ còn giống nhau ở điểm nào?
+
+<figure class="zo-geometry-figure" style="--figure-width: 27.19880em" id="figure-hinh-binh-hanh" data-zo-role="context-illustration">
+<div style="overflow-x: auto;" tabindex="0" role="region" aria-label="Hình so sánh hướng vectơ, có thể cuộn ngang">
+<img src="hinh/hinh_binh_hanh.svg" alt="Hai hình bình hành ABCD giống nhau. Bên trái, mũi tên từ A đến B và từ D đến C đều hướng sang phải. Bên phải, mũi tên từ A đến B hướng sang phải, còn mũi tên từ C đến D hướng sang trái. Hai mũi tên ở mỗi hình có cùng độ dài." width="462" height="118" loading="lazy" style="max-width: none;">
+</div>
+<figcaption>
+
+*Hai chiều trên cạnh đối.* Mũi tên từ $A$ đến $B$ giữ nguyên ở hai hình. Mũi tên trên cạnh còn lại đi từ $D$ đến $C$ ở hình bên trái và từ $C$ đến $D$ ở hình bên phải.
+
+</figcaption>
+</figure>
+
+Ở hình bên trái, nếu tịnh tiến mũi tên từ $A$ đến $B$ sao cho $A$ tới $D$, thì $B$ tới $C$. Hai mũi tên ở hai vị trí nhưng biểu diễn ***cùng một vectơ dịch chuyển***. Ta viết $\overrightarrow{AB}=\overrightarrow{DC}$.
+
+Ở hình bên phải, $\overrightarrow{AB}$ hướng sang phải còn $\overrightarrow{CD}$ hướng sang trái. Hai mũi tên vẫn cùng độ dài vì $AB$ và $CD$ là hai cạnh đối của hình bình hành.
+
+Khi $A\ne B$, vectơ $\overrightarrow{AB}$ có độ dài $AB$, phương của đường thẳng $AB$ và chiều từ $A$ đến $B$.
+
+:::: {#r3g01-kien-thuc-bang-doi .zo-block .zo-block-red}
+::: {.zo-block-title}
+Hai vectơ bằng nhau và hai vectơ đối nhau
+:::
+
+***Hai vectơ khác vectơ không bằng nhau khi và chỉ khi chúng cùng hướng và cùng độ dài.*** Chúng có thể xuất phát từ hai điểm khác nhau.
+
+***Hai vectơ khác vectơ không đối nhau khi và chỉ khi chúng cùng độ dài và ngược hướng.*** Khi điểm đầu trùng điểm cuối, ta có ***vectơ không*** $\overrightarrow{AA}=\vec0$. Vectơ này có độ dài bằng $0$ và bằng vectơ đối của nó.
+::::
+
+::: {.zo-source-note}
+Nguồn đối chiếu: *Toán 10 — Kết nối tri thức với cuộc sống, tập một*, Bài 7, trang 46–49; *Toán 12 — Kết nối tri thức với cuộc sống, tập một*, Bài 6, trang 45–47. Quy tắc trong không gian giữ nội dung về độ dài và hướng.
+:::
+
+<!-- /zo-section -->
+
+::::::::
+
+:::::::: {#vd01 .zo-learning-example .zo-lesson-activity}
+
+**[Ví dụ 01]{.zo-activity-kind} — Đảo thứ tự hai chữ làm thay đổi gì?**
+Với hình bình hành $ABCD$, hai sự dịch chuyển từ $A$ đến $B$ và từ $D$ đến $C$ cùng hướng, cùng độ dài, nên $\overrightarrow{AB}=\overrightarrow{DC}$. Còn $\overrightarrow{CD}=-\overrightarrow{AB}$. Đẳng thức $AB=CD$ giữa hai độ dài không cho phép viết $\overrightarrow{AB}=\overrightarrow{CD}$.
+
+::::::::
+
+:::::::: {#nv04 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-NV04" data-zo-function="function.self_check" data-zo-number="4" .zo-lesson-activity}
+
+**[Nhiệm vụ 04]{.zo-activity-kind} — Kiểm tra hướng bằng tên đỉnh**
+
+Cho hình bình hành $PQRS$, các đỉnh được gọi theo thứ tự quanh hình. Viết một vectơ bằng $\overrightarrow{PQ}$ và một vectơ đối với $\overrightarrow{QR}$. Giải thích bằng hướng và độ dài, không chỉ bằng hình trông giống nhau.
+
+[Xem lời giải](#lg04).
+
+::::::::
+
+#### 1.2. Phép toán biểu diễn việc ghép đường đi {#1-2-phep-toan-bieu-dien-viec-ghep-duong-di}
+
+:::::::: {#gm02 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-GM02" data-zo-function="function.guided_thinking" data-zo-number="2" .zo-lesson-activity data-zo-lead="true"}
+
+<!-- zo-section gm02 markdown -->
+
+Để ghép ba chặng ở hình mở đầu, hãy thử ghép hai chặng đầu. Đi từ $A$ qua $B$ đến $C$ và đi thẳng từ $A$ đến $C$ cho cùng một vectơ dịch chuyển không? Hai quãng đường có nhất thiết bằng nhau không?
+
+<figure class="zo-geometry-figure" style="--figure-width: 13.57470em" id="figure-tong-duong-di" data-zo-role="context-illustration">
+<img src="hinh/tong_duong_di.svg" alt="Mũi tên từ A đến B, từ B đến C và mũi tên nhấn từ A thẳng đến C." width="231" height="158" loading="lazy">
+<figcaption>
+
+*Cộng theo đường đi.* Nối đuôi mũi tên từ $A$ đến $B$ với mũi tên từ $B$ đến $C$.
+
+</figcaption>
+</figure>
+
+***Để cộng theo quy tắc nối đuôi, đặt điểm đầu của vectơ sau vào điểm cuối của vectơ trước, giữ nguyên hướng và độ dài.***
+
+***Vectơ dịch chuyển chỉ phụ thuộc vào điểm đầu và điểm cuối của hành trình.*** Hai đường đi đều bắt đầu ở $A$ và kết thúc ở $C$. Do đó
+
+$$\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}.$$
+
+Quãng đường qua $B$ bằng $AB+BC$. Quãng đường này bằng $AC$ chỉ khi $B$ nằm trên đoạn $AC$.
+
+Khi ghép thêm chặng từ $C$ đến $D$, ta nối mũi tên từ $A$ đến $C$ với mũi tên từ $C$ đến $D$. Như vậy vectơ ở hình mở đầu là
+
+$$\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}=\overrightarrow{AC}+\overrightarrow{CD}=\overrightarrow{AD}.$$
+
+Hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{AD}$ cùng xuất phát từ $A$. Nếu chúng ***không cùng phương***, ba điểm $A,B,D$ không thẳng hàng và ta dựng được hình bình hành $ABCD$. Vì $\overrightarrow{AD}=\overrightarrow{BC}$, đi từ $A$ đến $B$ rồi từ $B$ đến $C$ cho vectơ tổng $\overrightarrow{AC}$.
+
+<figure class="zo-geometry-figure" style="--figure-width: 17.05070em" id="figure-tong-hinh-binh-hanh" data-zo-role="context-illustration">
+<img src="hinh/tong_hinh_binh_hanh.svg" alt="Hai mũi tên từ A đến B và từ A đến D. Đường chéo có mũi tên từ A đến C được nhấn." width="290" height="145" loading="lazy">
+<figcaption>
+
+*Cộng theo quy tắc hình bình hành.* Đường chéo từ điểm chung $A$ đến đỉnh đối diện $C$ biểu diễn vectơ tổng.
+
+</figcaption>
+</figure>
+
+Nếu hai vectơ ***cùng phương***, các điểm $A,B,D$ nằm trên cùng một đường thẳng. Khi ấy ta vẫn cộng được bằng quy tắc nối đuôi. Đặt vectơ bằng $\overrightarrow{AD}$ tại $B$ và gọi đầu mút mới là $E$. Như vậy $\overrightarrow{BE}=\overrightarrow{AD}$ và
+
+$$\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AB}+\overrightarrow{BE}=\overrightarrow{AE}.$$
+
+Nếu cả hai vectơ khác vectơ không và cùng hướng, hai chặng đi về cùng một phía và độ dài của vectơ tổng bằng tổng hai độ dài. Nếu ngược hướng, chặng thứ hai đi ngược lại trên cùng đường thẳng. Vectơ tổng hướng theo chặng dài hơn và có độ dài bằng hiệu độ dài của chặng dài với chặng ngắn. Nếu hai chặng ngược hướng dài bằng nhau thì $E=A$ và tổng là vectơ không. Nếu một vectơ bằng $\vec0$, tổng bằng vectơ còn lại.
+
+Hiệu hai vectơ được tính bằng cách cộng với ***vectơ đối*** của vectơ đứng sau dấu trừ: $\vec u-\vec v=\vec u+(-\vec v)$. Để trừ $\overrightarrow{AC}$, ta cộng với $\overrightarrow{CA}$. Ghép đường đi từ $C$ qua $A$ đến $B$, ta được
+
+$$\overrightarrow{AB}-\overrightarrow{AC}
+=\overrightarrow{CA}+\overrightarrow{AB}=\overrightarrow{CB}.$$
+
+<figure class="zo-geometry-figure" style="--figure-width: 13.57470em" id="figure-hieu-duong-di" data-zo-role="context-illustration">
+<img src="hinh/hieu_duong_di.svg" alt="Mũi tên đi từ C đến A rồi từ A đến B. Mũi tên nhấn đi trực tiếp từ C đến B." width="231" height="158" loading="lazy">
+<figcaption>
+
+*Lấy hiệu.* Đảo mũi tên từ $A$ đến $C$ để được đường đi từ $C$ qua $A$ đến $B$.
+
+</figcaption>
+</figure>
+
+Với số thực $k$, vectơ $k\vec u$ có độ dài $|k|\,|\vec u|$. Nếu $\vec u\ne\vec0$, nó cùng hướng với $\vec u$ khi $k>0$, ngược hướng khi $k<0$; khi $k=0$ thì bằng $\vec0$. Khi cộng nhiều vectơ, ta có thể nhóm các số hạng theo tính chất kết hợp. Khi nhân một tổng vectơ với một số, ta phân phối số ấy cho từng vectơ rồi cộng các kết quả. Nhờ đó, các biểu thức có thể được biến đổi mà vẫn biểu diễn cùng một vectơ.
+
+::: {.zo-source-note}
+Nguồn đối chiếu: *Toán 10 — Kết nối tri thức với cuộc sống, tập một*, Bài 8–9, trang 50–60; *Toán 12 — Kết nối tri thức với cuộc sống, tập một*, Bài 6, trang 48–54. Lời giải thích bằng đường đi ở đây được biên soạn cho chuyên đề.
+:::
+
+<!-- /zo-section -->
+
+::::::::
+
+:::::::: {#vd02 .zo-learning-example .zo-lesson-activity}
+
+<!-- zo-section vd02 markdown -->
+
+**[Ví dụ 02]{.zo-activity-kind} — Quy tắc hình hộp không đòi hình hộp chữ nhật**
+Trong hình hộp $ABCD.A_1B_1C_1D_1$,
+
+$$\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AA_1}
+=\overrightarrow{AC}+\overrightarrow{CC_1}=\overrightarrow{AC_1}.$$
+
+<figure class="zo-geometry-figure" style="--figure-width: 18.70900em" id="figure-hinh-hop-xien" data-zo-role="context-illustration">
+<img src="hinh/hinh_hop_xien.svg" alt="Trong hình hộp xiên, ba vectơ AB, AD và AA₁ có chung điểm đầu A. Ghép AC với CC₁ theo đường đi từ A qua C đến C₁ cho vectơ tổng AC₁." width="318" height="266" loading="lazy">
+<figcaption>
+
+*Cộng vectơ trong hình hộp xiên.* Ba vectơ cần cộng là $\overrightarrow{AB}$, $\overrightarrow{AD}$ và $\overrightarrow{AA_1}$. Ghép hai vectơ $\overrightarrow{AC}$ và $\overrightarrow{CC_1}$ theo đường đi từ $A$ qua $C$ đến $C_1$ cho vectơ tổng $\overrightarrow{AC_1}$.
+
+</figcaption>
+</figure>
+
+Trên đáy, $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$. Dời $\overrightarrow{AA_1}$ đến điểm $C$ ta được $\overrightarrow{CC_1}$. Vì vậy, đi từ $A$ qua $C$ đến $C_1$ cho vectơ tổng $\overrightarrow{AC_1}$. Lập luận dùng các cặp cạnh song song và bằng nhau của hình hộp.
+
+Muốn tính độ dài, ta cần xét các góc. Trong **hình hộp chữ nhật**, tam giác $ABC$ vuông tại $B$ và tam giác $ACC_1$ vuông tại $C$. Áp dụng định lí Pythagore hai lần rồi dùng $BC=AD$ và $CC_1=AA_1$, ta được
+
+$$AC_1=\sqrt{AB^2+AD^2+AA_1^2}.$$
+
+Với hình hộp xiên, những góc vuông đó không được bảo đảm. Chỉ biết độ dài ba cạnh xuất phát từ $A$ thì chưa đủ để dùng công thức này.
+
+<!-- /zo-section -->
+
+::::::::
+
+:::::::: {#nv05 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-NV05" data-zo-function="function.self_check" data-zo-number="5" .zo-lesson-activity}
+
+**[Nhiệm vụ 05]{.zo-activity-kind} — Một đường đi trong tứ diện**
+
+Cho tứ diện $ABCD$. Rút gọn $\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}$ và $\overrightarrow{AB}-\overrightarrow{AC}$. Mỗi kết quả cần có một câu giải thích về điểm đầu và điểm cuối.
+
+<figure class="zo-geometry-figure" style="--figure-width: 13.89500em" id="figure-tu-dien-nv05" data-zo-role="context-illustration">
+<img src="hinh/tu_dien_nv05.svg" alt="Tứ diện có bốn đỉnh A, B, C và D. Cạnh khuất được vẽ bằng nét đứt." width="236" height="214" loading="lazy">
+<figcaption>
+
+*Tứ diện của Nhiệm vụ 05.* Dùng thứ tự các đỉnh trong đề để đọc chiều từng vectơ.
+
+</figcaption>
+</figure>
+
+[Xem lời giải](#lg05).
+
+::::::::
+
+### 2. Tọa độ phụ thuộc hệ trục đã chọn {#he-truc data-zo-lesson="true"}
+
+#### 2.1. Từ hai hướng sang ba hướng vuông góc {#2-1-tu-hai-huong-sang-ba-huong-vuong-goc}
+
+:::::::: {#gm03 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-GM03" data-zo-function="function.guided_thinking" data-zo-number="3" .zo-lesson-activity data-zo-lead="true"}
+
+<!-- zo-section gm03 markdown -->
+
+Ta đã ghép được các vectơ bằng hình. Nếu hành trình còn đi lên hoặc xuống, ta cần ghi thêm điều gì khi mô tả bằng tọa độ? Trên hình dưới đây, $A$ và $B$ nằm trên cùng một đường thẳng đứng. Nếu chỉ biết hình chiếu của chúng trên mặt phẳng $Oxy$, em có phân biệt được hai vị trí ấy không?
+
+<figure class="zo-geometry-figure" style="--figure-width: 17.46150em" id="figure-hai-diem-chung-hinh-chieu" data-zo-role="context-illustration">
+<img src="hinh/hai_diem_chung_hinh_chieu.svg" alt="Trong hệ trục Oxyz, A và B nằm trên đường thẳng đứng qua H. H nằm trên mặt phẳng Oxy và có hoành độ 3, tung độ 2. Các đường gióng sang trục Oz chỉ độ cao của A là 1 và độ cao của B là 3." width="297" height="229" loading="lazy">
+<figcaption>
+
+*Hai điểm chung hình chiếu.* Đường thẳng đứng qua $A$ và $B$ gặp mặt phẳng $Oxy$ tại $H$.
+
+</figcaption>
+</figure>
+
+Cả hai hình chiếu đều là $H$, nên $A$ và $B$ cùng có hoành độ $3$ và tung độ $2$. Đường gióng sang trục $Oz$ cho thấy $A$ có cao độ $1$, còn $B$ có cao độ $3$. Ta thêm ***tọa độ thứ ba*** để phân biệt hai vị trí và viết $A(3;2;1)$, $B(3;2;3)$.
+
+Trong không gian, hệ trục vuông góc $Oxyz$ gồm ba trục cùng gốc $O$, vuông góc từng đôi, với chiều dương và đơn vị đã chọn. ***Ba vectơ đơn vị $\vec i,\vec j,\vec k$ có độ dài bằng $1$ và lần lượt hướng theo chiều dương của các trục $Ox$, $Oy$, $Oz$.*** Với vectơ
+
+$$\vec u=x\vec i+y\vec j+z\vec k,$$
+
+ba hệ số $x,y,z$ theo thứ tự ấy là tọa độ của $\vec u$. Ta viết $\vec u=(x;y;z)$.
+
+Điểm $M(x;y;z)$ nghĩa là $\overrightarrow{OM}=(x;y;z)$. Tọa độ điểm gắn với gốc; tọa độ vectơ mô tả sự dịch chuyển theo các hướng trục. Trên mặt phẳng $Oxy$, ta dùng hai thành phần. Khi xem mặt phẳng ấy trong không gian $Oxyz$, các điểm của nó có tọa độ thứ ba bằng $0$; không phải mọi vectơ không gian đều như vậy.
+
+::: {.zo-source-note}
+Nguồn đối chiếu: *Toán 10 — Kết nối tri thức với cuộc sống, tập một*, Bài 10, trang 61–65; *Toán 12 — Kết nối tri thức với cuộc sống, tập một*, Bài 7, trang 59–63. Công thức độ dài và góc phía dưới dùng hệ trục vuông góc với các vectơ cơ sở đơn vị.
+:::
+
+<figure class="zo-geometry-figure" style="--figure-width: 18.39360em" id="figure-hinh-hop" data-zo-role="context-illustration">
+<img src="hinh/hinh_hop.svg" alt="Hình hộp chữ nhật ABCD.A1B1C1D1 có AB bằng 3 mét, AD bằng 4 mét, AA1 bằng 2 mét; đường chéo AC1 được nhấn, các cạnh khuất là nét đứt." width="313" height="231" loading="lazy">
+<figcaption>
+
+*Hình hộp chữ nhật và ba kích thước.* Ba số đo ghi trên hình là độ dài của các cạnh $AB$, $AD$ và $AA_1$. Nét đứt chỉ phần khuất. Hãy dùng số đo ghi trên hình, vì hình phối cảnh có thể làm các cạnh trông ngắn đi.
+
+</figcaption>
+</figure>
+
+<!-- /zo-section -->
+
+::::::::
+
+#### 2.2. Tọa độ mô tả dịch chuyển như thế nào? {#2-2-phep-toan-theo-tung-thanh-phan}
+
+<!-- zo-section 2-2-phep-toan-theo-tung-thanh-phan reading-structured -->
+
+{{< include _bai_hoc_2_2_hinh.qmd >}}
+
+Với hai điểm $A$, $B$ có tọa độ tương ứng là $(x_A;y_A)$ và $(x_B;y_B)$, quy tắc trên cho $\overrightarrow{AB}=(x_B-x_A;y_B-y_A)$. Trong không gian, ta tính thêm độ thay đổi $z_B-z_A$ theo trục thứ ba. Với $A(x_A;y_A;z_A)$ và $B(x_B;y_B;z_B)$, ta có
+
+$$\overrightarrow{AB}=(x_B-x_A;y_B-y_A;z_B-z_A).$$
+
+Quay lại hành trình nhiều chặng ở đầu bài. Nếu đi từ $A$ qua $B$ rồi đến $C$, độ thay đổi của hoành độ là $(x_B-x_A)+(x_C-x_B)=x_C-x_A$. Hoành độ của điểm trung gian $B$ triệt tiêu. Trên mỗi trục còn lại cũng vậy, nên ta cộng các thành phần tương ứng để tính tọa độ vectơ tổng.
+
+Khi đảo chiều một chặng, hiệu tọa độ trên từng trục đổi dấu. Vì $\vec u-\vec v=\vec u+(-\vec v)$, ta lấy từng thành phần của $\vec u$ trừ thành phần tương ứng của $\vec v$. Còn khi nhân $\vec u=u_1\vec i+u_2\vec j+u_3\vec k$ với số $t$, phép nhân phân phối qua tổng nên mỗi hệ số đều được nhân với $t$.
+
+:::: {#r3g01-kien-thuc-phep-toan-toa-do .zo-block .zo-block-red}
+::: {.zo-block-title}
+Cộng, trừ và nhân vectơ với một số
+:::
+
+Trong cùng một hệ trục $Oxyz$, với $\vec u=(u_1;u_2;u_3)$, $\vec v=(v_1;v_2;v_3)$ và $t\in\mathbb R$:
+$$\vec u\pm\vec v=(u_1\pm v_1;u_2\pm v_2;u_3\pm v_3),\qquad
+t\vec u=(tu_1;tu_2;tu_3).$$
+::::
+
+::: {.zo-source-note}
+Nguồn đối chiếu: *Toán 12 — Kết nối tri thức với cuộc sống, tập một*, Bài 7, trang 63 và Bài 8, trang 67–68; các phép toán hai thành phần: *Toán 10 — Kết nối tri thức với cuộc sống, tập một*, Bài 10, trang 62–64.
+
+Về một vectơ có nhiều mũi tên biểu diễn và cách đặt mũi tên về gốc, xem [Active Calculus — Multivariable, §9.2, Hình 9.2.2–9.2.3](https://activecalculus.org/wp-content/uploads/2024/09/acm-full-text.pdf#page=43) và [OpenStax, Calculus Volume 3, §2.1](https://openstax.org/books/calculus-volume-3/pages/2-1-vectors-in-the-plane).
+:::
+
+:::::::: {#vd03 .zo-learning-example .zo-lesson-activity}
+
+**[Ví dụ 03]{.zo-activity-kind} — Tọa độ vectơ từ hai vị trí**
+Trong một hệ trục đã cho, $P(2;-1;3)$, $Q(-1;1;5)$. Vì $\overrightarrow{OP}+\overrightarrow{PQ}=\overrightarrow{OQ}$,
+
+$$\overrightarrow{PQ}=\overrightarrow{OQ}-\overrightarrow{OP}=(-3;2;2).$$
+
+Đi từ $P$ đến $Q$ làm tọa độ thứ nhất giảm $3$, hai tọa độ sau cùng tăng $2$. Đảo hành trình cho $\overrightarrow{QP}=(3;-2;-2)$. Chỉ khi $P=O$ thì tọa độ $Q$ cũng là tọa độ $\overrightarrow{PQ}$.
+
+::::::::
+
+{{< include _bai_hoc_2_2_vi_du_04.qmd >}}
+
+:::::::: {#nv06 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-NV06" data-zo-function="function.self_check" data-zo-number="6" .zo-lesson-activity}
+
+**[Nhiệm vụ 06]{.zo-activity-kind} — Đặt trục và đọc một đường chéo mặt bên**
+
+Hình hộp chữ nhật $ABCD.A_1B_1C_1D_1$ có $AB=2$, $AD=3$, $AA_1=4$ theo cùng một đơn vị. Chọn $A$ làm gốc và chiều dương theo ba cạnh ấy, đơn vị trên các trục bằng đơn vị đã cho. Tìm tọa độ $C_1$ và $\overrightarrow{BC_1}$. Nêu điều kiện hình học cho phép chọn ba trục vuông góc như vậy.
+
+[Xem lời giải](#lg06).
+
+::::::::
+
+<!-- /zo-section -->
+
+### 3. Một hệ số chung và các điểm đặc biệt {#cung-phuong data-zo-lesson="true"}
+
+#### 3.1. Cùng phương không có nghĩa là cùng hướng {#3-1-cung-phuong-khong-co-nghia-la-cung-huong}
+
+:::::::: {#gm04 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-GM04" data-zo-function="function.guided_thinking" data-zo-number="4" .zo-lesson-activity data-zo-lead="true"}
+
+<!-- zo-section gm04 markdown -->
+
+Hai vectơ có tọa độ khác nhau vẫn có thể cùng phương. Làm sao nhận ra điều đó từ tọa độ? Với $\vec u=(0;1;2)$ và $\vec v=(0;-3;-6)$, hãy tìm một hệ số $k$ có thể biến $\vec u$ thành $\vec v$. Thành phần thứ nhất của cả hai bằng $0$. Thành phần nào cho biết $k$?
+
+Vì tọa độ theo trục $Ox$ của cả hai vectơ bằng $0$, ta có thể vẽ chúng chung gốc $O$ trong mặt phẳng $Oyz$. Hãy so sánh hướng hai mũi tên và đếm xem mũi tên biểu diễn $\vec v$ dài gấp mấy lần mũi tên biểu diễn $\vec u$.
+
+<figure class="zo-geometry-figure" style="--figure-width: 12.97050em" id="figure-vecto-cung-phuong-oyz" data-zo-role="context-illustration">
+<img src="hinh/vecto_cung_phuong_oyz.svg" alt="Trong mặt phẳng Oyz, vectơ u đi từ O đến điểm có y bằng 1, z bằng 2. Vectơ v đi từ O đến điểm có y bằng âm 3, z bằng âm 6. Hai mũi tên nằm trên cùng một đường thẳng và hướng về hai phía của O. Hai vạch chia trên mũi tên v tạo thành ba đoạn bằng nhau, mỗi đoạn dài bằng mũi tên u." width="220" height="294" loading="lazy">
+<figcaption>
+
+*Hai vectơ chung gốc.* Đường gióng cho biết tọa độ của hai đầu mũi tên. Hai vạch chia mũi tên dài thành ba đoạn bằng nhau.
+
+</figcaption>
+</figure>
+
+Chọn $k=-3$ từ thành phần thứ hai rồi kiểm lại cả ba thành phần: $0=-3\cdot0$, $-3=-3\cdot1$, $-6=-3\cdot2$. Vậy $\vec v=-3\vec u$. Dấu âm cho biết hai vectơ ngược hướng, còn $|k|=3$ cho biết độ dài của $\vec v$ gấp ba độ dài của $\vec u$. Trên hình, cả hai mũi tên nằm trên cùng một đường thẳng qua $O$, nên chúng cùng phương.
+
+***Với $\vec u\ne\vec0$, vectơ $\vec v$ cùng phương với $\vec u$ khi và chỉ khi có một số thực $k$ sao cho $\vec v=k\vec u$.***
+
+Vectơ $\vec0$ được quy ước cùng phương với mọi vectơ; khi xét chiều hình học bằng dấu của $k$, cần hai vectơ khác không. ***Tìm $k$ từ một thành phần khác $0$ của $\vec u$, rồi dùng cùng hệ số ấy để kiểm tra tất cả các thành phần.***
+
+Để kiểm tra ba điểm $A,B,C$ với $A\ne B$ thẳng hàng, tìm $k$ thỏa $\overrightarrow{AC}=k\overrightarrow{AB}$. Điều kiện $A\ne B$ bảo đảm $\overrightarrow{AB}\ne\vec0$; nếu $A=B$, cần xử lí sự trùng điểm riêng, không áp máy móc phép thử với vectơ làm chuẩn bằng không.
+
+::: {.zo-source-note}
+Nguồn đối chiếu: *Toán 10 — Kết nối tri thức với cuộc sống, tập một*, Bài 9, trang 57–60; *Toán 12 — Kết nối tri thức với cuộc sống, tập một*, Bài 6 và Bài 8, trang 53–54,68.
+:::
+
+<!-- /zo-section -->
+
+::::::::
+
+#### 3.2. Trung điểm và trọng tâm đến từ cân bằng vectơ {#3-2-trung-diem-va-trong-tam-den-tu-can-bang-vecto}
+
+<!-- zo-section 3-2-trung-diem-va-trong-tam-den-tu-can-bang-vecto reading-structured -->
+
+Biết $I$ nằm trên đường thẳng $AB$ vẫn chưa biết $I$ có phải trung điểm. Từ trung điểm, hai mũi tên đến $A$ và $B$ dài bằng nhau và ngược hướng, nên $\overrightarrow{IA}+\overrightarrow{IB}=\vec0$. Theo từng thành phần, $x_A-x_I+x_B-x_I=0$, nên $x_I=\frac{x_A+x_B}{2}$. Hai thành phần còn lại tính tương tự. Vậy ***tọa độ trung điểm là trung bình các tọa độ tương ứng của hai đầu mút***:
+
+$$I\left(\frac{x_A+x_B}{2};\frac{y_A+y_B}{2};\frac{z_A+z_B}{2}\right).$$
+
+Trong tam giác không suy biến $ABC$, gọi $K$ là trung điểm của $BC$ và $G$ là trọng tâm. Nếu ghép hai mũi tên từ $G$ đến $B$ và $C$ theo quy tắc hình bình hành, mũi tên tổng có thể triệt tiêu mũi tên từ $G$ đến $A$ không?
+
+<figure class="zo-geometry-figure" style="--figure-width: 17.96420em" id="figure-trung-tuyen-trong-tam" data-zo-role="context-illustration">
+<img src="hinh/trung_tuyen_trong_tam.svg" alt="Tam giác ABC có trọng tâm G trên trung tuyến AK. K là trung điểm của BC. Hai đoạn BL và CL hoàn thành hình bình hành GBLC. Hai đường chéo BC và GL cắt nhau tại K. Hai vectơ GA và GL có chung điểm đầu G và ngược hướng." width="305" height="275" loading="lazy">
+<figcaption>
+
+*Trung tuyến và trọng tâm.* Hai đoạn $BL$ và $CL$ hoàn thành hình bình hành $GBLC$. Hai đường chéo $BC$ và $GL$ gặp nhau tại $K$.
+
+</figcaption>
+</figure>
+
+Trong hình bình hành $GBLC$, quy tắc hình bình hành cho $\overrightarrow{GB}+\overrightarrow{GC}=\overrightarrow{GL}$. Hai đường chéo cắt nhau tại trung điểm của mỗi đường, nên $K$ cũng là trung điểm của $GL$. Vì vậy, $\overrightarrow{GL}=2\overrightarrow{GK}$.
+
+Trọng tâm $G$ chia trung tuyến $AK$ theo tỉ lệ $AG=2GK$. Hai mũi tên từ $G$ đến $A$ và từ $G$ đến $K$ ngược hướng, nên $\overrightarrow{GA}=-2\overrightarrow{GK}$. Hai vectơ $\overrightarrow{GA}$ và $\overrightarrow{GL}$ vì thế có cùng độ dài và ngược hướng. Cộng ba vectơ từ $G$ đến các đỉnh, ta được
+
+$$\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}
+=-2\overrightarrow{GK}+2\overrightarrow{GK}=\vec0.$$
+
+Lấy hoành độ ở hai vế, ta có $(x_A-x_G)+(x_B-x_G)+(x_C-x_G)=0$. Do đó $3x_G=x_A+x_B+x_C$. Làm tương tự với tung độ và cao độ.
+
+:::: {#r3g01-kien-thuc-trong-tam .zo-block .zo-block-red}
+::: {.zo-block-title}
+Tọa độ trọng tâm của tam giác
+:::
+
+Nếu ba điểm $A(x_A;y_A;z_A)$, $B(x_B;y_B;z_B)$ và $C(x_C;y_C;z_C)$ không thẳng hàng, trọng tâm $G$ của tam giác $ABC$ có mỗi tọa độ là trung bình cộng các tọa độ tương ứng của ba đỉnh:
+$$G\left(\frac{x_A+x_B+x_C}{3};\frac{y_A+y_B+y_C}{3};\frac{z_A+z_B+z_C}{3}\right).$$
+::::
+
+Công thức lấy trung bình ba tọa độ vẫn tính ra một điểm nếu ba điểm thẳng hàng, nhưng khi ấy không có tam giác không suy biến để gọi điểm ấy là trọng tâm của tam giác. Phải giữ đúng đối tượng đang nói đến.
+
+::: {.zo-source-note}
+Nguồn đối chiếu: *Toán 10 — Kết nối tri thức với cuộc sống, tập một*, Bài 9–10, trang 58–64; *Toán 12 — Kết nối tri thức với cuộc sống, tập một*, Bài 8, trang 68. Điều kiện tam giác được nêu tường minh để tránh dùng tên đối tượng cho hình suy biến.
+:::
+
+:::::::: {#vd05 .zo-learning-example .zo-lesson-activity}
+
+**[Ví dụ 05]{.zo-activity-kind} — Kiểm tra hình trước khi đặt tên điểm**
+Cho $A(1;0;2)$, $B(3;-2;4)$, $C(0;2;0)$ và $X(5;-4;6)$. Ta có $\overrightarrow{AB}=(2;-2;2)$ và $\overrightarrow{AX}=(4;-4;4)=2\overrightarrow{AB}$, nên $A,B,X$ thẳng hàng.
+
+Còn $\overrightarrow{AC}=(-1;2;-2)$ không là bội của $\overrightarrow{AB}$: thành phần đầu buộc $k=-\frac{1}{2}$, nhưng thành phần thứ hai sẽ bằng $1$, không phải $2$. Vì thế $ABC$ là tam giác. Trung điểm $AB$ là $I(2;-1;3)$ và trọng tâm tam giác là $G\left(\frac{4}{3};0;2\right)$.
+
+::::::::
+
+:::::::: {#nv07 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-NV07" data-zo-function="function.self_check" data-zo-number="7" .zo-lesson-activity}
+
+**[Nhiệm vụ 07]{.zo-activity-kind} — Ba điểm có tạo thành tam giác không?**
+
+Cho $A(0;1;2)$, $B(2;1;0)$, $C(6;1;-4)$. Xét ba điểm có thẳng hàng không và tìm trung điểm $AB$. Có nên gọi điểm có tọa độ trung bình của $A,B,C$ là trọng tâm của một tam giác không suy biến trong trường hợp này không?
+
+[Xem lời giải](#lg07).
+
+::::::::
+
+<!-- /zo-section -->
+
+### 4. Tích vô hướng nối độ dài với góc {#goc-vecto data-zo-lesson="true"}
+
+#### 4.1. Trước khi tính, phải nhận đúng góc {#4-1-truoc-khi-tinh-phai-nhan-dung-goc}
+
+:::::::: {#gm05 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-GM05" data-zo-function="function.guided_thinking" data-zo-number="5" .zo-lesson-activity data-zo-lead="true"}
+
+<!-- zo-section gm05 markdown -->
+
+Khi đi từ $A$ đến $B$ rồi từ $B$ đến $C$, hướng trước khi rẽ là $\overrightarrow{AB}$, còn hướng sau khi rẽ là $\overrightarrow{BC}$. Giả sử $ABC$ là tam giác đều. Góc tại $B$ là $60^\circ$. Em có thật sự chỉ đổi hướng $60^\circ$ không?
+
+<figure class="zo-geometry-figure" style="--figure-width: 19.93460em" id="figure-goc-vecto" data-zo-role="context-illustration">
+<img src="hinh/goc_vecto.svg" alt="Các điểm A, B, D theo thứ tự từ trái sang phải. Mũi tên AB và BD đều hướng sang phải. Từ B, tia BA và tia BC tạo góc 60 độ, còn tia BD và tia BC tạo góc 120 độ." width="339" height="177" loading="lazy">
+<figcaption>
+
+*Góc tại chỗ rẽ.* Từ $B$, nhìn sang trái theo tia $BA$ để đọc góc $60^\circ$, và nhìn sang phải theo tia $BD$ để đọc góc $120^\circ$. Cả hai góc cùng có tia $BC$.
+
+</figcaption>
+</figure>
+
+***Để đọc góc giữa hai vectơ khác vectơ không, đặt hai mũi tên chung điểm đầu và giữ nguyên hướng của từng mũi tên.*** Góc giữa chúng là góc từ $0^\circ$ đến $180^\circ$ giữa hai tia chứa các mũi tên đó.
+
+Vectơ $\overrightarrow{BC}$ đã bắt đầu ở $B$. Dời mũi tên từ $A$ đến $B$ sang phải, sao cho điểm đầu mới là $B$. Gọi đầu mút mới là $D$. Khi đó $\overrightarrow{BD}=\overrightarrow{AB}$ và hai tia $BA$, $BD$ đối nhau. Do đó hai góc $ABC$ và $DBC$ bù nhau. Góc cần tìm là
+
+$$\widehat{DBC}=180^\circ-60^\circ=120^\circ.$$
+
+Tích vô hướng của hai vectơ khác không được định nghĩa bởi
+
+$$\vec u\cdot\vec v=|\vec u|\,|\vec v|\cos\theta,\qquad
+\theta=(\vec u,\vec v).$$
+
+Nếu có vectơ bằng không thì tích vô hướng bằng $0$. ***Công thức cosin của góc chỉ dùng khi cả hai vectơ khác vectơ không.***
+
+$$\cos\theta=\frac{\vec u\cdot\vec v}{|\vec u|\,|\vec v|}.$$
+
+Với hai vectơ khác không, dấu của tích vô hướng là dấu của cosin. Tích dương khi góc nhỏ hơn $90^\circ$, bằng không khi góc bằng $90^\circ$ và âm khi góc lớn hơn $90^\circ$. Không được lấy $\vec0\cdot\vec v=0$ làm bằng chứng rằng $\vec0$ có một hướng xác định tạo góc $90^\circ$ với $\vec v$.
+
+::: {.zo-source-note}
+Nguồn đối chiếu: *Toán 10 — Kết nối tri thức với cuộc sống, tập một*, Bài 11, trang 66–69; *Toán 12 — Kết nối tri thức với cuộc sống, tập một*, Bài 6, trang 55–56. Sách có quy ước góc khi chứa vectơ không có thể nhận giá trị bất kì từ $0^\circ$ đến $180^\circ$; quy ước ấy không xác định một góc duy nhất bằng thương có mẫu bằng không.
+:::
+
+<!-- /zo-section -->
+
+::::::::
+
+:::::::: {#vd06 .zo-learning-example .zo-lesson-activity}
+
+<!-- zo-section vd06 lesson-activity -->
+
+**[Ví dụ 06]{.zo-activity-kind} — Một tích vô hướng âm**
+
+Nếu cạnh tam giác đều trong hình [Góc tại chỗ rẽ](#figure-goc-vecto) bằng $a>0$ thì
+
+$$\overrightarrow{AB}\cdot\overrightarrow{BC}=a^2\cos120^\circ=-\frac{a^2}{2}.$$
+
+Độ dài mỗi vectơ vẫn bằng $a>0$. Dấu âm đến từ hướng tương đối, không phải từ một độ dài âm. Đảo vectơ thứ nhất cho $\overrightarrow{BA}\cdot\overrightarrow{BC}=\frac{a^2}{2}$.
+
+<!-- /zo-section -->
+
+::::::::
+
+#### 4.2. Vì sao có công thức tọa độ? {#4-2-vi-sao-co-cong-thuc-toa-do}
+
+<!-- zo-section 4-2-vi-sao-co-cong-thuc-toa-do reading-structured -->
+
+Đặt $\vec u=\overrightarrow{OU}$ và $\vec v=\overrightarrow{OV}$ sao cho hai vectơ khác vectơ không có chung điểm đầu $O$. Khi chúng không cùng phương, góc $\theta$ giữa hai vectơ là góc tại $O$ của tam giác $OUV$.
+
+<figure class="zo-geometry-figure" style="--figure-width: 14.38190em" id="figure-tam-giac-cosin" data-zo-role="context-illustration">
+<img src="hinh/tam_giac_cosin.svg" alt="Tam giác OUV có mũi tên từ O đến U, từ O đến V và từ U đến V. Góc tại O được ghi là theta." width="244" height="173" loading="lazy">
+<figcaption>
+
+*Tam giác dùng trong định lí cosin.* Góc $\theta$ nằm giữa $OU$ và $OV$, còn cạnh $UV$ đối diện góc đó.
+
+</figcaption>
+</figure>
+
+Vì $\overrightarrow{UV}=\vec v-\vec u$, độ dài $UV$ bằng $|\vec u-\vec v|$. Áp dụng định lí cosin cho cạnh $UV$, ta có
+
+$$|\vec u-\vec v|^2=|\vec u|^2+|\vec v|^2-2|\vec u|\,|\vec v|\cos\theta.$$
+
+Số hạng $2|\vec u|\,|\vec v|\cos\theta$ là hai lần tích vô hướng. Chuyển vế, ta có thể tìm tích vô hướng từ ba bình phương độ dài. Muốn tính các bình phương ấy bằng tọa độ, hãy trở lại [hình hộp chữ nhật và ba kích thước](#figure-hinh-hop) ở mục 2.1.
+
+<figure class="zo-geometry-figure" style="--figure-width: 18.12600em" id="figure-hinh-hop-hai-goc-vuong" data-zo-role="context-illustration">
+<img src="hinh/hinh_hop_hai_goc_vuong.svg" alt="Hình hộp chữ nhật ABCD.A1B1C1D1. Dấu vuông tại B nằm giữa BA và BC trong mặt đáy. Dấu vuông tại C nằm giữa CA và CC1. Cạnh AC là đường chéo mặt đáy, còn AC1 là đường chéo của hình hộp." width="308" height="228" loading="lazy">
+<figcaption>
+
+*Hai tam giác vuông trong hình hộp.* Đường chéo đáy $AC$ là cạnh huyền của tam giác $ABC$ và là cạnh góc vuông của tam giác $ACC_1$.
+
+</figcaption>
+</figure>
+
+Trong mặt đáy, $AB$ vuông góc với $BC$. Áp dụng định lí Pythagore cho tam giác $ABC$ vuông tại $B$, ta có $AC^2=AB^2+BC^2$.
+
+Cạnh $CC_1$ vuông góc với mặt đáy nên cũng vuông góc với đường chéo $AC$ tại $C$. Áp dụng định lí Pythagore lần thứ hai cho tam giác $ACC_1$, ta được
+
+$$AC_1^2=AC^2+CC_1^2=AB^2+BC^2+CC_1^2.$$
+
+Ba cạnh ở vế phải đo độ thay đổi theo ba hướng trục vuông góc. Trong hệ trục vuông góc có cùng đơn vị độ dài trên ba trục, bình phương độ dài theo từng trục là bình phương hiệu hai tọa độ tương ứng. Do đó
+
+$$|\vec u|=\sqrt{u_1^2+u_2^2+u_3^2},\qquad
+AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2}.$$
+
+Quay lại đẳng thức từ định lí cosin, ta dùng cách tính này cho $|\vec u|^2$, $|\vec v|^2$ và $|\vec u-\vec v|^2$. Trên mỗi trục, hiệu ba bình phương là $u_i^2+v_i^2-(u_i-v_i)^2=2u_iv_i$. Cộng ba phần rồi chia $2$, ta được tổng các tích tọa độ tương ứng.
+
+Nếu $\vec u$ và $\vec v$ cùng phương và đều khác vectơ không, viết $\vec v=k\vec u$. Khi đó tổng các tích tọa độ bằng $k|\vec u|^2$, cũng là tích vô hướng vì cosin bằng $1$ khi $k>0$ và bằng $-1$ khi $k<0$. Nếu có vectơ không, cả tích vô hướng lẫn tổng các tích tọa độ đều bằng $0$.
+
+:::: {#r3g01-kien-thuc-tich-vo-huong .zo-block .zo-block-red}
+::: {.zo-block-title}
+Tích vô hướng và góc từ tọa độ
+:::
+
+Trong hệ trục vuông góc có cùng đơn vị độ dài trên ba trục, với $\vec u=(u_1;u_2;u_3)$ và $\vec v=(v_1;v_2;v_3)$:
+$$
+\vec u\cdot\vec v=u_1v_1+u_2v_2+u_3v_3.
+$$
+Nếu $\vec u,\vec v$ đều khác vectơ không, góc $\theta$ giữa chúng thỏa $\cos\theta=\frac{\vec u\cdot\vec v}{|\vec u|\,|\vec v|}$. Hai vectơ ấy vuông góc khi và chỉ khi $\vec u\cdot\vec v=0$.
+::::
+
+Khi tính góc từ tọa độ, em có thể làm theo ba bước:
+
+1. **Viết đúng hai vectơ theo chiều cần xét.** Chẳng hạn, để tính góc tại $B$ của tam giác $ABC$, lấy hai vectơ cùng bắt đầu tại $B$ là $\overrightarrow{BA}$ và $\overrightarrow{BC}$.
+2. **Kiểm tra cả hai vectơ đều khác vectơ không.** Nếu một vectơ có độ dài bằng $0$, mẫu của công thức cosin bằng $0$ và phép tính ấy không xác định được góc.
+3. **Tính tích vô hướng và hai độ dài, rồi tính cosin của góc.** Nếu cosin nằm ngoài khoảng $[-1;1]$, kiểm tra lại tọa độ và phép tính. Với hai vectơ khác vectơ không, tích vô hướng bằng $0$ cho ta góc vuông.
+
+Trong mặt phẳng, công thức tọa độ chỉ dùng hai thành phần, còn ba bước trên vẫn áp dụng.
+
+::: {.zo-source-note}
+Nguồn đối chiếu: *Toán 12 — Kết nối tri thức với cuộc sống, tập một*, Bài 8, trang 69–70; *Toán 10 — Kết nối tri thức với cuộc sống, tập một*, Bài 6, trang 38–39 và Bài 11, trang 67–69. Công thức có thể được thiết lập bằng định lí cosin và Pythagore.
+:::
+
+:::::::: {#vd07 .zo-learning-example .zo-lesson-activity}
+
+**[Ví dụ 07]{.zo-activity-kind} — Kiểm vuông góc và tính một góc khác**
+Cho $\vec u=(1;2;2)$, $\vec v=(2;1;-2)$ và $\vec w=(2;0;0)$. Ta có $|\vec u|=|\vec v|=3$, $\vec u\cdot\vec v=2+2-4=0$ nên $\vec u\perp\vec v$. Để tính góc giữa $\vec u$ và $\vec w$, dùng $\vec u\cdot\vec w=2$, $|\vec u|=3$ và $|\vec w|=2$. Vì vậy $\cos(\vec u,\vec w)=\frac{1}{3}$. Góc là $\arccos\frac{1}{3}\approx70{,}5^\circ$ khi làm tròn đến một chữ số thập phân. Giá trị này là góc giữa hai vectơ đã nêu, không tự là mọi góc liên quan đến các đường mang chúng.
+
+::::::::
+
+:::::::: {#nv08 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-NV08" data-zo-function="function.self_check" data-zo-number="8" .zo-lesson-activity}
+
+**[Nhiệm vụ 08]{.zo-activity-kind} — Kiểm điều kiện trước phép chia**
+
+Cho $\vec u=(1;-1;0)$ và $\vec v=(1;1;2)$. Tính độ dài, tích vô hướng và góc giữa chúng. Một bạn thay $\vec u$ bằng $\vec0$ rồi nói “tích bằng $0$, nên góc vẫn chắc chắn bằng $90^\circ$”. Em sửa lập luận ấy thế nào?
+
+[Xem lời giải](#lg08).
+
+::::::::
+
+<!-- /zo-section -->
+
+### 5. Từ tọa độ đến một mô hình chuyển động {#mo-hinh data-zo-lesson="true"}
+
+:::::::: {#gm06 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-GM06" data-zo-function="function.guided_thinking" data-zo-number="6" .zo-lesson-activity data-zo-lead="true"}
+
+<!-- zo-section gm06 markdown -->
+
+Ta đã phân biệt một hành trình qua nhiều chặng với đoạn thẳng nối điểm đầu và điểm cuối. Bây giờ hãy xét một vật chuyển động thẳng đều. Sau mỗi giây, tọa độ thứ nhất tăng $2$ m, tọa độ thứ hai giảm $1$ m và tọa độ thứ ba tăng $2$ m. Ba độ thay đổi ấy có phải là ba chặng để cộng thành $2+1+2$ mét không?
+
+Ba số mô tả ***ba thành phần đồng thời*** của một dịch chuyển. Vectơ vận tốc là $\vec v=(2;-1;2)$ m/s. ***Tốc độ bằng độ dài của vectơ vận tốc***, ở đây là $|\vec v|=3$ m/s. Đây là mô hình chuyển động thẳng đều: vectơ vận tốc không đổi trong khoảng thời gian đang xét.
+
+Gọi $M(t)$ là vị trí của vật sau thời gian $t$ kể từ lúc vật ở $A$. Khi đó $\overrightarrow{AM(t)}=t\vec v$. Chẳng hạn, nếu vận tốc tính bằng mét trên giây, dùng $t$ tính bằng giây để vectơ dịch chuyển có đơn vị mét. Nếu biết vật từ $A$ đến $B$ trong thời gian $T>0$ theo chuyển động thẳng đều, thì $\vec v=\frac{1}{T}\overrightarrow{AB}$.
+
+***Biết vị trí đầu, vị trí cuối và thời gian đi, ta tính được vectơ vận tốc trung bình.*** Các dữ kiện ấy chưa đủ để xác định vị trí trung gian, tốc độ tại từng thời điểm hoặc quãng đường thực tế.
+
+::: {.zo-source-note}
+Nguồn đối chiếu ý nghĩa vectơ trong các bài toán thực tiễn: *Toán 12 — Kết nối tri thức với cuộc sống, tập một*, Bài 6–8, trang 53–56,64,70–71. Các tình huống và số liệu dưới đây là giả định phục vụ toán học, không phải số liệu đo một thiết bị thực.
+:::
+
+<!-- /zo-section -->
+
+::::::::
+
+:::::::: {#vd08 .zo-learning-example .zo-lesson-activity}
+
+<!-- zo-section vd08 lesson-activity -->
+
+**[Ví dụ 08]{.zo-activity-kind} — Vị trí, vận tốc và tốc độ**
+
+Trong mô hình giả định, một thiết bị đi thẳng đều từ $A(1;2;0)$ đến $B(7;-1;6)$ trong $3$ s; tọa độ tính bằng mét. Vectơ dịch chuyển là $(6;-3;6)$ m, nên vận tốc là $(2;-1;2)$ m/s và tốc độ bằng $3$ m/s.
+
+Sau $1$ s, thiết bị đến $M(1)$ có tọa độ $(3;1;2)$. Hình dưới đây đặt gốc của các trục đo độ thay đổi tại $A$ và giữ chiều dương của các trục ban đầu. Từ các đường gióng qua $M(1)$, em đọc được độ thay đổi bao nhiêu mét theo mỗi trục?
+
+<figure class="zo-geometry-figure" style="--figure-width: 13.25150em" id="figure-chuyen-dong-mot-giay-vd08" data-zo-role="context-illustration">
+<img src="hinh/chuyen_dong_mot_giay_vd08.svg" alt="Vectơ từ A đến M(1) biểu diễn độ dịch chuyển trong giây đầu tiên. Ba trục đo độ thay đổi đi qua A. Các đường gióng cho thấy hoành độ tăng 2 mét, tung độ giảm 1 mét và cao độ tăng 2 mét." width="225" height="196" loading="lazy">
+<figcaption>
+
+*Dịch chuyển trong một giây.* Các đường gióng từ đầu mũi tên cho biết ba độ thay đổi $\Delta x$, $\Delta y$, $\Delta z$, tính bằng mét.
+
+</figcaption>
+</figure>
+
+Ba số $+2$, $-1$ và $+2$ là ba thành phần của cùng vectơ $\overrightarrow{AM(1)}$. Thiết bị đi thẳng từ $A$ đến $M(1)$, nên quãng đường trong giây đầu tiên bằng $\sqrt{2^2+(-1)^2+2^2}=3$ m.
+
+Sau $2$ s, vectơ dịch chuyển có tọa độ $(4;-2;4)$ m. Cộng từng thành phần vào tọa độ điểm xuất phát $A$, ta được vị trí $M(2)$ có tọa độ $(5;0;4)$.
+
+<figure class="zo-geometry-figure" style="--figure-width: 20.45310em" id="figure-chuyen-dong-vd08" data-zo-role="context-illustration">
+<img src="hinh/chuyen_dong_vd08.svg" alt="Trên quỹ đạo thẳng, A ở mốc 0 giây, M(2) ở mốc 2 giây và B ở mốc 3 giây. M(2) nằm ở hai phần ba đoạn từ A đến B. Mũi tên vận tốc hướng từ A về phía B." width="348" height="109" loading="lazy">
+<figcaption>
+
+*Vị trí của thiết bị theo thời gian.* Sau $2$ giây, thiết bị đã đi được hai phần ba quãng đường từ $A$ đến $B$. Mũi tên $\vec v$ chỉ chiều chuyển động.
+
+</figcaption>
+</figure>
+
+Trong cả hành trình, quãng đường bằng $3\cdot3=9$ m, khớp $AB=\sqrt{36+9+36}=9$ m. Công thức được dùng cho $0\le t\le3$ s; không tự kéo dài mô hình sau khi thiết bị tới $B$.
+
+<!-- /zo-section -->
+
+::::::::
+
+:::::::: {#nv09 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-NV09" data-zo-function="function.self_check" data-zo-number="9" .zo-lesson-activity}
+
+**[Nhiệm vụ 09]{.zo-activity-kind} — Giữ thống nhất đơn vị thời gian**
+
+Một thiết bị đi thẳng đều từ $M(2;0;1)$ đến $N(6;4;3)$ trong $2$ phút; đơn vị tọa độ là mét. Tính vectơ vận tốc, tốc độ và vị trí sau $1$ phút. Nếu viết tốc độ theo mét trên giây, em phải đổi thế nào?
+
+[Xem lời giải](#lg09).
+
+::::::::
+
+### Khép lại bài học {#khep-lai-bai-hoc data-zo-lesson="true"}
+
+Trở lại hình mở đầu. Hãy giải thích vì sao chỉ cần nối $A$ với $D$ theo chiều đi để vẽ vectơ dịch chuyển, còn quãng đường phải tính đủ ba chặng. Sau đó, tự kiểm:
+
+- Với hai điểm $A$ và $B$ phân biệt, đổi chỗ điểm đầu và điểm cuối làm hướng của vectơ thay đổi thế nào? Tọa độ của điểm $B$ và tọa độ của vectơ từ $A$ đến $B$ cho biết điều gì?
+- Hệ trục cần đáp ứng điều kiện nào để em tính độ dài bằng căn bậc hai của tổng bình phương các tọa độ? Khi dùng công thức cosin để tìm góc giữa hai vectơ, cần kiểm tra gì ở từng vectơ?
+- Trong mô hình chuyển động thẳng đều, vì sao tốc độ bằng độ dài của vectơ vận tốc?
+
+Nếu còn vướng câu nào, quay lại mục tương ứng và thử tự làm nhiệm vụ ở đó.
+
+## Luyện tập {#phieu-luyen}
+
+::::: {#cach-luyen-tap-vecto}
+<!-- zo-section cach-luyen-tap-vecto markdown -->
+
+{{< include ../_dung_chung/huong_dan_luyen_tap.qmd >}}
+
+<!-- /zo-section -->
+:::::
+
+### Chặng 1 — Nối hình và phép toán {#chang-1-noi-hinh-va-phep-toan data-zo-context="stage:1"}
+
+:::::::: {#nv10 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-NV10" data-zo-function="function.practice" data-zo-number="10"}
+
+<!-- zo-section nv10 block-prefix -->
+
+**[Nhiệm vụ 10 — Ba tổng trên một hình bình hành]{#nhiệm-vụ-10-ba-tổng-trên-một-hình-bình-hành .zo-activity-label}**
+
+Em hãy tự vẽ hình bình hành $ABCD$, vẽ hai đường chéo và đánh dấu giao điểm $E$. Sau đó, rút gọn từng tổng dưới đây và giải thích cách làm.
+
+<!-- /zo-section -->
+
+(a) $\overrightarrow{AB}+\overrightarrow{AD}$. Viết kết quả thêm một lần dưới dạng bội của $\overrightarrow{AE}$.
+
+(b) $\overrightarrow{BA}+\overrightarrow{BC}$;
+
+(c) $\overrightarrow{BA}+\overrightarrow{DC}$.
+
+[Xem lời giải](#lg10).
+
+::::::::
+
+:::::::: {#nv11 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-NV11" data-zo-function="function.practice" data-zo-number="11"}
+
+<!-- zo-section nv11 task-heading -->
+
+**[Nhiệm vụ 11 — Đi hai chặng và dịch chuyển cuối cùng]{.zo-activity-label}**
+
+<!-- /zo-section -->
+
+Trong hệ trục vuông góc, đơn vị trên mỗi trục là mét. Một thiết bị xuất phát từ $A(-2;1;0)$, đi thẳng đến $B$ với vectơ dịch chuyển $(3;-1;2)$, rồi đi thẳng từ $B$ đến $C$ với vectơ dịch chuyển $(-1;2;2)$.
+
+Trước hết, tìm tọa độ của $B$ và $C$, rồi viết tọa độ của $\overrightarrow{AC}$. Tính tổng độ dài hai chặng $AB$ và $BC$, sau đó so sánh với độ dài đoạn $AC$. Hình dạng của đường đi qua $B$ giải thích thế nào cho kết quả so sánh?
+
+[Xem lời giải](#lg11).
+
+::::::::
+
+:::::: {#diem-dung01 .zo-learning-checkpoint data-zo-type="checkpoint"}
+
+<!-- zo-section diem-dung01 reading-body -->
+
+**[Điểm dừng 01 — Hướng và tổng đã khớp chưa?]{.zo-activity-label}**
+
+Nhìn lại hình em đã vẽ và bài làm của hai nhiệm vụ.
+
+**Nhiệm vụ 10**
+
+- Ở ý (a) và (b), hai vectơ trong mỗi tổng có chung điểm đầu nào? Đường chéo biểu diễn mỗi tổng đi từ đâu đến đâu?
+- Vì sao vị trí của $E$ cho phép em viết kết quả ý (a) dưới dạng bội của $\overrightarrow{AE}$?
+- Ở ý (c), hai vectơ có quan hệ gì về phương, hướng và độ dài? Em có dựng được hình bình hành từ chúng không? Nếu nối đuôi, mũi tên cuối kết thúc ở đâu?
+
+**Nhiệm vụ 11**
+
+- Để tìm tọa độ $B$ rồi đến $C$, em cộng vectơ của mỗi chặng vào tọa độ điểm nào? Vì sao tổng hai vectơ chặng cho đúng tọa độ của $\overrightarrow{AC}$?
+- Trong bài làm của em, phép tính nào cho quãng đường qua $B$, phép tính nào cho độ dài dịch chuyển từ $A$ đến $C$? Dựa vào hình dạng đường đi, em giải thích thế nào về sự chênh lệch đó?
+
+Nếu giải thích được các câu trên, em có thể sang chặng 2. Nếu còn vướng, xem lại đoạn tương ứng và chọn một bài hoặc ý em chưa làm và chưa xem lời giải.
+
+- Nếu nhầm chiều vectơ trên các cạnh đối, xem [Hai chiều trên cạnh đối](#figure-hinh-binh-hanh), rồi thử [Nhiệm vụ 26](#nv26).
+- Nếu ghép sai các chặng, xem [quy tắc nối đuôi ở mục 1.2](#1-2-phep-toan-bieu-dien-viec-ghep-duong-di), rồi thử [Nhiệm vụ 05](#nv05).
+- Nếu lẫn quãng đường với độ dài dịch chuyển, xem [hình đi qua $B$ và đi thẳng tới $C$](#figure-tong-duong-di), rồi thử [Nhiệm vụ 27(b)](#nv27).
+- Nếu đảo thứ tự khi trừ tọa độ hoặc đoán dấu theo vị trí điểm đầu, xem [cách đọc dấu và tính hiệu tọa độ ở mục 2.2](#vi-tri-va-chieu-vecto), rồi thử [câu hỏi đổi điểm xuất phát và đảo chiều](#tu-thu-toa-do-vecto).
+
+<!-- /zo-section -->
+
+::::::
+
+### Chặng 2 — Quan hệ điểm, độ dài và góc {#chang-2-quan-he-diem-do-dai-va-goc data-zo-context="stage:2"}
+
+<!-- zo-section chang-2-quan-he-diem-do-dai-va-goc reading-prefix -->
+<!-- /zo-section -->
+
+:::::::: {#nv12 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-NV12" data-zo-function="function.practice" data-zo-number="12"}
+
+<!-- zo-section nv12 task-heading -->
+
+**[Nhiệm vụ 12 — Trung điểm của hai đường chéo]{.zo-activity-label}**
+
+<!-- /zo-section -->
+
+Hình hộp chữ nhật $ABCD.A_1B_1C_1D_1$ có $AB=4$, $AD=3$, $AA_1=2$. Chọn hệ trục vuông góc có gốc tại $A$. Chiều dương của ba trục lần lượt hướng từ $A$ đến $B$, $D$ và $A_1$. Trên cả ba trục, dùng cùng đơn vị với các độ dài đã cho.
+
+Tìm tọa độ trung điểm $I$ của đoạn $BD_1$ và trung điểm $J$ của đoạn $A_1C$. Dựa vào hai bộ tọa độ, cho biết $I$ và $J$ có trùng nhau không. Cuối cùng, tìm tọa độ vectơ $\overrightarrow{A_1C}$.
+
+[Xem lời giải](#lg12).
+
+::::::::
+
+:::::::: {#nv13 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-NV13" data-zo-function="function.practice" data-zo-number="13"}
+
+<!-- zo-section nv13 task-heading -->
+
+**[Nhiệm vụ 13 — Ba điểm và một tam giác]{.zo-activity-label}**
+
+<!-- /zo-section -->
+
+Cho $A(1;0;1)$, $B(3;2;1)$, $C(5;4;1)$ và $D(1;2;3)$.
+
+- Xét xem $A$, $B$, $C$ có thẳng hàng không và giải thích.
+- Chứng minh $A$, $B$, $D$ không thẳng hàng. Sau đó tính tọa độ trọng tâm và số đo góc tại $A$ của tam giác $ABD$.
+
+[Xem lời giải](#lg13).
+
+::::::::
+
+:::::::: {#nv14 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-NV14" data-zo-function="function.practice" data-zo-number="14"}
+
+<!-- zo-section nv14 task-heading -->
+
+**[Nhiệm vụ 14 — Đúng hay sai, kèm lí do]{.zo-activity-label}**
+
+<!-- /zo-section -->
+
+Cho $\vec u=(0;2;-1)$, $\vec v=(0;-4;2)$ và $\vec w=\vec0$. Dựa vào dữ kiện ban đầu để xét từng phát biểu. Với một phát biểu có nhiều khẳng định, hãy kiểm từng khẳng định. Giải thích kết luận và sửa phần sai.
+
+(a) Không thể xét $\vec u$ và $\vec v$ có cùng phương hay không vì tọa độ thứ nhất của cả hai bằng $0$.
+
+(b) Vì $\vec v=-2\vec u$ nên góc giữa $\vec u$ và $\vec v$ bằng $180^\circ$.
+
+(c) Tích vô hướng $\vec u\cdot\vec v$ bằng $-10$ và độ dài của $\vec v$ bằng $-2\sqrt{5}$.
+
+(d) Vì $\vec w\cdot\vec u=0$ nên áp dụng công thức cosin sẽ cho góc giữa $\vec w$ và $\vec u$ bằng $90^\circ$.
+
+[Xem lời giải](#lg14).
+
+::::::::
+
+:::::: {#diem-dung02 .zo-learning-checkpoint data-zo-type="checkpoint"}
+
+<!-- zo-section diem-dung02 reading-body -->
+
+**[Điểm dừng 02 — Đúng phép tính, đúng đối tượng]{.zo-activity-label}**
+
+Nhìn lại bài làm của ba nhiệm vụ.
+
+**Nhiệm vụ 12**
+
+- Em dùng hai đầu mút nào để tính từng trung điểm? So sánh những tọa độ nào để biết $I$ và $J$ có trùng nhau không?
+- Khi tính $\overrightarrow{A_1C}$, em lấy tọa độ điểm nào trừ tọa độ điểm nào? Dấu của thành phần thứ ba cho biết điều gì về lượt đi từ $A_1$ đến $C$?
+
+**Nhiệm vụ 13**
+
+- Em so sánh những vectơ nào để xét ba điểm $A$, $B$, $C$ có thẳng hàng không? Chi tiết nào trong tọa độ giúp em khẳng định $A$, $B$, $D$ tạo thành một tam giác?
+- Em dùng tọa độ những điểm nào để tính trọng tâm? Khi tính góc tại $A$, em chọn hai vectơ nào và dùng tích vô hướng cùng độ dài của chúng để tìm góc ra sao?
+
+**Nhiệm vụ 14**
+
+- Ở ý (a), khi thành phần thứ nhất của cả hai vectơ đều bằng $0$, em dùng thành phần nào để tìm hệ số rồi kiểm lại cả ba thành phần? Ở ý (b), dấu của hệ số cho biết gì về hướng và góc giữa hai vectơ?
+- Ở ý (c), em kiểm tra tích vô hướng và độ dài bằng những phép tính nào? Đại lượng nào có thể âm?
+- Ở ý (d), khi một vectơ là vectơ không, mẫu số trong công thức cosin bằng bao nhiêu? Khi đó, có xác định được góc giữa hai vectơ không?
+
+Nếu giải thích được các câu trên, em có thể sang chặng 3. Nếu còn vướng, xem lại đoạn tương ứng và chọn một bài hoặc ý em chưa làm và chưa xem lời giải.
+
+- Nếu nhầm cao độ hoặc đơn vị trên trục, xem [hai điểm chung hình chiếu ở mục 2.1](#figure-hai-diem-chung-hinh-chieu) hoặc [Ví dụ 04 về vectơ đơn vị](#vd04), rồi thử [Nhiệm vụ 06](#nv06).
+- Nếu nhầm tọa độ điểm với tọa độ vectơ, xem [cách đọc dấu và tính hiệu tọa độ ở mục 2.2](#vi-tri-va-chieu-vecto), rồi thử [câu hỏi đổi điểm xuất phát và đảo chiều](#tu-thu-toa-do-vecto).
+- Nếu chưa biết chọn hệ số khi có thành phần bằng $0$, xem [hai vectơ cùng phương ở mục 3.1](#3-1-cung-phuong-khong-co-nghia-la-cung-huong), rồi thử phần xét thẳng hàng của [Nhiệm vụ 07](#nv07).
+- Nếu nhầm trung điểm với trọng tâm hoặc quên kiểm tra ba điểm có tạo thành tam giác, xem [mục 3.2](#3-2-trung-diem-va-trong-tam-den-tu-can-bang-vecto), rồi thử phần trung điểm và trọng tâm của [Nhiệm vụ 07](#nv07).
+- Nếu chọn sai chiều khi đọc góc, xem [Góc tại chỗ rẽ](#figure-goc-vecto). Nếu vướng công thức độ dài hoặc điều kiện tính cosin, xem [mục 4.2](#4-2-vi-sao-co-cong-thuc-toa-do). Sau đó thử [Nhiệm vụ 08](#nv08).
+
+<!-- /zo-section -->
+
+::::::
+
+### Chặng 3 — Chọn mô hình và giải thích kết quả {#chang-3-chon-mo-hinh-va-giai-thich-ket-qua data-zo-context="stage:3"}
+
+:::::::: {#nv15 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-NV15" data-zo-function="function.practice" data-zo-number="15"}
+
+<!-- zo-section nv15 task-heading -->
+
+**[Nhiệm vụ 15 — Hai tác động đồng thời]{.zo-activity-label}**
+
+<!-- /zo-section -->
+
+Một thiết bị xuất phát từ $A(1;-2;3)$, với tọa độ tính bằng mét. Trong mô hình này, hai tác động diễn ra cùng lúc trong $10$ phút. Vận tốc của thiết bị so với mặt đất bằng tổng hai vectơ không đổi $\vec v=(2;0;0)$ và $\vec u=(0;1;0)$, đều tính bằng mét trên phút.
+
+(a) Tìm tọa độ của thiết bị sau $10$ phút và quãng đường nó đi được trong thời gian đó.
+
+(b) Một bạn lấy $20+10=30$ m làm quãng đường ở ý (a), vì $20$ m và $10$ m là quãng đường ứng với từng vận tốc nếu xét riêng trong $10$ phút. Giải thích vì sao cách cộng này không áp dụng được khi hai tác động diễn ra cùng lúc.
+
+(c) Vẫn xuất phát từ $A$, thiết bị đi với vận tốc $\vec v$ trong $10$ phút, rồi đi với vận tốc $\vec u$ trong $10$ phút tiếp theo. Vị trí cuối và quãng đường của trường hợp đi hai chặng này giống hay khác kết quả ở ý (a)?
+
+[Xem lời giải](#lg15).
+
+::::::::
+
+:::::: {#diem-dung03 .zo-learning-checkpoint data-zo-type="checkpoint"}
+
+<!-- zo-section diem-dung03 reading-body -->
+
+**[Điểm dừng 03 — Mô hình có trả lời đúng câu hỏi?]{.zo-activity-label}**
+
+Nhìn lại bài làm của em ở Nhiệm vụ 15.
+
+- Ở ý (a), em dùng vectơ vận tốc nào khi hai tác động diễn ra cùng lúc? Em dùng vectơ ấy thế nào để tính vị trí sau $10$ phút và tính quãng đường?
+- Ở ý (b), hai số $20$ m và $10$ m biểu thị điều gì? Vì sao em không thể cộng chúng để tính quãng đường ở ý (a)?
+- Ở ý (c), em cộng những vectơ dịch chuyển nào để tìm vị trí cuối? Đối chiếu với ý (a), kết quả nào giống nhau và kết quả nào khác nhau về vị trí cuối, thời gian và quãng đường? Vì sao?
+
+Khi đã chuẩn bị kĩ hoặc đủ tự tin, em có thể sang Kiểm tra. Nếu còn vướng, xem lại đoạn tương ứng và chọn một bài hoặc ý em chưa làm và chưa xem lời giải.
+
+- Nếu nhầm vectơ vận tốc với tốc độ hoặc dùng sai đơn vị thời gian, xem [cách dùng vận tốc trong Ví dụ 08](#vd08), rồi thử [Nhiệm vụ 09](#nv09).
+- Nếu chưa rõ khi nào cộng quãng đường từng chặng, xem [hình dịch chuyển trong một giây](#figure-chuyen-dong-mot-giay-vd08) để nhận ra các thành phần của một lần dịch chuyển, rồi thử [Nhiệm vụ 27(b)](#nv27) để đối chiếu với đường đi qua hai chặng.
+
+<!-- /zo-section -->
+
+::::::
+
+## Kiểm tra {#tu-kiem-tra}
+
+[]{#kiem-tra}
+
+:::::: {#cach-lam-kiem-tra-vecto}
+::::: {#cach-thuc-hien-kiem-tra data-zo-instructions="required"}
+<!-- zo-section cach-thuc-hien-kiem-tra lesson-intro -->
+
+{{< include ../_dung_chung/huong_dan_kiem_tra.qmd >}}
+
+Làm năm nhiệm vụ trên giấy. Em có thể dùng máy tính.
+
+<!-- /zo-section -->
+:::::
+::::::
+
+### Đề bài {#de-bai-kiem-tra-vecto}
+
+::: {#thong-tin-de-kiem-tra}
+
+**Thời gian đề xuất: 60 phút · 20 điểm**
+
+:::
+
+:::::: {#nv16 .zo-learning-task .zo-learning-task--item data-zo-type="task" data-zo-task="R3G01-NV16" data-zo-function="function.test" data-zo-number="16"}
+
+<!-- zo-section nv16 task-heading -->
+
+**[Nhiệm vụ 16 — Hình hộp và hướng]{.zo-activity-label}**
+
+<!-- /zo-section -->
+
+**4 điểm.**
+
+Cho hình hộp $ABCD.A_1B_1C_1D_1$ không suy biến.
+
+a.  Tìm vectơ bằng $\overrightarrow{AB}$ và có điểm đầu tại $D_1$. Giải thích vì sao $\overrightarrow{AB}$ và $\overrightarrow{C_1D_1}$ không bằng nhau.
+
+b.  Rút gọn $\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AA_1}$. Giải thích vì sao không cần giả thiết các cạnh vuông góc.
+
+::::::
+
+:::::: {#nv17 .zo-learning-task .zo-learning-task--item data-zo-type="task" data-zo-task="R3G01-NV17" data-zo-function="function.test" data-zo-number="17"}
+
+<!-- zo-section nv17 task-heading -->
+
+**[Nhiệm vụ 17 — Từ kích thước đến tọa độ]{.zo-activity-label}**
+
+<!-- /zo-section -->
+
+**4 điểm.**
+
+Hình hộp chữ nhật $ABCD.A_1B_1C_1D_1$ có $AB=6$ m, $AD=8$ m, $AA_1=3$ m. Chọn hệ trục vuông góc có gốc tại $A$. Chiều dương của ba trục lần lượt hướng từ $A$ đến $B$, $D$ và $A_1$. Mỗi đơn vị trên trục bằng $1$ m.
+
+Tìm tọa độ của hai điểm $D$, $C_1$ và của vectơ $\overrightarrow{DC_1}$. Tính độ dài đoạn $AC_1$. Giải thích vì sao các vectơ $\overrightarrow{AB}$, $\overrightarrow{AD}$ và $\overrightarrow{AA_1}$ không phải là vectơ đơn vị của hệ trục đã chọn.
+
+::::::
+
+:::::: {#nv18 .zo-learning-task .zo-learning-task--item data-zo-type="task" data-zo-task="R3G01-NV18" data-zo-function="function.test" data-zo-number="18"}
+
+<!-- zo-section nv18 task-heading -->
+
+**[Nhiệm vụ 18 — Thẳng hàng, trung điểm và trọng tâm]{.zo-activity-label}**
+
+<!-- /zo-section -->
+
+**4 điểm.**
+
+Cho $A(1;-1;2)$, $B(3;1;0)$, $C(5;3;-2)$, $D(0;2;1)$.
+
+a.  Dùng một đẳng thức vectơ để chứng minh $A$, $B$, $C$ thẳng hàng.
+
+b.  Tìm tọa độ trung điểm của đoạn $AB$.
+
+c.  Chứng minh $A$, $B$, $D$ không thẳng hàng. Sau đó tìm tọa độ trọng tâm của tam giác $ABD$.
+
+::::::
+
+:::::: {#nv19 .zo-learning-task .zo-learning-task--item data-zo-type="task" data-zo-task="R3G01-NV19" data-zo-function="function.test" data-zo-number="19"}
+
+<!-- zo-section nv19 task-heading -->
+
+**[Nhiệm vụ 19 — Ba trường hợp về góc]{.zo-activity-label}**
+
+<!-- /zo-section -->
+
+**4 điểm.**
+
+Cho $\vec u=(1;2;2)$, $\vec v=(2;-1;0)$, $\vec w=(-2;-4;-4)$.
+
+a.  Tính $\vec u\cdot\vec v$, độ dài hai vectơ và góc giữa chúng.
+
+b.  Tính góc giữa $\vec u$ và $\vec w$.
+
+c.  Thay $\vec w$ bằng $\vec0$. Công thức tính cosin có dùng được để xác định góc giữa $\vec u$ và $\vec0$ không? Giải thích.
+
+::::::
+
+:::::: {#nv20 .zo-learning-task .zo-learning-task--item data-zo-type="task" data-zo-task="R3G01-NV20" data-zo-function="function.test" data-zo-number="20"}
+
+<!-- zo-section nv20 task-heading -->
+
+**[Nhiệm vụ 20 — Theo dõi một hành trình]{.zo-activity-label}**
+
+<!-- /zo-section -->
+
+**4 điểm.**
+
+Một thiết bị đi thẳng đều từ $A(0;1;2)$ đến $B(6;4;8)$ trong $3$ phút. Tọa độ tính bằng mét và $t$ là thời gian tính bằng phút kể từ lúc thiết bị ở $A$.
+
+a.  Tìm vectơ vận tốc. Viết tọa độ của thiết bị theo $t$, nêu khoảng thời gian áp dụng công thức, rồi tìm tọa độ sau $2$ phút.
+
+b.  Tính tốc độ và quãng đường từ lúc thiết bị rời $A$ đến lúc tới $B$. Nếu dữ kiện chỉ còn vị trí lúc đầu, vị trí lúc cuối và thời gian đi, em còn xác định được đại lượng nào về vận tốc? Những kết quả nào về vị trí trung gian, tốc độ và quãng đường không còn suy ra được?
+
+::::::
+
+### Sau khi hoàn thành bài kiểm tra {#ket-qua-kiem-tra}
+
+::: {#cach-thuc-hien-sau-kiem-tra data-zo-instructions="required"}
+<!-- zo-section cach-thuc-hien-sau-kiem-tra markdown -->
+
+Khi làm xong cả đề, em hãy giữ nguyên bài làm, kể cả những ý bỏ trống. Bấm [Xem lời giải](#lg-kiem-tra) để đối chiếu cách làm và tự chấm từng ý theo số điểm ghi kèm.
+
+Ghi riêng điểm bài làm ban đầu và kết quả sau khi sửa. Đánh dấu những ý em đã xem lời giải hoặc dùng hỗ trợ, rồi đọc [Điểm dừng 04](#diem-dung04).
+
+<!-- /zo-section -->
+:::
+
+:::::: {#diem-dung04 .zo-learning-checkpoint data-zo-type="checkpoint"}
+
+<!-- zo-section diem-dung04 reading-body -->
+
+**[Điểm dừng 04]{.zo-activity-label}**
+
+::: {#r3g01-table-03 .zo-post-test-review data-zo-test-review="visible"}
+
+Sau khi tự chấm, nhìn lại bài làm ban đầu. Chọn câu hỏi tương ứng với ý em làm sai, bỏ trống hoặc chưa giải thích được.
+
+**[Nhiệm vụ 16](#nv16) — Hình hộp và hướng**
+
+- **Ý a.** Vectơ em chọn bắt đầu tại $D_1$ và kết thúc ở đâu? Vectơ đó so với $\overrightarrow{AB}$ có cùng hướng và cùng độ dài không? Khi đổi thứ tự hai đầu mút để được $\overrightarrow{C_1D_1}$, hướng thay đổi thế nào?
+- **Ý b.** Vectơ tổng đi từ đỉnh nào đến đỉnh nào? Em đã dùng tính chất nào của hình hộp để giải thích phép cộng?
+
+**[Nhiệm vụ 17](#nv17) — Từ kích thước đến tọa độ**
+
+- Từ gốc $A$ đến $D$ và $C_1$, em đi bao nhiêu đơn vị theo từng chiều trục? Khi tính $\overrightarrow{DC_1}$, em lấy tọa độ điểm nào trừ tọa độ điểm nào?
+- Phép tính của em cho độ dài đường chéo $AC_1$ hay tổng độ dài các cạnh? Ba vectơ dọc theo các cạnh xuất phát từ $A$ có độ dài bao nhiêu theo đơn vị đã chọn?
+
+**[Nhiệm vụ 18](#nv18) — Thẳng hàng, trung điểm và trọng tâm**
+
+- **Ý a và c.** Em so sánh những vectơ nào để xét từng bộ ba điểm? Hệ số em tìm ở ý a có thỏa cả ba thành phần không? Ở ý c, điều gì cho phép em kết luận $A$, $B$, $D$ tạo thành một tam giác?
+- **Ý b và c.** Em lấy trung bình tọa độ của những điểm nào để tìm trung điểm? Khi tìm trọng tâm, em dùng những đỉnh nào?
+
+**[Nhiệm vụ 19](#nv19) — Ba trường hợp về góc**
+
+- **Ý a.** Em nhân và cộng các thành phần nào để tính $\vec u\cdot\vec v$? Hai độ dài có dương không, và thương trong công thức cosin cho kết quả nào?
+- **Ý b.** Em dùng quan hệ nào giữa $\vec u$ và $\vec w$ để xác định hướng và góc?
+- **Ý c.** Khi thay $\vec w$ bằng $\vec0$, mẫu số bằng bao nhiêu? Công thức cosin còn xác định được góc không?
+
+**[Nhiệm vụ 20](#nv20) — Theo dõi một hành trình**
+
+- **Ý a.** Em tìm vectơ vận tốc bằng phép tính nào? Sau $t$ phút, em cộng vectơ dịch chuyển nào vào tọa độ ban đầu? Công thức vị trí dùng trong khoảng nào và cho kết quả gì tại $t=2$?
+- **Ý b.** Phép tính nào cho tốc độ và phép tính nào cho quãng đường? Khi bỏ giả thiết đi thẳng đều, em còn tính được vectơ vận tốc nào? Em còn xác định được vị trí sau $2$ phút, tốc độ tại từng thời điểm và quãng đường thực tế không?
+
+**Nếu còn vướng**
+
+- Nếu nhầm hướng trên các cạnh đối, xem [Hai chiều trên cạnh đối](#figure-hinh-binh-hanh), rồi thử [Nhiệm vụ 26](#nv26). Nếu vướng phép cộng ba vectơ, xem [hình hộp xiên ở Ví dụ 02](#figure-hinh-hop-xien), rồi thử phần tổng ba vectơ của [Nhiệm vụ 05](#nv05).
+- Nếu nhầm tọa độ điểm, tọa độ vectơ hoặc đơn vị trên trục, xem [Ví dụ 04](#vd04) hoặc [cách lấy hiệu tọa độ ở mục 2.2](#vi-tri-va-chieu-vecto), rồi thử ý (a) hoặc (b) của [Nhiệm vụ 30](#nv28). Nếu nhầm điều kiện để đặt ba trục vuông góc, xem [mục 2.1](#2-1-tu-hai-huong-sang-ba-huong-vuong-goc) rồi thử ý (c) của nhiệm vụ đó. Nếu cộng độ dài các cạnh thay cho đường chéo, xem [hai tam giác vuông ở mục 4.2](#figure-hinh-hop-hai-goc-vuong), rồi thử [Nhiệm vụ 33](#nv35).
+- Nếu nhầm hệ số khi xét cùng phương hoặc ngược hướng, xem [mục 3.1](#3-1-cung-phuong-khong-co-nghia-la-cung-huong), rồi thử [Nhiệm vụ 31(a)](#nv29). Nếu nhầm đầu mút, đỉnh hoặc điều kiện để có tam giác, xem [mục 3.2](#3-2-trung-diem-va-trong-tam-den-tu-can-bang-vecto), rồi thử [Nhiệm vụ 31(b)](#nv29).
+- Nếu vướng công thức tính góc hoặc điều kiện dùng cosin, xem [mục 4.2](#4-2-vi-sao-co-cong-thuc-toa-do), rồi thử [Nhiệm vụ 08](#nv08).
+- Nếu nhầm vị trí, vận tốc, tốc độ hoặc đơn vị, xem [Ví dụ 08](#vd08), rồi thử [Nhiệm vụ 09](#nv09). Nếu chưa rõ điều còn suy ra khi bỏ giả thiết đi thẳng đều, xem [phần về vận tốc trung bình ở mục 5](#gm06).
+
+Nếu thiếu kiến thức cần dùng, xem [Ôn nền](#on-nen). Nếu sai ở một bước làm, xem [Sửa lỗi sau Kiểm tra](#sua-sau-kiem-tra). Chỉ chọn bài hoặc ý em chưa làm và chưa xem lời giải để tự kiểm lại.
+
+Khi đã tự làm đạt yêu cầu ở cả [sáu kĩ năng](#muc-tieu) và sửa được các lỗi cần khắc phục, ghi ngày hoàn tất vào [Nhật kí](#nhat-ky) để tính lịch [Ôn lại](#on-lai). Nếu còn vướng, ghi rõ bước cần quay lại.
+
+:::
+
+<!-- /zo-section -->
+
+::::::
+
+## Ôn lại {#on-lai}
+
+::::: {#cach-thuc-hien-on-lai data-zo-instructions="required"}
+<!-- zo-section cach-thuc-hien-on-lai lesson-intro -->
+
+[]{#lich-on data-zo-review-layout="practice"}
+
+{{< include ../_dung_chung/huong_dan_on_lai.qmd >}}
+
+Xem [Điểm dừng 04](#diem-dung04) để biết khi nào em đã hoàn tất lượt học chính. Dành khoảng 15–20 phút tự làm ở mỗi lượt ôn.
+
+<!-- /zo-section -->
+:::::
+
+### Ôn lần 1 — Sau 2 ngày {#luot-1-sau-2-3-ngay data-zo-context="round:1"}
+
+:::::: {#nv21 .zo-learning-task .zo-learning-task--item data-zo-type="task" data-zo-task="R3G01-NV21" data-zo-function="function.review" data-zo-number="21"}
+
+<!-- zo-section nv21 task-heading -->
+
+**[Nhiệm vụ 21 — Cộng vectơ và xét quan hệ giữa các điểm]{.zo-activity-label}**
+
+<!-- /zo-section -->
+
+a. Hình bình hành $PQRS$ có các đỉnh theo thứ tự quanh hình. Viết $\overrightarrow{QP}+\overrightarrow{QR}$ dưới dạng một vectơ có điểm đầu và điểm cuối là hai đỉnh của hình. Dùng hình bình hành để giải thích.
+
+b. Cho $A(-1;2;0)$, $B(3;-2;4)$ và $X(5;-4;6)$. Tìm tọa độ trung điểm của đoạn $AB$. Ba điểm $A$, $B$ và $X$ có thẳng hàng không? Vì sao?
+
+::: answer-link
+[Xem lời giải](#lg21)
+:::
+
+::::::
+
+:::::: {#diem-dung05 .zo-learning-checkpoint data-zo-type="checkpoint"}
+
+<!-- zo-section diem-dung05 reading-body -->
+
+**[Điểm dừng 05]{.zo-activity-label}**
+
+Sau khi đối chiếu lời giải, nhìn lại bài làm ban đầu của [Nhiệm vụ 21](#nv21).
+
+- **Ý (a).** Hai vectơ trong tổng có chung điểm đầu nào và đi theo hai cạnh nào? Theo quy tắc hình bình hành, vectơ tổng đi từ đỉnh nào đến đỉnh nào?
+- **Ý (b), tìm trung điểm.** Em dùng tọa độ của hai điểm nào? Trên từng trục, em tính tọa độ trung điểm từ cặp tọa độ tương ứng ra sao?
+- **Ý (b), xét thẳng hàng.** Em chọn hai vectơ nào có chung điểm đầu để xét ba điểm? Cùng một hệ số có thỏa cả ba thành phần không? Từ đó em kết luận thế nào?
+
+Nếu còn vướng, chọn bài hoặc ý em chưa làm và chưa xem lời giải.
+
+- Nếu đọc ngược hướng của đường chéo, xem [hình ghép hai vectơ chung điểm đầu](#figure-tong-hinh-binh-hanh), rồi thử [Nhiệm vụ 10(b)](#nv10).
+- Nếu lấy sai hai đầu mút để tìm trung điểm, xem [mục 3.2](#3-2-trung-diem-va-trong-tam-den-tu-can-bang-vecto), rồi thử phần tìm trung điểm trong [Nhiệm vụ 07](#nv07).
+- Nếu chưa kiểm được một hệ số chung khi xét thẳng hàng, xem [mục 3.1](#3-1-cung-phuong-khong-co-nghia-la-cung-huong), rồi thử phần xét thẳng hàng trong [Nhiệm vụ 31(b)](#nv29).
+
+Nếu các bài phù hợp đều đã gặp, ghi kĩ năng cần kiểm lại vào Nhật kí và nhờ thầy cô gợi ý một bài tương đương.
+
+Ghi riêng vào [Nhật kí](#nhat-ky) điều em tự làm được và điều em làm được sau khi xem hỗ trợ. Nếu cần kiểm lại sớm một chỗ vướng, hẹn thêm một ngày và giữ ngày hẹn lượt 2.
+
+<!-- /zo-section -->
+
+::::::
+
+### Ôn lần 2 — Sau 7 ngày {#luot-2-sau-khoang-7-ngay data-zo-context="round:2"}
+
+:::::: {#nv22 .zo-learning-task .zo-learning-task--item data-zo-type="task" data-zo-task="R3G01-NV22" data-zo-function="function.review" data-zo-number="22"}
+
+<!-- zo-section nv22 task-heading -->
+
+**[Nhiệm vụ 22 — Tam giác và hành trình ngắn]{.zo-activity-label}**
+
+<!-- /zo-section -->
+
+Cho $A(0;0;1)$, $B(2;0;1)$ và $C(0;2;1)$. Tọa độ tính bằng mét.
+
+a. Giải thích vì sao ba điểm không thẳng hàng. Tìm tọa độ trọng tâm của tam giác $ABC$.
+
+b. Tính góc $BAC$ và độ dài đoạn $AB$.
+
+c. Một vật đi thẳng đều từ $A$ đến $C$ trong $4$ s. Tìm vectơ vận tốc và tính tốc độ của vật. Ghi đơn vị của cả hai kết quả.
+
+::: answer-link
+[Xem lời giải](#lg22)
+:::
+
+::::::
+
+:::::: {#diem-dung06 .zo-learning-checkpoint data-zo-type="checkpoint"}
+
+<!-- zo-section diem-dung06 reading-body -->
+
+**[Điểm dừng 06]{.zo-activity-label}**
+
+Sau khi đối chiếu lời giải, nhìn lại bài làm ban đầu của [Nhiệm vụ 22](#nv22).
+
+- **Ý (a).** Em chọn hai vectơ nào để kiểm tra ba điểm có thẳng hàng không? Dựa vào đâu em kết luận ba điểm tạo thành một tam giác? Khi tính trọng tâm, em lấy trung bình tọa độ của những điểm nào?
+- **Ý (b), tính góc.** Hai vectơ biểu diễn hai cạnh của góc $BAC$ cùng xuất phát từ đỉnh nào? Em dựa vào điều gì để xác định góc giữa chúng?
+- **Ý (b), tính độ dài.** Em lấy hiệu tọa độ của hai điểm nào để tính độ dài $AB$? Kết quả dùng đơn vị nào?
+- **Ý (c).** Vectơ dịch chuyển đi từ điểm nào đến điểm nào? Em dùng vectơ ấy và thời gian đi thế nào để tìm vectơ vận tốc? Từ vectơ vận tốc, em tính tốc độ ra sao và ghi đơn vị gì cho hai kết quả?
+
+Nếu còn vướng, chọn ý em chưa làm và chưa xem lời giải.
+
+- Nếu tính trọng tâm trước khi kiểm tra ba điểm có tạo thành tam giác, xem [mục 3.2](#3-2-trung-diem-va-trong-tam-den-tu-can-bang-vecto), rồi thử [Nhiệm vụ 31(b)](#nv29).
+- Nếu chọn sai chiều của hai vectơ để tính góc tại đỉnh, xem [Góc tại chỗ rẽ](#figure-goc-vecto), rồi thử [Nhiệm vụ 34(b)](#nv30) để kiểm điều gì đổi khi đảo một mũi tên. Nếu tính sai độ dài hoặc góc, xem [mục 4.2](#4-2-vi-sao-co-cong-thuc-toa-do), rồi thử [Nhiệm vụ 34(a)](#nv30).
+- Nếu lẫn vectơ vận tốc với tốc độ, xem [Ví dụ 08](#vd08), rồi thử [Nhiệm vụ 35(a)](#nv31).
+
+Ghi riêng vào [Nhật kí](#nhat-ky) điều em tự làm được và điều em làm được sau khi xem hỗ trợ. Giữ ngày hẹn lượt 3.
+
+<!-- /zo-section -->
+
+::::::
+
+### Ôn lần 3 — Sau 28 ngày {#luot-3-sau-3-4-tuan data-zo-context="round:3"}
+
+:::::: {#nv23 .zo-learning-task .zo-learning-task--item data-zo-type="task" data-zo-task="R3G01-NV23" data-zo-function="function.review" data-zo-number="23"}
+
+<!-- zo-section nv23 task-heading -->
+
+**[Nhiệm vụ 23 — Một đường chéo trong không gian]{.zo-activity-label}**
+
+<!-- /zo-section -->
+
+Hình hộp chữ nhật $ABCD.A_1B_1C_1D_1$ có $AB=1$ m, $AD=2$ m và $AA_1=2$ m. Chọn hệ trục vuông góc có gốc tại $A$. Chiều dương của ba trục lần lượt hướng từ $A$ đến $B$, $D$ và $A_1$. Mỗi đơn vị trên trục bằng $1$ m.
+
+a. Rút gọn $\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CC_1}$. Giải thích bằng điểm đầu và điểm cuối của đường đi.
+
+b. Một vật xuất phát từ $A$ và chuyển động với vectơ vận tốc không đổi $(1;2;2)$ m/phút. Sau $1$ phút, vật có ở $C_1$ không? Tính tốc độ của vật.
+
+c. Tính cosin của góc giữa $\overrightarrow{AC_1}$ và $\overrightarrow{AA_1}$. Một bạn cộng ba độ dài $AB$, $AD$ và $AA_1$ để tính $AC_1$. Giải thích tổng đó đo độ dài đường đi nào và tính lại $AC_1$.
+
+::: answer-link
+[Xem lời giải](#lg23)
+:::
+
+::::::
+
+:::::: {#diem-dung07 .zo-learning-checkpoint data-zo-type="checkpoint"}
+
+<!-- zo-section diem-dung07 reading-body -->
+
+**[Điểm dừng 07]{.zo-activity-label}**
+
+Sau khi đối chiếu lời giải, nhìn lại bài làm ban đầu của [Nhiệm vụ 23](#nv23).
+
+- **Ý (a).** Điểm cuối của mỗi chặng có trùng với điểm đầu của chặng tiếp theo không? Sau khi nối ba chặng, vectơ tổng đi từ đỉnh nào đến đỉnh nào?
+- **Ý (b), xác định vị trí.** Em dùng vectơ vận tốc và thời gian để tìm vectơ dịch chuyển thế nào? Từ vị trí ban đầu và vectơ dịch chuyển, em tìm tọa độ của vật rồi so sánh với tọa độ $C_1$ ra sao?
+- **Ý (b), tính tốc độ.** Em tính độ dài của vectơ nào để tìm tốc độ? Kết quả có đơn vị gì?
+- **Ý (c), tính cosin.** Em đã kiểm hai vectơ đều khác vectơ không chưa? Tích vô hướng và độ dài của từng vectơ xuất hiện ở đâu trong phép tính cosin?
+- **Ý (c), tính độ dài đường chéo.** Em chỉ ra được đường đi qua ba cạnh có đúng ba độ dài đã cho không? Khi tính độ dài đoạn nối thẳng $AC_1$, em dùng quan hệ gì giữa ba trục?
+
+Nếu còn vướng, chọn bài hoặc ý em chưa làm và chưa xem lời giải.
+
+- Nếu nối sai ba vectơ, xem [cách ghép chặng ở mục 1.2](#1-2-phep-toan-bieu-dien-viec-ghep-duong-di), rồi thử ý tổng ba vectơ của [Nhiệm vụ 05](#nv05).
+- Nếu lẫn vị trí với vectơ dịch chuyển hoặc tính sai tốc độ, xem [Ví dụ 08](#vd08), rồi thử [Nhiệm vụ 35(a)](#nv31).
+- Nếu tính sai cosin, xem [các bước tính góc ở mục 4.2](#4-2-vi-sao-co-cong-thuc-toa-do), rồi thử [Nhiệm vụ 34(a)](#nv30).
+- Nếu lấy tổng ba độ dài cạnh làm độ dài đường chéo, xem [hình hai tam giác vuông](#figure-hinh-hop-hai-goc-vuong), rồi thử [Nhiệm vụ 33](#nv35) nếu em chưa làm và chưa xem lời giải.
+
+Ghi riêng vào [Nhật kí](#nhat-ky) điều em tự làm được và bước cần kiểm tra thêm. Nếu hết bài phù hợp, nhờ người dạy bổ sung một bài kiểm đúng chỗ còn vướng.
+
+<!-- /zo-section -->
+
+::::::
+
+## Ôn nền {#on-nen}
+
+::::: {#huong-dan-on-nen .r1-foundation-entry}
+<!-- zo-section huong-dan-on-nen lesson-intro -->
+
+{{< include ../_dung_chung/huong_dan_on_nen.qmd >}}
+
+Trong mỗi mục dưới đây, thử phần “Làm tiếp một bước” rồi mở “Đối chiếu bước vừa làm” để xem lại đúng bước đó.
+
+<!-- /zo-section -->
+:::::
+
+### Góc và cosin {#nen-goc data-zo-foundation="local" data-zo-outline-group="true"}
+
+<!-- zo-section nen-goc block-prefix -->
+
+**Dùng thẻ này khi** em chưa biết cosin của một góc tù mang dấu gì hoặc chưa biết cách dùng góc bù để tính cosin.
+
+**Nhớ lại.** Trên ***nửa đường tròn đơn vị*** phía trên trục hoành, góc $\alpha$ được đo từ tia dương của trục hoành đến tia đi từ tâm qua điểm trên nửa đường tròn. Hoành độ của điểm ấy là $\cos\alpha$.
+
+<figure class="zo-geometry-figure" style="--figure-width: 21.32680em" id="figure-nua-duong-tron-goc-bu" data-zo-role="context-illustration">
+<img src="hinh/nua_duong_tron_goc_bu.svg" alt="Từ tia Ox đến tia OM là góc alpha. Từ tia Ox đến tia ON là góc bù với alpha, có số đo 180 độ trừ alpha. M và N đối xứng qua trục tung, nên hai đường gióng xuống trục hoành chỉ hai hoành độ đối nhau." width="284" height="170" loading="lazy">
+<figcaption>
+
+*Hai góc bù trên nửa đường tròn đơn vị.* Từ tia $Ox$ đến tia $OM$ là góc $\alpha$, còn đến tia $ON$ là góc $180^\circ-\alpha$. Gióng từ $M$ và $N$ xuống trục hoành để đọc cosin của mỗi góc.
+
+</figcaption>
+</figure>
+
+***Hai góc bù nhau ứng với hai điểm đối xứng qua trục tung, nên cosin của chúng đối nhau.***
+
+$$\cos(180^\circ-\alpha)=-\cos\alpha.$$
+
+**Ví dụ hướng dẫn.** Góc $135^\circ$ bù với góc $45^\circ$, nên $\cos135^\circ=-\cos45^\circ=-\frac{\sqrt{2}}{2}$. Với hai vectơ khác vectơ không tạo góc $135^\circ$, tích vô hướng là tích của hai độ dài dương với cosin âm, nên có dấu âm.
+
+**Làm tiếp một bước.** Hai vectơ khác không tạo góc $120^\circ$. Góc nào bù với góc $120^\circ$? Dựa vào góc đó, em hãy xác định dấu của $\cos120^\circ$ và dấu của tích vô hướng.
+
+<!-- /zo-section -->
+
+:::: {.r1-details .zo-learning-guidance}
+::: {.r1-summary .zo-learning-summary}
+Đối chiếu bước vừa làm
+:::
+
+Góc $60^\circ$ bù với góc $120^\circ$. Vì $\cos60^\circ$ dương nên $\cos120^\circ$ âm. Tích vô hướng bằng tích của hai độ dài dương với cosin này, nên cũng âm.
+
+::::
+
+:::::::: {#nv24 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-NV24" data-zo-function="function.foundation_confirmation" data-zo-number="24"}
+
+<!-- zo-section nv24 block-prefix -->
+
+**[Nhiệm vụ 24 — Một góc bù khác]{.zo-activity-label}**
+
+Tìm góc bù với góc $150^\circ$, rồi dùng cosin của góc bù để tính $\cos150^\circ$. Nếu góc giữa hai vectơ khác vectơ không là $150^\circ$, tích vô hướng của chúng mang dấu gì? Giải thích.
+
+<!-- /zo-section -->
+
+::: answer-link
+[Xem lời giải](#lg24)
+:::
+
+::::::::
+
+**Khi quay lại bài đang làm,** xác định góc giữa hai vectơ rồi kiểm tra dấu của cosin trước khi tính tích vô hướng. Nếu chưa biết đọc cosin trên nửa đường tròn đơn vị, em nên ôn phần giá trị lượng giác của góc trước.
+
+::: {.zo-source-note}
+Nguồn đối chiếu: *Toán 10 — Kết nối tri thức với cuộc sống, tập một*, Bài 5, trang 34–37.
+:::
+
+### Đọc hình hộp {#nen-hop data-zo-foundation="local" data-zo-outline-group="true"}
+
+<!-- zo-section nen-hop block-prefix -->
+
+**Dùng thẻ này khi** em chưa biết dựa vào đâu để chọn ba trục vuông góc theo các cạnh, hoặc đang dựa vào hình vẽ để đoán góc và độ dài.
+
+**Nhớ lại.** ***Ba cạnh gặp nhau tại một đỉnh của hình hộp chữ nhật vuông góc từng đôi.*** Khi đặt gốc tại đỉnh đó, ta có thể chọn ***chiều dương*** của ba trục lần lượt theo hướng từ đỉnh đặt gốc đến ba đỉnh kề. ***Vectơ đơn vị*** của mỗi trục cùng hướng với chiều dương và có độ dài bằng một đơn vị đã chọn trên trục. Dùng đơn vị đó để đọc số đơn vị trên mỗi cạnh từ dữ kiện đề cho, như trong [Ví dụ 04](#vd04). Trên hình phối cảnh, nét đứt đánh dấu cạnh bị khuất. Góc và độ dài đo trên hình chỉ phản ánh cách vẽ.
+
+**Ví dụ hướng dẫn.** Trong [hình hộp chữ nhật và ba kích thước](#figure-hinh-hop), lấy $A$ làm gốc. Chọn chiều dương của ba trục lần lượt từ $A$ đến $B$, $D$ và $A_1$, mỗi đơn vị bằng $1$ m. Chặng từ $A$ đến $D$ tăng tọa độ thứ hai thêm $4$ đơn vị. Chặng từ $D$ đến $D_1$ tăng tọa độ thứ ba thêm $2$ đơn vị. Cả hai chặng đều giữ nguyên tọa độ thứ nhất bằng $0$, nên $D_1(0;4;2)$. Tam giác $ADD_1$ vuông tại $D$, do đó $AD_1=\sqrt{4^2+2^2}=\sqrt{20}$ m.
+
+**Làm tiếp một bước.** Trong cùng hình hộp và hệ trục, hãy đi từ $D_1$ đến $C_1$ dọc theo cạnh $D_1C_1$. Tọa độ nào thay đổi? Tọa độ đó tăng hay giảm bao nhiêu đơn vị?
+
+<!-- /zo-section -->
+
+:::: {.r1-details .zo-learning-guidance}
+::: {.r1-summary .zo-learning-summary}
+Đối chiếu bước vừa làm
+:::
+
+Cạnh $D_1C_1$ song song với $AB$, dài $3$ m và chiều từ $D_1$ đến $C_1$ cùng chiều từ $A$ đến $B$. Tọa độ thứ nhất tăng $3$ đơn vị, hai tọa độ còn lại giữ nguyên. Vậy $C_1(3;4;2)$.
+
+::::
+
+:::::::: {#nv25 .zo-learning-task data-zo-type="task" data-zo-task="R3G01-NV25" data-zo-function="function.foundation_confirmation" data-zo-number="25"}
+
+<!-- zo-section nv25 task-heading -->
+
+**[Nhiệm vụ 25 — Một hộp có kích thước khác]{.zo-activity-label}**
+
+<!-- /zo-section -->
+
+Hình hộp chữ nhật $ABCD.A_1B_1C_1D_1$ có $AB=2$, $AD=5$ và $AA_1=3$, đo theo cùng một đơn vị. Chọn gốc tại $A$ và chiều dương ba trục lần lượt hướng từ $A$ đến $B$, $D$ và $A_1$. Dùng đơn vị độ dài của đề trên cả ba trục.
+
+Tìm tọa độ điểm $D_1$ và tính độ dài đoạn $AD_1$. Giải thích vì sao $\overrightarrow{AB}$ không phải là vectơ đơn vị theo trục thứ nhất.
+
+::: answer-link
+[Xem lời giải](#lg25)
+:::
+
+::::::::
+
+**Khi quay lại bài đang làm,** kiểm tra loại hình hộp, chiều dương và đơn vị của các trục trước khi đọc tọa độ. Nếu còn lẫn hình hộp với hình hộp chữ nhật, em nên ôn lại cách nhận biết hai hình này trước.
+
+::: {.zo-source-note}
+Nguồn đối chiếu: *Toán 11 — Kết nối tri thức với cuộc sống, tập một*, phần hình lăng trụ và hình hộp, trang 92–94, và *Toán 12 — Kết nối tri thức với cuộc sống, tập một*, Bài 7, trang 59–63.
+:::
+
+## Sửa lỗi {#sua-loi}
+
+::::: {#cach-thuc-hien-sua-loi data-zo-instructions="required"}
+<!-- zo-section cach-thuc-hien-sua-loi lesson-intro -->
+
+{{< include ../_dung_chung/huong_dan_sua_loi.qmd >}}
+
+<!-- /zo-section -->
+:::::
+
+### Tra lỗi {#nut-that data-zo-remediation-chooser="true"}
+
+<!-- zo-section nut-that reading-prefix -->
+
+Tìm dòng có **Biểu hiện dễ nhầm** khớp với bước em vừa đánh dấu. Dùng câu hỏi trong dòng đó để tìm nguyên nhân và xem lại đúng đoạn Bài học. Chọn bài hoặc ý em chưa làm, chưa xem lời giải. Em có thể dùng bài của lượt trước nếu bài đó kiểm đúng lỗi. Để dành các bài thuộc lượt sau.
+
+Nếu chưa rõ mình vướng ở bước nào trong Luyện tập, hãy quay lại [Điểm dừng 01](#diem-dung01) về phép cộng và độ dài dịch chuyển, [Điểm dừng 02](#diem-dung02) về tọa độ và góc, hoặc [Điểm dừng 03](#diem-dung03) về mô hình chuyển động.
+
+<!-- /zo-section -->
+
+<!-- zo-section r3g01-table-04 block-table -->
+::: {#r3g01-table-04 .table-scroll data-zo-remediation="bottlenecks-v1"}
+| Nút thắt nhận thức | Biểu hiện dễ nhầm | Câu hỏi và cách tháo gỡ | Tự kiểm tra |
+| --- | --- | --- | --- |
+| Hướng và độ dài | Kết luận hai vectơ bằng nhau vì hai đoạn thẳng có cùng độ dài. | **Đọc từ điểm đầu đến điểm cuối, hai mũi tên cùng chiều hay ngược chiều?** Đối chiếu [hai chiều trên cạnh đối](#figure-hinh-binh-hanh). | **Sau Luyện tập:** [Nhiệm vụ 26](#nv26), sửa đẳng thức giữa hai vectơ. Nếu cần một bài trong Bài học, thử [Nhiệm vụ 04](#nv04). |
+| Ghép vectơ và điều kiện dựng hình bình hành | Cố dựng hình bình hành từ hai vectơ cùng phương hoặc ghép các chặng khi đầu mũi tên trước chưa trùng gốc mũi tên sau. | **Hai mũi tên chung gốc có tạo được hai cạnh kề không? Nếu nối đuôi, mũi thứ hai bắt đầu ở đâu?** Dùng [quy tắc nối đuôi ở mục 1.2](#1-2-phep-toan-bieu-dien-viec-ghep-duong-di), kể cả khi hai vectơ cùng phương. | **Sau Luyện tập:** phần tính tổng ở [Nhiệm vụ 26](#nv26) kiểm trường hợp ngược hướng. Phần tổng ở [Nhiệm vụ 05](#nv05) trong Bài học kiểm ghép ba chặng. |
+| Chiều của vectơ hiệu | Viết vectơ hiệu theo chiều ngược với kết quả đúng. | **Em đã đảo mũi tên của vectơ nào? Sau khi nối đuôi, mũi tên kết quả đi từ đâu đến đâu?** So với [hình lấy hiệu](#figure-hieu-duong-di). | **Sau Luyện tập:** [Nhiệm vụ 27(a)](#nv27), kiểm lại kết quả của bạn trong đề bằng điểm đầu và điểm cuối. |
+| Cộng vectơ trong hình hộp xiên | Cho rằng ba cạnh phải vuông góc mới cộng được ba vectơ theo quy tắc hình hộp. | **Em đang ghép ba vectơ hay tính độ dài đường chéo? Trong bước ghép nào em cần dùng góc vuông?** Theo [Ví dụ 02](#vd02), ghép hai vectơ ở đáy rồi nối vectơ theo cạnh bên. Quy tắc ghép vẫn dùng được trong hình hộp xiên. | **Sau Kiểm tra:** tự làm [Nhiệm vụ 32](#nv34), rồi đối chiếu với cách giải thích trong [Nhiệm vụ 16(b)](#nv16) đã làm. |
+| Quãng đường và độ dài dịch chuyển | Dùng tổng độ dài các chặng làm độ dài đoạn nối hai đầu mút. | **Đại lượng cần tính đi qua các điểm trung gian hay chỉ nối điểm đầu với điểm cuối?** So sánh [hai đường từ $A$ tới $C$](#figure-tong-duong-di). | **Sau Luyện tập:** [Nhiệm vụ 27(b)](#nv27), tính riêng quãng đường và độ dài dịch chuyển. |
+| Cao độ và hình chiếu | Đọc hai điểm chung hình chiếu thành cùng một điểm hoặc bỏ tọa độ thứ ba. | **Từ hình chiếu lên mỗi điểm phải đi bao nhiêu theo trục thứ ba?** Đọc [hình hai điểm chung hình chiếu](#figure-hai-diem-chung-hinh-chieu). | **Trong hoặc sau Luyện tập:** tìm tọa độ $C_1$ ở [Nhiệm vụ 06](#nv06). **Sau Kiểm tra:** dùng tọa độ của $C$ và $C_1$ để kiểm tra vì sao hai điểm chung hình chiếu xuống $Oxy$ vẫn là hai điểm khác nhau ở [Nhiệm vụ 30(a)](#nv28). |
+| Điều kiện chọn ba trục vuông góc | Lấy ba cạnh gặp nhau của một hình hộp bất kì làm ba trục vuông góc. | **Dữ kiện nào bảo đảm cả ba cặp cạnh đều vuông góc?** Đối chiếu [cách đặt trục ở mục 2.1](#2-1-tu-hai-huong-sang-ba-huong-vuong-goc). | **Trong hoặc sau Luyện tập:** phần nêu điều kiện vuông góc ở [Nhiệm vụ 06](#nv06), nếu chưa làm. **Sau Kiểm tra:** [Nhiệm vụ 30(c)](#nv28). |
+| Vectơ theo cạnh và vectơ đơn vị | Viết vectơ theo cạnh bằng vectơ đơn vị dù cạnh dài hơn một đơn vị. | **Vectơ ấy cùng chiều trục và dài đúng một đơn vị chưa? Nếu dài nhiều đơn vị, nó bằng mấy lần vectơ đơn vị?** Xem [Ví dụ 04](#vd04). | **Khi cần Ôn nền:** phần giải thích về vectơ đơn vị ở [Nhiệm vụ 25](#nv25), nếu chưa làm. **Sau Kiểm tra:** [Nhiệm vụ 30(b)](#nv28). |
+| Tọa độ điểm và tọa độ vectơ | Lấy tọa độ điểm cuối làm tọa độ vectơ khi điểm đầu khác gốc. | **Em đang đọc vị trí so với gốc hay độ thay đổi từ điểm đầu?** Lấy tọa độ cuối trừ đầu theo từng trục như trong [Ví dụ 03](#vd03). | **Trong hoặc sau Luyện tập:** tìm $\overrightarrow{BC_1}$ ở [Nhiệm vụ 06](#nv06). **Sau Kiểm tra:** so tọa độ điểm và vectơ ở [Nhiệm vụ 30(a)](#nv28). |
+| Cùng một vectơ ở hai vị trí | Coi hai mũi tên cùng tọa độ là hai vectơ khác nhau vì điểm đầu và điểm cuối ở những vị trí khác nhau. | **Tịnh tiến để hai mũi tên chung điểm đầu mà giữ nguyên độ dài và hướng, hai điểm cuối có trùng nhau không?** Đối chiếu [hình hai mũi tên về chung gốc](#figure-vecto-hai-vi-tri). | **Sau Luyện tập:** [Nhiệm vụ 29](#nv33), kiểm xem hai mũi tên có chồng khít sau khi tịnh tiến về chung gốc không. |
+| Dấu tọa độ vectơ | Lấy dấu tọa độ của điểm đầu hoặc điểm cuối làm dấu của vectơ. | **Theo từng trục, tọa độ cuối tăng, giảm hay giữ nguyên so với tọa độ đầu?** Đọc độ thay đổi theo [cách đọc dấu ở mục 2.2](#vi-tri-va-chieu-vecto). | **Trong hoặc sau Luyện tập:** tự làm [câu hỏi đổi điểm xuất phát và đảo chiều](#tu-thu-toa-do-vecto) nếu chưa làm và chưa mở đối chiếu. |
+| Độ dài khi nhân vectơ với số âm | Viết độ dài của vectơ sau khi nhân là một số âm. | **Dấu của hệ số cho biết chiều hay độ dài? Nếu hệ số âm, độ dài gấp bao nhiêu lần độ dài ban đầu?** Xem [quy tắc nhân vectơ với một số ở mục 1.2](#1-2-phep-toan-bieu-dien-viec-ghep-duong-di). | **Sau Luyện tập:** [Nhiệm vụ 28](#nv32), giải thích riêng chiều và độ dài của vectơ sau khi nhân. |
+| Cùng phương và thẳng hàng | Chia cho thành phần bằng $0$ hoặc dùng hệ số khác nhau giữa các thành phần. | **Một hệ số có thỏa cả ba đẳng thức tọa độ không?** Tìm hệ số từ một thành phần khác $0$ của vectơ làm chuẩn rồi thế vào cả ba đẳng thức. Xem [mục 3.1](#3-1-cung-phuong-khong-co-nghia-la-cung-huong). | **Trong hoặc sau Luyện tập:** phần xét thẳng hàng ở [Nhiệm vụ 07](#nv07). **Sau Kiểm tra:** [Nhiệm vụ 31(a)](#nv29) kiểm hệ số và dấu của nó. |
+| Trung điểm và trọng tâm | Lấy trung bình sai các điểm hoặc áp dụng công thức trọng tâm tam giác cho ba điểm thẳng hàng. | **Đề hỏi trung điểm của đoạn nào hay trọng tâm của tam giác nào? Nếu là tam giác, ba điểm có thẳng hàng không?** Xác định đúng các điểm trước khi dùng [công thức ở mục 3.2](#3-2-trung-diem-va-trong-tam-den-tu-can-bang-vecto). | **Trong hoặc sau Luyện tập:** [Nhiệm vụ 07](#nv07) kiểm trung điểm và trường hợp thẳng hàng. **Sau Kiểm tra:** [Nhiệm vụ 31(b)](#nv29) kiểm trung điểm và trọng tâm khi có tam giác. |
+| Chiều mũi tên khi đọc góc | Lấy góc giữa hai cạnh trên hình làm góc giữa hai vectơ, dù một mũi tên đi ngược chiều cạnh đã chọn. | **Đưa hai mũi tên về chung gốc mà giữ đúng chiều, em phải đo góc giữa hai tia nào?** So với [góc tại chỗ rẽ](#figure-goc-vecto). | **Sau Ôn lại:** so [Nhiệm vụ 34(a) và (b)](#nv30) để kiểm góc thay đổi thế nào khi đảo chiều một vectơ. |
+| Dấu của cosin và tích vô hướng | Cho rằng tích vô hướng của hai vectơ khác không luôn dương vì hai độ dài đều dương. | **Với góc tù, cosin mang dấu gì? Nhân với hai độ dài dương thì dấu đó thay đổi thế nào?** Đối chiếu [Ví dụ 06 — Một tích vô hướng âm](#vd06). | **Khi cần Ôn nền:** [Nhiệm vụ 24](#nv24), tự tìm góc bù rồi giải thích dấu tích vô hướng nếu chưa làm. **Sau Ôn lại:** so dấu ở [Nhiệm vụ 34(a) và (b)](#nv30). |
+| Điều kiện tính góc | Từ tích vô hướng bằng $0$ suy ra góc vuông ngay cả khi có vectơ không. | **Cả hai độ dài ở mẫu số có dương không?** Kiểm điều kiện trước khi dùng [công thức cosin ở mục 4.2](#4-2-vi-sao-co-cong-thuc-toa-do). | **Trong hoặc sau Luyện tập:** tình huống thay vectơ bằng vectơ không ở [Nhiệm vụ 08](#nv08). **Sau Ôn lại:** [Nhiệm vụ 34(c)](#nv30). |
+| Độ dài đường chéo hình hộp chữ nhật | Cộng độ dài ba cạnh để tính đường chéo không gian hoặc chọn nhầm cạnh huyền khi áp dụng Pythagore. | **Tam giác nào cho đường chéo đáy? Trong tam giác vuông thứ hai, đường chéo đáy đóng vai trò gì?** Xem [hai tam giác vuông ở mục 4.2](#figure-hinh-hop-hai-goc-vuong), tính đường chéo đáy trước rồi tính đường chéo không gian. | **Sau Kiểm tra:** [Nhiệm vụ 33](#nv35), xác định hai tam giác vuông và tính đường chéo qua hai bước. Có thể dùng lại đường dẫn này **sau Ôn lại** nếu em chưa làm và chưa xem lời giải. |
+| Vectơ vận tốc, tốc độ và đơn vị | Cộng các thành phần vận tốc để tính tốc độ, hoặc dùng thời gian khác đơn vị với vận tốc khi tính dịch chuyển. | **Đề hỏi vectơ hay độ dài của nó? Đơn vị thời gian có khớp với mẫu số của đơn vị vận tốc không?** Kiểm cả hai bước ở [mô hình chuyển động trong mục 5](#gm06). | **Trong hoặc sau Luyện tập:** [Nhiệm vụ 09](#nv09) kiểm vận tốc, tốc độ và đổi đơn vị. |
+| Giả thiết khi tính vị trí trung gian | Suy ra vị trí trung gian hoặc quãng đường chỉ từ hai đầu mút và thời gian đi. | **Đề có cho chuyển động thẳng đều trong khoảng đang xét không?** Xem [phân biệt vận tốc không đổi với vận tốc trung bình](#gm06) rồi kiểm thời điểm cần tính có thuộc khoảng áp dụng không. | **Sau Ôn lại:** [Nhiệm vụ 35(a)](#nv31), đối chiếu những đại lượng còn tính được khi bỏ giả thiết thẳng đều. |
+| Tác động đồng thời và các chặng nối tiếp | Cộng độ dài ứng với từng tác động đồng thời như thể vật đã đi từng chặng riêng. | **Trong cùng một khoảng thời gian, vật đi theo một vectơ tổng hợp hay lần lượt theo các vectơ của từng chặng?** So [dịch chuyển trong một giây](#figure-chuyen-dong-mot-giay-vd08) với [hành trình qua hai chặng](#figure-tong-duong-di). | **Sau Luyện tập:** tính quãng đường qua hai chặng ở [Nhiệm vụ 27(b)](#nv27). **Sau Ôn lại:** so sánh hai tình huống ở [Nhiệm vụ 35(b)](#nv31). |
+:::
+<!-- /zo-section -->
+
+Nếu em đã làm hoặc đã xem lời giải của mọi bài phù hợp, ghi bước còn vướng vào [Nhật kí](#nhat-ky) để thử lại khi có bài mới.
+
+### Sau Luyện tập {#sua-sau-luyen-tap data-zo-context="after:practice" data-zo-review-disclosure="closed"}
+
+Các bài dưới đây dùng để kiểm lại lỗi phát hiện trong Bài học hoặc khi [Luyện tập](#phieu-luyen).
+
+[]{#cau-xac-nhan-sau-sua}
+
+:::::::: {#nv26 .zo-learning-task .zo-learning-task--item data-zo-type="task" data-zo-task="R3G01-NV26" data-zo-function="function.remediation" data-zo-number="26"}
+
+<!-- zo-section nv26 task-heading -->
+
+**[Nhiệm vụ 26 — Hướng trong hình chữ nhật]{.zo-activity-label}**
+
+<!-- /zo-section -->
+
+Cho hình chữ nhật $KLMN$ có các đỉnh theo thứ tự quanh hình. Một bạn viết $\overrightarrow{KL}=\overrightarrow{MN}$ vì $KL=MN$. Hãy sửa đẳng thức, giải thích chỗ sai rồi tính $\overrightarrow{KL}+\overrightarrow{MN}$.
+
+::: answer-link
+[Xem lời giải](#lg26)
+:::
+
+::::::::
+
+:::::::: {#nv27 .zo-learning-task .zo-learning-task--item data-zo-type="task" data-zo-task="R3G01-NV27" data-zo-function="function.remediation" data-zo-number="27"}
+
+<!-- zo-section nv27 task-heading -->
+
+**[Nhiệm vụ 27 — Ghép vectơ và phân biệt độ dài]{.zo-activity-label}**
+
+<!-- /zo-section -->
+
+a. Cho tứ diện $PQRS$. Đặt $\vec u=\overrightarrow{PQ}$, $\vec v=\overrightarrow{PR}$ và $\vec w=\overrightarrow{PS}$. Viết $\overrightarrow{QR}$ và $\overrightarrow{QS}$ theo các vectơ đã đặt rồi rút gọn hiệu $\overrightarrow{QR}-\overrightarrow{QS}$. Một bạn cho kết quả là $\overrightarrow{RS}$. Dùng điểm đầu và điểm cuối của vectơ hiệu để kiểm tra kết quả đó.
+
+b. Một thiết bị đi hai chặng thẳng liên tiếp trong mặt phẳng tọa độ vuông góc. Vectơ dịch chuyển của chặng thứ nhất là $(2;0)$, của chặng thứ hai là $(0;3)$, tính bằng mét. Tìm vectơ dịch chuyển của cả hành trình. Tính quãng đường và độ dài dịch chuyển, rồi giải thích vì sao hai độ dài này khác nhau.
+
+::: answer-link
+[Xem lời giải](#lg27)
+:::
+
+::::::::
+
+:::::::: {#nv32 .zo-learning-task .zo-learning-task--item data-zo-type="task" data-zo-task="R3G01-NV32" data-zo-function="function.remediation" data-zo-number="28"}
+
+**[Nhiệm vụ 28 — Độ dài khi đổi chiều và nhân ba]{.zo-activity-label}**
+
+Cho $\vec u=(1;-2;2)$ và $\vec v=-3\vec u$. Một bạn kết luận $\vec v$ ngược hướng với $\vec u$ và có độ dài $-9$. Kết luận nào của bạn đúng? Tính độ dài của $\vec v$ và giải thích vai trò của dấu âm.
+
+::: answer-link
+[Xem lời giải](#lg32)
+:::
+
+::::::::
+
+:::::::: {#nv33 .zo-learning-task .zo-learning-task--item data-zo-type="task" data-zo-task="R3G01-NV33" data-zo-function="function.remediation" data-zo-number="29"}
+
+**[Nhiệm vụ 29 — Hai mũi tên ở hai vị trí]{.zo-activity-label}**
+
+Trong cùng hệ trục $Oxy$, cho $A(-4;1)$, $B(-1;-1)$, $C(2;3)$ và $D(5;1)$. Một bạn cho rằng $\overrightarrow{AB}$ và $\overrightarrow{CD}$ khác nhau vì chúng có điểm đầu khác nhau. Tính tọa độ hai vectơ. Khi tịnh tiến hai mũi tên để chúng cùng bắt đầu tại $O$, điểm cuối mỗi mũi tên là điểm nào? Em kết luận gì về ý kiến của bạn?
+
+::: answer-link
+[Xem lời giải](#lg33)
+:::
+
+::::::::
+
+### Sau Kiểm tra {#sua-sau-kiem-tra data-zo-context="after:test" data-zo-review-disclosure="closed"}
+
+Sau khi kết thúc [Kiểm tra](#tu-kiem-tra), dùng [các câu tự hỏi ở Điểm dừng 04](#diem-dung04) để tìm bước còn vướng trong bài làm rồi chọn nhiệm vụ tương ứng.
+
+:::::::: {#nv28 .zo-learning-task .zo-learning-task--item data-zo-type="task" data-zo-task="R3G01-NV28" data-zo-function="function.remediation" data-zo-number="30"}
+
+<!-- zo-section nv28 task-heading -->
+
+**[Nhiệm vụ 30 — Phân biệt điểm và vectơ trong hộp]{.zo-activity-label}**
+
+<!-- /zo-section -->
+
+Hình hộp chữ nhật $ABCD.A_1B_1C_1D_1$ có $AB=3$, $AD=2$ và $AA_1=6$, đo theo cùng một đơn vị. Chọn $A$ làm gốc, chiều dương ba trục lần lượt từ $A$ đến $B$, $D$ và $A_1$. Đơn vị trên mỗi trục bằng đơn vị độ dài của đề.
+
+a. Tìm tọa độ các điểm $B_1,D,C,C_1$ và tọa độ vectơ $\overrightarrow{DC_1}$. Hai điểm $C$ và $C_1$ có cùng hình chiếu xuống mặt phẳng $Oxy$ không? Tọa độ nào cho biết đó là hai điểm khác nhau?
+
+b. Một bạn viết $\overrightarrow{AB}=\vec i$, với $\vec i$ là vectơ đơn vị của trục thứ nhất. Sửa đẳng thức và giải thích.
+
+c. Nếu chỉ biết đó là hình hộp, ba cạnh ấy có luôn cho ba trục vuông góc không? Vì sao?
+
+::: answer-link
+[Xem lời giải](#lg28)
+:::
+
+::::::::
+
+:::::::: {#nv29 .zo-learning-task .zo-learning-task--item data-zo-type="task" data-zo-task="R3G01-NV29" data-zo-function="function.remediation" data-zo-number="31"}
+
+<!-- zo-section nv29 task-heading -->
+
+**[Nhiệm vụ 31 — Hệ số chung và một tam giác khác]{.zo-activity-label}**
+
+<!-- /zo-section -->
+
+a. Cho $\vec u=(0;2;-3)$ và $\vec v=(0;-4;6)$. Hai vectơ có cùng phương không? Nếu có, chúng cùng hướng hay ngược hướng? Giải thích mà không chia cho thành phần bằng $0$.
+
+b. Cho $A(0;0;0)$, $B(0;2;-3)$ và $C(0;1;1)$. Giải thích vì sao ba điểm không thẳng hàng. Tìm tọa độ trung điểm của đoạn $BC$ và trọng tâm tam giác $ABC$.
+
+::: answer-link
+[Xem lời giải](#lg29)
+:::
+
+::::::::
+
+:::::::: {#nv34 .zo-learning-task .zo-learning-task--item data-zo-type="task" data-zo-task="R3G01-NV34" data-zo-function="function.remediation" data-zo-number="32"}
+
+**[Nhiệm vụ 32 — Cộng ba vectơ từ một đỉnh của hình hộp xiên]{.zo-activity-label}**
+
+Cho hình hộp xiên $ABCD.A_1B_1C_1D_1$. Một bạn cho rằng không thể dùng quy tắc hình hộp để rút gọn $\overrightarrow{CB}+\overrightarrow{CD}+\overrightarrow{CC_1}$ vì các cạnh không vuông góc từng đôi. Hãy rút gọn tổng và giải thích bằng cách ghép vectơ ở đáy rồi nối tiếp theo cạnh bên.
+
+::: answer-link
+[Xem lời giải](#lg34)
+:::
+
+::::::::
+
+:::::::: {#nv35 .zo-learning-task .zo-learning-task--item data-zo-type="task" data-zo-task="R3G01-NV35" data-zo-function="function.remediation" data-zo-number="33"}
+
+**[Nhiệm vụ 33 — Hai tam giác vuông để tính một đường chéo]{.zo-activity-label}**
+
+Cho hình hộp chữ nhật $ABCD.A_1B_1C_1D_1$ có $AB=4$ cm, $BC=3$ cm và $CC_1=12$ cm. Một bạn tính $AC_1=4+3+12=19$ cm. Tổng đó đo độ dài đường đi nào? Hãy tính lại $AC_1$ bằng hai lần áp dụng định lí Pythagore. Ở mỗi lần, nêu tam giác, đỉnh góc vuông và cạnh huyền.
+
+::: answer-link
+[Xem lời giải](#lg35)
+:::
+
+::::::::
+
+### Sau Ôn lại {#sua-sau-on-lai data-zo-context="after:review" data-zo-review-disclosure="closed"}
+
+Nếu vẫn vướng sau một lượt [Ôn lại](#on-lai), ghi ngày ôn thực tế và bước cần kiểm thêm. Em có thể hẹn thêm một ngày để thử lại bước đó và giữ các ngày ôn đã định.
+
+:::::::: {#nv30 .zo-learning-task .zo-learning-task--item data-zo-type="task" data-zo-task="R3G01-NV30" data-zo-function="function.remediation" data-zo-number="34"}
+
+<!-- zo-section nv30 task-heading -->
+
+**[Nhiệm vụ 34 — Góc giữa hai vectơ]{.zo-activity-label}**
+
+<!-- /zo-section -->
+
+Cho $\vec u=(2;0;0)$ và $\vec v=\left(-1;\sqrt{3};0\right)$.
+
+a. Tính độ dài của từng vectơ, tích vô hướng và góc giữa chúng.
+
+b. Thay $\vec u$ bằng $-\vec u$. Tính góc giữa $-\vec u$ và $\vec v$.
+
+c. Thay $\vec u$ bằng $\vec0$. Có thể dùng công thức tính cosin để xác định góc giữa $\vec0$ và $\vec v$ không? Vì sao?
+
+::: answer-link
+[Xem lời giải](#lg30)
+:::
+
+::::::::
+
+:::::::: {#nv31 .zo-learning-task .zo-learning-task--item data-zo-type="task" data-zo-task="R3G01-NV31" data-zo-function="function.remediation" data-zo-number="35"}
+
+<!-- zo-section nv31 task-heading -->
+
+**[Nhiệm vụ 35 — Hai cách mô tả chuyển động]{.zo-activity-label}**
+
+<!-- /zo-section -->
+
+a. Một vật đi thẳng đều từ $A(-1;0;2)$ đến $B(3;0;5)$ trong $5$ s. Tọa độ tính bằng mét. Tìm vectơ vận tốc, tốc độ, quãng đường và tọa độ của vật sau $2$ s kể từ lúc xuất phát. Công thức vị trí áp dụng trong khoảng thời gian nào? Nếu bỏ giả thiết chuyển động thẳng đều, những kết quả nào còn suy ra được từ hai vị trí và thời gian đi?
+
+b. Xét hai tình huống, đều bắt đầu tại gốc $O$. Tọa độ tính bằng mét và vận tốc tính bằng mét trên giây. Trong tình huống thứ nhất, suốt $4$ s, vận tốc của vật là tổng của hai vectơ $(2;0;0)$ và $(-1;0;0)$. Trong tình huống thứ hai, vật đi với vận tốc $(2;0;0)$ trong $2$ s đầu, rồi với vận tốc $(-1;0;0)$ trong $2$ s tiếp theo. Tìm vị trí cuối, quãng đường và độ dài dịch chuyển của vật trong mỗi tình huống.
+
+::: answer-link
+[Xem lời giải](#lg31)
+:::
+
+::::::::
+
+## Nhật kí {#nhat-ky}
+
+<!-- zo-section nhat-ky reading-structured -->
+
+[]{#nhat-ki}
+
+::: {#huong-dan-ghi-nhat-ki}
+
+{{< include ../_dung_chung/huong_dan_ghi_nhat_ki.qmd >}}
+
+:::
+
+<h3 id="ghi-nhanh-nhat-ki">Ghi nhanh</h3>
+
+**Ví dụ về một đoạn nhật kí.**
+
+> Ngày 1/12, ở [Nhiệm vụ 06](#nv06), mình ghi $C_1(1;1;1)$ vì tưởng mỗi cạnh theo chiều dương dài một đơn vị. Đọc lại độ dài ba cạnh, mình sửa thành $C_1(2;3;4)$.
+>
+> Mình thử làm câu về vectơ đơn vị ở [Nhiệm vụ 25](#nv25). Lần này mình giải thích được $\overrightarrow{AB}=2\vec i$ vì vectơ theo cạnh cùng hướng với $\vec i$ và dài gấp đôi.
+>
+> Mình sẽ quay lại Nhiệm vụ 06 để kiểm tọa độ $\overrightarrow{BC_1}$ và hẹn ngày 4/12 tự kiểm lại lỗi nhầm vectơ theo cạnh với vectơ đơn vị.
+
+<h3 id="ghi-chi-tiet-nhat-ki" data-anchor-id="mau-nhat-ki-chi-tiet">Ghi chi tiết</h3>
+
+<details id="mau-nhat-ki-chi-tiet" class="r1-details zo-learning-guidance zo-learning-disclosure zo-block zo-block-gray">
+<summary class="zo-block-title zo-learning-summary">Xem mẫu và ví dụ</summary>
+
+:::: {.zo-block-body}
+
+**Mẫu trống**
+
+::: {#r3g01-table-05 .table-scroll}
+| Trường | Em ghi |
+| --- | --- |
+| Ngày và giờ ghi | … |
+| Chuyên đề và điều cần luyện | … |
+| Bài và ý đang làm | … |
+| Bài làm ban đầu | … |
+| Hỗ trợ đã dùng khi làm bài | … |
+| Dấu hiệu trong bài làm | … |
+| Chỗ em nhầm hoặc chưa hiểu | … |
+| Mục Tra lỗi hoặc Ôn nền đã xem | … |
+| Cách em đã sửa | … |
+| Bài mới dùng để thử lại | … |
+| Kết quả thử sau khi sửa | … |
+| Ngày hẹn kiểm lại | … |
+| Kết quả lần kiểm lại | … |
+| Việc em sẽ làm tiếp | … |
+:::
+
+**Ví dụ điền mẫu**
+
+Bảng dưới đây dùng thông tin từ đoạn Ghi nhanh ở trên.
+
+::: {#r3g01-table-nhat-ki-vi-du .table-scroll}
+| Trường | Ví dụ ghi |
+| --- | --- |
+| Ngày và giờ ghi | 1/12, 19:40 |
+| Chuyên đề và điều cần luyện | Vectơ và tọa độ. Đọc tọa độ theo đơn vị đã chọn trên mỗi trục. |
+| Bài và ý đang làm | Bài học, [Nhiệm vụ 06](#nv06), yêu cầu tìm tọa độ $C_1$. |
+| Bài làm ban đầu | $C_1(1;1;1)$. |
+| Hỗ trợ đã dùng khi làm bài | Tự làm, chưa xem gợi ý hay lời giải. |
+| Dấu hiệu trong bài làm | Cả ba tọa độ đều bằng $1$ dù các cạnh theo ba chiều dương lần lượt dài $2$, $3$ và $4$ đơn vị. |
+| Chỗ em nhầm hoặc chưa hiểu | Mình tưởng mỗi vectơ theo cạnh là một vectơ đơn vị. |
+| Mục Tra lỗi hoặc Ôn nền đã xem | Dòng Vectơ theo cạnh và vectơ đơn vị trong bảng [Tra lỗi](#r3g01-table-04). |
+| Cách em đã sửa | Đọc độ dài các cạnh theo từng trục và sửa thành $C_1(2;3;4)$. |
+| Bài mới dùng để thử lại | Câu về vectơ đơn vị ở [Nhiệm vụ 25 trong Ôn nền](#nv25). |
+| Kết quả thử sau khi sửa | Mình tự giải thích được $\overrightarrow{AB}=2\vec i$ vì vectơ theo cạnh $AB$ cùng hướng với $\vec i$ và dài gấp đôi. |
+| Ngày hẹn kiểm lại | Ngày 4/12, kiểm riêng lỗi nhầm vectơ theo cạnh với vectơ đơn vị. Chưa hẹn lịch Ôn lại cả chuyên đề. |
+| Kết quả lần kiểm lại | Chưa đến ngày hẹn. |
+| Việc em sẽ làm tiếp | Quay lại Nhiệm vụ 06 để kiểm cách tính tọa độ $\overrightarrow{BC_1}$. |
+:::
+
+::::
+
+</details>
+
+<!-- /zo-section -->
+
+## Lời giải {#loi-giai}
+
+::: {#cach-thuc-hien-dung-loi-giai data-zo-instructions="required"}
+<!-- zo-section cach-thuc-hien-dung-loi-giai solution-guide -->
+
+{{< include ../_dung_chung/huong_dan_doi_chieu_loi_giai.qmd >}}
+
+<span hidden data-zo-solution-return="inline"></span>
+
+<!-- /zo-section -->
+:::
+
+### Bài học {#lg-bai-hoc data-zo-solution-group="true" data-zo-solution-prompts="true"}
+
+:::::::::: {#lg-khoi-dong}
+
+[]{#tieu-de-loi-giai-khoi-dong}
+
+:::::::: {#lg01 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 01 — Từ vị trí đầu đến vị trí cuối
+:::
+
+Từ $A$ đến $B$, tọa độ thứ nhất thay đổi $2-(-1)=3$ và tọa độ thứ hai thay đổi $-2-2=-4$. Đặt $H(2;2)$. Hai đoạn $AH$ và $HB$ lần lượt song song với trục hoành và trục tung, có độ dài $3$ và $4$. Áp dụng định lí Pythagore cho tam giác $AHB$ vuông tại $H$, ta được $AB=\sqrt{3^2+4^2}=5$.
+
+Từ $3k=6$, ta được $k=2$. Thay vào phương trình còn lại, ta có $-4\cdot2=-8$. Vậy cùng một giá trị $k$ thỏa mãn cả hai phương trình.
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv01).
+
+</div>
+
+::::::::
+
+:::::::: {#lg02 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 02 — Góc nhọn và góc tù
+:::
+
+Hai góc có tổng bằng $180^\circ$. Ta có $\cos60^\circ=\frac{1}{2}$ và $\cos120^\circ=-\cos60^\circ=-\frac{1}{2}$. Hai giá trị cosin trái dấu vì hai điểm tương ứng trên nửa đường tròn đơn vị có hoành độ đối nhau. Độ dài đoạn thẳng luôn không âm.
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv02).
+
+</div>
+
+::::::::
+
+:::::::: {#lg03 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 03 — Ba hướng trong một chiếc hộp
+:::
+
+<!-- zo-section lg03 block-solution-prefix -->
+
+Trong hình hộp chữ nhật, mỗi cặp trong ba cạnh $AB$, $AD$ và $AA_1$ là hai cạnh kề của một mặt hình chữ nhật. Vì vậy, ba cạnh vuông góc từng đôi. Nếu chỉ biết đó là hình hộp, các mặt chỉ cần là hình bình hành nên các cặp cạnh ấy có thể tạo góc khác $90^\circ$.
+
+Đối chiếu [hình hộp chữ nhật](#figure-hinh-hop) và [hình hộp xiên](#figure-hinh-hop-xien) để xem ba cạnh xuất phát từ $A$.
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv03).
+
+</div>
+
+::::::::
+
+::::::::::
+
+[]{#nhiem-vu-trong-bai-hoc}
+
+:::::::: {#lg04 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 04 — Kiểm tra hướng bằng tên đỉnh
+:::
+
+<!-- zo-section lg04 block-solution-prefix -->
+
+Hai cạnh đối $PQ$ và $SR$ song song và có cùng độ dài. Chiều từ $P$ đến $Q$ cũng là chiều từ $S$ đến $R$, nên $\overrightarrow{PQ}=\overrightarrow{SR}$.
+
+Vectơ $\overrightarrow{RQ}$ có cùng độ dài với $\overrightarrow{QR}$ nhưng ngược hướng. Cũng có thể dùng $\overrightarrow{SP}$ vì $\overrightarrow{SP}=\overrightarrow{RQ}$.
+
+<figure id="figure-lg-nv04-huong" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 14.01970em">
+<img src="hinh/lg_nv04_huong.svg" width="187" height="102" loading="lazy" alt="Hình bình hành PQRS. Hai mũi tên từ P đến Q và từ S đến R cùng hướng. Mũi tên trên cạnh còn lại đi từ R đến Q.">
+<figcaption>
+
+Hai vectơ $\overrightarrow{PQ}$ và $\overrightarrow{SR}$ cùng hướng. Vectơ $\overrightarrow{RQ}$ đi từ $R$ về $Q$.
+
+</figcaption>
+</figure>
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv04).
+
+</div>
+
+::::::::
+
+:::::::: {#lg05 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 05 — Một đường đi trong tứ diện
+:::
+
+<!-- zo-section lg05 block-solution-prefix -->
+
+Trong tổng $\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}$, điểm cuối của mỗi vectơ là điểm đầu của vectơ kế tiếp. Đường đi từ $A$ qua $B$, $C$ rồi tới $D$ cho tổng $\overrightarrow{AD}$.
+
+Xem các đỉnh và cạnh trong [hình tứ diện của đề bài](#figure-tu-dien-nv05).
+
+Hiệu $\overrightarrow{AB}-\overrightarrow{AC}$ bằng $\overrightarrow{AB}+\overrightarrow{CA}$. Đổi thứ tự hai số hạng để đi từ $C$ qua $A$ rồi đến $B$. Vậy hiệu bằng $\overrightarrow{CB}$.
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv05).
+
+</div>
+
+::::::::
+
+:::::::: {#lg06 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 06 — Đặt trục và đọc một đường chéo mặt bên
+:::
+
+<figure class="zo-geometry-figure" style="--figure-width: 14.36770em" id="figure-hinh-hop-nv06" data-zo-role="context-illustration">
+<img src="hinh/hinh_hop_nv06.svg" alt="Hình hộp chữ nhật có AB bằng 2, AD bằng 3 và AA1 bằng 4. Đường chéo từ B đến C1 trên mặt bên được nhấn." width="244" height="299" loading="lazy">
+<figcaption>
+
+*Đường chéo mặt bên.* Từ $B$ đi qua $C$, rồi lên $C_1$. Cả đường đi nằm trên mặt bên $BCC_1B_1$.
+
+</figcaption>
+</figure>
+
+Trong hình hộp chữ nhật, mỗi cặp cạnh trong ba cạnh $AB$, $AD$ và $AA_1$ là hai cạnh kề của một mặt chữ nhật. Vì vậy, ba cạnh vuông góc từng đôi và có thể dùng để chọn ba trục vuông góc tại $A$.
+
+Từ gốc $A$, đi đến $B$ là đi $2$ đơn vị theo chiều dương của trục thứ nhất, nên $B(2;0;0)$. Để tới $C_1$, đi tiếp từ $B$ đến $C$ thêm $3$ đơn vị theo chiều $AD$, rồi từ $C$ đến $C_1$ thêm $4$ đơn vị theo chiều $AA_1$. Do đó $C_1(2;3;4)$. Lấy tọa độ điểm cuối trừ tọa độ điểm đầu, ta được $\overrightarrow{BC_1}=(2-2;3-0;4-0)=(0;3;4)$.
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv06).
+
+</div>
+
+::::::::
+
+:::::::: {#lg07 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 07 — Ba điểm có tạo thành tam giác không?
+:::
+
+Ta có $\overrightarrow{AB}=(2;0;-2)$ và $\overrightarrow{AC}=(6;0;-6)=3\overrightarrow{AB}$. Hai vectơ cùng phương và có chung điểm đầu $A$, nên $A$, $B$, $C$ thẳng hàng. Lấy trung bình cộng tọa độ của $A$ và $B$ trên từng trục, ta được trung điểm $I(1;1;1)$.
+
+Ba điểm này không tạo thành tam giác không suy biến. Vì vậy, điểm có tọa độ trung bình của chúng không thể được gọi là trọng tâm của một tam giác không suy biến.
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv07).
+
+</div>
+
+::::::::
+
+:::::::: {#lg08 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 08 — Kiểm điều kiện trước phép chia
+:::
+
+Ta có $|\vec u|=\sqrt{1^2+(-1)^2+0^2}=\sqrt{2}$ và $|\vec v|=\sqrt{1^2+1^2+2^2}=\sqrt{6}$. Tích vô hướng là $\vec u\cdot\vec v=1\cdot1+(-1)\cdot1+0\cdot2=0$.
+
+Hai độ dài đều dương. Gọi $\theta$ là góc giữa hai vectơ, ta có $\cos\theta=\frac{0}{\sqrt{2}\cdot\sqrt{6}}=0$, nên $\theta=90^\circ$.
+
+<!-- zo-section lg08 block-prose-excerpts -->
+
+<!-- zo-copy Khi thay -->
+
+Khi thay $\vec u$ bằng $\vec0$, tích vô hướng vẫn bằng $0$, nhưng mẫu $|\vec0|\,|\vec v|$ cũng bằng $0$. Vì vậy, không dùng được công thức cosin. Theo quy ước ở mục 4.1, không có một số đo góc duy nhất cho cặp vectơ này.
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv08).
+
+</div>
+
+::::::::
+
+:::::::: {#lg09 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 09 — Giữ thống nhất đơn vị thời gian
+:::
+
+Lấy tọa độ $N$ trừ tọa độ $M$, được vectơ dịch chuyển $\overrightarrow{MN}=(4;4;2)$ m. Vì thiết bị đi thẳng đều trong $2$ phút, chia vectơ này cho $2$ để được vectơ vận tốc $(2;2;1)$ m/phút. Tốc độ bằng độ dài của vectơ vận tốc, tức là $\sqrt{4+4+1}=3$ m/phút.
+
+Sau $1$ phút, vectơ dịch chuyển tính bằng mét có tọa độ $(2;2;1)$. Cộng vào tọa độ điểm xuất phát $M$, ta được vị trí $(4;2;2)$. Vì $1$ phút bằng $60$ giây, tốc độ theo mét trên giây là $\frac{3}{60}=0{,}05$ m/s.
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv09).
+
+</div>
+
+::::::::
+
+### Luyện tập {#luyen-tap data-zo-solution-group="true" data-zo-solution-prompts="true"}
+
+:::::::: {#lg10 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 10 — Ba tổng trên một hình bình hành
+:::
+
+<!-- zo-section lg10 block-solution-prefix -->
+
+a. Hai vectơ cùng xuất phát từ $A$ và nằm dọc theo hai cạnh kề, nên $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$. Vì $E$ là trung điểm của $AC$, ta cũng có $\overrightarrow{AC}=2\overrightarrow{AE}$.
+
+    <figure id="figure-nv10-hai-duong-cheo" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 14.43850em">
+    <img src="hinh/nv10_hai_duong_cheo.svg" width="193" height="90" loading="lazy" alt="Hai mũi tên từ A đến B và từ A đến D nằm trên hai cạnh kề. Đường chéo có mũi tên từ A qua E đến C.">
+    <figcaption class="visually-hidden">Hình minh họa ý (a).</figcaption>
+    </figure>
+
+b. Hai vectơ $\overrightarrow{BA}$ và $\overrightarrow{BC}$ cùng xuất phát từ $B$. Theo quy tắc hình bình hành, tổng bằng đường chéo có hướng $\overrightarrow{BD}$.
+
+    <figure id="figure-nv10-tong-tu-b" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 14.43850em">
+    <img src="hinh/nv10_tong_tu_b.svg" width="193" height="90" loading="lazy" alt="Hai mũi tên từ B đến A và từ B đến C nằm trên hai cạnh kề. Đường chéo có mũi tên từ B qua E đến D.">
+    <figcaption class="visually-hidden">Hình minh họa ý (b).</figcaption>
+    </figure>
+
+c. Hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{DC}$ cùng hướng và cùng độ dài, nên $\overrightarrow{DC}=\overrightarrow{AB}$. Vì vậy, $\overrightarrow{BA}$ và $\overrightarrow{DC}$ cùng phương, ngược hướng và cùng độ dài. Khi đặt chung điểm đầu, chúng nằm trên cùng một đường thẳng nên không dựng được hình bình hành không suy biến. Theo quy tắc nối đuôi, đi từ $B$ đến $A$ theo $\overrightarrow{BA}$ rồi đi từ $A$ trở về $B$ theo $\overrightarrow{AB}$. Vậy $\overrightarrow{BA}+\overrightarrow{DC}=\overrightarrow{BB}=\vec0$.
+
+    <figure id="figure-nv10-noi-duoi" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 16.38600em">
+    <img src="hinh/nv10_noi_duoi_tro_ve.svg" width="218" height="49" loading="lazy" alt="Chặng đầu đi từ B đến A. Chặng thứ hai biểu diễn vectơ DC đã tịnh tiến và đi từ A về B.">
+    <figcaption>
+
+    Đi từ $B$ đến $A$ theo $\overrightarrow{BA}$, rồi từ $A$ trở về $B$ theo $\overrightarrow{AB}=\overrightarrow{DC}$.
+
+    </figcaption>
+    </figure>
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv10).
+
+</div>
+
+::::::::
+
+:::::::: {#lg11 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 11 — Đi hai chặng và dịch chuyển cuối cùng
+:::
+
+<!-- zo-section lg11 block-solution-prefix -->
+
+Cộng vectơ dịch chuyển của chặng thứ nhất vào tọa độ điểm $A$, ta được $B(1;0;2)$. Cộng tiếp vectơ dịch chuyển của chặng thứ hai vào tọa độ $B$, ta được $C(0;2;4)$. Lấy tọa độ $C$ trừ tọa độ $A$, suy ra $\overrightarrow{AC}=(2;1;4)$. Cũng có thể cộng tọa độ hai vectơ chặng, vì vectơ thứ nhất kết thúc ở $B$ và vectơ thứ hai bắt đầu ngay tại $B$, nên $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$.
+
+Hai chặng dài lần lượt $\sqrt{14}$ m và $3$ m. Quãng đường qua $B$ bằng $\sqrt{14}+3$ m, còn đoạn thẳng $AC$ dài $\sqrt{21}$ m. Nếu $\overrightarrow{BC}=k\overrightarrow{AB}$ thì thành phần thứ ba cho $2=2k$, tức $k=1$. Nhưng khi đó thành phần thứ nhất của $\overrightarrow{BC}$ phải bằng $3$, trong khi thực tế bằng $-1$. Vậy hai vectơ chặng không cùng phương và $A$, $B$, $C$ tạo thành tam giác. Theo bất đẳng thức tam giác, $AB+BC>AC$.
+
+<figure id="figure-lg-nv11-hai-chang" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 15.03910em">
+<img src="hinh/lg_nv11_hai_chang.svg" width="201" height="124" loading="lazy" alt="Đường qua B gồm hai mũi tên từ A đến B và từ B đến C. Vectơ tổng AC nối điểm đầu A với điểm cuối C.">
+<figcaption>
+
+Trong mặt phẳng của đường đi, ba cạnh được vẽ cùng tỉ lệ. Hai chặng $AB$ và $BC$ dài lần lượt $\sqrt{14}$ m và $3$ m. Đoạn đi thẳng $AC$ dài $\sqrt{21}$ m.
+
+</figcaption>
+</figure>
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv11).
+
+</div>
+
+::::::::
+
+:::::::: {#lg12 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 12 — Trung điểm của hai đường chéo
+:::
+
+<!-- zo-section lg12 block-solution-prefix -->
+
+Trong hệ trục đã chọn, $B(4;0;0)$ và $D_1(0;3;2)$. Lấy trung bình cộng tọa độ của hai đầu mút trên từng trục, ta được $I\left(2;\frac{3}{2};1\right)$.
+
+Tương tự, từ $A_1(0;0;2)$ và $C(4;3;0)$, ta được $J\left(2;\frac{3}{2};1\right)$. Hai điểm $I$ và $J$ có cùng tọa độ nên trùng nhau.
+
+Lấy tọa độ $C$ trừ tọa độ $A_1$, ta được $\overrightarrow{A_1C}=(4;3;-2)$. Thành phần thứ ba âm vì từ $A_1$ đến $C$ ta đi xuống.
+
+<figure id="figure-lg-nv12-trung-diem" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 17.84700em">
+<img src="hinh/lg_nv12_trung_diem.svg" width="238" height="171" loading="lazy" alt="Hình hộp đủ tám đỉnh, với ba trục xuất phát từ A theo hướng AB, AD và AA₁. Hai đường chéo BD₁ và A₁C gặp nhau tại I trùng J. Mũi tên từ A₁ đến C đi xuống mặt đáy.">
+<figcaption>
+
+Các trục xuất phát từ $A$ theo chiều $A\to B$, $A\to D$, $A\to A_1$. Hình hộp có $AB=4$, $AD=3$, $AA_1=2$.
+
+</figcaption>
+</figure>
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv12).
+
+</div>
+
+::::::::
+
+:::::::: {#lg13 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 13 — Ba điểm và một tam giác
+:::
+
+Ta có $\overrightarrow{AB}=(2;2;0)$ và $\overrightarrow{AC}=(4;4;0)=2\overrightarrow{AB}$. Hai vectơ có chung điểm đầu $A$ và cùng phương, nên $A$, $B$, $C$ thẳng hàng.
+
+Vectơ $\overrightarrow{AD}=(0;2;2)$ có thành phần thứ ba khác $0$, còn thành phần thứ ba của mọi bội của $\overrightarrow{AB}$ đều bằng $0$. Vậy $A$, $B$, $D$ không thẳng hàng. Lấy trung bình cộng tọa độ các đỉnh, ta được trọng tâm $G\left(\frac{5}{3};\frac{4}{3};\frac{5}{3}\right)$.
+
+Góc $BAD$ là góc giữa $\overrightarrow{AB}$ và $\overrightarrow{AD}$, cùng xuất phát từ $A$. Ta có $\overrightarrow{AB}\cdot\overrightarrow{AD}=2\cdot0+2\cdot2+0\cdot2=4$, $AB=\sqrt{2^2+2^2+0^2}=\sqrt{8}$ và $AD=\sqrt{0^2+2^2+2^2}=\sqrt{8}$. Hai độ dài đều dương, nên cosin của góc bằng $\frac{4}{8}=\frac{1}{2}$. Vậy góc $BAD$ bằng $60^\circ$.
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv13).
+
+</div>
+
+::::::::
+
+:::::::: {#lg14 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 14 — Đúng hay sai, kèm lí do
+:::
+
+<!-- zo-section lg14 block-prose-excerpts -->
+
+a. **Sai.** Từ thành phần thứ hai, phương trình $-4=2k$ cho $k=-2$. Nhân cả ba thành phần của $\vec u$ với $-2$, ta được $(-2\cdot0;-2\cdot2;(-2)\cdot(-1))=(0;-4;2)=\vec v$. Vậy hai vectơ cùng phương.
+
+b. **Đúng.** Hai vectơ khác vectơ không, cùng phương và hệ số $-2$ âm, nên chúng ngược hướng và tạo góc $180^\circ$.
+
+c. **Tích vô hướng đúng, độ dài sai.** Ta có $\vec u\cdot\vec v=0\cdot0+2\cdot(-4)+(-1)\cdot2=-10$. Độ dài $\vec v$ bằng $\sqrt{0^2+(-4)^2+2^2}=2\sqrt{5}$.
+
+d.  <!-- zo-copy Sai. Tích -->
+
+    **Sai.** Tích $\vec w\cdot\vec u$ bằng $0$, nhưng $|\vec w|=0$ làm mẫu trong công thức tính cosin bằng $0$. Do đó không thể dùng công thức để kết luận góc bằng $90^\circ$; quy ước ở mục 4.1 không ấn định một số đo góc duy nhất.
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv14).
+
+</div>
+
+::::::::
+
+:::::::: {#lg15 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 15 — Hai tác động đồng thời
+:::
+
+<!-- zo-section lg15 block-solution-prefix -->
+
+a. Hai tác động diễn ra cùng lúc nên vận tốc so với mặt đất là $(2;1;0)$ m/phút. Sau $10$ phút, vectơ dịch chuyển bằng $(20;10;0)$ m. Cộng vào tọa độ $A$, ta được vị trí $(21;8;3)$. Vận tốc không đổi nên thiết bị đi thẳng với tốc độ $\sqrt{5}$ m/phút và quãng đường bằng $10\sqrt{5}$ m.
+
+b. Hai số $20$ m và $10$ m là quãng đường nếu xét riêng từng vận tốc trong $10$ phút. Khi hai tác động diễn ra cùng lúc, thiết bị đi một chặng theo vectơ vận tốc tổng hợp. Độ dài của vectơ vận tốc này cho tốc độ $\sqrt{5}$ m/phút. Nhân tốc độ với $10$ phút, ta được quãng đường $10\sqrt{5}$ m. Tổng $20+10$ m chỉ ứng với hai chặng nối tiếp như ở ý (c).
+
+c. Qua hai chặng nối tiếp, tổng vectơ dịch chuyển vẫn là $(20;10;0)$ m nên thiết bị đến cùng vị trí $(21;8;3)$. Trường hợp này kéo dài $20$ phút. Quãng đường là $20+10=30$ m, lớn hơn quãng đường của chuyển động đồng thời.
+
+    <figure id="figure-lg-nv15-hai-lo-trinh" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 12.66710em">
+    <img src="hinh/lg_nv15_hai_lo_trinh.svg" width="169" height="260" loading="lazy" alt="Hai lộ trình cùng đi từ A đến B. Lộ trình đồng thời đi thẳng trong 10 phút. Lộ trình nối tiếp đi 20 mét rồi rẽ vuông góc đi thêm 10 mét trong tổng cộng 20 phút.">
+    <figcaption>
+
+    Cả hai lộ trình đều xuất phát từ $A$ và kết thúc tại $B(21;8;3)$.
+
+    </figcaption>
+    </figure>
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv15).
+
+</div>
+
+::::::::
+
+### Kiểm tra {#giai-kiem-tra data-zo-solution-group="true" data-zo-solution-prompts="true"}
+
+:::::::::: {#lg-kiem-tra data-zo-solution-group="true"}
+
+:::::::: {#lg16 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 16 — Hình hộp và hướng
+:::
+
+<!-- zo-section lg16 block-solution-prefix -->
+
+a. Hai vectơ $\overrightarrow{D_1C_1}$ và $\overrightarrow{AB}$ cùng hướng và cùng độ dài, nên bằng nhau (1 điểm). Vectơ $\overrightarrow{C_1D_1}=-\overrightarrow{AB}$ ngược hướng với $\overrightarrow{AB}$, nên hai vectơ khác không này không bằng nhau (1 điểm).
+
+    <figure id="figure-lg-nv16-hinh-hop-xien" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 14.94870em">
+    <img src="hinh/lg_nv16_hinh_hop_xien.svg" width="199" height="155" loading="lazy" alt="Hình hộp xiên có hai mũi tên cùng hướng, từ A đến B và từ D₁ đến C₁.">
+    <figcaption>
+
+    Hai cạnh $AB$ và $D_1C_1$ cho hai vectơ bằng nhau khi đọc theo chiều mũi tên.
+
+    </figcaption>
+    </figure>
+
+b. Trên mặt đáy, $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$. Do $\overrightarrow{AA_1}=\overrightarrow{CC_1}$, tổng bằng $\overrightarrow{AC}+\overrightarrow{CC_1}=\overrightarrow{AC_1}$ (1 điểm). Cách làm dùng quy tắc hình bình hành ở mặt đáy và tính chất các cạnh bên cùng hướng, cùng độ dài. Cả hai bước đều áp dụng cho hình hộp xiên (1 điểm).
+
+    <figure id="figure-lg-nv16-tong" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 14.94870em">
+    <img src="hinh/lg_nv16_tong.svg" width="199" height="155" loading="lazy" alt="Trong hình hộp xiên, ghép vectơ AC với vectơ CC₁ được vectơ tổng AC₁ theo đường chéo của hình hộp.">
+    <figcaption>
+
+    Ghép hai cạnh ở mặt đáy cho đường chéo $AC$. Nối tiếp lên $C_1$ cho vectơ tổng.
+
+    </figcaption>
+    </figure>
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv16).
+
+</div>
+
+::::::::
+
+:::::::: {#lg17 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 17 — Từ kích thước đến tọa độ
+:::
+
+- Từ gốc $A$, đến $D$ chỉ đi $8$ đơn vị theo chiều dương của trục thứ hai, nên $D(0;8;0)$. Để đến $C_1$, đi từ $A$ đến $B$ theo trục thứ nhất $6$ đơn vị, từ $B$ đến $C$ theo chiều $AD$ thêm $8$ đơn vị, rồi từ $C$ đến $C_1$ theo chiều $AA_1$ thêm $3$ đơn vị. Do đó $C_1(6;8;3)$ (1 điểm).
+- Trừ tọa độ $D$ khỏi tọa độ $C_1$, được $\overrightarrow{DC_1}=(6;0;3)$ (1 điểm).
+- Ba trục vuông góc và cùng đơn vị, nên $AC_1=\sqrt{6^2+8^2+3^2}=\sqrt{109}$ m (1 điểm).
+- Ba vectơ lần lượt bằng $6\vec i$, $8\vec j$ và $3\vec k$. Chúng hướng theo các trục nhưng dài hơn một đơn vị, nên không phải vectơ đơn vị (1 điểm).
+
+<!-- zo-section lg17 block-solution-prefix -->
+
+<figure id="figure-lg-nv17-doc-toa-do" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 16.29870em">
+<img src="hinh/lg_nv17_doc_toa_do.svg" width="217" height="129" loading="lazy" alt="Hệ trục đặt tại A theo ba cạnh dài 6, 8 và 3 mét. Vectơ DC₁ đi từ đỉnh D đến đỉnh C₁. Đoạn AC₁ là đường chéo của hình hộp.">
+<figcaption>
+
+Hình hộp có $AB=6$ m, $AD=8$ m và $AA_1=3$ m. Vectơ $\overrightarrow{DC_1}$ có điểm đầu $D$ và điểm cuối $C_1$. Đoạn $AC_1$ là đường chéo của hình hộp.
+
+</figcaption>
+</figure>
+
+Khi tự chấm, nếu tính đúng đường chéo nhưng đọc sai tọa độ theo hệ trục đã cho, hãy đánh dấu riêng bước đọc tọa độ để xem lại.
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv17).
+
+</div>
+
+::::::::
+
+:::::::: {#lg18 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 18 — Thẳng hàng, trung điểm và trọng tâm
+:::
+
+a. Ta có $\overrightarrow{AB}=(2;2;-2)$ và $\overrightarrow{AC}=(4;4;-4)=2\overrightarrow{AB}$. Chúng cùng phương và có chung điểm đầu $A$ nên $A$, $B$, $C$ thẳng hàng (1 điểm).
+
+b. Trung bình cộng hai tọa độ tương ứng của $A$ và $B$ cho trung điểm $(2;0;1)$ (1 điểm).
+
+c. Nếu $\overrightarrow{AD}=k\overrightarrow{AB}$ thì từ $\overrightarrow{AD}=(-1;3;-1)$, thành phần đầu cho $k=-\frac{1}{2}$. Khi đó thành phần thứ hai của $k\overrightarrow{AB}$ bằng $-1$, còn thành phần tương ứng của $\overrightarrow{AD}$ bằng $3$. Vậy ba điểm không thẳng hàng và tạo thành tam giác $ABD$ (1 điểm). Lấy trung bình cộng tọa độ ba đỉnh trên từng trục, được trọng tâm $\left(\frac{4}{3};\frac{2}{3};1\right)$ (1 điểm).
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv18).
+
+</div>
+
+::::::::
+
+:::::::: {#lg19 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 19 — Ba trường hợp về góc
+:::
+
+a. Ta có $\vec u\cdot\vec v=1\cdot2+2\cdot(-1)+2\cdot0=0$, $|\vec u|=\sqrt{1^2+2^2+2^2}=3$ và $|\vec v|=\sqrt{2^2+(-1)^2+0^2}=\sqrt{5}$ (1 điểm). Cả hai độ dài đều dương, nên với $\theta$ là góc giữa hai vectơ, ta có $\cos\theta=\frac{0}{3\sqrt{5}}=0$. Vậy $\theta=90^\circ$ (1 điểm).
+
+b. Vì $\vec w=-2\vec u$, hai vectơ khác vectơ không và ngược hướng, nên góc giữa chúng bằng $180^\circ$ (1 điểm).
+
+c. Mẫu $|\vec u|\,|\vec0|$ bằng $0$. Vì vậy, công thức cosin không dùng được để xác định một góc giữa hai vectơ trong trường hợp này (1 điểm).
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv19).
+
+</div>
+
+::::::::
+
+:::::::: {#lg20 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 20 — Theo dõi một hành trình
+:::
+
+a. Vectơ dịch chuyển bằng $(6;3;6)$ m. Vì thiết bị đi thẳng đều, chia vectơ dịch chuyển cho $3$ phút để được vectơ vận tốc $(2;1;2)$ m/phút (0,5 điểm). Sau $t$ phút, vectơ dịch chuyển là $t\vec v=(2t;t;2t)$ m. Cộng từng thành phần vào tọa độ ban đầu $(0;1;2)$, ta được $M(t)=(2t;1+t;2+2t)$ với $0\le t\le3$ (1 điểm). Thay $t=2$, được $M(2)=(4;3;6)$ (0,5 điểm).
+
+b. Tốc độ là độ dài vectơ vận tốc, bằng $\sqrt{2^2+1^2+2^2}=3$ m/phút. Nhân tốc độ không đổi với $3$ phút, ta được quãng đường $9$ m (1 điểm). Nếu bỏ giả thiết đi thẳng đều, chia vectơ dịch chuyển $(6;3;6)$ m cho $3$ phút vẫn cho vectơ vận tốc trung bình $(2;1;2)$ m/phút. Hai vị trí và thời gian đi chưa đủ để xác định vị trí trung gian, tốc độ tại từng thời điểm hay quãng đường thực tế (1 điểm).
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv20).
+
+</div>
+
+::::::::
+
+::::::::::
+
+### Ôn lại {#lg-on-lai data-zo-solution-group="true" data-zo-solution-prompts="true"}
+
+:::::::: {#lg21 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 21 — Cộng vectơ và xét quan hệ giữa các điểm
+:::
+
+<!-- zo-section lg21 block-solution-prefix -->
+
+a. Hai vectơ $\overrightarrow{QP}$ và $\overrightarrow{QR}$ cùng bắt đầu tại $Q$ và nằm dọc theo hai cạnh kề. Theo quy tắc hình bình hành, tổng là vectơ theo đường chéo đi từ $Q$ đến đỉnh đối diện $S$, tức là $\overrightarrow{QS}$.
+
+    <figure id="figure-lg-nv21-duong-cheo" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 14.01970em">
+    <img src="hinh/lg_nv21_duong_cheo.svg" width="187" height="102" loading="lazy" alt="Hai mũi tên từ Q đến P và từ Q đến R nằm trên hai cạnh kề. Vectơ tổng QS nằm trên đường chéo của hình bình hành.">
+    <figcaption>
+
+    Hai vectơ có chung điểm đầu $Q$. Đỉnh đối diện là $S$.
+
+    </figcaption>
+    </figure>
+
+b. Lấy trung bình cộng hai tọa độ tương ứng của $A$ và $B$ trên từng trục, ta được trung điểm $(1;0;2)$. Ta có $\overrightarrow{AB}=(4;-4;4)$ và $\overrightarrow{AX}=(6;-6;6)=\frac{3}{2}\overrightarrow{AB}$. Cùng một hệ số nhân được cả ba thành phần, nên hai vectơ cùng phương. Vì chúng có chung điểm đầu $A$, ba điểm $A$, $B$ và $X$ thẳng hàng.
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv21).
+
+</div>
+
+::::::::
+
+:::::::: {#lg22 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 22 — Tam giác và hành trình ngắn
+:::
+
+a. Ta có $\overrightarrow{AB}=(2;0;0)$ và $\overrightarrow{AC}=(0;2;0)$. Mọi bội của $\overrightarrow{AB}$ đều có thành phần thứ hai bằng $0$, còn thành phần thứ hai của $\overrightarrow{AC}$ bằng $2$. Vậy hai vectơ không cùng phương. Vì chúng cùng xuất phát từ $A$, ba điểm $A,B,C$ không thẳng hàng và tạo thành tam giác. Lấy trung bình cộng tọa độ của ba đỉnh trên từng trục, ta được trọng tâm $G\left(\frac{2}{3};\frac{2}{3};1\right)$.
+
+b. Góc $BAC$ là góc giữa $\overrightarrow{AB}$ và $\overrightarrow{AC}$, cùng xuất phát từ $A$. Hai vectơ đều khác vectơ không và $\overrightarrow{AB}\cdot\overrightarrow{AC}=2\cdot0+0\cdot2+0\cdot0=0$, nên góc $BAC$ bằng $90^\circ$. Từ tọa độ $\overrightarrow{AB}$, ta tính được $AB=\sqrt{2^2+0^2+0^2}=2$ m.
+
+c. Vì vật đi thẳng đều, chia vectơ dịch chuyển $\overrightarrow{AC}=(0;2;0)$ m cho $4$ s, ta được vectơ vận tốc $\left(0;\frac{1}{2};0\right)$ m/s. Vectơ này chỉ có một thành phần khác $0$, nên độ dài của nó, tức tốc độ của vật, bằng $\frac{1}{2}$ m/s.
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv22).
+
+</div>
+
+::::::::
+
+:::::::: {#lg23 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 23 — Một đường chéo trong không gian
+:::
+
+<!-- zo-section lg23 block-solution-prefix -->
+
+a. Ba vectơ nối tiếp theo đường đi $A\to B\to C\to C_1$. Điểm đầu là $A$ và điểm cuối là $C_1$, nên tổng bằng $\overrightarrow{AC_1}$.
+
+    <figure id="figure-lg-nv23-duong-cheo" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 12.25570em">
+    <img src="hinh/lg_nv23_duong_cheo.svg" width="163" height="166" loading="lazy" alt="Hình hộp chữ nhật đặt trong hệ trục tại A. Ba vectơ AB, BC và CC₁ biểu diễn từng chặng. Vectơ tổng AC₁ nối điểm đầu A với điểm cuối C₁.">
+    <figcaption>
+
+    Đường đi qua $B$ và $C$ gồm ba chặng dài $1$, $2$ và $2$ m. Vectơ tổng đi theo đường chéo $AC_1$.
+
+    </figcaption>
+    </figure>
+
+b. Nhân vectơ vận tốc $(1;2;2)$ m/phút với $1$ phút, ta được vectơ dịch chuyển $(1;2;2)$ m. Cộng từng thành phần vào tọa độ gốc $A(0;0;0)$, vật đến vị trí $(1;2;2)$. Điểm $C_1$ có cùng tọa độ vì từ $A$ qua $B$, $C$ rồi đến $C_1$, ta đi lần lượt $1$, $2$ và $2$ m theo ba chiều dương. Vậy vật ở $C_1$. Tốc độ là độ dài của vectơ vận tốc, bằng $\sqrt{1^2+2^2+2^2}=3$ m/phút.
+
+c. Hai vectơ $\overrightarrow{AC_1}=(1;2;2)$ và $\overrightarrow{AA_1}=(0;0;2)$ có độ dài lần lượt là $\sqrt{1^2+2^2+2^2}=3$ m và $2$ m, đều dương. Tích vô hướng bằng $1\cdot0+2\cdot0+2\cdot2=4$. Gọi $\theta$ là góc giữa chúng, ta có $\cos\theta=\frac{4}{3\cdot2}=\frac{2}{3}$.
+
+Vì $BC=AD$ và $CC_1=AA_1$, tổng $AB+AD+AA_1$ cũng là $AB+BC+CC_1=1+2+2=5$ m, độ dài đường gấp khúc từ $A$ qua $B$, $C$ rồi tới $C_1$. Đoạn $AC_1$ nối thẳng hai đầu mút. Ba trục vuông góc và dùng cùng một đơn vị nên độ dài $AC_1$ là $\sqrt{1^2+2^2+2^2}=3$ m, như đã tính ở trên.
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv23).
+
+</div>
+
+::::::::
+
+### Ôn nền {#lg-on-nen data-zo-solution-group="true" data-zo-solution-prompts="true"}
+
+:::::::: {#lg24 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 24 — Một góc bù khác
+:::
+
+<!-- zo-section lg24 block-solution-prefix -->
+
+Góc bù với góc $150^\circ$ là $180^\circ-150^\circ=30^\circ$.
+
+Trong [hình nửa đường tròn đơn vị ở Ôn nền](#figure-nua-duong-tron-goc-bu), lấy $\alpha=30^\circ$. Hai điểm $M$ và $N$ lần lượt ứng với góc $30^\circ$ và $150^\circ$. Chúng đối xứng qua trục tung nên có hoành độ đối nhau. Vì cosin là hoành độ, ta có $\cos150^\circ=-\cos30^\circ=-\frac{\sqrt{3}}{2}$.
+
+Hai vectơ đều khác vectơ không nên độ dài của chúng dương. Nhân hai độ dài với $\cos150^\circ<0$, ta được tích vô hướng âm.
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv24).
+
+</div>
+
+::::::::
+
+:::::::: {#lg25 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 25 — Một hộp có kích thước khác
+:::
+
+<!-- zo-section lg25 block-solution-prefix -->
+
+Từ gốc $A$, đi đến $D$ theo chiều dương trục thứ hai một đoạn $AD=5$ đơn vị. Sau đó đi từ $D$ đến $D_1$ theo chiều dương trục thứ ba. Hai cạnh bên $DD_1$ và $AA_1$ bằng nhau nên chặng này dài $3$ đơn vị. Tọa độ thứ nhất giữ nguyên bằng $0$, do đó $D_1(0;5;3)$.
+
+Hai cạnh $AD$ và $DD_1$ là hai cạnh kề của mặt chữ nhật $ADD_1A_1$, nên tam giác $ADD_1$ vuông tại $D$. Áp dụng định lí Pythagore, ta được $AD_1=\sqrt{AD^2+DD_1^2}=\sqrt{5^2+3^2}=\sqrt{34}$ theo đơn vị độ dài của đề.
+
+<figure id="figure-lg-nv25-mat-ben" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 12.56130em">
+<img src="hinh/lg_nv25_mat_ben.svg" width="167" height="169" loading="lazy" alt="Hình hộp chữ nhật, với đoạn AD₁ là đường chéo của mặt ADD₁A₁. Hệ trục đặt tại A.">
+<figcaption>
+
+Đường chéo $AD_1$ nằm trong mặt chữ nhật $ADD_1A_1$, với $AD=5$ và $DD_1=3$.
+
+</figcaption>
+</figure>
+
+Vectơ $\overrightarrow{AB}$ cùng hướng với vectơ đơn vị $\vec i$ của trục thứ nhất. Vì $AB=2$ đơn vị nên $\overrightarrow{AB}=2\vec i$. Vectơ này có độ dài $2$, còn $\vec i$ có độ dài $1$.
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv25).
+
+</div>
+
+::::::::
+
+### Sửa lỗi {#lg-sua-loi data-zo-solution-group="true" data-zo-solution-prompts="true"}
+
+:::::::: {#lg26 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 26 — Hướng trong hình chữ nhật
+:::
+
+<!-- zo-section lg26 block-solution-prefix -->
+
+Hai cạnh đối $KL$ và $MN$ có cùng độ dài, nhưng $\overrightarrow{KL}$ và $\overrightarrow{MN}$ ngược hướng. Đẳng thức đúng là $\overrightarrow{KL}=\overrightarrow{NM}=-\overrightarrow{MN}$. Để nối đuôi, thay $\overrightarrow{MN}$ bằng $\overrightarrow{LK}$. Đi từ $K$ đến $L$ rồi trở về $K$, nên $\overrightarrow{KL}+\overrightarrow{MN}=\overrightarrow{KK}=\vec0$.
+
+<figure id="figure-lg-nv26-nguoc-huong" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 13.62160em">
+<img src="hinh/lg_nv26_nguoc_huong.svg" width="182" height="98" loading="lazy" alt="Trên hình chữ nhật KLMN, mũi tên từ K đến L hướng sang phải và mũi tên từ M đến N hướng sang trái.">
+<figcaption>
+
+Hai mũi tên trên hai cạnh đối dài bằng nhau và chỉ hai chiều ngược nhau.
+
+</figcaption>
+</figure>
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv26).
+
+</div>
+
+::::::::
+
+:::::::: {#lg27 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 27 — Ghép vectơ và phân biệt độ dài
+:::
+
+<!-- zo-section lg27 block-solution-prefix -->
+
+a. Ghép đường đi qua $P$, ta được $\overrightarrow{QR}=\vec v-\vec u$ và $\overrightarrow{QS}=\vec w-\vec u$. Hiệu bằng $(\vec v-\vec u)-(\vec w-\vec u)=\vec v-\vec w=\overrightarrow{SR}$. Để kiểm tra chiều, đổi phép trừ $\overrightarrow{QS}$ thành phép cộng với $\overrightarrow{SQ}$. Nối $\overrightarrow{SQ}$ với $\overrightarrow{QR}$ được đường $S\to Q\to R$, nên vectơ hiệu đi từ $S$ đến $R$. Mũi tên $\overrightarrow{RS}$ đi theo chiều ngược lại.
+
+    <figure id="figure-lg-nv27-tu-dien" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 13.35870em">
+    <img src="hinh/lg_nv27_tu_dien.svg" width="178" height="143" loading="lazy" alt="Tứ diện PQRS với ba cạnh từ P đến Q, R và S. Tam giác QRS là mặt chứa đường đi đang xét.">
+    <figcaption>
+
+    Mặt $QRS$ là phần tách ra để đọc chiều các mũi tên trong hình tiếp theo.
+
+    </figcaption>
+    </figure>
+
+    <figure id="figure-lg-nv27-hieu" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 12.08170em">
+    <img src="hinh/lg_nv27_hieu.svg" width="161" height="107" loading="lazy" alt="Hai mũi tên nối đuôi từ S đến Q rồi từ Q đến R. Vectơ tổng SR nối điểm đầu S với điểm cuối R.">
+    <figcaption>
+
+    Vì $\overrightarrow{SQ}=-\overrightarrow{QS}$ nên hiệu $\overrightarrow{QR}-\overrightarrow{QS}$ bằng tổng $\overrightarrow{SQ}+\overrightarrow{QR}$. Trên hình, tổng đó là $\overrightarrow{SR}$.
+
+    </figcaption>
+    </figure>
+
+b. Tổng hai vectơ dịch chuyển là $(2;3)$ m. Quãng đường bằng tổng độ dài hai chặng, tức là $2+3=5$ m. Hai chặng vuông góc nên đoạn nối điểm đầu với điểm cuối là cạnh huyền của tam giác vuông có hai cạnh góc vuông dài $2$ m và $3$ m. Độ dài dịch chuyển bằng $\sqrt{13}$ m.
+
+    <figure id="figure-lg-nv27-quang-duong" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 7.90290em">
+    <img src="hinh/lg_nv27_quang_duong.svg" width="105" height="110" loading="lazy" alt="Hai chặng vuông góc dài 2 và 3 mét. Đoạn nối hai đầu hành trình là cạnh huyền, dài căn 13 mét.">
+    <figcaption>
+
+    Quãng đường đo theo hai cạnh góc vuông. Độ dài dịch chuyển đo theo cạnh huyền.
+
+    </figcaption>
+    </figure>
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv27).
+
+</div>
+
+::::::::
+
+:::::::: {#lg32 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 28 — Độ dài khi đổi chiều và nhân ba
+:::
+
+Bạn nhận đúng hướng: hệ số $-3$ âm nên $\vec v$ ngược hướng với $\vec u$. Khi tính độ dài, dùng trị tuyệt đối của hệ số. Ta có $|\vec u|=\sqrt{1^2+(-2)^2+2^2}=3$ và $|\vec v|=|-3|\cdot3=9$.
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv32).
+
+</div>
+
+::::::::
+
+:::::::: {#lg33 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 29 — Hai mũi tên ở hai vị trí
+:::
+
+<!-- zo-section lg33 block-solution-prefix -->
+
+Tọa độ của $\overrightarrow{AB}$ là $(-1-(-4);-1-1)=(3;-2)$. Tọa độ của $\overrightarrow{CD}$ là $(5-2;1-3)=(3;-2)$. Sau khi tịnh tiến về chung điểm đầu $O$, cả hai mũi tên cùng kết thúc tại $M(3;-2)$ và chồng khít. Chúng biểu diễn cùng một vectơ, nên ý kiến của bạn sai.
+
+[Hình tịnh tiến hai vectơ về chung gốc trong Bài học](#figure-vecto-hai-vi-tri) minh họa cùng cách làm với một bộ tọa độ khác.
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv33).
+
+</div>
+
+::::::::
+
+:::::::: {#lg28 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 30 — Phân biệt điểm và vectơ trong hộp
+:::
+
+<!-- zo-section lg28 block-solution-prefix -->
+
+a. Hai điểm $D$ và $C$ nằm trong mặt đáy $Oxy$, nên $D(0;2;0)$ và $C(3;2;0)$. Từ $B(3;0;0)$ đến $B_1$ và từ $C$ đến $C_1$, ta đều đi thêm $6$ đơn vị theo chiều dương trục thứ ba. Do đó $B_1(3;0;6)$ và $C_1(3;2;6)$. Hai điểm $C$ và $C_1$ cùng có hình chiếu là $C(3;2;0)$, nhưng cao độ lần lượt bằng $0$ và $6$, nên chúng là hai điểm khác nhau.
+
+   Tọa độ $C_1$ cho biết vị trí so với gốc $A$. Để tính vectơ đi từ $D$ đến $C_1$, lấy tọa độ cuối trừ tọa độ đầu, được $\overrightarrow{DC_1}=(3-0;2-2;6-0)=(3;0;6)$. Bộ tọa độ này trùng với tọa độ $B_1$ vì $\overrightarrow{DC_1}=\overrightarrow{AB_1}$ và $A$ là gốc.
+
+    <figure id="figure-lg-nv30-chieu-hinh-hop" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 12.17230em">
+    <img src="hinh/lg_nv30_chieu_hinh_hop.svg" width="162" height="230" loading="lazy" alt="Điểm C là hình chiếu vuông góc của C₁ trên mặt đáy của hình hộp. Hai vectơ DC₁ và AB₁ có cùng hướng và cùng độ dài.">
+    <figcaption>
+
+    Chọn $A$ làm gốc tọa độ, mặt đáy nằm trong mặt phẳng $Oxy$. Điểm $C$ là hình chiếu vuông góc của $C_1$ trên mặt phẳng $Oxy$. Hai vectơ $\overrightarrow{DC_1}$ và $\overrightarrow{AB_1}$ bằng nhau.
+
+    </figcaption>
+    </figure>
+
+b. Vectơ $\overrightarrow{AB}$ hướng theo chiều dương của trục thứ nhất và dài $3$ đơn vị. Vì vậy $\overrightarrow{AB}=3\vec i$.
+
+c. Trong một hình hộp bất kì, ba cạnh tại cùng một đỉnh có thể tạo các góc khác $90^\circ$. Chỉ đặt ba trục vuông góc theo các cạnh đó khi có căn cứ rằng chúng vuông góc từng đôi.
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv28).
+
+</div>
+
+::::::::
+
+:::::::: {#lg29 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 31 — Hệ số chung và một tam giác khác
+:::
+
+a. Muốn có $\vec v=k\vec u$, thành phần thứ hai phải thỏa $-4=2k$, nên $k=-2$. Với hệ số này, $-2\vec u=(0;-4;6)=\vec v$. Cả ba thành phần đều khớp, kể cả thành phần đầu vì $0=(-2)\cdot0$. Hai vectơ khác vectơ không, cùng phương và ngược hướng vì hệ số âm.
+
+b. Ta có $\overrightarrow{AB}=(0;2;-3)$ và $\overrightarrow{AC}=(0;1;1)$. Nếu $\overrightarrow{AC}=k\overrightarrow{AB}$ thì thành phần thứ hai cho $k=\frac{1}{2}$. Khi đó thành phần thứ ba của $k\overrightarrow{AB}$ bằng $-\frac{3}{2}$, khác thành phần thứ ba của $\overrightarrow{AC}$ là $1$. Vậy ba điểm không thẳng hàng và tạo thành tam giác $ABC$. Lấy trung bình cộng tọa độ của $B$ và $C$, được trung điểm $BC$ là $\left(0;\frac{3}{2};-1\right)$. Lấy trung bình cộng tọa độ của ba đỉnh $A,B,C$, được trọng tâm $\left(0;1;-\frac{2}{3}\right)$.
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv29).
+
+</div>
+
+::::::::
+
+:::::::: {#lg34 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 32 — Cộng ba vectơ từ một đỉnh của hình hộp xiên
+:::
+
+<!-- zo-section lg34 block-solution-prefix -->
+
+Vì $CBAD$ là hình bình hành nên $\overrightarrow{CB}+\overrightarrow{CD}=\overrightarrow{CA}$. Hai vectơ theo cạnh bên cùng hướng từ đáy dưới lên đáy trên và cùng độ dài, nên $\overrightarrow{CC_1}=\overrightarrow{AA_1}$. Nối hai mũi tên theo đường $C$ qua $A$ đến $A_1$, ta được $\overrightarrow{CA}+\overrightarrow{AA_1}=\overrightarrow{CA_1}$. Cả hai bước ghép đều dùng được khi các cạnh hình hộp không vuông góc từng đôi.
+
+<figure id="figure-lg-nv32-hinh-hop-xien" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 15.71310em">
+<img src="hinh/lg_nv32_hinh_hop_xien.svg" width="210" height="157" loading="lazy" alt="Hình hộp xiên có ba mũi tên xuất phát từ C đến B, D và C₁. Vectơ tổng CA₁ đi theo đường chéo của hình hộp.">
+<figcaption>
+
+Ghép hai cạnh đáy từ $C$ cho đường chéo $CA$, rồi nối từ $A$ lên $A_1$.
+
+</figcaption>
+</figure>
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv34).
+
+</div>
+
+::::::::
+
+:::::::: {#lg35 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 33 — Hai tam giác vuông để tính một đường chéo
+:::
+
+<!-- zo-section lg35 block-solution-prefix -->
+
+<figure id="figure-lg-nv33-hinh-hop" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 10.14110em">
+<img src="hinh/lg_nv33_hinh_hop.svg" width="135" height="270" loading="lazy" alt="Hình hộp chữ nhật đủ tám đỉnh. Đường đi A, B, C, C₁ theo ba cạnh dài lần lượt 4, 3, 12 cm. Hình có đường chéo đáy AC và đường chéo khối AC₁.">
+<figcaption>
+
+Trong hình hộp, đường đi qua $A$, $B$, $C$, $C_1$ theo ba cạnh dài lần lượt $4$, $3$ và $12$ cm. Đường chéo cần tính là $AC_1$.
+
+</figcaption>
+</figure>
+
+Tổng $19$ cm là độ dài đường đi từ $A$ qua $B$ và $C$ đến $C_1$. Tam giác $ABC$ vuông tại $B$, có cạnh huyền $AC=\sqrt{4^2+3^2}=5$ cm. Cạnh $CC_1$ vuông góc với mặt đáy nên $CC_1\perp AC$. Tam giác $ACC_1$ vuông tại $C$, có cạnh huyền $AC_1=\sqrt{5^2+12^2}=13$ cm.
+
+<figure id="figure-lg-nv33-hai-tam-giac" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 16.23370em">
+<img src="hinh/lg_nv33_hai_tam_giac.svg" width="216" height="96" loading="lazy" alt="Hai tam giác trải phẳng dọc theo cạnh chung AC. Tam giác ABC vuông tại B có hai cạnh góc vuông dài 4 và 3 cm. Tam giác ACC₁ vuông tại C có cạnh CC₁ dài 12 cm.">
+<figcaption>
+
+Hai tam giác trải phẳng dọc theo cạnh chung $AC$. Các độ dài trên hình tính bằng xentimét.
+
+</figcaption>
+</figure>
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv35).
+
+</div>
+
+::::::::
+
+:::::::: {#lg30 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 34 — Góc giữa hai vectơ
+:::
+
+<!-- zo-section lg30 block-solution-prefix -->
+
+a. Ta có $|\vec u|=\sqrt{2^2+0^2+0^2}=2$, $|\vec v|=\sqrt{(-1)^2+\left(\sqrt{3}\right)^2+0^2}=2$ và $\vec u\cdot\vec v=2\cdot(-1)+0\cdot\sqrt{3}+0\cdot0=-2$. Hai độ dài đều dương, nên cosin của góc giữa chúng là $\frac{-2}{2\cdot2}=-\frac{1}{2}$. Vậy góc giữa hai vectơ bằng $120^\circ$.
+
+    <figure id="figure-lg-nv34-goc-tu" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 8.83950em">
+    <img src="hinh/lg_nv34_goc_tu.svg" width="118" height="82" loading="lazy" alt="Vectơ u hướng sang phải và tạo góc 120 độ với vectơ v hướng chếch lên trái.">
+    <figcaption class="visually-hidden">Góc ban đầu giữa hai vectơ.</figcaption>
+    </figure>
+
+b. Đảo chiều mũi tên $\vec u$ giữ nguyên độ dài và làm tích vô hướng đổi dấu: $(-\vec u)\cdot\vec v=-(\vec u\cdot\vec v)=2$. Cosin đổi từ $-\frac{1}{2}$ sang $\frac{1}{2}$, nên góc tù $120^\circ$ trở thành góc nhọn $60^\circ$.
+
+    <figure id="figure-lg-nv34-dao-chieu" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 6.75960em">
+    <img src="hinh/lg_nv34_dao_chieu.svg" width="90" height="82" loading="lazy" alt="Vectơ v giữ nguyên hướng chếch lên trái. Vectơ đối của u hướng sang trái và tạo với v góc 60 độ.">
+    <figcaption>
+
+    Giữ nguyên $\vec v$ và đảo chiều $\vec u$ thì góc $120^\circ$ đổi thành $60^\circ$.
+
+    </figcaption>
+    </figure>
+
+c. Khi thay $\vec u$ bằng $\vec0$, mẫu $|\vec0|\,|\vec v|$ bằng $0$. Vì vậy, công thức cosin không dùng được để xác định góc giữa $\vec0$ và $\vec v$.
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv30).
+
+</div>
+
+::::::::
+
+:::::::: {#lg31 .r1-details .r1-solution .zo-learning-solution}
+::: {.r1-summary .zo-learning-summary}
+Nhiệm vụ 35 — Hai cách mô tả chuyển động
+:::
+
+<!-- zo-section lg31 block-solution-prefix -->
+
+a. Vectơ dịch chuyển là $(4;0;3)$ m. Vì vật đi thẳng đều, chia vectơ dịch chuyển cho $5$ s, ta được vectơ vận tốc $\vec v=\left(\frac{4}{5};0;\frac{3}{5}\right)$ m/s. Tốc độ là độ dài của vectơ này, bằng $1$ m/s. Quãng đường trong $5$ s bằng $5$ m.
+
+   Sau $t$ giây, cộng từng thành phần của vectơ dịch chuyển $t\vec v$ vào tọa độ ban đầu $(-1;0;2)$, ta được $M(t)\left(-1+\frac{4}{5}t;0;2+\frac{3}{5}t\right)$ với $0\le t\le5$. Thay $t=2$, được $M(2)\left(\frac{3}{5};0;\frac{16}{5}\right)$.
+
+   Nếu bỏ giả thiết chuyển động thẳng đều, hai đầu mút vẫn cho vectơ dịch chuyển $(4;0;3)$ m và độ dài dịch chuyển $5$ m. Chia vectơ dịch chuyển cho $5$ s, ta vẫn tính được vectơ vận tốc trung bình $\left(\frac{4}{5};0;\frac{3}{5}\right)$ m/s. Các dữ kiện đó chưa đủ để xác định vị trí sau $2$ s, tốc độ tại từng thời điểm hoặc quãng đường thực tế.
+
+b. Trong tình huống thứ nhất, vận tốc tổng hợp là $(1;0;0)$ m/s. Sau $4$ s, vật đến $(4;0;0)$. Cả quãng đường và độ dài dịch chuyển đều bằng $4$ m.
+
+   Trong tình huống thứ hai, vật đi $4$ m đến $(4;0;0)$ rồi đi ngược lại $2$ m đến $(2;0;0)$. Quãng đường bằng $4+2=6$ m. Độ dài dịch chuyển bằng $2$ m vì vị trí cuối cách gốc $2$ m.
+
+    <figure id="figure-lg-nv35-quay-lai" class="zo-geometry-figure" data-zo-role="context-illustration" style="--figure-width: 13.77720em">
+    <img src="hinh/lg_nv35_quay_lai.svg" width="184" height="235" loading="lazy" alt="Hai sơ đồ có cùng thang đo. Sơ đồ trên có một mũi tên từ 0 đến điểm cuối 4. Sơ đồ dưới có chặng 1 từ 0 đến 4 rồi chặng 2 quay về điểm cuối 2.">
+    <figcaption>
+
+    Sau $4$ giây, vị trí cuối ở tình huống 1 là $x=4$, còn ở tình huống 2 là $x=2$. Vị trí $x=4$ trong tình huống 2 là chỗ đổi chiều.
+
+    </figcaption>
+    </figure>
+
+<!-- /zo-section -->
+
+<div class="zo-answer-return answer-link">
+
+[Xem đề bài](#nv31).
+
+</div>
+
+Sau câu xác nhận, trở lại đúng ngữ cảnh đã gọi: [sau Luyện tập](#sua-sau-luyen-tap), [sau Kiểm tra](#sua-sau-kiem-tra), [sau Ôn lại](#sua-sau-on-lai). Không thay bài làm ban đầu bằng lời giải đã đọc.
+
+::::::::
+
+## Tài liệu {#nguon}
+
+::: {#tai-lieu-doi-chieu}
+<!-- zo-section tai-lieu-doi-chieu lesson-intro -->
+
+- **Chương trình giáo dục phổ thông môn Toán.** Bộ Giáo dục và Đào tạo, 2018. Đối chiếu yêu cầu cần đạt về vectơ, tọa độ và tích vô hướng ở lớp 10 (trang 82–83), vectơ và hệ trục tọa độ trong không gian ở lớp 12 (trang 108).
+- **Toán 10, tập một — Kết nối tri thức với cuộc sống.** Nhà xuất bản Giáo dục Việt Nam, bản quyền năm 2022. Bản PDF mang mã G1HHXT001h26.
+  - **Bài 5–6.** Đối chiếu giá trị lượng giác của một góc và định lí cosin, hai kiến thức dùng khi giải thích công thức tích vô hướng trong Bài học. Trang in 34–39 (trang PDF 35–40).
+  - **Bài 7–9.** Đối chiếu cách nhận biết hướng và độ dài của vectơ, cách cộng, trừ và nhân vectơ với một số. Trang in 46–59 (trang PDF 47–60).
+  - **Bài 10–11.** Đối chiếu tọa độ vectơ, độ dài, góc và tích vô hướng trong mặt phẳng. Trang in 60–70 (trang PDF 61–71).
+- **Toán 11, tập một — Kết nối tri thức với cuộc sống.** Nhà xuất bản Giáo dục Việt Nam, bản mẫu tháng 11/2022.
+  - **Bài 13, Hai mặt phẳng song song.** Đối chiếu phần hình lăng trụ và hình hộp, nhất là cách nhận biết các cạnh song song và bằng nhau. Trang in 92–94 (trang PDF 93–95).
+- **Toán 11, tập hai — Kết nối tri thức với cuộc sống.** Nhà xuất bản Giáo dục Việt Nam, bản mẫu tháng 11/2022.
+  - **Bài 22, Hai đường thẳng vuông góc.** Đối chiếu cách xác định góc giữa hai đường thẳng trong không gian. Trang in 28–29 (trang PDF 29–30).
+- **Toán 12, tập một — Kết nối tri thức với cuộc sống.** Nhà xuất bản Giáo dục Việt Nam, bản mẫu tháng 1/2024.
+  - **Bài 6.** Đối chiếu các phép toán vectơ trong không gian, trong đó có quy tắc hình hộp và tích vô hướng. Trang in 45–59 (trang PDF 47–61).
+  - **Bài 7.** Đối chiếu cách đọc tọa độ điểm và vectơ theo hệ trục trong không gian. Trang in 60–66 (trang PDF 62–68).
+  - **Bài 8.** Đối chiếu cách tính tọa độ, độ dài và góc bằng các thành phần của vectơ, cùng các bài toán vận dụng. Trang in 67–72 (trang PDF 69–74).
+- **Toán 12, sách giáo viên — Kết nối tri thức với cuộc sống.** Nhà xuất bản Giáo dục Việt Nam, 2024.
+  - **Chương II.** Tham khảo cách ôn phép toán vectơ trong mặt phẳng trước khi học phép toán tương ứng trong không gian. Trang in 82 (trang PDF 83).
+
+ZO Math biên soạn các ví dụ, nhiệm vụ, lời giải và hình minh họa.
+
+<!-- /zo-section -->
+:::
+
+::::::::::::

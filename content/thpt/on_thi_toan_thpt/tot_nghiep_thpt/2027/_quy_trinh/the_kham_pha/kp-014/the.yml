@@ -1,0 +1,32 @@
+topic: r3_g07
+source:
+  anchor: ti-so
+  label: 2.2. Tỉ số nào được bảo toàn?
+  presentation: restatement
+  problem: |-
+    Trong một phép chiếu song song, gọi $A',M',B'$ lần lượt là ảnh của $A,M,B$. Giả sử $M$ là trung điểm của $AB$ và $AB$ không cùng phương chiếu. Tỉ số $\frac{A'M'}{M'B'}$ có bằng $\frac{AM}{MB}$ không? Điểm $M'$ có còn là trung điểm của $A'B'$ không?
+reading: ti-so
+focus: Trung điểm qua phép chiếu song song
+image: tai_nguyen/hinh-the.svg
+alt: Hình chữ nhật và ảnh là một hình bình hành xiên. Dấu M trên cạnh AB tương ứng với dấu M′ trên cạnh A′B′.
+scenario: Phép chiếu song song biến hình chữ nhật $ABCD$ thành hình bình hành $A'B'C'D'$ không có góc vuông. Gọi $M$ là trung điểm của $AB$.
+question: Ảnh $M'$ còn là trung điểm của $A'B'$ không?
+image_width_em: 23.2
+exploration:
+  type: investigation
+  lead: Phép chiếu song song biến hình chữ nhật $ABCD$ thành hình bình hành $A'B'C'D'$ không có góc vuông. Gọi $M$ là trung điểm của $AB$.
+  observe: Góc vuông của tấm bìa đã thay đổi. Muốn biết $M'$ có còn ở chính giữa, ta cần so sánh hai đoạn nào?
+  first: |-
+    **Trước hết, $M'$ ở đâu?**
+
+    Ảnh là một hình bình hành nên $A'$ và $B'$ phân biệt. Cạnh $AB$ không cùng phương chiếu. Phép chiếu song song giữ thứ tự các điểm trên cạnh này, nên $M'$ nằm giữa $A'$ và $B'$.
+  second: |-
+    **Hai đoạn có còn bằng nhau?**
+
+    Trên cùng một đường thẳng, tỉ số độ dài hai đoạn được giữ nguyên. Vì $AM=MB$ nên $\frac{A'M'}{M'B'}=\frac{AM}{MB}=1$.
+
+    Vậy $A'M'=M'B'$.
+  conclusion: '**$M''$ vẫn là trung điểm của $A''B''$.** Điều quyết định là thứ tự và tỉ số trên một đường thẳng, dù góc vuông đã mất.'
+resources:
+  - title: Nguồn hình học
+    path: tai_nguyen/hinh-the.yml

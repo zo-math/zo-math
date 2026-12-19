@@ -1,11 +1,54 @@
 """Semantic reading papers for independent R1 tasks; no output I/O."""
-from bs4 import Tag
+import re
+
+from bs4 import BeautifulSoup, Tag
 
 # Local foundation confirmations stay inside their complete resource. Guided
 # prompts stay with the knowledge they introduce, rather than becoming a route.
 FUNCTIONS = {"function.warmup", "function.self_check", "function.practice",
              "function.test", "function.review", "function.remediation",
              "function.transfer", "function.integration", "function.confirmation"}
+ACTIVITY_TITLE = re.compile(r'(?:Nhiệm vụ|Ví dụ|Điểm dừng)\s+\d+\b')
+
+
+def project_activity_titles(text):
+    """Keep activity names and anchors while reserving heading tags for sections."""
+    document = BeautifulSoup(text, 'html.parser')
+    reader = document.select_one('.reader-content[data-r1-code]')
+    counts = {'titles': 0, 'comparisons': 0}
+    if reader is None or not re.match(r'R[1-8]-', reader['data-r1-code']):
+        return text, counts
+    offsets = [0, *(match.end() for match in re.finditer('\n', text))]
+    edits = []
+    for title in reader.select('h2, h3, h4, h5, h6'):
+        if not ACTIVITY_TITLE.match(title.get_text(' ', strip=True)):
+            continue
+        start = offsets[title.sourceline - 1] + title.sourcepos
+        opening = re.match(r'''<h[2-6]\b(?:[^>"']|"[^"]*"|'[^']*')*>''', text[start:])
+        body_start = start + opening.end()
+        close = f'</{title.name}>'
+        end = text.index(close, body_start)
+        contents = text[body_start:end]
+        title.name = 'span' if title.find_parent('summary') else 'p'
+        title.attrs.pop('role', None)
+        title.attrs.pop('aria-level', None)
+        title['class'] = list(dict.fromkeys([*title.get('class', []), 'zo-activity-title']))
+        attrs = str(title).split('>', 1)[0] + '>'
+        edits.append((start, end + len(close),
+                      attrs + '<strong class="zo-activity-label">' + contents + f'</strong></{title.name}>'))
+        counts['titles'] += 1
+    for summary in reader.select('details:not(.zo-activity-comparison) > summary'):
+        if not re.match(r'Đối chiếu\b', summary.get_text(' ', strip=True)):
+            continue
+        details = summary.parent
+        start = offsets[details.sourceline - 1] + details.sourcepos
+        opening = re.match(r'''<details\b(?:[^>"']|"[^"]*"|'[^']*')*>''', text[start:])
+        details['class'] = [*details.get('class', []), 'zo-activity-comparison']
+        edits.append((start, start + opening.end(), str(details).split('>', 1)[0] + '>'))
+        counts['comparisons'] += 1
+    for start, end, replacement in sorted(edits, reverse=True):
+        text = text[:start] + replacement + text[end:]
+    return text, counts
 
 def owners(root, binding):
     result = []
@@ -48,6 +91,10 @@ def apply(document, binding):
         pending = []
         first = None
         for node in list(container.find_all(recursive=False)):
+            # A disclosure label belongs directly to details. It is a control,
+            # not a separate reading paper before the independent tasks inside.
+            if container.name == 'details' and node.name == 'summary':
+                continue
             hits = count(node)
             if not hits:
                 pending.append(node)
@@ -70,7 +117,9 @@ def apply(document, binding):
                 for item in reversed(prefix):
                     child_first.insert(0,item.extract())
             first = first or child_first
-        if pending:
+        # Keep hidden compatibility anchors, but do not give them empty papers.
+        if pending and not all(node.has_attr("hidden") and not node.get_text(strip=True)
+                               and not node.select_one("a,button,img,table,input") for node in pending):
             tail = paper(pending)
             first = first or tail
         return first
@@ -81,6 +130,40 @@ def apply(document, binding):
         old.attrs.pop("data-reading-reason",None)
         partition(old)
     require(document, binding)
+
+def separate_practice_stage_headings(root, document):
+    """Keep an opted-in group heading outside its first task frame."""
+    aid = getattr(root, "attrs", {}).get("id")
+    practice = root if aid == "phieu-luyen" else root.find(id="phieu-luyen")
+    review = root if aid == "on-lai" else root.find(id="on-lai")
+    views = [(practice, "stage:")]
+    if review and review.select_one('[data-zo-review-layout="practice"]'):
+        views.append((review, "round:"))
+    for view, prefix in views:
+        if view is None:
+            continue
+        for group in view.find_all("section", recursive=False):
+            if not group.get("data-zo-context", "").startswith(prefix):
+                continue
+            # The practice-style review marker already opts in each round.
+            # Legacy rounds can carry their semantic data-zo-context without
+            # the extra opt-in used by Luyen tap stages.
+            if prefix == "stage:" and group.get("data-zo-outline-group") != "true":
+                continue
+            misplaced = group.select(":scope > [data-zo-type=task] > .reading-region > h3")
+            if not misplaced:
+                continue
+            if len(misplaced) != 1 or misplaced[0].get("data-anchor-id") not in (None, group.get("id")):
+                raise ValueError("Activity group heading has an unexpected owner: " + str(group.get("id")))
+            heading = misplaced[0]
+            task = heading.parent.parent
+            paper = document.new_tag("div", attrs={
+                "class": "reading-region",
+                "data-reading-reason": ("Practice stage heading separate from the first exercise."
+                                        if prefix == "stage:" else "Review round heading separate from its task."),
+            })
+            task.insert_before(paper)
+            paper.append(heading.extract())
 
 def require(document, binding):
     root = document.select_one(".reader-content")

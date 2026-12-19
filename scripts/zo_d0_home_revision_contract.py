@@ -6,6 +6,17 @@ def review_for(path,root):
     root=Path(root).resolve();path=Path(path).resolve()
     allowed={root/'content/thpt/on_thi_toan_thpt/hoc_lieu/d0/index.qmd':'d0',root/'content/thpt/on_thi_toan_thpt/tot_nghiep_thpt/2027/index.qmd':'home'}
     if path not in allowed:return None
+    records = path.parent / '_quy_trinh/ho_so'
+    active = records / 'doi_chieu_nguon_hien_hanh.json'
+    if active.is_file():
+        review = json.loads(active.read_text(encoding='utf-8'))
+        package = allowed[path]
+        revision = 'INTEGRATION-R01-R20-20261103' if package == 'home' else 'R01-DOT08'
+        if (review.get('package') != package or review.get('revision') != revision
+                or review.get('owner_HTML_acceptance') is not False
+                or review.get('status') != 'source_reviewed_not_rendered'):
+            raise ValueError('Invalid active D0/Home source review')
+        return review
     current=path.parent/'_quy_trinh/ho_so/integration_r01_r20_editorial_review.json'
     if allowed[path]=='home' and current.is_file():
         review=json.loads(current.read_text(encoding='utf-8'))

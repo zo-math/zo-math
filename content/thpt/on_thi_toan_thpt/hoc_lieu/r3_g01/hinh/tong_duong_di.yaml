@@ -1,0 +1,120 @@
+id: R3G01-CHAIN-SUM
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: A
+  coordinates:
+  - 0
+  - 0
+- id: B
+  coordinates:
+  - 3.8
+  - 0
+- id: C
+  coordinates:
+  - 2.7
+  - 2.2
+- id: ABTip
+  coordinates:
+  - 3.7
+  - 0.0
+  draw: false
+- id: ABLeft
+  coordinates:
+  - 3.45
+  - -0.105
+  draw: false
+- id: ABRight
+  coordinates:
+  - 3.45
+  - 0.105
+  draw: false
+- id: BCTip
+  coordinates:
+  - 2.744721
+  - 2.110557
+  draw: false
+- id: BCLeft
+  coordinates:
+  - 2.95044
+  - 1.933908
+  draw: false
+- id: BCRight
+  coordinates:
+  - 2.76261
+  - 1.839993
+  draw: false
+- id: ACTip
+  coordinates:
+  - 2.622477
+  - 2.136833
+  draw: false
+- id: ACLeft
+  coordinates:
+  - 2.494993
+  - 1.897515
+  draw: false
+- id: ACRight
+  coordinates:
+  - 2.362342
+  - 2.060314
+  draw: false
+objects:
+- type: segment
+  endpoints:
+  - A
+  - B
+  role: visible
+- type: segment
+  endpoints:
+  - ABTip
+  - ABLeft
+  role: visible
+- type: segment
+  endpoints:
+  - ABTip
+  - ABRight
+  role: visible
+- type: segment
+  endpoints:
+  - B
+  - C
+  role: visible
+- type: segment
+  endpoints:
+  - BCTip
+  - BCLeft
+  role: visible
+- type: segment
+  endpoints:
+  - BCTip
+  - BCRight
+  role: visible
+- type: segment
+  endpoints:
+  - A
+  - C
+  role: emphasized
+- type: segment
+  endpoints:
+  - ACTip
+  - ACLeft
+  role: emphasized
+- type: segment
+  endpoints:
+  - ACTip
+  - ACRight
+  role: emphasized
+labels:
+- target: A
+  text: $A$
+  anchor: below left=3pt and 3pt
+  mask: none
+- target: B
+  text: $B$
+  anchor: below right=3pt and 3pt
+  mask: none
+- target: C
+  text: $C$
+  anchor: above=5pt
+  mask: none

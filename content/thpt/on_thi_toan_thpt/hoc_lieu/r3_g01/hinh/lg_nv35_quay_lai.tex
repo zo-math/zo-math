@@ -1,0 +1,32 @@
+\input{lg_figures.tex}
+\newcommand{\PositionRuler}{%
+  \draw[coordinate axis] (-.2,0)--(4.63,0) node[point label,right] {$x$};
+  \foreach \x in {0,2,4} {
+    \draw[edge line] (\x,-.05)--(\x,.05);
+    \node[point label,below=2pt] at (\x,0) {$\x$};
+  }
+}
+\begin{document}
+\begin{tikzpicture}[x=.78cm]
+  \node[note label,anchor=west] at (0,1.72) {Tình huống 1: đi theo một chiều};
+  \PositionRuler
+  \draw[guide] (0,0)--(0,.62) (4,0)--(4,.62);
+  \draw[result] (0,.62)--(4,.62);
+  \node[dot] at (0,.62) {};
+  \node[dot] at (4,.62) {};
+  \node[note label,above=4pt] at (4,.62) {Điểm cuối};
+  \begin{scope}[yshift=-3.65cm]
+    \node[note label,anchor=west] at (0,2.17) {Tình huống 2: đi tới rồi quay lại};
+    \PositionRuler
+    \draw[guide] (0,0)--(0,1.42) (2,0)--(2,.54) (4,0)--(4,.54);
+    \draw[vector] (0,1.42)--(4,1.42);
+    \draw[annotation leader] (4,1.42)--(4,.54);
+    \draw[result] (4,.54)--(2,.54);
+    \foreach \x/\y in {0/1.42,4/1.42,4/.54,2/.54}
+      \node[dot] at (\x,\y) {};
+    \node[note label,above=2pt] at (1.6,1.42) {1. Đi tới};
+    \node[note label,above=4pt] at (3,.54) {2. Quay lại};
+    \node[note label,left=4pt] at (2,.54) {Điểm cuối};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+\input{lg_figures.tex}
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (S) at (0,0);
+  \coordinate (Q) at (1.82,-.62);
+  \coordinate (R) at (3.75,0);
+  \coordinate (P) at (1.48,2.1);
+  \draw[hidden edge] (S)--(R);
+  \draw[edge line] (P)--(S)--(Q)--(R)--(P)--(Q);
+  \node[dot,label={[point label]above:$P$}] at (P) {};
+  \node[dot,label={[point label]left:$S$}] at (S) {};
+  \node[dot,label={[point label]below:$Q$}] at (Q) {};
+  \node[dot,label={[point label]right:$R$}] at (R) {};
+  \node[zo graph v02 font sentinel] at (S) {x};
+\end{tikzpicture}
+\end{document}

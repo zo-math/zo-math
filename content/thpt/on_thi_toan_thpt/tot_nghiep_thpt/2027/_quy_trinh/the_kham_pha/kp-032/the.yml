@@ -1,0 +1,43 @@
+topic: r4_g06
+source:
+  anchor: vd04
+  label: Ví dụ 04 · Máy báo lỗi chưa phải chắc chắn có lỗi
+  presentation: restatement
+  problem: |-
+    Trong mô hình một dây chuyền, $2\%$ sản phẩm có lỗi. Máy báo ở $90\%$ sản phẩm lỗi và báo nhầm ở $5\%$ sản phẩm tốt. Chọn ngẫu nhiên một sản phẩm trong mô hình. Biết máy đã báo, xác suất sản phẩm ấy thực sự có lỗi là bao nhiêu?
+reading: vd04
+focus: Nhầm độ phát hiện với tỉ lệ lỗi trong nhóm báo
+scenario: Có 2% sản phẩm bị lỗi. Máy báo lỗi ở 90% số sản phẩm lỗi và báo nhầm ở 5% số sản phẩm tốt.
+question: Trong số sản phẩm máy báo lỗi, có quá nửa thực sự bị lỗi không? Tỉ lệ ấy là bao nhiêu?
+exploration:
+  type: investigation
+  lead: Có 2% sản phẩm bị lỗi. Máy báo lỗi ở 90% số sản phẩm lỗi và báo nhầm ở 5% số sản phẩm tốt.
+  observe: |-
+    Hãy hình dung $10\,000$ sản phẩm đúng theo các tỉ lệ đã cho. Trong cột cuối, số nào lớn hơn?
+
+    | Sản phẩm | Số lượng | Máy báo |
+    |---|---:|---:|
+    | Lỗi | 200 | 180 |
+    | Tốt | 9 800 | 490 |
+  first: |-
+    **Vì sao báo nhầm lại nhiều hơn?**
+
+    Trong $200$ sản phẩm lỗi, máy phát hiện $90\%$, được $180$ sản phẩm. Nhưng có tới $9\,800$ sản phẩm tốt. Chỉ $5\%$ của nhóm này đã là $490$ sản phẩm.
+  second: |-
+    **Chọn đúng nhóm để tính tỉ lệ**
+
+    Ta đang xét những sản phẩm **đã bị máy báo**. Nhóm này có $180+490=670$ sản phẩm, gồm cả báo đúng lẫn báo nhầm.
+
+    Chỉ $180$ trong số đó thực sự bị lỗi.
+  conclusion: '**Tỉ lệ thực sự bị lỗi là $\frac{180}{670}\approx26{,}9\%$, chưa tới một nửa.** Tỉ lệ $90\%$ trả lời câu hỏi ngược lại. Trong số hàng lỗi, máy phát hiện được bao nhiêu?'
+preview:
+  prompt: Với 10 000 sản phẩm, máy báo lỗi ở những nhóm nào?
+  trials:
+    Hàng lỗi: |-
+      | Số sản phẩm | Tỉ lệ báo | Số bị báo |
+      |---|---|---|
+      | 200 | 90% | 180 |
+    Hàng tốt: |-
+      | Số sản phẩm | Tỉ lệ báo | Số bị báo |
+      |---|---|---|
+      | 9 800 | 5% | 490 |

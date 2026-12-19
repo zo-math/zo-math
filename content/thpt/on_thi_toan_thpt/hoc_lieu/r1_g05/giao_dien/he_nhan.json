@@ -1,4 +1,5 @@
 {
+  "warmup_answer_actions": "per-task",
   "schema_version": 1,
   "package": "R1-G05",
   "decision": "QD_025",
@@ -53,7 +54,6 @@
       "answer": null,
       "function": "function.guided_thinking",
       "number": 1,
-      "title": "Gợi mở 01 — Bán nhiều hơn có chắc lãi nhiều hơn?",
       "question_owner": "bh-11",
       "label": "MẠCH HỌC · BÀI HỌC"
     },
@@ -63,7 +63,6 @@
       "answer": null,
       "function": "function.guided_thinking",
       "number": 2,
-      "title": "Gợi mở 02 — Cùng nói về chuyển động nhưng khác câu hỏi",
       "question_owner": "bh-12",
       "label": "MẠCH HỌC · BÀI HỌC"
     },
@@ -86,7 +85,6 @@
       "answer": null,
       "function": "function.guided_thinking",
       "number": 3,
-      "title": "Gợi mở 03 — Thêm một sản phẩm",
       "question_owner": "bh-13",
       "label": "MẠCH HỌC · BÀI HỌC"
     },
@@ -109,7 +107,6 @@
       "answer": null,
       "function": "function.guided_thinking",
       "number": 4,
-      "title": "Gợi mở 04 — Một thay đổi kéo theo những thay đổi nào?",
       "question_owner": "bh-21",
       "label": "MẠCH HỌC · BÀI HỌC"
     },
@@ -132,7 +129,6 @@
       "answer": null,
       "function": "function.guided_thinking",
       "number": 5,
-      "title": "Gợi mở 05 — Dữ kiện hay giả thiết thêm?",
       "question_owner": "bh-22",
       "label": "MẠCH HỌC · BÀI HỌC"
     },
@@ -155,7 +151,6 @@
       "answer": null,
       "function": "function.guided_thinking",
       "number": 6,
-      "title": "Gợi mở 06 — Tìm ứng viên khác với xét đủ",
       "question_owner": "bh-03",
       "label": "MẠCH HỌC · BÀI HỌC"
     },
@@ -178,7 +173,6 @@
       "answer": null,
       "function": "function.guided_thinking",
       "number": 7,
-      "title": "Gợi mở 07 — Gần nhất theo biến có chắc tốt nhất?",
       "question_owner": "bh-04",
       "label": "MẠCH HỌC · BÀI HỌC"
     },
@@ -201,7 +195,6 @@
       "answer": null,
       "function": "function.guided_thinking",
       "number": 8,
-      "title": "Gợi mở 08 — Đáp số nào người hỏi cần?",
       "question_owner": "bh-05",
       "label": "MẠCH HỌC · BÀI HỌC"
     },
@@ -736,7 +729,11 @@
   "group_ownership": {},
   "instructions": {
     "rule": "INSTRUCTIONS-20261018",
-    "required": [],
+    "required": [
+      "cach-thuc-hien-kiem-tra",
+      "cach-thuc-hien-sau-kiem-tra",
+      "cach-thuc-hien-sua-loi"
+    ],
     "optional": [],
     "retired_aliases": []
   },
@@ -752,9 +749,6 @@
           "nv-18",
           "nv-19"
         ],
-        "assessment_rows": [
-          1
-        ],
         "assessment_evidence": [
           "nv-18",
           "nv-19"
@@ -766,9 +760,6 @@
           "nv-18",
           "nv-14"
         ],
-        "assessment_rows": [
-          2
-        ],
         "assessment_evidence": [
           "nv-18"
         ]
@@ -778,9 +769,6 @@
         "evidence": [
           "nv-17",
           "nv-19"
-        ],
-        "assessment_rows": [
-          3
         ],
         "assessment_evidence": [
           "nv-17",
@@ -794,9 +782,6 @@
           "nv-19",
           "nv-20"
         ],
-        "assessment_rows": [
-          4
-        ],
         "assessment_evidence": [
           "nv-17",
           "nv-19",
@@ -808,9 +793,6 @@
         "evidence": [
           "nv-19",
           "nv-20"
-        ],
-        "assessment_rows": [
-          5
         ],
         "assessment_evidence": [
           "nv-19",
@@ -824,9 +806,6 @@
           "nv-19",
           "nv-20"
         ],
-        "assessment_rows": [
-          6
-        ],
         "assessment_evidence": [
           "nv-17",
           "nv-19",
@@ -834,8 +813,8 @@
         ]
       }
     ],
-    "assessment_table": "g05-table-04",
-    "guide_display": "plain-introduction"
+    "guide_display": "plain-introduction",
+    "assessment_review": "doi-chieu-sau-kiem-tra"
   },
   "remediation": {
     "contract": "bottlenecks-v1",
@@ -847,9 +826,18 @@
           "bh-11"
         ],
         "route_anchors": [
-          "nv-24",
-          "nv-27",
-          "nv-28"
+          "nv-24-y2",
+          "nv-27-y1"
+        ]
+      },
+      {
+        "title": "Doanh thu và lợi nhuận",
+        "knowledge_anchors": [
+          "bh-22"
+        ],
+        "route_anchors": [
+          "SK-GL",
+          "nv-28-y1"
         ]
       },
       {
@@ -858,9 +846,8 @@
           "bh-11"
         ],
         "route_anchors": [
-          "nv-05",
-          "SK-DV",
-          "nen-don-vi"
+          "N01-Q",
+          "SK-DV"
         ]
       },
       {
@@ -869,9 +856,9 @@
           "bh-12"
         ],
         "route_anchors": [
-          "nv-24",
-          "nv-27",
-          "nv-29"
+          "nv-04",
+          "SK-CD",
+          "nv-29-y1"
         ]
       },
       {
@@ -881,8 +868,8 @@
         ],
         "route_anchors": [
           "nv-14",
-          "nv-29",
-          "SK-CD"
+          "SK-CD",
+          "nv-29-y1"
         ]
       },
       {
@@ -891,8 +878,9 @@
           "bh-13"
         ],
         "route_anchors": [
-          "nv-24",
-          "nv-27"
+          "nv-24-y2",
+          "nv-27-y1",
+          "N01-Q"
         ]
       },
       {
@@ -901,9 +889,8 @@
           "bh-21"
         ],
         "route_anchors": [
-          "nv-24",
-          "nv-26",
-          "nv-06"
+          "nv-24-y1",
+          "nv-26"
         ]
       },
       {
@@ -913,9 +900,10 @@
           "bh-22"
         ],
         "route_anchors": [
-          "nv-24",
+          "nv-24-y1",
           "nv-26",
-          "nv-28"
+          "N02-Q",
+          "nv-28-y1"
         ]
       },
       {
@@ -924,9 +912,8 @@
           "bh-22"
         ],
         "route_anchors": [
-          "nv-28",
           "SK-GL",
-          "nen-mo-hinh"
+          "nv-28-y1"
         ]
       },
       {
@@ -935,9 +922,9 @@
           "bh-03"
         ],
         "route_anchors": [
-          "nv-24",
+          "nv-24-y1",
           "nv-26",
-          "nv-28"
+          "nv-28-y1"
         ]
       },
       {
@@ -946,9 +933,9 @@
           "bh-03"
         ],
         "route_anchors": [
-          "nv-25",
-          "nv-28",
-          "SK-GH"
+          "nv-25-y2",
+          "SK-GH",
+          "nv-28-y2"
         ]
       },
       {
@@ -957,9 +944,9 @@
           "bh-04"
         ],
         "route_anchors": [
-          "nv-25",
-          "nv-27",
-          "nv-29"
+          "nv-25-y1",
+          "nv-27-y2",
+          "nv-29-y2"
         ]
       },
       {
@@ -968,7 +955,9 @@
           "bh-05"
         ],
         "route_anchors": [
-          "nv-24"
+          "SK-GL",
+          "SK-GH",
+          "nv-28-y1"
         ]
       }
     ]
@@ -1003,5 +992,25 @@
   "foundation_units": [
     "nen-don-vi",
     "nen-mo-hinh"
-  ]
+  ],
+  "guided_prompt_contract": "lesson-lead",
+  "review_calendar": {
+    "format": "round-intro",
+    "anchor": "cach-thuc-hien-on-lai",
+    "checkpoint": "cp-05",
+    "rounds": [
+      {
+        "view": "on-luot-1",
+        "label": "Ôn lần 1 — Sau 2 ngày"
+      },
+      {
+        "view": "on-luot-2",
+        "label": "Ôn lần 2 — Sau 7 ngày"
+      },
+      {
+        "view": "on-luot-3",
+        "label": "Ôn lần 3 — Sau 28 ngày"
+      }
+    ]
+  }
 }

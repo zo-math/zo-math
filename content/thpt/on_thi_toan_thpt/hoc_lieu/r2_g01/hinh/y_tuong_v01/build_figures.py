@@ -5,18 +5,21 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
+import sys
 
 HERE = Path(__file__).resolve().parent
 REPO = next(p for p in HERE.parents if (p/'assets/fonts/STIXTwoText-Regular.otf').is_file())
+sys.path.insert(0, str(REPO/'scripts'))
+from zo_2027_figure_palette import statistics_palette
 
 def style():
-    palette = json.loads((REPO/'_design/ngon_ngu_thiet_ke_zo_math_0_4/03_du_lieu/color_system.json').read_text('utf-8'))['palette']
+    palette = statistics_palette()
     for name in ['Regular', 'Bold']:
         font_manager.fontManager.addfont(REPO/f'_design/ngon_ngu_thiet_ke_zo_math_0_4/07_mau_thi_giac/assets/STIXTwoText_{name}.ttf')
     plt.rcParams.update({'font.family':'STIX Two Text','font.size':13,
         'text.color':palette['gray-8'],'axes.labelcolor':palette['gray-8'],
         'xtick.color':palette['gray-7'],'ytick.color':palette['gray-7'],
-        'svg.fonttype':'path','axes.titleweight':'semibold'})
+        'svg.fonttype':'path','svg.hashsalt':'zo-r2g01-figure-2027','axes.titleweight':'semibold'})
     return palette
 
 def axis(ax, palette):
@@ -47,8 +50,9 @@ def save_independent(fig, path, title):
     for ax in axes: ax.set_visible(True)
 
 def save(fig, path, title, description):
-    save_independent(fig, path, title)
-    if '--independent-only' not in __import__('sys').argv:
+    if len(fig.axes) == 2:
+        save_independent(fig, path, title)
+    if len(fig.axes) != 2 or '--independent-only' not in sys.argv:
         fig.savefig(path,bbox_inches='tight',metadata={'Date':None,'Title':title,'Description':description})
     plt.close(fig)
 
@@ -64,7 +68,7 @@ def draw():
         ax.annotate(f'Trung vị = {median:g}',(median,1.12),(median+1,1.12),ha='left',va='center',
             arrowprops={'arrowstyle':'-','color':p['gray-7'],'lw':.8},fontsize=13)
         ax.annotate(f'Trung bình = {mean:g}',(mean,.74),(mean+1,.74),ha='left',va='center',
-            arrowprops={'arrowstyle':'-','color':p['red-5'],'lw':.8},color=p['red-5'],fontsize=13)
+            arrowprops={'arrowstyle':'-','color':p['red-5'],'lw':.8},color=p['red-text'],fontsize=13)
         dots(ax,values,p);ax.set_xticks([0,4,8,12,16,20,24,28]);ax.set_xlabel('Thời gian chờ (phút)',labelpad=8)
     fig.tight_layout(h_pad=2.5)
     save(fig,HERE/'trung_binh_trung_vi.svg','Trung bình thay đổi, trung vị giữ nguyên',

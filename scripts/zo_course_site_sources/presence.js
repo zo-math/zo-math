@@ -9,26 +9,135 @@
   addEventListener('resize', syncDockHeight);
   syncDockHeight();
   const dialog = document.querySelector('#presence-dialog');
+  const dialogTitle = document.querySelector('#presence-dialog-title');
+  const supportCopy = /* canonical support copy */ null;
+  // Keep the shared header current on pages whose reading content was built earlier.
+  const courseLink = document.querySelector('.site-header .global-nav > a:first-child');
+  if (courseLink?.textContent.trim() === 'Khóa 2027') {
+    courseLink.textContent = supportCopy.course_title;
+    document.querySelector('.site-header .brand')?.setAttribute('aria-label', 'ZO Math · ' + supportCopy.course_title);
+  }
+  const homeTitle = document.querySelector('.course-home #home-title');
+  const oldCourseTitle = 'Ôn thi Toán THPT 2027';
+  if (homeTitle?.textContent.trim().replace(/\s+/g, ' ') === oldCourseTitle) {
+    const year = homeTitle.querySelector('.home-year, span');
+    if (year && homeTitle.firstChild?.nodeType === Node.TEXT_NODE) {
+      homeTitle.firstChild.textContent = supportCopy.course_title.slice(0, -year.textContent.length).trimEnd() + '\u00a0';
+      year.style.display = 'inline';
+      year.style.marginTop = '0';
+    } else {
+      homeTitle.textContent = supportCopy.course_title;
+    }
+    document.title = document.title.replace(oldCourseTitle, supportCopy.course_title);
+    document.querySelector('.course-section-nav')?.setAttribute('aria-label', 'Trong trang ' + supportCopy.course_title);
+    const intro = [...document.querySelectorAll('.course-home p')].find(p => p.textContent.includes(oldCourseTitle));
+    if (intro?.firstChild?.nodeType === Node.TEXT_NODE) {
+      intro.firstChild.textContent = intro.firstChild.textContent.replace(oldCourseTitle, supportCopy.course_title);
+    }
+    const video = document.querySelector('.home-youtube-launch[aria-label]');
+    if (video) video.setAttribute('aria-label', video.getAttribute('aria-label').replace(oldCourseTitle, supportCopy.course_title));
+  }
+  const homeLead = document.querySelector('.course-home .exam-hero .hero-lead');
+  if (homeLead) {
+    const [before, emphasis, after] = supportCopy.home_lead;
+    if (homeLead.textContent.trim() !== before + emphasis + after) {
+      const bold = document.createElement('strong');
+      bold.textContent = emphasis;
+      homeLead.replaceChildren(before, bold, after);
+    }
+  }
+  const introPoster = document.querySelector('.course-home .home-youtube-launch img');
+  if (introPoster?.getAttribute('src')?.endsWith('/80f0f970f88e_gioi_thieu_khoa_hoc_2027_ban_01.png')) {
+    introPoster.src = 'assets/video/gioi_thieu_khoa_hoc_2027_ban_01.png';
+  }
+  const supportTitle = supportCopy.title.replace(/\s*🧋$/u, '');
+  function createTeaIcon() {
+    const icon = document.createElement('span');
+    icon.className = 'presence-tea-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = supportCopy.tea_icon;
+    return icon;
+  }
+  const dialogTeaIcon = createTeaIcon();
+  dialogTitle.replaceChildren(supportTitle, dialogTeaIcon);
+  document.querySelectorAll('.support-content > #r1-support-title').forEach(title => {
+    title.replaceChildren(supportTitle, createTeaIcon());
+  });
+  dialog.querySelector('[data-presence-panel="support"] > p').textContent = supportCopy.invitation;
+  const thought = document.createElement('div');
+  thought.className = 'presence-brand-thought';
+  const motto = document.createElement('p');
+  motto.className = 'presence-brand-motto';
+  const clauses = supportCopy.brand_thought.match(/^(.+?,) (.+)$/u);
+  if (clauses) {
+    const continuation = document.createElement('span');
+    continuation.textContent = clauses[2];
+    motto.append(clauses[1], ' ', continuation);
+  } else {
+    motto.textContent = supportCopy.brand_thought;
+  }
+  thought.append(motto);
+  dock.prepend(thought);
+  const supportButton = dock.querySelector('.presence-support');
+  const teaIcon = createTeaIcon();
+  teaIcon.querySelector('svg').insertAdjacentHTML('afterbegin', `<defs>
+    <filter id="presence-qr-red" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feComponentTransfer in="SourceGraphic" result="lightModules">
+        <feFuncR type="linear" slope="-1" intercept="1"/>
+        <feFuncG type="linear" slope="-1" intercept="1"/>
+        <feFuncB type="linear" slope="-1" intercept="1"/>
+      </feComponentTransfer>
+      <feFlood flood-color="var(--zo-red-5)" result="brandRed"/>
+      <feBlend in="lightModules" in2="brandRed" mode="screen"/>
+    </filter>
+  </defs>`);
+  supportButton.querySelector('.presence-support-label').replaceWith(teaIcon);
+  supportButton.title = supportTitle;
   const target = Date.parse(info.target);
   const auto = document.querySelector('#exam-auto');
   let returnFocus = null;
   let running = true;
   let frozen = null;
   const appearanceKey = 'zomath:website-2027:appearance';
-  const allowedCanvases = ['red-1','red-2','yellow-1','yellow-2','gray-2','gray-3'];
-  let appearance = {canvas:'gray-3', grayscale:false};
-  try { const stored = JSON.parse(localStorage.getItem(appearanceKey)); if (stored && allowedCanvases.includes(stored.canvas)) appearance = stored; } catch (_) {}
+  const themeOptions = dialog.querySelector('.theme-options');
+  // Keep the current palette on previously rendered pages as well.
+  themeOptions.querySelectorAll('.theme-choice').forEach(option => option.remove());
+  themeOptions.insertAdjacentHTML('beforeend', supportCopy.appearance_swatches);
+  if (!dialog.querySelector('#grayscale')) {
+    themeOptions.insertAdjacentHTML('afterend', '<label class="exam-auto"><input type="checkbox" id="grayscale"> Sắc xám</label>');
+  }
+  const grayscale = dialog.querySelector('#grayscale');
+  const canvasOptions = [...themeOptions.querySelectorAll('input[name="canvas"]')];
+  const allowedCanvases = canvasOptions.map(input => input.value);
+  const defaultCanvas = 'gray-1';
+  let appearance = {canvas: defaultCanvas, grayscale: false};
+  try {
+    const stored = JSON.parse(localStorage.getItem(appearanceKey));
+    appearance.grayscale = stored?.grayscale === true;
+    if (stored?.canvas === 'aqua-splash') {
+      // Apply the replacement even when the browser permits reads but blocks writes.
+      appearance.canvas = 'gray-1';
+      localStorage.setItem(appearanceKey, JSON.stringify({...stored, canvas: appearance.canvas}));
+    } else if (['gray-3', 'gray-4'].includes(stored?.canvas)) {
+      appearance.canvas = 'gray-7';
+      localStorage.setItem(appearanceKey, JSON.stringify({...stored, canvas: appearance.canvas}));
+    } else if (allowedCanvases.includes(stored?.canvas)) {
+      appearance.canvas = stored.canvas;
+    }
+  } catch (_) {}
   function applyAppearance() {
-    document.documentElement.style.setProperty('--canvas', 'var(--zo-'+appearance.canvas+')');
-    document.documentElement.classList.toggle('monochrome', appearance.grayscale === true);
-    document.querySelectorAll('input[name="canvas"]').forEach(input => { input.checked = input.value === appearance.canvas; });
-    document.querySelector('#grayscale').checked = appearance.grayscale === true;
+    document.documentElement.dataset.zoCanvas = appearance.canvas;
+    document.documentElement.style.setProperty('--canvas', 'var(--zo-' + appearance.canvas + ')');
+    document.documentElement.classList.toggle('monochrome', appearance.grayscale);
+    canvasOptions.forEach(input => { input.checked = input.value === appearance.canvas; });
+    grayscale.checked = appearance.grayscale;
   }
   applyAppearance();
-  document.querySelectorAll('input[name="canvas"],#grayscale').forEach(input => input.addEventListener('change', () => {
-    appearance = {canvas:document.querySelector('input[name="canvas"]:checked').value,grayscale:document.querySelector('#grayscale').checked};
+  [...canvasOptions, grayscale].forEach(input => input.addEventListener('change', () => {
+    appearance = {canvas: canvasOptions.find(option => option.checked)?.value || defaultCanvas,
+                  grayscale: grayscale.checked};
     applyAppearance();
-    try { localStorage.setItem(appearanceKey,JSON.stringify(appearance)); } catch (_) {}
+    try { localStorage.setItem(appearanceKey, JSON.stringify(appearance)); } catch (_) {}
   }));
   const study = document.querySelector('#mobile-contents');
   const save = document.querySelector('#mobile-save');
@@ -114,7 +223,11 @@
     returnFocus = button;
     const name = button.dataset.openPresence;
     dialog.querySelectorAll('[data-presence-panel]').forEach(n => { n.hidden = n.dataset.presencePanel !== name; });
-    document.querySelector('#presence-dialog-title').textContent = ({support:'Bảo trợ ZO Math',timer:'Ngày thi Toán 2027',appearance:'Tùy chọn giao diện'})[name];
+    if (name === 'support') {
+      dialogTitle.replaceChildren(supportTitle, dialogTeaIcon);
+    } else {
+      dialogTitle.textContent = name === 'timer' ? 'Ngày thi Toán 2027' : 'Tùy chọn giao diện';
+    }
     document.querySelector('.presence-copy-status').textContent = '';
     update();
     dialog.showModal();

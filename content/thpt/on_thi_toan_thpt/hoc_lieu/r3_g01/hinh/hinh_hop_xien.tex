@@ -1,0 +1,69 @@
+% Canonical TikZ source. The YAML records the original geometry.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{tkz-euclide}
+\input{assets/tex/zo-geometry-styles.tex}
+
+\begin{document}
+\begin{tikzpicture}
+  \tkzDefPoint(0,0){A}
+  \tkzDefPoint(3.45,-0.33){B}
+  \tkzDefPoint(5.03,1.04){C}
+  \tkzDefPoint(1.58,1.37){D}
+  \tkzDefPoint(0.45,2.62){A1}
+  \tkzDefPoint(3.9,2.29){B1}
+  \tkzDefPoint(5.48,3.66){C1}
+  \tkzDefPoint(2.03,3.99){D1}
+  \tkzDefPoint(3.2007,-0.2057){ABLeft}
+  \tkzDefPoint(3.18166,-0.40479){ABRight}
+  \tkzDefPoint(1.31805,1.27522){ADLeft}
+  \tkzDefPoint(1.44907,1.12412){ADRight}
+  \tkzDefPoint(0.30743,2.38068){AA1Left}
+  \tkzDefPoint(0.50454,2.34682){AA1Right}
+  \tkzDefPoint(4.75412,1.09019){ACLeft}
+  \tkzDefPoint(4.79664,0.88454){ACRight}
+  \tkzDefPoint(5.33251,3.42153){CC1Left}
+  \tkzDefPoint(5.53948,3.38598){CC1Right}
+  \tkzDefPoint(5.20547,3.60291){AC1Left}
+  \tkzDefPoint(5.32211,3.42828){AC1Right}
+
+  \tkzDrawSegment[zo geometry auxiliary](A,D)
+  \tkzDrawSegment[zo geometry auxiliary](D,C)
+  \tkzDrawSegment[zo geometry auxiliary](D,D1)
+  \tkzDrawSegment[zo geometry visible](A,B)
+  \tkzDrawSegment[zo geometry visible](B,C)
+  \tkzDrawSegment[zo geometry visible](A,A1)
+  \tkzDrawSegment[zo geometry visible](B,B1)
+  \tkzDrawSegment[zo geometry visible](A1,B1)
+  \tkzDrawSegment[zo geometry visible](B1,C1)
+  \tkzDrawSegment[zo geometry visible](C1,D1)
+  \tkzDrawSegment[zo geometry visible](D1,A1)
+  \tkzDrawSegment[zo geometry visible](ABLeft,B)
+  \tkzDrawSegment[zo geometry visible](ABRight,B)
+  \tkzDrawSegment[zo geometry visible](ADLeft,D)
+  \tkzDrawSegment[zo geometry visible](ADRight,D)
+  \tkzDrawSegment[zo geometry visible](AA1Left,A1)
+  \tkzDrawSegment[zo geometry visible](AA1Right,A1)
+  \tkzDrawSegment[zo geometry hidden,draw=zoGeometryLine,line width=.85pt](A,C)
+  \tkzDrawSegment[zo geometry visible](ACLeft,C)
+  \tkzDrawSegment[zo geometry visible](ACRight,C)
+  \tkzDrawSegment[zo geometry visible](C,C1)
+  \tkzDrawSegment[zo geometry visible](CC1Left,C1)
+  \tkzDrawSegment[zo geometry visible](CC1Right,C1)
+  \tkzDrawSegment[zo geometry main hidden](A,C1)
+  \tkzDrawSegment[zo geometry main](AC1Left,C1)
+  \tkzDrawSegment[zo geometry main](AC1Right,C1)
+  \tkzDrawPoints[zo geometry point](A,B,C,D,A1,B1,C1,D1)
+
+  \tkzLabelPoint[zo geometry label,below left=3pt and 3pt](A){$A$}
+  \tkzLabelPoint[zo geometry label,below=5pt](B){$B$}
+  \tkzLabelPoint[zo geometry label,right=5pt](C){$C$}
+  \tkzLabelPoint[zo geometry label,above right=6pt and 3pt](D){$D$}
+  \tkzLabelPoint[zo geometry label,above left=3pt and 3pt](A1){$A_1$}
+  \tkzLabelPoint[zo geometry label,below right=3pt and 3pt](B1){$B_1$}
+  \tkzLabelPoint[zo geometry label,above right=3pt and 3pt](C1){$C_1$}
+  \tkzLabelPoint[zo geometry label,above=5pt](D1){$D_1$}
+  \node[opacity=0] at (A) {x};
+\end{tikzpicture}
+\end{document}

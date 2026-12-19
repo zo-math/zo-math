@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse
 import hashlib
 import json
+from xml.etree import ElementTree
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,6 +55,31 @@ def card_art(root, package):
         return None
     _, manifest, image = load_master(root, package, registry)
     return image, manifest['alt']
+
+def vector_exports(path, manifest, records, build):
+    """Project the optional canonical vector into the same canvases as the PNGs."""
+    source = manifest.get('vector_master')
+    if not source:
+        return
+    vector = (path.parent / source['file']).resolve()
+    if not vector.is_relative_to(path.parent) or sha(vector) != source['sha256']:
+        raise ValueError('Canonical vector changed: ' + str(vector))
+    ElementTree.register_namespace('', 'http://www.w3.org/2000/svg')
+    svg = ElementTree.parse(vector).getroot()
+    for ratio, record in records.items():
+        svg.set('width', str(record['dimensions'][0]))
+        svg.set('height', str(record['dimensions'][1]))
+        svg.set('preserveAspectRatio', 'xMidYMid meet')
+        data = ElementTree.tostring(svg, encoding='utf-8')
+        output = path.parent / Path(record['file']).with_suffix('.svg')
+        if build:
+            previous = manifest.get('variants', {}).get(ratio, {}).get('vector', {})
+            if output.exists() and sha(output) != previous.get('sha256'):
+                raise ValueError('Refuse to overwrite an unregistered or changed SVG: ' + str(output))
+            output.write_bytes(data)
+        if not output.is_file() or output.read_bytes() != data:
+            raise ValueError('SVG does not match the canonical vector: ' + str(output))
+        record['vector'] = {'file': output.name, 'bytes': len(data), 'sha256': sha(output)}
 
 
 def export(root=ROOT, packages=None, build=False):
@@ -129,8 +155,9 @@ def export(root=ROOT, packages=None, build=False):
                                   method='contain_without_crop_or_upscale_on_transparent_canvas',
                                   artwork_approval=approval, composition=composition,
                                   source_file=source['file'] if source else manifest['master']['file'])
-            if not build and manifest.get('variants', {}).get(ratio) != records[ratio]:
-                raise ValueError('Variant manifest mismatch: ' + str(output))
+        vector_exports(path, manifest, records, build)
+        if not build and manifest.get('variants', {}) != records:
+            raise ValueError('Variant manifest mismatch: ' + package)
         if sha(original) != before:
             raise ValueError('Original was modified during export')
         if build:

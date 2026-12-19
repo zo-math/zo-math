@@ -73,7 +73,11 @@ class HomeBuilder(PreviewBuilder):
             url = urlsplit(image['src'])
             if url.scheme or url.netloc: raise ValueError('Unexpected network image in Home')
             source = self.output_root / unquote(url.path).lstrip('/') if url.path.startswith('/') else source_file.parent / unquote(url.path)
-            canonical = REPO / source.resolve().relative_to(self.output_root)
+            source = source.resolve()
+            canonical = REPO / source.relative_to(self.output_root)
+            if not source.is_file() and canonical.is_file():
+                source.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(canonical, source)
             if not canonical.is_file() or sha(source) != sha(canonical):
                 raise ValueError('Fresh rendered image differs from canonical Home asset: ' + str(canonical))
             source = canonical

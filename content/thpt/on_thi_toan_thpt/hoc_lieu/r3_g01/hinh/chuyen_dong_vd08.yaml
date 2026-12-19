@@ -1,0 +1,78 @@
+# The line represents the trajectory itself. Equal distances on it correspond
+# to equal times in the straight-line, constant-velocity model.
+id: R3G01-VD08-MOTION
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: A
+  coordinates: [0, 0]
+- id: M
+  coordinates: [4.4, 0]
+- id: B
+  coordinates: [6.6, 0]
+- id: StartTime
+  coordinates: [0, -0.12]
+  draw: false
+- id: MiddleTime
+  coordinates: [4.4, -0.12]
+  draw: false
+- id: EndTime
+  coordinates: [6.6, -0.12]
+  draw: false
+- id: VelocityStart
+  coordinates: [2.2, 1.02]
+  draw: false
+- id: VelocityTip
+  coordinates: [4.4, 1.02]
+  draw: false
+- id: VelocityUpper
+  coordinates: [4.13, 1.13]
+  draw: false
+- id: VelocityLower
+  coordinates: [4.13, 0.91]
+  draw: false
+- id: VelocityLabel
+  coordinates: [3.3, 1.02]
+  draw: false
+objects:
+- type: segment
+  endpoints: [A, B]
+  role: visible
+- type: segment
+  endpoints: [VelocityStart, VelocityTip]
+  role: emphasized
+- type: segment
+  endpoints: [VelocityTip, VelocityUpper]
+  role: emphasized
+- type: segment
+  endpoints: [VelocityTip, VelocityLower]
+  role: emphasized
+labels:
+- target: A
+  text: '$A$'
+  anchor: above=5pt
+  mask: none
+- target: M
+  text: '$M(2)$'
+  anchor: above=5pt
+  mask: none
+- target: B
+  text: '$B$'
+  anchor: above=5pt
+  mask: none
+- target: StartTime
+  text: '$0\,\mathrm{s}$'
+  anchor: below=4pt
+  mask: none
+- target: MiddleTime
+  text: '$2\,\mathrm{s}$'
+  anchor: below=4pt
+  mask: none
+- target: EndTime
+  text: '$3\,\mathrm{s}$'
+  anchor: below=4pt
+  mask: none
+- target: VelocityLabel
+  text: '$\vec v$'
+  anchor: above=4pt
+  mask: none

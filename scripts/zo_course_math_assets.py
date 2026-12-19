@@ -27,7 +27,7 @@ def graph_inputs(package,repo=ROOT):
     paths={str(p.relative_to(repo)).replace("\\","/"):p for p in
            [package/"_quy_trinh/sinh_hinh.py",repo/"scripts/zo_graphics.py",repo/KIT/"figure-profile-candidate/production-figures.css",repo/POLICY]}
     paths.update({"graphics/"+str(p.relative_to(graphics)).replace("\\","/"):p for p in
-        [graphics/"zo_graph.py",graphics/"graph/zo_graph_build.py",graphics/"graph/axis_ticks.py",graphics/"graph/tex/zo_graph_v02.tex",graphics/"graph/tex/zo_graph_v04.tex",graphics/"graph/profiles/lesson-g03.json",*sorted((graphics/"assets/fonts").glob("STIXTwo*.otf"))]})
+        [graphics/"zo_graph.py",graphics/"graph/zo_graph_build.py",graphics/"graph/axis_ticks.py",graphics/"graph/tex/zo_graph_v02.tex",graphics/"graph/tex/zo_graph_v04.tex",graphics/"graph/tex/zo_course_2027_graph.tex",graphics/"graph/tex/zo_course_2027_graph_approved.tex",graphics/"graph/profiles/lesson-g03.json",*sorted((graphics/"assets/fonts").glob("STIXTwo*.otf"))]})
     return {name:digest(p) for name,p in paths.items()}
 
 def source_checks(source,repo=ROOT):
@@ -186,7 +186,20 @@ def lesson_display_checks(doc,page_key,repo=ROOT):
     if page_key=='r1_g01' and settings.is_file() and json.loads(settings.read_text(encoding='utf-8')).get('adapter')=='g01-revision-source-v1':
         from collections import Counter
         from zo_course_editorial import closure
-        declared=Counter(Path(name).name for text in closure(package/'index.qmd',repo).values() for name in re.findall(r'!\[[^\n]*?\]\(([^)]+do_thi_\d{2}(?:_[ab])?\.svg)\)',text))
+        sources=closure(package/'index.qmd',repo)
+        declared=Counter(Path(name).name for text in sources.values() for name in re.findall(r'!\[[^\n]*?\]\(([^)]+do_thi_\d{2}(?:_[ab])?\.svg)\)',text))
+        # R1-G01 also has source-owned native graphs, declared as complete
+        # opt-in figure components rather than legacy do_thi_XX image macros.
+        for text in sources.values():
+            for authored in BeautifulSoup(text, 'html.parser').select('img[data-zo-graph-layout="lesson-g03"][data-zo-graph-role="lesson"][src]'):
+                rel=Path(authored['src'])
+                local=(package/rel).resolve()
+                if (len(rel.parts)!=2 or rel.parts[0]!='hinh' or rel.suffix!='.svg'
+                        or not local.is_relative_to((package/'hinh').resolve()) or not local.is_file()
+                        or rel.name in by_name and by_name[rel.name].resolve()!=local):
+                    raise ValueError(f'Invalid R1-G01 source-owned graph: {rel}')
+                by_name[rel.name]=local
+                declared[rel.name]+=1
         actual=Counter(Path(image['src']).name for image in images)
         values['G03 graph inventory']=actual==declared and set(declared)==set(by_name)
     for im in images:

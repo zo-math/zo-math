@@ -1,0 +1,45 @@
+topic: r7_g01
+source:
+  anchor: fig-h02
+  label: Hình hai nhánh nguyên hàm ở hai phía của 0
+  presentation: restatement
+  problem: |-
+    Xét một nguyên hàm $F$ của $\frac1x$ trên từng khoảng $(-\infty;0)$ và $(0;+\infty)$. Biết $F(1)=0$. Điều kiện này có ấn định được giá trị $F(-1)$ ở khoảng còn lại không?
+reading: vd04
+focus: Hằng số qua điểm loại
+scenario: Cho $F$ xác định trên $\mathbb R\setminus\{0\}$, có $F'(x)=\frac1x$ với mọi $x\ne0$ và $F(1)=0$.
+question: Các dữ kiện này có xác định duy nhất $F(-1)$ không?
+full_image: tai_nguyen/do-thi.svg
+alt: Bên trái trục tung có hai đồ thị y = ln(−x) và y = ln(−x) + 1. Bên phải chỉ có đồ thị y = ln x đi qua (1; 0).
+image_width_em: 21.7
+exploration:
+  type: investigation
+  lead: Cho $F$ xác định trên $\mathbb R\setminus\{0\}$, có $F'(x)=\frac1x$ với mọi $x\ne0$ và $F(1)=0$.
+  observe: Ở bên trái $0$, thử nâng đồ thị $y=\ln|x|$ lên một đơn vị. Các giá trị ở bên phải $0$ có phải thay đổi theo không?
+  first: |-
+    **Điều kiện tại $1$ giữ nhánh nào?**
+
+    Trên khoảng $(0;+\infty)$, mọi nguyên hàm có dạng $F(x)=\ln x+C_+$.
+
+    Vì $\ln 1=0$ nên điều kiện $F(1)=0$ cho $C_+=0$. Nhánh bên phải đã được xác định.
+  second: |-
+    **Vẫn có thể dịch nhánh bên trái**
+
+    Với $x<0$, ta có $F(x)=\ln(-x)+C_-$ vì đạo hàm của $\ln(-x)$ bằng $\frac{-1}{-x}=\frac1x$.
+
+    Điểm $0$ bị loại. Không có điều kiện nào buộc $C_-$ phải bằng $C_+$. Cả $C_-=0$ và $C_-=1$ đều được.
+  conclusion: '**$F(-1)=C_-$ có thể là bất kì số thực nào.** Hằng số của nguyên hàm được xác định riêng trên từng khoảng.'
+preview:
+  prompt: Giữ $F(x)=\ln x$ khi $x>0$. Thử hai cách viết ở bên trái $0$.
+  trials:
+    Cách 1: |-
+      | $x<0$ | $x>0$ |
+      |---|---|
+      | $\ln(-x)$ | $\ln x$ |
+    Cách 2: |-
+      | $x<0$ | $x>0$ |
+      |---|---|
+      | $\ln(-x)+1$ | $\ln x$ |
+resources:
+  - title: Nguồn đồ thị
+    path: tai_nguyen/do-thi.tex

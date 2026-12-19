@@ -1,0 +1,83 @@
+id: R3G01-VECTO-COMMON-ORIGIN
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: Xmin
+  coordinates: [-5.8, 0]
+  draw: false
+- id: Xmax
+  coordinates: [5.1, 0]
+  draw: false
+- id: Ymin
+  coordinates: [0, -3.8]
+  draw: false
+- id: Ymax
+  coordinates: [0, 4.8]
+  draw: false
+- id: Xtip1
+  coordinates: [4.88, 0.1]
+  draw: false
+- id: Xtip2
+  coordinates: [4.88, -0.1]
+  draw: false
+- id: Ytip1
+  coordinates: [-0.1, 4.58]
+  draw: false
+- id: Ytip2
+  coordinates: [0.1, 4.58]
+  draw: false
+- id: O
+  coordinates: [0, 0]
+- id: M
+  coordinates: [3, -2]
+- id: Mhead1
+  coordinates: [2.641, -1.929]
+  draw: false
+- id: Mhead2
+  coordinates: [2.796, -1.696]
+  draw: false
+objects:
+- type: segment
+  endpoints: [Xmin, Xmax]
+  role: visible
+- type: segment
+  endpoints: [Ymin, Ymax]
+  role: visible
+- type: segment
+  endpoints: [Xtip1, Xmax]
+  role: visible
+- type: segment
+  endpoints: [Xtip2, Xmax]
+  role: visible
+- type: segment
+  endpoints: [Ytip1, Ymax]
+  role: visible
+- type: segment
+  endpoints: [Ytip2, Ymax]
+  role: visible
+- type: segment
+  endpoints: [O, M]
+  role: emphasized
+- type: segment
+  endpoints: [Mhead1, M]
+  role: emphasized
+- type: segment
+  endpoints: [Mhead2, M]
+  role: emphasized
+labels:
+- target: Xmax
+  text: $x$
+  anchor: right=3pt
+  mask: none
+- target: Ymax
+  text: $y$
+  anchor: above=2pt
+  mask: none
+- target: O
+  text: $O$
+  anchor: below left=1pt and 1pt
+  mask: none
+- target: M
+  text: $M(3;-2)$
+  anchor: right=4pt
+  mask: none

@@ -1,0 +1,102 @@
+id: R3G01-NV05-TETRAHEDRON
+dimension: 3d
+backend: tikz-3dplot
+solid_type: convex_polyhedron
+camera:
+  elevation: 60
+  azimuth: 130
+  scale: 1.0
+vertices:
+- id: A
+  coordinates:
+  - 0
+  - 0
+  - 0
+- id: B
+  coordinates:
+  - 3.7
+  - 0
+  - 0
+- id: C
+  coordinates:
+  - 1.2
+  - 3
+  - 0
+- id: D
+  coordinates:
+  - 0.8
+  - 1.1
+  - 3
+edges:
+- id: AB
+  endpoints:
+  - A
+  - B
+  visibility: auto
+- id: AC
+  endpoints:
+  - A
+  - C
+  visibility: auto
+- id: AD
+  endpoints:
+  - A
+  - D
+  visibility: auto
+- id: BC
+  endpoints:
+  - B
+  - C
+  visibility: auto
+- id: BD
+  endpoints:
+  - B
+  - D
+  visibility: auto
+- id: CD
+  endpoints:
+  - C
+  - D
+  visibility: auto
+faces:
+- id: faceABC
+  points:
+  - A
+  - B
+  - C
+  render: false
+- id: faceABD
+  points:
+  - A
+  - B
+  - D
+  render: false
+- id: faceACD
+  points:
+  - A
+  - C
+  - D
+  render: false
+- id: faceBCD
+  points:
+  - B
+  - C
+  - D
+  render: false
+labels:
+- target: A
+  text: $A$
+  anchor: above left=2pt and 2pt
+  mask: none
+- target: B
+  text: $B$
+  anchor: below left=3pt and 3pt
+  mask: none
+- target: C
+  text: $C$
+  anchor: below right=3pt and 3pt
+  mask: none
+- target: D
+  text: $D$
+  anchor: above=5pt
+  mask: none

@@ -1,0 +1,62 @@
+topic: r1_g04
+source:
+  anchor: GM04
+  label: Gợi mở — Hai đồ thị có chung tiệm cận
+  presentation: restatement
+  problem: |-
+    Cho hai hàm số
+
+    $$
+    u(x)=x+1+\frac1{x-1},
+    $$
+
+    $$
+    v(x)=x+1-\frac1{x-1}.
+    $$
+
+    So sánh vị trí hai đồ thị đối với đường thẳng $y=x+1$ khi $x>1$. Hai hàm số có cùng số điểm cực trị không? Giải thích bằng dấu của đạo hàm.
+reading: GM04
+focus: Cùng tiệm cận và khác dáng điệu
+full_image: tai_nguyen/hai-tiem-can.svg
+image_width_em: 21.695
+alt: Trên cùng hệ trục, hai đồ thị tiến sát hai đường thẳng x = 1 và y = x + 1. Đồ thị của u đổi chiều ở (0; 0) và (2; 4). Đồ thị của v đi lên trên từng khoảng xác định.
+resources:
+  - title: Nguồn đồ thị chung
+    path: tai_nguyen/hai-tiem-can.tex
+scenario: |-
+  $u(x)=x+1+\dfrac{1}{x-1}$
+  $v(x)=x+1-\dfrac{1}{x-1}$
+  Hai đồ thị có cùng hai tiệm cận $x=1$ và $y=x+1$.
+question: Hai hàm số có cùng số điểm cực trị không?
+exploration:
+  type: investigation
+  lead: Hai đồ thị của $u(x)=x+1+\frac1{x-1}$ và $v(x)=x+1-\frac1{x-1}$ cùng có hai tiệm cận $x=1$ và $y=x+1$.
+  observe: Lần theo từng nhánh từ trái sang phải. Điều gì xảy ra khi $x$ đi qua $0$ và khi $x$ đi qua $2$?
+  first: |-
+    **Hai lần đổi chiều của $u$**
+
+    Với $x>1$, đồ thị của $u$ nằm trên tiệm cận xiên vì $u(x)-(x+1)=\frac1{x-1}>0$. Nhưng nhánh này đi xuống rồi mới đi lên.
+
+    Ta có $u'(x)=\frac{x(x-2)}{(x-1)^2}$. Qua $0$, đạo hàm đổi từ dương sang âm nên $u$ đạt cực đại tại $0$. Qua $2$, đạo hàm đổi từ âm sang dương nên $u$ đạt cực tiểu tại $2$.
+  second: |-
+    **Còn $v$ thì sao?**
+
+    Với $x>1$, hiệu $v(x)-(x+1)=-\frac1{x-1}$ âm nên đồ thị của $v$ nằm dưới tiệm cận xiên.
+
+    Vì $v'(x)=1+\frac1{(x-1)^2}>0$ với mọi $x\ne1$, hàm số $v$ tăng trên từng khoảng xác định.
+  conclusion: '**Hàm số $u$ có hai điểm cực trị, còn $v$ không có điểm nào.** Chung tiệm cận vẫn có thể khác nhau về chiều biến thiên.'
+preview:
+  prompt: So sánh các giá trị khi $x$ tăng.
+  trials:
+    Gần 0: |-
+      | $x$ | $u(x)$ | $v(x)$ |
+      |---|---|---|
+      | −1 | −0,5 | 0,5 |
+      | 0 | 0 | 2 |
+      | 0,5 | −0,5 | 3,5 |
+    Gần 2: |-
+      | $x$ | $u(x)$ | $v(x)$ |
+      |---|---|---|
+      | 1,5 | 4,5 | 0,5 |
+      | 2 | 4 | 2 |
+      | 3 | 4,5 | 3,5 |

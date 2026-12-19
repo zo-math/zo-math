@@ -1,0 +1,90 @@
+id: R3G01-LESSON-JOURNEY
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: A
+  coordinates: [0, 0]
+- id: B
+  coordinates: [2.6, 0]
+- id: C
+  coordinates: [4.4, 1.8]
+- id: D
+  coordinates: [3.1, 3.1]
+- id: BLeft
+  coordinates: [2.34, 0.12]
+  draw: false
+- id: BRight
+  coordinates: [2.34, -0.12]
+  draw: false
+- id: CLeft
+  coordinates: [4.1313, 1.701]
+  draw: false
+- id: CRight
+  coordinates: [4.301, 1.5313]
+  draw: false
+- id: DLeft
+  coordinates: [3.199, 2.8313]
+  draw: false
+- id: DRight
+  coordinates: [3.3687, 3.001]
+  draw: false
+- id: ADLeft
+  coordinates: [2.8313, 3.001]
+  draw: false
+- id: ADRight
+  coordinates: [3.001, 2.8313]
+  draw: false
+objects:
+- type: segment
+  endpoints: [A, D]
+  role: auxiliary
+- type: segment
+  endpoints: [ADLeft, D]
+  role: visible
+- type: segment
+  endpoints: [ADRight, D]
+  role: visible
+- type: segment
+  endpoints: [A, B]
+  role: emphasized
+- type: segment
+  endpoints: [BLeft, B]
+  role: emphasized
+- type: segment
+  endpoints: [BRight, B]
+  role: emphasized
+- type: segment
+  endpoints: [B, C]
+  role: emphasized
+- type: segment
+  endpoints: [CLeft, C]
+  role: emphasized
+- type: segment
+  endpoints: [CRight, C]
+  role: emphasized
+- type: segment
+  endpoints: [C, D]
+  role: emphasized
+- type: segment
+  endpoints: [DLeft, D]
+  role: emphasized
+- type: segment
+  endpoints: [DRight, D]
+  role: emphasized
+labels:
+- target: A
+  text: $A$
+  anchor: below left=3pt and 3pt
+  mask: none
+- target: B
+  text: $B$
+  anchor: below=5pt
+  mask: none
+- target: C
+  text: $C$
+  anchor: right=6pt
+  mask: none
+- target: D
+  text: $D$
+  anchor: above=5pt
+  mask: none

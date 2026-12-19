@@ -1,0 +1,31 @@
+topic: r4_g02
+source:
+  anchor: fig-bo-thu-tu
+  label: Hình Sáu dãy cùng về một tập
+  presentation: restatement
+  problem: |-
+    Từ bốn thẻ khác nhau $A,B,C,D$, lập các dãy gồm ba thẻ khác nhau rồi bỏ thứ tự. Sáu dãy $ABC,ACB,BAC,BCA,CAB,CBA$ cho cùng một tập thẻ. Điều đó có đúng với mỗi tập ba thẻ khác không? Từ số dãy, làm thế nào để tính số tập ba thẻ?
+reading: bo-thu-tu
+focus: Hệ số bỏ thứ tự
+image: tai_nguyen/so-do.svg
+alt: Ba cặp dãy ABC và ACB, BAC và BCA, CAB và CBA cùng dẫn tới tập gồm A, B và C.
+scenario: Từ bốn thẻ $A,B,C,D$, lập được 24 dãy gồm ba thẻ khác nhau. Hình cho thấy sáu dãy dùng cùng ba thẻ.
+question: Khi bỏ thứ tự, còn bao nhiêu nhóm ba thẻ? Vì sao nhóm nào cũng được đếm số lần như nhau?
+image_width_em: 20.8
+exploration:
+  type: investigation
+  lead: Từ bốn thẻ $A,B,C,D$, lập được 24 dãy gồm ba thẻ khác nhau. Hình cho thấy sáu dãy dùng cùng ba thẻ.
+  observe: Đổi chỗ hai thẻ trong dãy $ABC$. Dãy thay đổi, còn tập ba thẻ có thay đổi không?
+  first: |-
+    **Mỗi nhóm sinh ra bao nhiêu dãy?**
+
+    Với ba thẻ khác nhau bất kì, có $3$ cách chọn thẻ đầu, $2$ cách chọn thẻ kế tiếp và đúng $1$ cách đặt thẻ cuối.
+
+    Dù chọn nhóm nào, ta cũng có $3\cdot2\cdot1=6$ dãy.
+  second: |-
+    **Vì sao được chia cho $6$?**
+
+    Mỗi dãy chỉ dùng một nhóm thẻ. Vì thế $4\cdot3\cdot2=24$ dãy chia thành các nhóm rời nhau, mỗi nhóm có đúng $6$ dãy.
+
+    Thử đếm ngược lại. Chọn ba trong bốn thẻ cũng chính là chọn một thẻ để bỏ ra.
+  conclusion: '**Khi bỏ thứ tự, còn $24:6=4$ nhóm.** Phép chia đúng vì mọi nhóm đều được đếm đúng sáu lần.'

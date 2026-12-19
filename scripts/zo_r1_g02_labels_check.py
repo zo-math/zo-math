@@ -18,6 +18,7 @@ import sys
 sys.dont_write_bytecode = True
 from bs4 import BeautifulSoup
 import requests
+from zo_course_labels import binding_checks, is_guided_lead
 from zo_learning_architecture import COMMON_CATALOG, load_yaml
 from zo_learning_labels import read_sources, validate_catalog
 from zo_web_2027_preview import sha
@@ -38,19 +39,13 @@ def validate_binding(data):
     terms = validate_catalog(load_yaml(COMMON_CATALOG))
     assert data['package'] == 'R1-G02' and data['decision'] == 'QD_025'
     assert data['status'] == 'source_applied_pending_html_acceptance'
-    assert len(data['units']) == 64
+    failed = [name for name, passed in binding_checks(data).items() if not passed]
+    assert not failed, ', '.join(failed)
     targets = [a for u in data['units'] for a in (u['question'], u['answer']) if a]
-    assert len(targets) == len(set(targets))
-    expected = {'function.practice':9,'function.test':5,'function.review':3,
-                'function.remediation':18,'function.transfer':4,
-                'function.warmup':3,'function.self_check':5,
-                'function.foundation_confirmation':12,'function.guided_thinking':5}
-    assert Counter(u['function'] for u in data['units']) == expected
-    for function, count in expected.items():
-        group = [u for u in data['units'] if u['function'] == function]
-        assert function in terms
-        prefix = "Gợi mở" if function=="function.guided_thinking" else "Nhiệm vụ"
-        assert all(u['title'].startswith(f"{prefix} {u['number']:02d}") for u in group)
+    assert len(targets) == len(set(targets)), 'Repeated question or answer anchor'
+    for unit in data['units']:
+        prefix = 'Gợi mở' if unit['function'] == 'function.guided_thinking' else 'Nhiệm vụ'
+        assert is_guided_lead(unit) or unit['title'].startswith(f"{prefix} {unit['number']:02d}"), unit['id']
     knowledge=data['knowledge_units']
     assert len({u['id'] for u in knowledge})==len(knowledge)
     assert len({u['anchor'] for u in knowledge})==len(knowledge)
@@ -68,8 +63,10 @@ def predicates(doc, data):
         if u['function']=='function.guided_thinking':
             q=root.find(id=u['question'])
             checks[u['id']+' prompt in its knowledge section']=bool(q and q.find_parent(id=u['question_owner'])) and not u.get('answer')
-            checks[u['id']+' prompt title and semantic binding']=bool(q) and u['title'] in q.get_text(' ',strip=True) and q.get('data-zo-task')==u['id']
-            checks[u['id']+' prompt and bridge share reading unit']=bool(q) and len([p for p in q.find_all('p') if not p.select_one('.r1-task-label,.zo-task-title') and p.get_text(' ',strip=True)!='Thử trả lời trước khi đọc tiếp.'])>=2
+            from zo_course_labels import guided_lead_html
+            prompt_exists = guided_lead_html(q) if is_guided_lead(u) else bool(q and u['title'] in q.get_text(' ',strip=True))
+            checks[u['id']+' prompt and semantic binding']=prompt_exists and q.get('data-zo-task')==u['id']
+            if not is_guided_lead(u):checks[u['id']+' prompt and bridge share reading unit']=bool(q) and len([p for p in q.find_all('p') if not p.select_one('.r1-task-label,.zo-task-title') and p.get_text(' ',strip=True)!='Thử trả lời trước khi đọc tiếp.'])>=2
             continue
         q, a = root.find(id=u['question']), root.find(id=u['answer'])
         checks[u['id']+' bound question/answer'] = bool(q and a) and all(
@@ -79,7 +76,8 @@ def predicates(doc, data):
         local=local_answer_pair(q,a)
         qlinks=q.select('.answer-link a[href="#'+u['answer']+'"]') if q else []
         alinks=a.select('.answer-link a[href="#'+u['question']+'"]') if a else []
-        checks[u['id']+' question navigation matches ownership'] = bool(q and a) and len(qlinks)==(0 if local else 1)
+        shared_test = u.get('answer_owner') == 'loi-giai-kiem-tra'
+        checks[u['id']+' question navigation matches ownership'] = bool(q and a) and len(qlinks)==(0 if local or shared_test else 1)
         checks[u['id']+' answer navigation matches ownership'] = bool(q and a) and len(alinks)==(0 if local else 1)
         checks[u['id']+' matching title'] = bool(q and a) and u['title'] in q.get_text(' ',strip=True) and u['title'] in a.get_text(' ',strip=True)
         checks[u['id']+' question action is not redundant'] = bool(q) and len(qlinks)==(0 if local else 1)
@@ -95,7 +93,13 @@ def predicates(doc, data):
     checks['warmup and self-check use G01 task-title role'] = all(root.find(id=u['question']).select_one('.r1-task-label') for u in data['units'] if u['function'] in ['function.warmup','function.self_check'])
     from zo_course_numbering import html_checks as numbering_html_checks
     checks.update(numbering_html_checks(doc,data))
-    checks['three-stage overview uses the shared table component'] = bool(root.select_one('#r1-g02-table-t11.r1-table')) and len(root.select('#r1-g02-table-t11 tbody tr')) == 3
+    practice = root.find(id='phieu-luyen')
+    checks['practice introduction keeps earlier links without a table'] = all(
+        practice.select_one(f'#dinh-huong-luyen-tap #{anchor}:empty')
+        for anchor in ('lo-trinh-hoc', 'r1-g02-table-t11', 'r1-g02-table-t11-hint'))
+    groups = practice.select('section[data-zo-outline-group][id]')
+    checks['practice contents include three stages and separate extension'] = [
+        group['id'] for group in groups] == ['g02-c1', 'g02-c2', 'g02-c3', 'chuyen-giao']
     checks['foundation parent context labels valid'] = all(n.get_text(' ',strip=True).startswith('HỖ TRỢ KHI CẦN') for n in root.select('#on-nen [data-reading-label]'))
     checks['no heading duplicates its outer label'] = all(not p.find(['h2','h3','h4','h5']) or not p.find(attrs={'data-reading-label':True},recursive=False) or p.find(['h2','h3','h4','h5']).get_text(' ',strip=True).casefold()!=p.find(attrs={'data-reading-label':True},recursive=False).get_text(' ',strip=True).casefold() for p in root.select('.reading-region'))
     ids = [n['id'] for n in doc.select('[id]')]
@@ -107,6 +111,9 @@ def predicates(doc, data):
     guide = root.find(id='cách-học-với-tài-liệu-này').get_text(' ',strip=True)
     help_text = root.find(id='g02-ho-tro-khi-can').get_text(' ',strip=True)
     test = root.find(id='tu-kiem-tra').get_text(' ',strip=True)
+    checks['test has one shared answer link after the questions'] = len(
+        root.select('#tu-kiem-tra a[href="#loi-giai-kiem-tra"]')) == 1 and bool(
+        root.select_one('#sau-khi-hoan-thanh-kiem-tra a[href="#loi-giai-kiem-tra"]'))
     checks['test entry prepared OR confident, single attempt'] = all(t in test for t in ['chuẩn bị kĩ lưỡng hoặc đủ tự tin','không chia thành nhiều đợt','tự lực hoàn toàn','kết thúc lượt kiểm tra','kết quả sau hỗ trợ'])
     checks['retired independent entry rule absent'] = 'Chỉ thử Kiểm tra trực tiếp khi đã có bài làm độc lập' not in root.get_text(' ',strip=True)
     checks['retired interleaved schedule absent'] = 'Đọc xong một bước thì tự giải bài liên quan' not in root.get_text(' ',strip=True)
@@ -122,7 +129,7 @@ def predicates(doc, data):
     checks['journal at decisions not every action'] = 'không cần ghi sau mọi thao tác' in help_text
     checks['direct support does not guess one return'] = 'chọn nhiệm vụ hoặc hoạt động em muốn quay về' in help_text
     checks['core and conditional transfer distinct'] = 'không phải điều kiện để hoàn tất năm mục tiêu cốt lõi' in guide
-    checks['completion and spaced review coexist with next package'] = all(t in root.find(id='g02-chuyen-goi').get_text(' ',strip=True) for t in ['2–3 ngày, 7 ngày và 3–4 tuần','không cần chờ hết các lượt ôn'])
+    checks['completion and spaced review coexist with next package'] = all(t in root.find(id='g02-chuyen-goi').get_text(' ',strip=True) for t in ['2, 7 và 28 ngày','không cần chờ hết các lượt ôn'])
     for u in data['knowledge_units']:
         node=root.find(id=u['anchor'])
         checks[u['id']+' atomic knowledge binding']=bool(node) and node.get('data-zo-type')==u['type'].removeprefix('type.') and node.get('data-zo-unit')==u['id'] and bool(root.find(id=u['owner']))
@@ -291,7 +298,7 @@ def check(page, raw, before, output, browser=False):
         ('foundation nested',lambda d:d.find(id='bai-hoc').append(d.find(id='on-nen').extract())),
         ('answer missing',lambda d:d.find(id=data['units'][0]['answer']).decompose()),
         ('disclosure open',lambda d:d.find('details').attrs.update(open='')),
-        ('stage overview missing',lambda d:d.find(id='r1-g02-table-t11').decompose()),
+        ('practice introduction anchor missing',lambda d:d.find(id='r1-g02-table-t11').decompose()),
         ('guide map split',lambda d:d.find(id='cách-học-với-tài-liệu-này').append(d.new_tag('div',attrs={'class':'reading-region'}))),
         ('old test condition',lambda d:d.find(id='tu-kiem-tra').append('Chỉ thử Kiểm tra trực tiếp khi đã có bài làm độc lập'))]:
         fixture=copy.deepcopy(doc);mutate(fixture)

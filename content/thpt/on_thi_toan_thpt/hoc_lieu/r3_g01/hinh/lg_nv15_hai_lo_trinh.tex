@@ -1,0 +1,26 @@
+\input{lg_figures.tex}
+\begin{document}
+% The two diagrams have equal units and show the same plane z=3.
+\begin{tikzpicture}
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3.5,1.75);
+  \node[note label,above=2pt] at (1.75,2.05) {Đồng thời: $10$ phút};
+  \draw[result] (A)--(B);
+  \path (A)--(B) node[midway,above left=1pt,point label] {$10\sqrt{5}\,\mathrm{m}$};
+  \node[dot,label={[point label]below left:$A$}] at (A) {};
+  \node[dot,label={[point label]above right:$B$}] at (B) {};
+  \begin{scope}[yshift=-3.7cm]
+    \coordinate (A) at (0,0);
+    \coordinate (M) at (3.5,0);
+    \coordinate (B) at (3.5,1.75);
+    \node[note label,above=2pt] at (1.75,2.05) {Nối tiếp: $20$ phút};
+    \draw[vector] (A)--(M);
+    \draw[vector] (M)--(B);
+    \path (A)--(M) node[midway,below=2pt,point label] {$20\,\mathrm{m}$};
+    \path (M)--(B) node[midway,left=2pt,point label] {$10\,\mathrm{m}$};
+    \node[dot,label={[point label]below left:$A$}] at (A) {};
+    \node[dot] at (M) {};
+    \node[dot,label={[point label]above right:$B$}] at (B) {};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,120 @@
+id: KP-025-SHORT
+dimension: 2d
+backend: tkz-euclide
+points:
+- id: A
+  coordinates:
+  - 2
+  - 2
+  draw: true
+- id: B
+  coordinates:
+  - 7
+  - 4.55
+  draw: true
+- id: C
+  coordinates:
+  - 0
+  - 4.5
+  draw: true
+- id: D
+  coordinates:
+  - 2
+  - 0
+  draw: false
+- id: E
+  coordinates:
+  - 7
+  - 0.55
+  draw: false
+- id: F
+  coordinates:
+  - 0
+  - 1.5
+  draw: false
+- id: Dmid
+  coordinates:
+  - 2
+  - 0.66
+  draw: false
+- id: Emid
+  coordinates:
+  - 7
+  - 2.55
+  draw: false
+- id: Fmid
+  coordinates:
+  - 0
+  - 3.0
+  draw: false
+objects:
+- type: segment
+  endpoints:
+  - A
+  - D
+  role: visible
+- type: segment
+  endpoints:
+  - B
+  - E
+  role: visible
+- type: segment
+  endpoints:
+  - C
+  - F
+  role: visible
+- type: segment
+  endpoints:
+  - B
+  - C
+  role: visible
+- type: segment
+  endpoints:
+  - E
+  - F
+  role: auxiliary
+- type: segment
+  endpoints:
+  - D
+  - E
+  role: visible
+- type: segment
+  endpoints:
+  - D
+  - F
+  role: visible
+- type: segment
+  endpoints:
+  - A
+  - B
+  role: emphasized
+- type: segment
+  endpoints:
+  - A
+  - C
+  role: emphasized
+labels:
+- target: A
+  text: $A$
+  anchor: above=12pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: B
+  text: $B$
+  anchor: above=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: C
+  text: $C$
+  anchor: left=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: Dmid
+  text: $2$
+  anchor: right=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: Emid
+  text: $4$
+  anchor: right=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none
+- target: Fmid
+  text: $3$
+  anchor: left=5pt,font={\fontsize{10bp}{12bp}\selectfont}
+  mask: none

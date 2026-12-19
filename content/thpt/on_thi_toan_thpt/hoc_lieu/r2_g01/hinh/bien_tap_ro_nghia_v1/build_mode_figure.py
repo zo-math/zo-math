@@ -24,7 +24,7 @@ def build(out=HERE):
     ax.annotate('Giao điểm',(mode,height),(187,13.8),fontsize=13,
                 arrowprops={'arrowstyle':'-','color':p['gray-6'],'lw':.8})
     ax.annotate('Mốt ước lượng: khoảng 183,53 mm',xy=(mode,0),xycoords='data',xytext=(.25,-.21),textcoords='axes fraction',
-                ha='center',va='top',fontsize=14,color=p['red-5'],
+                ha='center',va='top',fontsize=14,color=p['red-text'],
                 arrowprops={'arrowstyle':'-','color':p['red-5'],'lw':.8})
     ax.set_xticks([175,180,185,190]);ax.set_yticks([0,5,10,15]);ax.tick_params(labelsize=12)
     ax.set_ylabel('Tần số',labelpad=12);ax.set_xlabel('Chiều dài cánh bơi (mm)',labelpad=8,loc='right')

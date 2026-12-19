@@ -1,0 +1,41 @@
+topic: r4_g04
+source:
+  anchor: nv08
+  label: Nhiệm vụ 08(a) · Các nhãn chưa chắc bằng khả năng
+  presentation: excerpt
+  problem: |-
+    Gieo hai xúc xắc phân biệt, ghi cặp số theo tên hai xúc xắc; $36$ cặp đồng khả năng. Một bạn lấy $\Omega'=\{2,3,\ldots,12\}$ là các tổng rồi tính xác suất tổng bằng $7$ là $\frac{1}{11}$. Kiểm tra bằng cách đếm các cặp cho tổng $2$ và tổng $7$, rồi tính đúng xác suất tổng $7$.
+reading: dong-kha-nang
+activity:
+  type: dice
+  instruction: Hàng ứng với xúc xắc 1, cột ứng với xúc xắc 2.
+focus: Gộp theo tổng
+scenario: Gieo độc lập hai xúc xắc cân đối, mỗi con có sáu mặt từ 1 đến 6. Có 11 tổng từ 2 đến 12. Hãy phân biệt hai con bằng màu.
+question: Có phải xác suất được tổng 7 là $\frac1{11}$?
+exploration:
+  type: investigation
+  lead: Gieo độc lập hai xúc xắc cân đối, mỗi con có sáu mặt từ 1 đến 6. Có 11 tổng khác nhau, từ 2 đến 12.
+  observe: Đánh dấu các ô có tổng bằng $7$.
+  first: |-
+    **Có $11$ tổng, nhưng mỗi tổng có mấy ô?**
+
+    Tổng $2$ chỉ có ở ô $(1;1)$. Với tổng $7$, mỗi hàng đều có đúng một ô.
+
+    Từ $(1;6)$ qua $(2;5)$ đến $(6;1)$, cứ xuống một hàng thì lùi một cột. Ta đếm được sáu ô.
+  second: |-
+    **Mỗi ô có xác suất như nhau**
+
+    Hai xúc xắc cân đối và được gieo độc lập nên mỗi cặp có xác suất $\frac16\cdot\frac16=\frac1{36}$.
+
+    Sáu ô khác nhau cho sáu kết quả xung khắc. Cộng xác suất của chúng, ta được $\frac6{36}=\frac16$.
+  conclusion: '**Xác suất được tổng $7$ bằng $\frac16$.** Không thể chia đều cho $11$ tổng vì chúng ứng với số cặp khác nhau.'
+preview:
+  prompt: Chọn một tổng. Có những cặp nào cho tổng ấy?
+  trials:
+    Tổng 2: 'Chỉ có cặp $(1;1)$.'
+    Tổng 3: '$(1;2)$ và $(2;1)$'
+    Tổng 4: '$(1;3)$, $(2;2)$ và $(3;1)$'
+  diagrams:
+    Tổng 2: {kind: dice, values: [[1, 1]], alt: 'Cả hai đều ra mặt 1.'}
+    Tổng 3: {kind: dice, values: [[1, 2], [2, 1]], alt: 'Mặt 1 và mặt 2 đổi chỗ cho nhau.'}
+    Tổng 4: {kind: dice, values: [[1, 3], [2, 2], [3, 1]], alt: 'Mặt 1 ghép với 3, mặt 2 ghép với 2, mặt 3 ghép với 1.'}

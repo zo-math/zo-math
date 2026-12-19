@@ -1,0 +1,14 @@
+\input{lg_figures.tex}
+\begin{document}
+\begin{tikzpicture}
+  \draw[vector] (0,0)--(1.48,0);
+  \draw[vector] (1.48,0)--(1.48,2.22);
+  \draw[result] (0,0)--(1.48,2.22);
+  \draw[edge line] (1.25,0)--(1.25,.23)--(1.48,.23);
+  \node[point label,below=2pt] at (.74,0) {$2\,\mathrm{m}$};
+  \node[point label,right=2pt] at (1.48,1.11) {$3\,\mathrm{m}$};
+  \node[point label,above left=1pt] at (.74,1.11) {$\sqrt{13}\,\mathrm{m}$};
+  \foreach \x/\y in {0/0,1.48/0,1.48/2.22} \node[dot] at (\x,\y) {};
+  \node[zo graph v02 font sentinel] at (0,0) {x};
+\end{tikzpicture}
+\end{document}
