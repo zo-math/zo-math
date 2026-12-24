@@ -2754,7 +2754,21 @@
     '.r8g03-overview-hint',
     '.r8g04-overview-hint',
   ];
-  const adjacentHints = '.zo-foundation-figure-pan-note, .r1-table-scroll-hint';
+  const adjacentHints = '.zo-foundation-figure-pan-note, .r1-table-scroll-hint, .zo-figure-scroll-hint';
+  const recoveryGraphs = document.querySelectorAll(
+    '.reader-content[data-r1-code="R1-G03"] :is(#S-L05, #S-O03) .figure-viewport',
+  );
+  for (const frame of recoveryGraphs) {
+    const hint = document.createElement('p');
+    hint.className = 'zo-figure-scroll-hint';
+    hint.id = frame.closest('#S-L05, #S-O03').id + '-graph-scroll-hint';
+    hint.textContent = 'Cuộn ngang để xem hết đồ thị.';
+    hint.hidden = true;
+    if (!frame.hasAttribute('tabindex')) frame.tabIndex = 0;
+    if (!frame.hasAttribute('role')) frame.setAttribute('role', 'region');
+    if (!frame.hasAttribute('aria-label')) frame.setAttribute('aria-label', 'Đồ thị');
+    frame.before(hint);
+  }
   for (const table of document.querySelectorAll('.course-material table')) {
     if (table.closest('.zo-math-grid-source')) {
       table.classList.add('zo-math-grid');
