@@ -63,6 +63,39 @@ def verify_scope(root, config, payload):
         raise p.ConfigError('Unknown release scope.')
 
 
+def favicon_story(root, public, config, before):
+    """Patch only the public head and accessible story, never copy a local lesson body."""
+    import re
+    from zo_publish_course_wave import selected_pages, icon_link
+    docs = root / 'docs'
+    names = selected_pages(config) | {'favicon.ico', 'images/favicon.ico', 'index.html'}
+    hashes = {name: p.sha256(docs/name) for name in names}
+    inputs(root, hashes)
+    if not (hashes['favicon.ico'] == hashes['images/favicon.ico']
+            == p.sha256(root/'images/favicon.ico') == before['files']['images/favicon.ico']['sha256']):
+        raise p.ConfigError('Favicon must match approved public image.')
+    (public/'favicon.ico').write_bytes((docs/'favicon.ico').read_bytes())
+    story = re.compile(rb'<p hidden="" id="story">[^<>]+</p>')
+    home = (docs/'index.html').read_bytes()
+    lines = story.findall(home)
+    if len(lines) != 1 or lines[0] not in (root/'index.qmd').read_bytes():
+        raise p.ConfigError('Missing or inconsistent film description.')
+    for name in before['files']:
+        if not name.endswith(('.html', '.htm')):
+            continue
+        path = public/name
+        old = path.read_bytes()
+        if name == 'index.html':
+            if story.subn(lambda _: lines[0], old) != (home, 1):
+                raise p.ConfigError('Unexpected homepage changes.')
+            path.write_bytes(home)
+        elif b'</head>' in old and b'rel="icon"' not in old:
+            if old.count(b'</head>') != 1:
+                raise p.ConfigError('Ambiguous head: ' + name)
+            path.write_bytes(old.replace(b'</head>', icon_link(name).encode() + b'</head>'))
+    return hashes
+
+
 def candidate(root, target, config, args, stage, before):
     public, render = stage / 'public', stage / 'render'
     if args.page:
@@ -85,6 +118,12 @@ def candidate(root, target, config, args, stage, before):
         p.asset_dependencies(public, manifest, list(hashes), missing)
         if missing:
             raise p.ConfigError('Missing asset dependencies: ' + str(sorted(set(missing))))
+    elif getattr(args, 'favicon_story', False):
+        render.mkdir()
+        p.copy_manifest(target, public, before)
+        hashes = favicon_story(root, public, config, before)
+        manifest = p.tree_manifest(public)
+        scope = {'kind': 'site', 'inputs': hashes, 'overlay': 'favicon-story'}
     else:
         from zo_publish_course_wave import build, assemble
         wave = build(root, render, config)

@@ -1919,6 +1919,8 @@ def parser() -> argparse.ArgumentParser:
     value.add_argument("--report")
     value.add_argument("--asset", action="append", default=[], metavar="PATH",
                        help="plan/check/prepare: replace an existing public asset from docs; repeat per file.")
+    value.add_argument("--favicon-story", action="store_true",
+                       help="With --site, overlay only favicon links, root icon and homepage film description.")
     value.add_argument("--site", action="store_true",
                        help="plan/check/prepare: assemble configured gateways and course on the public baseline without rendering.")
     value.add_argument("--course-wave", action="store_true",
@@ -1948,9 +1950,12 @@ def parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     started = time.perf_counter()
     args = parser().parse_args(argv)
+    if args.favicon_story and not args.site:
+        print("ERROR: --favicon-story requires --site.", file=sys.stderr)
+        return 2
     scoped = bool(args.asset or args.site or (args.command == 'check' and args.page))
     if scoped:
-        permitted = {'command', 'config', 'report', 'asset', 'site', 'page'}
+        permitted = {'command', 'config', 'report', 'asset', 'site', 'page', 'favicon_story'}
         if (args.command not in {'plan', 'check', 'prepare'}
                 or sum(map(bool, (args.asset, args.site, args.page))) != 1
                 or (args.command == 'prepare' and args.report)

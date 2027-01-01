@@ -34,12 +34,18 @@ NOTICE = (
 )
 
 
+def icon_link(name):
+    href = posixpath.relpath("images/favicon.ico", posixpath.dirname(name))
+    return f'<link href="{href}" rel="icon"/>'
+
+
 def notice_for(name):
+    notice = NOTICE.replace("</head>", icon_link(name) + "</head>")
     if name == "404.html":
-        return NOTICE
+        return notice
     # Keep notices usable under a nested local preview as well as at the domain root.
     back = posixpath.relpath(HOME + "index.html", posixpath.dirname(name))
-    return NOTICE.replace("/" + HOME + "index.html", back)
+    return notice.replace("/" + HOME + "index.html", back)
 
 
 def selected_pages(config):
@@ -237,7 +243,7 @@ def build(root, output, config):
             dependencies.update(path.parent.glob("OFL*.txt"))
     paths = {path.relative_to(docs).as_posix() for path in dependencies}
     if config.get('course_release_gateways'):
-        paths.update({'assets/zo_site/search-worker.js', 'site_libs/quarto-search/fuse.min.js',
+        paths.update({'favicon.ico', 'images/favicon.ico', 'assets/zo_site/search-worker.js', 'site_libs/quarto-search/fuse.min.js',
                       'assets/zo_site/thot-trac.webm'})
         # Existing public PDF downloads stay in the baseline. Never package a PDF.
         paths = {n for n in paths if not (n.endswith('.pdf') and not course_path(n))}
