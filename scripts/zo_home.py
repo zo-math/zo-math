@@ -112,6 +112,8 @@ def build(output, check, pages):
         files[SITE / name] = (DESIGN / "assets" / name).read_bytes()
     favicon = Path(website["favicon"])
     files[favicon] = (ROOT / favicon).read_bytes()
+    # Also serve the conventional root URL from the same approved bytes.
+    files[Path("favicon.ico")] = files[favicon]
     # Keep the case-sensitive public URL shared with the existing site.
     files[Path("assets/fonts/STIXTwoText-Semibold.woff2")] = (
         ROOT / "assets/fonts/STIXTwoText-SemiBold.woff2"

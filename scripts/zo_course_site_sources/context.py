@@ -220,6 +220,18 @@ def without_legacy_review_script(text):
     return re.sub(r'<script\b[^>]*\bsrc="(?:[^"]*/)?review-rounds\.js"[^>]*>\s*</script>', '', text)
 
 
+def sync_favicon(doc, page):
+    """Keep one portable icon link when replacing the native Quarto head."""
+    href = rel(Path('images/favicon.ico'), page)
+    icons = doc.head.select('link[rel~="icon"]')
+    if len(icons) == 1 and icons[0].get('href') == href:
+        return False
+    for icon in icons:
+        icon.decompose()
+    doc.head.append(doc.new_tag('link', rel='icon', href=href))
+    return True
+
+
 def finish(text,page):
     if page in {PAGES['r1_g04'], PAGES['r1_g05']} and 'id="cach-thuc-hien-on-lai"' in text:
         text=without_legacy_review_script(text)
@@ -256,6 +268,7 @@ def finish(text,page):
                 dest = Path('assets/course_site_2027') / legacy
             if dest is not None:n[attr]=rel(dest,page)+('?' +u.query if u.query else '')+('#'+u.fragment if u.fragment else '')
     doc.body['data-zo-course-site']='r20-integrated-v1'
+    sync_favicon(doc, page)
     # The course projection replaces Quarto's shell, including its shared footer.
     # Reuse the same analytics source and keep finish() safe to call twice.
     if doc.find(id='zo-web-analytics') is None:

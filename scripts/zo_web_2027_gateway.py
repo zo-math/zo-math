@@ -4,6 +4,7 @@ from bs4 import BeautifulSoup
 from zo_web_2027_home import HomeBuilder
 from zo_web_2027_preview import template,BRAND_THOUGHT
 from zo_course_site_sources.build import course_program
+from zo_course_site_sources.context import sync_favicon
 
 
 def sync_course_links(doc):
@@ -22,8 +23,10 @@ def adapt(path,output_root):
 
     raw=BeautifulSoup(path.read_text(encoding='utf-8'),'html.parser')
     if 'zo-web-2027-gateway' not in raw.body.get('class',[]):raise ValueError('Gateway opt-in missing')
+    route = path.relative_to(output_root)
     if raw.body.get('data-zo-web-production'):
-        if not sync_course_links(raw):
+        icon_changed = sync_favicon(raw, route)
+        if not sync_course_links(raw) and not icon_changed:
             return False
         write(path,raw)
         return True
@@ -49,6 +52,7 @@ def adapt(path,output_root):
         key='src' if node.name=='img' else 'href'
         if node[key].startswith('assets/logos/'):
             node[key]=builder.runtime_hrefs[node[key]]
+    sync_favicon(doc, route)
     doc.body['data-zo-web-production']='course-gateway'
     doc.select_one('.lab-link').string='ZO Math'
     doc.select_one('.rail-support')['href']=home
