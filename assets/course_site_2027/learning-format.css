@@ -2980,23 +2980,90 @@ body.site-reader #reader-sidebar .nav-course:has(img[src$="/covers/d0.svg"]) + .
 }
 /* /zo-section-style */
 
+/* Retain the descriptions referenced by aria-describedby without adding
+   another line above each table or figure. */
+.site-reader .reader-content :is(.zo-scroll-description, .r1-table-scroll-hint,
+    .zo-figure-scroll-hint, .zo-foundation-figure-pan-note, .r1g01-overview-scroll-hint,
+    .r1g02-overview-hint, .r1g03-overview-hint, .r1g04-overview-hint, .r1g05-overview-hint,
+    .r2g01-overview-hint, .r2g02-overview-hint, .r3g01-figure-scroll-hint,
+    .r3g02-overview-diagram-hint, .r3g05-overview-figure-hint, .r3g07-overview-figure-hint,
+    .r3g09-overview-figure-hint, .r3g12-overview-figure-hint) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media screen {
+  .site-reader .reader-content .zo-display-scroll {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+  .site-reader .reader-content .zo-display-scroll > math[display="block"] {
+    display: block math;
+    width: max-content;
+    max-width: none;
+    margin-inline: auto;
+    overflow: visible;
+  }
+  .site-reader .zo-learning-video .zo-video-status:has(~ .zo-video-player:is([data-playback-state="ready"], [data-playback-state="blocked"])) {
+    display: none;
+  }
+  .site-reader .reader-content .zo-learning-video .zo-video-player:has(iframe) {
+    width: min(100%, 360px, calc((100svh - 22rem) * .5625));
+    min-width: min(100%, 200px);
+  }
+  .site-reader #main-content .reader-content details.zo-learning-video[open] > summary > .zo-video-play-icon,
+  .site-reader #main-content .reader-content details.zo-learning-video[open] > summary:not(:has(> .zo-video-play-icon))::after {
+    background-image: linear-gradient(white, white);
+    background-size: 11px 2px;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+}
+@media screen and (max-width: 760px) {
+  html:has(.site-reader), .site-reader {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  .site-reader :is(.site-header, .reader-tools, #course-presence) {
+    background-color: var(--bar-surface, var(--zo-course-surface));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .site-reader #course-presence .presence-brand-motto {
+    font-size: inherit;
+    line-height: 1.35;
+  }
+  .site-reader #main-content .reader-content table.zo-math-grid:is(.zo-course-table--variation, .zo-course-table--sign)
+    :is(th, td) {
+    min-width: 1.8em;
+    padding-inline: .32em;
+  }
+}
+@media screen and (max-height: 600px) and (max-width: 760px) {
+  .site-reader #course-presence .presence-brand-thought { display: none; }
+}
+@media (hover: none) {
+  .site-reader #presence-dialog:has(> [data-presence-panel="support"]:not([hidden])) [data-close-presence]:focus-visible {
+    outline-offset: -4px;
+  }
+}
 /* zo-section-style inline-links */
 /* Inline references in the main content across the 2027 course. */
 @media screen {
   .zo-web-2027-production #main-content :is(p, li, td, th, dt, dd, figcaption)
     a[href]:not(:where(nav a, .button, .icon-button, .zo-pdf-download, [role="button"], .zo-answer-action, .zo-page-navigation a)) {
-    color: inherit;
+    color: var(--zo-course-accent);
+    font-weight: 600;
     background: transparent;
     text-decoration: none;
-  }
-  .zo-web-2027-production #main-content :is(p, li, td, th, dt, dd, figcaption)
-    a[href]:not(:where(nav a, .button, .icon-button, .zo-pdf-download, [role="button"], .zo-answer-action, .zo-page-navigation a))::before {
-    /* Join the icon to the first word while the rest of the link can wrap. */
-    content: "\00a0\2060";
-    padding-inline-start: .78em;
-    background-color: currentColor;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.2'%3E%3Ccircle cx='8' cy='8' r='6.5'/%3E%3Cellipse cx='8' cy='8' rx='3' ry='6.5'/%3E%3Cpath d='M1.5 8h13'/%3E%3C/svg%3E") left center / .78em no-repeat;
-    forced-color-adjust: none;
   }
   .zo-web-2027-production #main-content :is(p, li, td, th, dt, dd, figcaption)
     a[href]:not(:where(nav a, .button, .icon-button, .zo-pdf-download, [role="button"], .zo-answer-action, .zo-page-navigation a)):is(:focus-visible, :active) {
@@ -4212,7 +4279,7 @@ body.site-reader #reader-sidebar .nav-course:has(img[src$="/covers/d0.svg"]) + .
     details.zo-block:not(.zo-block-red), details.r1-details, details.zo-lesson-task-disclosure,
     details.zo-learning-guidance, details.zo-learning-disclosure, details.zo-activity-comparison,
     details.zo-coordinate-check, details.zo-solution-prompt, details.r1-solution
-  ):not(.r1-foundation-unit, .r01-review-round, .zo-block-red):has(> summary:not([hidden], .zo-answer-action, .zo-icon-answer)):not(:has(> summary > h3.zo-section-heading)) {
+  ):not(.r1-foundation-unit, .r01-review-round, .zo-block-red, .zo-learning-video):has(> summary:not([hidden], .zo-answer-action, .zo-icon-answer)):not(:has(> summary > h3.zo-section-heading)) {
     padding-block-start: 0 !important;
   }
   .site-reader #main-content .reader-content :is(
@@ -4227,7 +4294,7 @@ body.site-reader #reader-sidebar .nav-course:has(img[src$="/covers/d0.svg"]) + .
     details.zo-block, details.r1-details, details.zo-lesson-task-disclosure,
     details.zo-learning-guidance, details.zo-learning-disclosure, details.zo-activity-comparison,
     details.zo-coordinate-check, details.zo-solution-prompt, details.r1-solution
-  ):not(.r1-foundation-unit, .r01-review-round, .zo-block-red)
+  ):not(.r1-foundation-unit, .r01-review-round, .zo-block-red, .zo-learning-video)
     > summary:not([hidden], .zo-answer-action, .zo-icon-answer, :has(> h3.zo-section-heading)),
   .site-reader #main-content .reader-content #loi-giai
     details:is(.r1-solution, .zo-solution-prompt) > summary:not([hidden], .zo-answer-action, .zo-icon-answer) {
@@ -4243,6 +4310,8 @@ body.site-reader #reader-sidebar .nav-course:has(img[src$="/covers/d0.svg"]) + .
     align-items: center;
     justify-content: space-between;
     gap: .6rem;
+    padding-block: .45em !important;
+    text-wrap: balance;
     padding-inline: 1rem;
   }
   .site-reader #main-content .reader-content details.zo-learning-video > summary::before {
