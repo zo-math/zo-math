@@ -98,6 +98,7 @@ def favicon_story(root, public, config, before):
 
 def share_cards(root, public, config, before):
     """Transfer only pre-existing approved tags into the public head."""
+    from bs4 import BeautifulSoup
     from zo_share import BLOCK, assets, selection
     from zo_share_check import check
     docs = root / 'docs'
@@ -117,7 +118,8 @@ def share_cards(root, public, config, before):
                 or 'Trang này chưa phát hành'.encode() in old[:650]):
             raise p.ConfigError('Invalid sharing target: ' + name)
         clean = BLOCK.sub('', head.decode())
-        if 'og:' in clean or 'twitter:' in clean:
+        if BeautifulSoup(clean, 'html.parser').select_one(
+                'meta[property^="og:"],meta[name^="twitter:"],link[rel=image_src]'):
             raise p.ConfigError('Foreign card metadata: ' + name)
         path.write_bytes(clean.encode() + tags[0].encode() + sep + body)
     for name in sorted(images):
