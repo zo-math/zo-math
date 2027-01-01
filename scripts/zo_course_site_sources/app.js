@@ -78,6 +78,12 @@
     }, delay);
   }
 
+  let keyboardHints = false;
+  document.addEventListener('keydown', () => { keyboardHints = true; }, true);
+  document.addEventListener('pointerdown', () => {
+    keyboardHints = false;
+    hideIconHint();
+  }, true);
   document.addEventListener('pointerover', event => {
     if (event.pointerType === 'mouse' || event.pointerType === 'pen') showIconHint(tooltipControl(event.target), 250);
   });
@@ -85,7 +91,7 @@
     if (hintControl?.contains(event.target) && !hintControl.contains(event.relatedTarget)) hideIconHint();
   });
   document.addEventListener('focusin', event => {
-    if (event.target.matches(':focus-visible')) showIconHint(tooltipControl(event.target), 0);
+    if (keyboardHints && event.target.matches(':focus-visible')) showIconHint(tooltipControl(event.target), 0);
   });
   document.addEventListener('focusout', event => {
     if (event.target === hintControl) hideIconHint();
@@ -2801,6 +2807,72 @@
 
 /* zo-section-style reader-scroll-hints */
 (() => {
+  const reader = document.querySelector('.site-reader .reader-content');
+  if (reader) {
+    // Keep the original MathML, annotation and identifiers. Only separate
+    // independent expressions at explicit, top-level TeX spacing.
+    const narrow = matchMedia('(max-width: 760px)');
+    reader.addEventListener('toggle', event => {
+      const video = event.target;
+      if (!narrow.matches || !video.matches('details.zo-learning-video[open]')) return;
+      const player = video.querySelector('.zo-video-player');
+      if (!player) return;
+      const fit = new ResizeObserver(() => {
+        if (!video.open) return fit.disconnect();
+        if (!player.clientHeight) return;
+        fit.disconnect();
+        const top = Math.max(0, ...[...document.querySelectorAll('.site-header, .reader-tools')]
+          .map(bar => bar.getBoundingClientRect().bottom)) + 8;
+        const bottom = (document.querySelector('#course-presence')?.getBoundingClientRect().top || innerHeight) - 8;
+        const box = video.getBoundingClientRect();
+        if (box.top < bottom && box.bottom > top && (box.bottom > bottom || box.top < top))
+          window.scrollBy(0, box.top - top);
+      });
+      fit.observe(player);
+      video.addEventListener('toggle', function stopFit() {
+        if (video.open) return;
+        fit.disconnect();
+        video.removeEventListener('toggle', stopFit);
+      });
+    }, true);
+    const stacks = [];
+    for (const math of reader.querySelectorAll('math[display="block"]')) {
+      if (math.closest('table, .zo-display-scroll')) continue;
+      const frame = document.createElement('span');
+      frame.className = 'zo-display-scroll';
+      math.before(frame);
+      frame.append(math);
+      const row = math.querySelector(':scope > semantics > mrow');
+      if (!row) continue;
+      const segments = [[]];
+      for (const el of row.children) {
+        if (el.localName === 'mspace' && /^[12](?:\.0+)?em$/.test(el.getAttribute('width'))
+            && /^[,;]$/.test(el.previousElementSibling?.textContent)) {
+          segments.push([]);
+        } else segments.at(-1).push(el);
+      }
+      if (segments.length < 2 || !segments.every(group =>
+        group.some(el => el.localName === 'mo' && /^[=≈≠<>≤≥]$/.test(el.textContent)))) continue;
+      const original = [...row.childNodes];
+      const make = tag => document.createElementNS(math.namespaceURI, tag);
+      const table = make('mtable');
+      const cells = segments.map(() => {
+        const line = make('mtr'), cell = make('mtd');
+        table.append(line);
+        line.append(cell);
+        return cell;
+      });
+      stacks.push(() => {
+        if (narrow.matches) {
+          cells.forEach((cell, i) => cell.append(...segments[i]));
+          row.replaceChildren(table);
+        } else row.replaceChildren(...original);
+      });
+    }
+    const layout = () => stacks.forEach(update => update());
+    if (narrow.matches) layout();
+    narrow.addEventListener('change', layout);
+  }
   const figureHints = [
     '.r1g05-overview-hint',
     '.r3g01-figure-scroll-hint',
@@ -2832,16 +2904,15 @@
   const reviewCodes = /^(?:R3-G(?:02|09|1[0-4]|16)|R4-G(?:02|05|06)|R5-G0[345689])$/;
   if (reviewReader && reviewCodes.test(reviewReader.dataset.r1Code)) {
     const frames = reviewReader.querySelectorAll(
-      '.zo-geometry-size-scroll, .figure-viewport, .zo-statistical-scroll, math[display="block"]',
+      '.zo-geometry-size-scroll, .figure-viewport, .zo-statistical-scroll',
     );
     for (const [index, frame] of [...frames].entries()) {
-      const formula = frame.matches('math');
       if (frame.previousElementSibling?.matches(adjacentHints)) continue;
-      if (!formula && frame.closest('figure')?.querySelector(figureHints.join(', '))) continue;
-      const hint = document.createElement(formula ? 'span' : 'p');
+      if (frame.closest('figure')?.querySelector(figureHints.join(', '))) continue;
+      const hint = document.createElement('p');
       hint.className = 'zo-figure-scroll-hint';
       hint.id = 'zo-reading-overflow-' + (index + 1);
-      hint.textContent = formula ? 'Cuộn ngang để xem hết công thức.' : 'Cuộn ngang để xem hết hình.';
+      hint.textContent = 'Cuộn ngang để xem hết hình.';
       hint.hidden = true;
       if (!frame.hasAttribute('tabindex')) hint.dataset.scrollKeyboard = 'true';
       frame.before(hint);
@@ -2897,8 +2968,7 @@
 
     // The older styles use width thresholds. Use the measured scroll area instead.
     hint.hidden = true;
-    hint.style.display = 'block';
-    hint.style.overflowWrap = 'anywhere';
+    hint.classList.add('zo-scroll-description');
     function syncHint() {
       const overflowX = getComputedStyle(frame).overflowX;
       const overflowing = frame.clientWidth > 0 && frame.scrollWidth > frame.clientWidth
@@ -2918,9 +2988,20 @@
     const observer = new ResizeObserver(() => requestAnimationFrame(syncHint));
     observer.observe(frame);
     for (const content of frame.querySelectorAll('img, svg, table')) observer.observe(content);
-    if (frame.matches('math')) document.fonts?.ready.then(syncHint);
     syncHint();
   }
+  const formulaObserver = new ResizeObserver(entries => {
+    for (const {target: frame} of entries) {
+      if (frame.clientWidth && frame.scrollWidth > frame.clientWidth + 1) {
+        frame.tabIndex = 0;
+        frame.setAttribute('role', 'region');
+        frame.setAttribute('aria-label', 'Công thức có thể cuộn ngang');
+      } else {
+        for (const name of ['tabindex', 'role', 'aria-label']) frame.removeAttribute(name);
+      }
+    }
+  });
+  reader?.querySelectorAll('.zo-display-scroll').forEach(frame => formulaObserver.observe(frame));
 })();
 /* /zo-section-style */
 
