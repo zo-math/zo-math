@@ -2850,6 +2850,39 @@
     link.prepend(globe.cloneNode(true));
   }
   reader.querySelectorAll(selector).forEach(decorate);
+  // A wrapped inline link has separate hit boxes. Fill only the half-gap
+  // next to each fragment, never the empty corners of the bounding box.
+  const mobileLinks = matchMedia('(max-width: 760px)');
+  reader.addEventListener('click', event => {
+    if (!mobileLinks.matches || event.defaultPrevented || !event.detail || event.button !== 0
+        || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey
+        || event.target.closest('a, button, input, textarea, select, label, summary, [role="button"], [contenteditable]')
+        || !window.getSelection()?.isCollapsed) return;
+    const block = event.target.closest('p, li, td, th, dt, dd, figcaption');
+    if (!block) return;
+    const {clientX: x, clientY: y} = event;
+    for (const link of block.querySelectorAll('a[href]')) {
+      if (!link.firstElementChild?.matches('.zo-link-globe') || link.matches('[aria-disabled="true"]')) continue;
+      if (link.closest('p, li, td, th, dt, dd, figcaption') !== block) continue;
+      const lines = link.getClientRects();
+      for (let i = 1; i < lines.length; i++) {
+        const above = lines[i - 1], below = lines[i];
+        const gap = below.top - above.bottom;
+        if (gap <= 0 || gap > 16 || y < above.bottom || y > below.top) continue;
+        // A tap on the middle pixel can round towards either line.
+        const mid = (above.bottom + below.top) / 2;
+        const near = Math.abs(y - mid) <= .5
+          ? (x >= above.left && x < above.right ? above : below)
+          : (y < mid ? above : below);
+        if (x < near.left || x >= near.right) continue;
+        const hit = document.elementFromPoint(x, near.top + near.height / 2);
+        if (!hit || !link.contains(hit)) continue;
+        event.preventDefault();
+        link.click();
+        return;
+      }
+    }
+  });
   // The full-text view can insert new guidance after the initial render.
   new MutationObserver(changes => {
     for (const change of changes) for (const node of change.addedNodes) {
