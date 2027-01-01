@@ -2850,39 +2850,57 @@
     link.prepend(globe.cloneNode(true));
   }
   reader.querySelectorAll(selector).forEach(decorate);
-  // A wrapped inline link has separate hit boxes. Fill only the half-gap
-  // next to each fragment, never the empty corners of the bounding box.
+  // Browser hit testing rounds an entire pixel into a neighbouring link.
+  // Keep direct hits on text/icons, but resolve the blank line gap before routing.
   const mobileLinks = matchMedia('(max-width: 760px)');
+  const container = 'p, li, td, th, dt, dd, figcaption';
   reader.addEventListener('click', event => {
     if (!mobileLinks.matches || event.defaultPrevented || !event.detail || event.button !== 0
         || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey
-        || event.target.closest('a, button, input, textarea, select, label, summary, [role="button"], [contenteditable]')
+        || event.target.closest('button, input, textarea, select, label, summary, [role="button"], [contenteditable], .zo-link-globe')
         || !window.getSelection()?.isCollapsed) return;
-    const block = event.target.closest('p, li, td, th, dt, dd, figcaption');
-    if (!block) return;
     const {clientX: x, clientY: y} = event;
+    let block = event.target.closest(container);
+    // An inline link can extend into a paragraph's margin. Its gap then
+    // belongs to the surrounding section. Look for its two adjacent lines.
+    if (!block) {
+      for (const offset of [-9, 9]) {
+        const link = document.elementFromPoint(x, y + offset)?.closest('a[href]');
+        if (link && event.target.contains(link)) {
+          block = link.closest(container);
+          if (block) break;
+        }
+      }
+    }
+    if (!block) return;
+    const direct = event.target.closest('a');
+    const covers = rect => x >= rect.left && x < rect.right;
+    if (direct && (!direct.firstElementChild?.matches('.zo-link-globe')
+        || direct.matches('[aria-disabled="true"]')
+        || Array.from(direct.getClientRects()).some(r => covers(r) && y >= r.top && y < r.bottom))) return;
+
+    let best = null, distance = Infinity;
     for (const link of block.querySelectorAll('a[href]')) {
-      if (!link.firstElementChild?.matches('.zo-link-globe') || link.matches('[aria-disabled="true"]')) continue;
-      if (link.closest('p, li, td, th, dt, dd, figcaption') !== block) continue;
+      if (!link.firstElementChild?.matches('.zo-link-globe') || link.matches('[aria-disabled="true"]')
+          || link.closest(container) !== block) continue;
       const lines = link.getClientRects();
       for (let i = 1; i < lines.length; i++) {
         const above = lines[i - 1], below = lines[i];
         const gap = below.top - above.bottom;
-        if (gap <= 0 || gap > 16 || y < above.bottom || y > below.top) continue;
-        // A tap on the middle pixel can round towards either line.
-        const mid = (above.bottom + below.top) / 2;
-        const near = Math.abs(y - mid) <= .5
-          ? (x >= above.left && x < above.right ? above : below)
-          : (y < mid ? above : below);
-        if (x < near.left || x >= near.right) continue;
-        const hit = document.elementFromPoint(x, near.top + near.height / 2);
-        if (!hit || !link.contains(hit)) continue;
-        event.preventDefault();
-        link.click();
-        return;
+        if (gap <= 0 || gap > 16 || y < above.bottom || y >= below.top) continue;
+        // Only extend a fragment over its half of the gap, sharing the middle pixel.
+        const delta = Math.min(covers(above) ? y - above.bottom : Infinity,
+                               covers(below) ? below.top - y : Infinity);
+        if (delta > (gap + 1) / 2 || delta >= distance) continue;
+        best = link;
+        distance = delta;
       }
     }
-  });
+    if (!best || best === direct) return;
+    event.preventDefault();
+    event.stopPropagation();
+    best.click();
+  }, true);
   // The full-text view can insert new guidance after the initial render.
   new MutationObserver(changes => {
     for (const change of changes) for (const node of change.addedNodes) {
