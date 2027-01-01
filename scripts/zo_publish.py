@@ -1665,6 +1665,9 @@ def cleanup_prepare(root: Path, report: Path, config: Mapping[str, Any]) -> list
 
 def validate_prepared_tree(root: Path, target: Path, config: Mapping[str, Any],
                            payload: Mapping[str, Any], source_root: Path | None = None) -> None:
+    if 'release_scope' in payload:
+        from zo_publish_scope import verify_scope
+        verify_scope(root, config, payload)
     if payload.get('approved_course'):
         from zo_publish_course import validate_receipt
         validate_receipt(root, target, config, payload)
@@ -1908,10 +1911,16 @@ def source_mode_issues(state: Mapping[str, Any], committed: bool) -> list[str]:
 
 
 def parser() -> argparse.ArgumentParser:
-    value = argparse.ArgumentParser(description=__doc__)
+    value = argparse.ArgumentParser(description=__doc__, epilog=(
+        "Chọn một cấp: --asset PATH, --page HTML hoặc --site. "
+        "Dùng check để thử cục bộ. Xem scripts/zo_publish_scope.md."))
     value.add_argument("command", nargs="?", help="Hỗ trợ: plan, check, prepare, validate, publish")
     value.add_argument("--config", default="publish_public.yml")
     value.add_argument("--report")
+    value.add_argument("--asset", action="append", default=[], metavar="PATH",
+                       help="plan/check/prepare: replace an existing public asset from docs; repeat per file.")
+    value.add_argument("--site", action="store_true",
+                       help="plan/check/prepare: assemble configured gateways and course on the public baseline without rendering.")
     value.add_argument("--course-wave", action="store_true",
                        help="prepare/validate an isolated course release using course_release_pages, without touching the public worktree.")
     value.add_argument("--candidate-dir", help="new directory under _audit/ for --course-wave.")
@@ -1922,7 +1931,7 @@ def parser() -> argparse.ArgumentParser:
     value.add_argument("--full-render", action="store_true", help="prepare: use the legacy two full-site renders instead of page artifacts.")
     value.add_argument("--navigation-only-page", action="append", default=[], help="prepare: inherit published learner HTML and update only its canonical course menu; must also be in --page.")
     value.add_argument("--video-only-page", action="append", default=[], help="prepare: add source-declared videos to published canonical HTML, preserving every existing byte and asset; must also be in --page.")
-    value.add_argument("--page", action="append", default=[], help="prepare: giới hạn HTML; lặp lại cho từng trang, vẫn kèm tài nguyên phụ thuộc.")
+    value.add_argument("--page", action="append", default=[], help="plan/check/prepare: chọn từng HTML cùng các tài nguyên phụ thuộc.")
     value.add_argument("--retire-course-pdfs", action="store_true",
                        help="prepare --page: retire paused course PDFs while updating only explicitly selected HTML.")
     value.add_argument('--d0-pdf', action='store_true',
@@ -1939,6 +1948,15 @@ def parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     started = time.perf_counter()
     args = parser().parse_args(argv)
+    scoped = bool(args.asset or args.site or (args.command == 'check' and args.page))
+    if scoped:
+        permitted = {'command', 'config', 'report', 'asset', 'site', 'page'}
+        if (args.command not in {'plan', 'check', 'prepare'}
+                or sum(map(bool, (args.asset, args.site, args.page))) != 1
+                or (args.command == 'prepare' and args.report)
+                or any(v for k, v in vars(args).items() if k not in permitted)):
+            print("ERROR: choose one standalone scope: --asset PATH, --page HTML or --site.", file=sys.stderr)
+            return EXIT_USAGE
     if args.course_wave or args.candidate_dir:
         if (not args.course_wave or not args.candidate_dir or args.command not in {"prepare", "validate"}
                 or args.page or args.course_html or args.current_course or args.approved_course
@@ -1983,14 +2001,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.full_render and args.command != "prepare":
         print("ERROR: --full-render only applies to prepare.",file=sys.stderr)
         return EXIT_USAGE
-    if args.command == 'prepare' and not (args.page or args.full_render or args.approved_course or args.current_course):
-        print('ERROR: choose --page for scoped updates, or explicitly request --full-render. No build was started.', file=sys.stderr)
+    if args.command == 'prepare' and not (scoped or args.page or args.full_render or args.approved_course or args.current_course):
+        print('ERROR: choose --asset PATH, --page HTML or --site. No build was started.', file=sys.stderr)
         return EXIT_USAGE
     if args.command not in {"check", "prepare", "publish", "plan", "validate"}:
         print("ERROR: chỉ hỗ trợ plan, check, prepare, validate và publish.", file=sys.stderr)
         return EXIT_USAGE
-    if args.page and args.command not in {'prepare','plan'}:
-        print('ERROR: --page chỉ dùng với prepare.',file=sys.stderr)
+    if args.page and args.command not in {'prepare','plan','check'}:
+        print('ERROR: --page chỉ dùng với plan, check hoặc prepare.',file=sys.stderr)
         return EXIT_USAGE
     if args.d0_pdf and (args.command != 'prepare' or args.page != ['content/thpt/on_thi_toan_thpt/hoc_lieu/d0/index.html'] or args.full_render or args.approved_course or args.current_course):
         print('ERROR: --d0-pdf requires scoped prepare of D0 alone.', file=sys.stderr)
@@ -2014,6 +2032,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         require_public_profile(root)
         if args.command == "publish":
             return publish_site(root, config_path, config)
+        if scoped and args.command != 'prepare':
+            from zo_publish_scope import trial
+            return trial(root, find_publish_worktree(root, config["target_branch"]), config, args)
         if args.command == "plan":
             from zo_publish_pages import preflight
             plan = preflight(root, args.page, config)
@@ -2039,6 +2060,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                 raise RuntimeError(fetch.stderr.strip() or "git fetch thất bại.")
         source_state = git_state(root, config["source_branch"], f"origin/{config['source_branch']}")
         target_state = git_state(target, config["target_branch"], f"origin/{config['target_branch']}", target)
+        if scoped:
+            from zo_publish_scope import prepare
+            return prepare(root, target, config_path, config, args, source_state, target_state)
         if args.command == "prepare" and (args.approved_course or args.current_course):
             from zo_publish_course import prepare
             return prepare(root, target, config_path, config, args, source_state, target_state)
