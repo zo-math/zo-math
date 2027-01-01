@@ -203,6 +203,12 @@ def prepare_reader(doc,key, *, scoped_view=None):
             section.append(BeautifulSoup(PAUSED_PDF_BODY, 'html.parser').div)
     return doc,notes
 def install_assets():
+    import zo_share
+    for path, data in zo_share.assets().items():
+        dest = c.OUT / path
+        if not dest.is_file() or dest.read_bytes() != data:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(data)
     from zo_course_player_assets import install as install_player_assets
     from zo_topic_art import card_art, load_registry
     (c.ASSETS/'illustrations').mkdir(parents=True,exist_ok=True)

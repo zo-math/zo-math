@@ -13,6 +13,7 @@ from zo_course_site_sources.course_palette import stylesheet
 from zo_home_sources.articles import ARTICLES, article_page
 from zo_home_sources.footer import FOOTER, footer_page
 from zo_home_sources.interactions import legacy_pages
+import zo_share
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "scripts/zo_home_sources"
@@ -160,8 +161,11 @@ def build(output, check, pages):
         updated.extend(record for record in records.values() if record is not None)
         if entries != updated:
             files[Path("search.json")] = json.dumps(updated, ensure_ascii=False, indent=2).encode()
+    files.update(zo_share.assets())
     stale = []
     for path, data in files.items():
+        if path.suffix == '.html':
+            data = zo_share.project(data.decode('utf8'), path).encode()
         dest = output / path
         if dest.is_file() and dest.read_bytes() == data:
             continue

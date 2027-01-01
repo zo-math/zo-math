@@ -10,6 +10,7 @@ def remove_heading_anchor(runtime):
 
 
 def legacy_pages(root, output, paths, check):
+    import zo_share
     bundle = Path("assets/zo_site/legacy.css")
     changes = {}
     count = 0
@@ -32,9 +33,14 @@ def legacy_pages(root, output, paths, check):
             if b"</head>" not in updated:
                 raise ValueError(f"Missing head in {path}")
             updated = updated.replace(b"</head>", link + b"\n</head>", 1)
+        updated = zo_share.project(updated.decode('utf8'), path.relative_to(output)).encode()
         if data != updated:
             changes[path] = updated
     if count:
+        for name, data in zo_share.assets().items():
+            dest = output / name
+            if not dest.exists() or dest.read_bytes() != data:
+                changes[dest] = data
         from zo_course_site_sources.course_palette import stylesheet
         css = stylesheet(root) + b"\n" + (root / bundle).read_bytes()
         if not (output / bundle).exists() or (output / bundle).read_bytes() != css:

@@ -36,7 +36,7 @@ def python_sources(root, entries):
             for name in modules:
                 # The wave validator and CLI assemble already rendered files.
                 # A direct import from a renderer would still be tracked.
-                if (name == 'zo_publish_course_wave' and path.parent == root / 'scripts'
+                if (name in {'zo_publish_course_wave', 'zo_publish_scope'} and path.parent == root / 'scripts'
                         and path.name in {'zo_publish.py', 'zo_publish_pages.py'}):
                     continue
                 locations = [path.parent, root / 'scripts', root]
@@ -56,6 +56,14 @@ def build_sources(root, context):
     files = {context.DATA, root / context.HOME / '_data/minh_hoa_chuyen_de.json',
              root / PALETTE_SOURCE}
     files.update(discovery_home_sources(root, context))
+    # Sharing metadata is generated from the edition's selected paths and sealed PNGs.
+    share = root / 'scripts/zo_share'
+    if share.is_dir():
+        import json
+        files.update([share/'__init__.py', share/'legacy.json', share/'images.json',
+                      root/'publish_public.yml'])
+        files.update(root/'images/share'/name for name in
+                     json.loads((share/'images.json').read_bytes()).values())
     # Home resolves its three study routes from the course-materials map.
     files.add(root / context.HOME / '_data/luyen_de_va_on_cuoi.yml')
     library = website_library(root)

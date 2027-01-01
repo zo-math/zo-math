@@ -280,4 +280,5 @@ def finish(text,page):
     context = sys.modules[__name__]
     from .nam_videos import project_page
     from .table_accessibility import project as accessible_tables
-    return accessible_tables(project_page(bind(text, page, context), page))
+    import zo_share
+    return zo_share.project(accessible_tables(project_page(bind(text, page, context), page)), page)

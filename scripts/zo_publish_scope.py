@@ -96,6 +96,39 @@ def favicon_story(root, public, config, before):
     return hashes
 
 
+def share_cards(root, public, config, before):
+    """Transfer only pre-existing approved tags into the public head."""
+    from zo_share import BLOCK, assets, selection
+    from zo_share_check import check
+    docs = root / 'docs'
+    check(docs)
+    pages = selection()
+    images = {file.as_posix() for file in assets()}
+    hashes = {name: p.sha256(docs/name) for name in pages | images}
+    inputs(root, hashes)
+    for name in sorted(pages):
+        if name not in before['files']:
+            raise p.ConfigError('Not public: ' + name)
+        path = public/name
+        old = path.read_bytes()
+        head, sep, body = old.partition(b'</head>')
+        tags = BLOCK.findall((docs/name).read_bytes().decode().partition('</head>')[0])
+        if (not sep or sep in body or len(tags) != 1
+                or 'Trang này chưa phát hành'.encode() in old[:650]):
+            raise p.ConfigError('Invalid sharing target: ' + name)
+        clean = BLOCK.sub('', head.decode())
+        if 'og:' in clean or 'twitter:' in clean:
+            raise p.ConfigError('Foreign card metadata: ' + name)
+        path.write_bytes(clean.encode() + tags[0].encode() + sep + body)
+    for name in sorted(images):
+        path = public/name
+        if not allowed(name, config) or (path.exists() and p.sha256(path) != hashes[name]):
+            raise p.ConfigError('Invalid sharing asset: ' + name)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes((docs/name).read_bytes())
+    return hashes
+
+
 def candidate(root, target, config, args, stage, before):
     public, render = stage / 'public', stage / 'render'
     if args.page:
@@ -118,6 +151,12 @@ def candidate(root, target, config, args, stage, before):
         p.asset_dependencies(public, manifest, list(hashes), missing)
         if missing:
             raise p.ConfigError('Missing asset dependencies: ' + str(sorted(set(missing))))
+    elif getattr(args, 'share_cards', False):
+        render.mkdir()
+        p.copy_manifest(target, public, before)
+        hashes = share_cards(root, public, config, before)
+        manifest = p.tree_manifest(public)
+        scope = {'kind': 'site', 'inputs': hashes, 'overlay': 'share-cards'}
     elif getattr(args, 'favicon_story', False):
         render.mkdir()
         p.copy_manifest(target, public, before)
