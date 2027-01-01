@@ -1,4 +1,4 @@
-"""Experimental UI palette for the Ôn toán 2027 course only."""
+"""Official ZO Math palette bindings for the Ôn toán 2027 website."""
 
 import re
 from pathlib import Path
@@ -11,11 +11,18 @@ COMPATIBILITY = {
     'yellow': ('y050', 'y100', 'y300', 'y500', 'y650', 'y800', 'y900'),
     'gray': ('g050', 'g050', 'g100', 'g300', 'g550', 'g550', 'g750', 'g750', 'g900'),
 }
+# Remap the swatches on the same root as the semantic and compatibility
+# variables so both APIs inherit the same grayscale when the reader opts in.
+MONOCHROME = {
+    'red': ('g050', 'g100', 'g550', 'g550', 'g750', 'g750', 'g900'),
+    'yellow': ('g050', 'g050', 'g100', 'g300', 'g550', 'g750', 'g750'),
+}
 ROLES = {
     'surface': 'g000', 'subtle': 'g050', 'group': 'g100', 'line': 'g300',
     'muted': 'g550', 'ink': 'g750', 'strong': 'g900',
     'accent': 'r600', 'error': 'r750', 'selected': 'r050', 'focus-gold': 'y800',
     'note': 'y050', 'note-highlight': 'y100',
+    'banner': 'r750', 'hover': 'g300', 'hover-inverse': 'g550',
 }
 
 KIT = Path('_design/web_2027_mau_dung_chung')
@@ -78,7 +85,7 @@ def palette(root):
         r'^\|\s*([RGY]\d{3,4})\s*\|\s*\x60(#[0-9a-fA-F]{6})\x60\s*\|', source, re.M))
     required = set(ROLES.values()).union(*COMPATIBILITY.values(), {'g1000'})
     if required - values.keys():
-        raise ValueError(f'Missing experimental palette swatches: {sorted(required - values.keys())}')
+        raise ValueError(f'Missing official ZO Math palette swatches: {sorted(required - values.keys())}')
     return values
 
 
@@ -88,7 +95,13 @@ def stylesheet(root):
     bindings.extend(f'  --zo-{name}-{index}: var(--zo-{swatch});'
                     for name, swatches in COMPATIBILITY.items()
                     for index, swatch in enumerate(swatches, 1))
-    return (':root {\n' + '\n'.join(bindings) + '\n}\n').encode('utf-8')
+    mono = [
+        f'  --zo-{color}: var(--zo-{gray});'
+        for family, grays in MONOCHROME.items()
+        for color, gray in zip(COMPATIBILITY[family], grays, strict=True)
+    ]
+    return (':root {\n' + '\n'.join(bindings) + '\n}\n:root.monochrome {\n'
+            + '\n'.join(mono) + '\n}\n').encode('utf-8')
 
 
 def kit_stylesheet(name, path):

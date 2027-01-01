@@ -54,6 +54,8 @@ def native_ref(value,page):
     return urlunsplit(('', '', url.path.removesuffix('.qmd')+'.html', url.query, url.fragment))
 def catalog(*, write_assets=True):
     from zo_course_cover import load_cover, website_cover_file, website_library
+    from zo_course_ink_assets import BINDINGS, displayed_cover
+    bindings = json.loads((ROOT/BINDINGS).read_bytes()) if (ROOT/BINDINGS).exists() else {}
     config=yaml.safe_load(DATA.read_text('utf-8'))
     library=website_library(ROOT)
     if library and set(library)!=set(config['program']['local_topic_catalog']):
@@ -79,11 +81,12 @@ def catalog(*, write_assets=True):
         if library.get(key, {}).get('sidebar_export'):
             source = website_cover_file(ROOT, key, 'sidebar', '.svg', library)
             sidebar = ASSETS / 'sidebar-covers' / f'{key}.svg'
-            if not sidebar.exists() or sha(sidebar) != sha(source):
+            expected = displayed_cover(OUT, sidebar, source.read_bytes(), bindings, build=write_assets)
+            if not sidebar.exists() or sidebar.read_bytes() != expected:
                 if not write_assets:
                     raise ValueError('Catalog sidebar cover differs from its source: '+key)
                 sidebar.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(source, sidebar)
+                sidebar.write_bytes(expected)
             item['sidebar_cover'] = rel(sidebar.relative_to(OUT))
         items.append(item)
     return items
@@ -221,7 +224,7 @@ def finish(text,page):
     if page in {PAGES['r1_g04'], PAGES['r1_g05']} and 'id="cach-thuc-hien-on-lai"' in text:
         text=without_legacy_review_script(text)
     doc=BeautifulSoup(text,'html.parser')
-    routes={'index.html':PAGES['home'],**{k+'.html':PAGES[k] for k in KEYS}}
+    routes={'/index.html':Path('index.html'),'index.html':PAGES['home'],**{k+'.html':PAGES[k] for k in KEYS}}
     for name in ['chuyen-de.html','cach-hoc.html','da-luu.html','cach-hoc-bai-hoc.html','cach-hoc-luyen-tap.html','cach-hoc-kiem-tra.html','cach-hoc-on-lai.html']:
         routes[name]=HOME/name
     from .guidance_content import GUIDES
@@ -235,9 +238,8 @@ def finish(text,page):
             if u.scheme or u.netloc or not u.path:
                 continue
             path = (OUT / page.parent / unquote(u.path)).resolve()
-            if path == OUT / other:
-                target = other if page == PAGES['home'] else other.with_suffix('.qmd')
-                link['data-canonical-href'] = urlunsplit(u._replace(path=rel(target, page)))
+            if path in (OUT / other, OUT / other.with_suffix('.qmd')):
+                link['data-canonical-href'] = urlunsplit(u._replace(path=rel(other, page)))
     for n in doc.select('[href],[src]'):
         # Native learning URLs are already relative to this very same location.
         if n.find_parent(class_='reader-content'):continue
@@ -264,4 +266,5 @@ def finish(text,page):
     text = limit_reader_catalog(unnumber(str(doc), page.parent.name), page)
     context = sys.modules[__name__]
     from .nam_videos import project_page
-    return project_page(bind(text, page, context), page)
+    from .table_accessibility import project as accessible_tables
+    return accessible_tables(project_page(bind(text, page, context), page))

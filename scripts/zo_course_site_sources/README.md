@@ -39,7 +39,7 @@ Tài liệu này sở hữu toàn bộ lệnh dựng, kiểm và cập nhật we
 
 Giao diện nằm trong thư mục này: `build.py` ghép trang; `site.css` là lớp cơ sở; `course-redesign.css` ghi đè giao diện toàn khóa; `learning-redesign.css` và `learning-format.css` áp cho trang học. Khi sửa CSS, phải kiểm thứ tự nạp và giá trị computed trên bản cuối. Không sửa kit `_design/web_2027_mau_dung_chung` để chỉnh header website mới.
 
-Màu thử nghiệm của riêng khóa 2027 được đọc từ
+Giao diện khóa 2027 đọc hệ màu chính thức ZO Math từ
 `_design/he_mau_zo_math_thu_nghiem/he-mau-zo-math-nguyen-tac-va-bang-mau.md`.
 `course_palette.py` sinh bảng biến và giữ tên biến tương thích. Khi chỉ
 cập nhật màu, dùng `assets --course-palette` để dựng CSS và các liên kết

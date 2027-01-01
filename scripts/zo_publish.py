@@ -538,13 +538,21 @@ def changed_line_indexes(before: bytes, after: bytes) -> set[int]:
 
 def normalize_changed_html_whitespace(target: Path, candidate: Path,
                                       paths: Sequence[str]) -> dict[str, Any]:
-    """Remove safe trailing spaces only from changed standalone HTML tag lines."""
+    """Normalize line endings in copied text assets and safe HTML tag whitespace."""
     normalized: dict[str, int] = {}
     tag_line = re.compile(rb"^[ \t]*</?[A-Za-z][^<>\r\n]*>[ \t]+$")
     preserve_tag = re.compile(
         rb"</?(?:pre|script|style|textarea)(?:\s|/?>)", re.IGNORECASE,
     )
     for relative in sorted(set(paths)):
+        if Path(relative).suffix.lower() in {'.js', '.css', '.json'}:
+            asset = candidate / relative
+            if asset.is_file():
+                data = asset.read_bytes()
+                if b"\r\n" in data:
+                    asset.write_bytes(data.replace(b"\r\n", b"\n"))
+                    normalized[relative] = data.count(b"\r\n")
+            continue
         if not relative.lower().endswith(".html"):
             continue
         candidate_path = candidate / relative
@@ -563,7 +571,7 @@ def normalize_changed_html_whitespace(target: Path, candidate: Path,
             ending = b"\n" if line.endswith(b"\n") else b""
             if body.endswith(b"\r"):
                 body, ending = body[:-1], b"\r" + ending
-            if (index in changed and tracker.depth == 0 and tag_line.fullmatch(body)
+            if (index in changed and tracker.depth == 0 and (tag_line.fullmatch(body) or not body.strip())
                     and not preserve_tag.search(body)):
                 stripped = body.rstrip(b" \t")
                 if stripped != body:

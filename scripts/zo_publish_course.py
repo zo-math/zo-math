@@ -162,7 +162,32 @@ def course_search_records(rendered, pages, allow_body=False):
                 for alternative in semantics.find_all(['annotation', 'annotation-xml'], recursive=False):
                     alternative.decompose()
         title = doc.title.get_text(' ', strip=True) if doc.title else name
+        # Keep the page as a title hit and index each reader section once.
+        # The fragment is the existing DOM id, not a slug rebuilt from its label.
+        sections = []
+        if 'reader-content' in reading.get('class', []):
+            # A correction often repeats the complete problem and all choices.
+            # Keep the first occurrence of an identical paragraph on this page.
+            seen = set()
+            for paragraph in reading.find_all(['p', 'li', 'figcaption']):
+                if paragraph.find(['p', 'li']):
+                    continue
+                text = paragraph.get_text(' ', strip=True)
+                if len(text) >= 18:
+                    if text in seen:
+                        paragraph.decompose()
+                    else:
+                        seen.add(text)
+            for section in reading.find_all('section', id=True, recursive=False):
+                label = section.find(['h2','h3'])
+                if not label or not section['id']:
+                    continue
+                sections.append({'href': name+'#'+section['id'], 'title': title,
+                                 'section': label.get_text(' ', strip=True),
+                                 'text': section.get_text(' ', strip=True)})
+                section.extract()
         records.append({'href': name, 'title': title, 'section': '', 'text': reading.get_text(' ', strip=True)})
+        records.extend(sections)
     return records
 
 

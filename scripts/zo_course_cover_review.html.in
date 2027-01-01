@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bộ $count ảnh bìa chuyên đề · ZO Math</title>
+<style>
+:root{color-scheme:light;color:#282522;background:#f5f1ea;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0}
+header{background:#fffdfb;border-bottom:1px solid #ded7cf}
+.inner{max-width:1200px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
+header .inner{display:flex;align-items:center;gap:16px;min-height:56px}
+header b{color:#a93233}
+main{padding-block:24px 42px}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.25;margin:0 0 12px}
+h2{font-size:19px;margin:20px 0 10px}
+label{display:inline-block;margin:0 0 8px}
+select{font:inherit;padding:4px 9px;color:inherit;border:1px solid #ded7cf;background:#fff;border-radius:6px}
+.question-control{margin-inline-start:10px}
+ul{display:grid;grid-template-columns:repeat(auto-fit,var(--thumbnail,168px));gap:10px;list-style:none;margin:0;padding:0}
+li{display:flex;flex-direction:column;background:#fffdfb;border:1px solid #ded7cf;border-radius:10px;overflow:hidden}
+li a{display:block;flex:1;text-decoration:none;color:inherit}
+li:hover,li:focus-within{border-color:#a93233}
+img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+.code,.topic{display:block;padding-inline:10px}
+.code{padding-top:7px;color:#61574e;font-size:12px;border-top:1px solid #eee8df}
+.topic{padding-block:2px 11px;font-size:14px;line-height:1.35;font-weight:600}
+.cover-question{margin:0;padding:8px 10px 11px;border-top:1px solid #eee8df;font-size:13px;line-height:1.4}
+.cover-question p{margin:0}
+.cover-question p+p{margin-top:6px}
+</style>
+</head>
+<body>
+<header><div class="inner"><strong><b>ZO</b> Math</strong><span>Ôn toán 2027</span></div></header>
+<main class="inner">
+<h1>Bộ $count ảnh bìa chuyên đề</h1>
+<label for="size">Cỡ xem</label>
+<select id="size"><option value="168">Cỡ thẻ</option><option value="108">Thu nhỏ</option><option value="230">Phóng to</option></select>
+<label class="question-control"><input type="checkbox" id="show-questions"> Hiện câu hỏi và ý tưởng</label>
+$sections
+</main>
+<script>
+const size = document.getElementById('size');
+size.addEventListener('change', () => {
+  document.querySelector('main').style.setProperty('--thumbnail', size.value + 'px');
+});
+const questions = document.getElementById('show-questions');
+questions.addEventListener('change', () => {
+  for (const question of document.querySelectorAll('.cover-question')) {
+    question.hidden = !questions.checked;
+  }
+});
+</script>
+</body>
+</html>

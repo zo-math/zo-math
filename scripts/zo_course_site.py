@@ -429,6 +429,15 @@ def _project_rendered(raw_paths,report,native_input,*,topics=False,home_only=Fal
         for output, data in home_images.items():
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_bytes(data)
+    return _finish_projection(selected, results, section_builds, records, failures, report, home_only)
+
+
+def _finish_projection(selected, results, section_builds, records, failures, report, home_only):
+    from zo_course_ink_assets import bind_displays
+    from zo_course_site_sources.table_accessibility import project as accessible_tables
+    bind_displays(c.OUT, results)
+    for page, text in results.items():
+        results[page] = accessible_tables(text)
     for page,text in results.items():
         dest=c.OUT/page;dest.parent.mkdir(parents=True,exist_ok=True)
         dest.write_text(text,'utf-8',newline='\n' if home_only else None)
@@ -446,6 +455,8 @@ def _project_rendered(raw_paths,report,native_input,*,topics=False,home_only=Fal
             if not dest.is_file() or sha(src)!=sha(dest):shutil.copyfile(src,dest)
     from zo_course_site_output import normalize_lines
     normalized_lines=[] if home_only else normalize_lines(ROOT,c.OUT,[c.OUT/p for p in results])
+    from zo_course_ink_assets import project_assets
+    project_assets(c.OUT, {page.as_posix() for page in results})
     check=local_check([c.OUT/p for p in results])
     # Prune only after a complete build has valid final pages. A partial
     # render must not retire assets of a page it did not regenerate.
@@ -754,13 +765,32 @@ def main(argv=None):
     mode.add_argument('--figure-labels', action='store_true', help='Remove figure numbers from existing course HTML')
     mode.add_argument('--practice-stage-headings', action='store_true', help='Repair only misplaced practice stage headings on explicitly selected local readers')
     mode.add_argument('--activity-titles', action='store_true', help='Project activity names as labels on explicitly selected course readers')
+    mode.add_argument('--table-accessibility', action='store_true', help='Project only accessible table names on specified readers')
+    mode.add_argument('--reader-script', action='store_true', help='Refresh just the common course reader script')
     mode.add_argument('--answer-actions', action='store_true', help='Refresh solution actions in every current course reader')
     mode.add_argument('--presence-copy',action='store_true',help='Refresh only the shared QR dialog script')
     mode.add_argument('--shared-interface',action='store_true',help='Refresh the shared CSS/JS across the existing course HTML')
     mode.add_argument('--course-palette', action='store_true', help='Refresh only the 2027 course palette and stylesheet bindings')
     mode.add_argument('--reader-sidebar-covers', action='store_true', help='Add existing covers to the reader sidebar only')
     mode.add_argument('--topic-cover-images', action='store_true', help='Use the cover library on current course pages without rebuilding HTML')
+    mode.add_argument('--site-header',action='store_true',help='Project the global Home link on existing course pages')
+    mode.add_argument('--preserved', metavar='GIT_REV', help='Check existing HTML and sources against a Git checkpoint without certifying a native render')
     args=parser.parse_args(argv)
+    if args.preserved is not None:
+        if args.command != 'check' or args.page or args.all or not args.preserved:
+            parser.error('Use check --preserved GIT_REV for the whole existing edition')
+        from zo_course_preserved import check
+        result = check(sys.modules[__name__], args.preserved)
+        if args.report:
+            save(ROOT/args.report, result)
+        print(json.dumps(result, ensure_ascii=False))
+        return int(bool(result['failures']))
+    if args.site_header:
+        if args.command not in ('build','plan') or args.page or args.all:
+            parser.error('Use build or plan --site-header without page arguments')
+        from zo_course_site_header import sync
+        sync(sys.modules[__name__], args.command == 'build', args.report)
+        return 0
     if args.course_palette:
         if args.command != 'assets' or args.page or args.all or args.section:
             parser.error('--course-palette requires assets without a page or section')
@@ -877,7 +907,14 @@ def main(argv=None):
                 or not (remediation or practice_r3)
                 or not re.fullmatch(r'[0-9a-f]{64}', args.preserve_html_baseline)):
             parser.error('--preserve-html-baseline requires an explicitly supported native section scope and exact SHA256')
-    if args.practice_stage_headings or args.activity_titles:
+    if args.reader_script:
+        if args.command != 'assets' or args.page or args.all or native_input:
+            parser.error('--reader-script requires assets without a page')
+        from zo_course_site_assets import refresh_asset
+        refresh_asset(sys.modules[__name__], args.report or '_audit/course_reader_script.json',
+                      'app.js', lambda _: c.shared_interface_asset('app.js'))
+        return 0
+    if args.practice_stage_headings or args.activity_titles or args.table_accessibility:
         pages = relevant(args.page)
         if (args.command != 'build' or args.all or native_input or not pages
                 or len(pages) != len(args.page) or len(set(pages)) != len(pages)):
@@ -886,9 +923,10 @@ def main(argv=None):
         try:
             result = refresh_practice_stage_headings(
                 sys.modules[__name__], [page.with_suffix('.html') for page in pages],
-                args.report or ('_audit/course_activity_titles.json' if args.activity_titles
+                args.report or ('_audit/course_table_accessibility.json' if args.table_accessibility
+                                else '_audit/course_activity_titles.json' if args.activity_titles
                                 else '_audit/course_practice_stage_headings.json'),
-                activity_titles=args.activity_titles)
+                activity_titles=args.activity_titles, table_accessibility=args.table_accessibility)
             print(json.dumps(result, ensure_ascii=False))
         except (OSError, ValueError) as exc:
             parser.exit(1, str(exc) + '\n')

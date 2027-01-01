@@ -41,7 +41,7 @@ def render_entries(site, sources, report, *, home_only=False):
     directories = (
         'scripts', 'assets', 'figures', 'images', 'quy_trinh_xay_dung',
         'content/thpt/on_thi_toan_thpt', 'content/support',
-        '_design/web_2027_mau_dung_chung',
+        '_design/web_2027_mau_dung_chung', '_design/he_mau_zo_math_thu_nghiem',
         '_design/ngon_ngu_thiet_ke_zo_math_0_4/07_mau_thi_giac',
     )
     with tempfile.TemporaryDirectory(prefix=entry+'-', dir=scratch) as temporary:
@@ -155,4 +155,6 @@ def project_entries(site, sources, report, mirror, source_files, *, home_only=Fa
                         dest.parent.mkdir(parents=True, exist_ok=True)
                         changes[dest] = before, after
         publish_changes(changes)
-        return site._project_rendered(sources, report, native, continue_on_error=continue_on_error)
+        from zo_course_site_sections import batch_targets
+        with batch_targets(native):
+            return site._project_rendered(sources, report, native, continue_on_error=continue_on_error)

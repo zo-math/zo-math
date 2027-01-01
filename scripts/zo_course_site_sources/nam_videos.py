@@ -28,7 +28,10 @@ def load():
         if len({ep[field] for ep in episodes}) != len(episodes):
             raise ValueError(f'Trùng {field} trong danh sách Hành trình của Nam')
     for ep in episodes:
-        if (not re.fullmatch(r'ZO-V\d{6}', ep['id']) or ep['topic'].lower().replace('-', '_') not in c.KEYS
+        legacy_id = re.fullmatch(r'ZO-V\d{6}', ep['id'])
+        dossier_id = (re.fullmatch(r'R[1-8]-G\d{2}', ep['topic'])
+                      and ep['id'] == 'HANH-TRINH-NAM-' + ep['topic'])
+        if (not (legacy_id or dossier_id) or ep['topic'].lower().replace('-', '_') not in c.KEYS
                 or not isinstance(ep['number'], int) or ep['number'] < 1 or not ep['title'].strip()
                 or ep['cover'] not in (f"nam-covers/{ep['id']}.png", f"nam-covers/v2/{ep['id']}.png")
                 or ep['status'] not in ('published', 'scheduled', 'unpublished')
@@ -151,8 +154,10 @@ def rebuild(site):
         for page in [*pages, PAGE]:
             record['outputs'][page.as_posix()] = digest(changes[c.OUT / page][1])
 
+        from zo_course_ink_assets import BINDINGS, displayed_cover
+        bindings = json.loads((c.ROOT/BINDINGS).read_bytes()) if (c.ROOT/BINDINGS).exists() else {}
         for output, source in asset_sources(episodes).items():
-            content = source.read_bytes()
+            content = displayed_cover(c.OUT, c.OUT/output, source.read_bytes(), bindings, build=True)
             stage(c.OUT / output, content)
             record['assets'][output.as_posix()] = digest(content)
         stage(site.CURRENT, (json.dumps(record, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))

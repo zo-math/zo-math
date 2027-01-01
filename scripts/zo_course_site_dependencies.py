@@ -34,6 +34,11 @@ def python_sources(root, entries):
             else:
                 continue
             for name in modules:
+                # The wave validator and CLI assemble already rendered files.
+                # A direct import from a renderer would still be tracked.
+                if (name == 'zo_publish_course_wave' and path.parent == root / 'scripts'
+                        and path.name in {'zo_publish.py', 'zo_publish_pages.py'}):
+                    continue
                 locations = [path.parent, root / 'scripts', root]
                 for parent in locations:
                     candidate = parent.joinpath(*name.split('.')).with_suffix('.py')

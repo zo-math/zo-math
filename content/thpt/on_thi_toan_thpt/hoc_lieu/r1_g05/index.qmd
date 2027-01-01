@@ -276,6 +276,12 @@ Tốc độ thay đổi trung bình và tức thời
 
 ***Đơn vị đạo hàm là đơn vị đại lượng chia cho đơn vị biến.*** Nếu $s(t)$ là tọa độ theo mét, $t$ theo giây, thì vận tốc $v(t)=s'(t)$ có đơn vị m/s; gia tốc $a(t)=v'(t)=s''(t)$ có đơn vị m/s$^2$. Vận tốc có dấu theo chiều chọn; tốc độ chuyển động là $|v(t)|$, không có “tốc độ âm”.
 
+Nếu chỉ biết chuyển động từ $t=0$, làm thế nào để tính vận tốc lúc bắt đầu? Ta xét các khoảng $[0;\Delta t]$ ngày càng ngắn. Khi giới hạn bên phải tồn tại và hữu hạn, vận tốc ban đầu là
+$$
+v(0)=\lim_{\Delta t\to0^+}\frac{s(\Delta t)-s(0)}{\Delta t}.
+$$
+Ta chỉ dùng những thời điểm nằm trong khoảng thời gian mô hình mô tả. Tương tự, tại thời điểm kết thúc, ta xét giới hạn bên trái.
+
 <p class="zo-source-note">Nguồn đối chiếu: Chương trình giáo dục phổ thông môn Toán 2018, trang 95–96; Sách giáo khoa Toán 12, tập một, bộ Kết nối tri thức với cuộc sống, Bài 5, trang 33–34.</p>
 
 :::: {#vd-01 data-zo-type="example" data-zo-unit="G05-VD01" .zo-lesson-activity}
@@ -284,7 +290,7 @@ Tốc độ thay đổi trung bình và tức thời
 
 Cho $h(t)=20t-5t^2$ mét với $0\le t\le4$ giây. Tốc độ thay đổi trung bình trên $[0;1]$ là $\frac{h(1)-h(0)}{1-0}=15$ m/s. Vận tốc $v(t)=20-10t$, nên $v(1)=10$ m/s. Hai số khác nhau vì trả lời hai câu hỏi khác nhau.
 
-Vận tốc dương trước $t=2$, bằng $0$ tại $t=2$, âm sau $t=2$ trong khoảng thời gian đang xét. Độ cao tăng rồi giảm, đạt lớn nhất $h(2)=20$ m. Vận tốc lớn nhất lại là $v(0)=20$ m/s; tại điểm cao nhất, vận tốc bằng $0$. Gia tốc không đổi bằng $-10$ m/s$^2$.
+Vận tốc dương trước $t=2$, bằng $0$ tại $t=2$, âm sau $t=2$ trong khoảng thời gian đang xét. Độ cao tăng rồi giảm, đạt lớn nhất $h(2)=20$ m. Với $0<\Delta t\le4$, vận tốc trung bình trên $[0;\Delta t]$ là $20-5\Delta t$. Khi $\Delta t\to0^+$, ta được $v(0)=20$ m/s. Đây là vận tốc lớn nhất vì $v$ giảm theo thời gian. Tại điểm cao nhất, vận tốc bằng $0$. Gia tốc không đổi bằng $-10$ m/s$^2$.
 
 ::::
 
@@ -851,7 +857,7 @@ Nhìn lại tên và đơn vị của từng đại lượng em đã tính.
 
 **Nhiệm vụ 14**
 
-- Con số nào của em dùng hai đầu mút của khoảng? Con số nào dùng đạo hàm tại một thời điểm? Em dựa vào dấu của vận tốc hay dấu của gia tốc để kết luận tọa độ không giảm?
+- Con số nào của em dùng hai đầu mút của khoảng? Con số nào dùng đạo hàm tại một thời điểm? Để biết tọa độ tăng hay giảm, em cần xét dấu của đại lượng nào? Dấu ấy có thay đổi trong khoảng đang xét không?
 
 Khi đã giải thích được các phép tính và đơn vị, sang [Chặng 3](#chang-3). Nếu còn vướng, xem lại mục tương ứng rồi chọn một ý em chưa làm và chưa xem lời giải.
 
@@ -947,14 +953,14 @@ Tổng chi phí $C(x)=\frac{1}{10}x^2+5x+80$ nghìn đồng, $x$ là số sản 
 Ở giá $60$ nghìn đồng/sản phẩm, dự kiến bán $60$ sản phẩm/ngày. Trong phạm vi không quá $12$ lần giảm, mỗi lần giảm $2$ nghìn đồng làm số lượng dự kiến tăng $5$ sản phẩm/ngày. Chi phí mỗi sản phẩm $20$ nghìn đồng, chi phí cố định $300$ nghìn đồng/ngày. Số lần giảm giá là số nguyên. Cửa hàng loại các mức giá có lượng bán dự kiến vượt $75$ sản phẩm/ngày.
 
 1. Khi giữ giới hạn $75$ sản phẩm/ngày, tìm giá bán, lượng bán và lợi nhuận lớn nhất. Nêu tập số lần giảm giá được phép và giải thích vì sao đã xét đủ.
-2. Bỏ riêng giới hạn $75$ sản phẩm/ngày và giữ các giả thiết còn lại. Tìm lại giá bán, lượng bán và lợi nhuận lớn nhất. So sánh lợi nhuận lớn nhất của hai trường hợp.
+2. Bỏ riêng giới hạn $75$ sản phẩm/ngày và giữ các giả thiết còn lại. Tìm lại giá bán, lượng bán và lợi nhuận lớn nhất. So sánh lợi nhuận lớn nhất của hai trường hợp. Giải thích vì sao phương án tối ưu khi bỏ giới hạn không được chọn khi áp dụng lại giới hạn ấy.
 
 #### Nhiệm vụ 20 — Hai cách hiểu nhỏ nhất {#nv-20 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV20" data-zo-function="function.test" data-zo-number="20"}
 
 **5 điểm.**
 
-1. Chọn $n\in\{1;2;\ldots;7\}$ lô; chi phí trung bình $F(n)=6n+\frac{40}{n}$ triệu đồng/lô. Tìm lựa chọn tối ưu, chứng minh xét đủ.
-2. Mô hình khác: $B(x)=3+\frac{12}{x}$ triệu đồng/tấn, $x\ge1$ tấn/ngày, chưa giới hạn công suất. Có chi phí trung bình nhỏ nhất không? Nêu điều chưa thể kết luận về thực tế từ mô hình này.
+1. Chọn $n\in\{1;2;\ldots;7\}$ lô; chi phí trung bình $F(n)=6n+\frac{40}{n}$ triệu đồng/lô. Tìm số lô tối ưu và chi phí trung bình nhỏ nhất, ghi rõ đơn vị. Chứng minh đã xét đủ các phương án.
+2. Mô hình khác: $B(x)=3+\frac{12}{x}$ triệu đồng/tấn, $x\ge1$ tấn/ngày, chưa giới hạn công suất. Có chi phí trung bình nhỏ nhất không? Giải thích và nêu điều chưa thể kết luận về thực tế từ mô hình này.
 
 ### Sau khi hoàn thành bài kiểm tra {#sau-khi-hoan-thanh-kiem-tra data-zo-outline-group="true"}
 
@@ -996,7 +1002,7 @@ Sau khi tự chấm, nhìn lại bài làm ban đầu. Chọn câu hỏi ứng v
 **[Nhiệm vụ 20](#nv-20) — Hai cách hiểu nhỏ nhất**
 
 - **Ý 1.** Sau khi tìm mốc đổi chiều của hàm biến thực, em so những số nguyên nào và vì sao không cần so những số nguyên còn lại?
-- **Ý 2.** Có $x$ hữu hạn nào làm số hạng $\frac{12}{x}$ bằng $0$ không? Từ giới hạn của biểu thức, mô hình có khẳng định nhà máy thật tăng sản lượng tùy ý không?
+- **Ý 2.** Với mỗi sản lượng được phép, em có thể tìm một sản lượng khác cho chi phí trung bình thấp hơn không? Mô hình có cho biết nhà máy thật tăng sản lượng được đến đâu không?
 - **Nếu còn vướng:** Với ý 1, xem [cách chọn giá trị rời rạc](#bh-04), rồi thử [Nhiệm vụ 29, ý 2](#nv-27). Với ý 2, xem [trả kết quả về tình huống](#bh-05), rồi thử [Nhiệm vụ 33](#SK-GH).
 
 Thiếu kiến thức thì xem [Ôn nền](#on-nen). Nếu sai một bước làm, mở [Sửa lỗi sau Kiểm tra](#sua-sau-kiem). Chỉ chọn bài hoặc ý em chưa làm và chưa xem lời giải. Nếu chưa có bài mới phù hợp, ghi riêng bước cần kiểm.
@@ -1070,12 +1076,12 @@ Có $12$ chỗ cho thuê; giá $100$ nghìn đồng/chỗ/ngày thì thuê hết
 
 Sau khi đối chiếu lời giải, nhìn lại bài làm ban đầu của [Nhiệm vụ 22](#nv-22).
 
-- **Bài giá thuê.** Số lần tăng được nhận những giá trị nào? Lập luận của em có chứng minh biên được chọn tốt hơn mọi phương án nguyên khác không? Có cần đạo hàm bằng $0$ tại phương án đó không?
+- **Bài giá thuê.** Số lần tăng được nhận những giá trị nào? Em đã xét cả hai đầu mút chưa? Vì sao không còn phương án nguyên nào cho lợi nhuận lớn hơn phương án em chọn?
 - **Câu bể.** Trong hàm chi phí, mỗi đơn giá nhân với diện tích nào? Em đã ghi điều kiện của cạnh đáy chưa?
 
 Nếu còn vướng, chọn ý em chưa làm và chưa xem lời giải.
 
-- Nếu vướng cách chọn giá trị nguyên, xem [Khi chỉ được chọn những giá trị rời rạc](#bh-04), rồi thử [Nhiệm vụ 35, ý 2](#nv-29-y2) nếu chưa làm và chưa xem lời giải; ý này kiểm tối ưu trên tập nguyên, không lặp trường hợp biên của bài giá thuê.
+- Nếu vướng cách chọn giá trị nguyên, xem [Khi chỉ được chọn những giá trị rời rạc](#bh-04), rồi thử [Nhiệm vụ 35, ý 2](#nv-29-y2). Chỉ mở lời giải ý 2 sau khi làm. Để dành ý 1 cho lượt ôn sau 28 ngày. Ý 2 kiểm cách so các phương án nguyên. Nếu trước lượt ôn em đã làm hoặc đã xem lời giải ý này, ghi **chờ xác nhận** cho bước chưa có bài mới.
 - Nếu vướng hệ số chi phí, trở lại [Ràng buộc diện tích và thể tích](#bh-21). Chưa có ý mới cùng lượt kiểm riêng việc lập chi phí của bể có hai đơn giá.
 
 Ghi riêng vào [Nhật kí](#nhat-ky) điều em tự làm được và điều em làm được sau khi xem hỗ trợ. Giữ ngày hẹn lượt 3.
@@ -1110,7 +1116,7 @@ Sau khi đối chiếu lời giải, nhìn lại bài làm ban đầu của [Nhi
 
 Nếu còn vướng, chọn bài hoặc ý em chưa làm và chưa xem lời giải.
 
-- Xem [Thay đổi trên một khoảng và tại một thời điểm](#bh-12), rồi thử [Nhiệm vụ 35, ý 1](#nv-29-y1) nếu chưa gặp; ý này kiểm ba đại lượng chuyển động, chưa kiểm việc so hai thời điểm cực đại.
+- Xem [Thay đổi trên một khoảng và tại một thời điểm](#bh-12), rồi thử [Nhiệm vụ 35, ý 1](#nv-29-y1) nếu chưa làm và chưa xem lời giải ý này. Ý 1 kiểm ba đại lượng chuyển động, chưa kiểm việc so hai thời điểm cực đại. Nếu đã xem lời giải ý 1, ghi **chờ xác nhận** cho bước chưa có bài mới.
 - Với giá và lượng, xem [Từ giá bán và số lượng đến lợi nhuận](#bh-22) rồi làm [Nhiệm vụ 34, ý 1](#nv-28-y1).
 - Với cận dưới, xem [Trả kết quả về tình huống](#bh-05) rồi làm [Nhiệm vụ 34, ý 2](#nv-28-y2).
 
@@ -1154,18 +1160,18 @@ Nếu đã gặp nhiệm vụ trong bảng, dùng bài đó để đối chiếu
 
 **Nhớ lại.** Đạo hàm có đơn vị của chi phí chia cho đơn vị của biến. ***Đổi số sản phẩm tăng thêm sang đơn vị của biến trước khi nhân với đạo hàm.*** Phép nhân cho mức tăng xấp xỉ; hiệu hai giá trị chi phí cho mức tăng chính xác.
 
-**Mẫu có giải thích.** Cho $C(x)=2x^2+30x+100$ triệu đồng, $x$ đo bằng nghìn sản phẩm. Ở mức $2\,000$ sản phẩm, phải dùng $x=2$. Vì thêm một sản phẩm là $\Delta x=0{,}001$, ta có
+**Mẫu có giải thích.** Tổng chi phí $C(x)=3x^2+8x+40$ triệu đồng, với $x$ đo bằng nghìn sản phẩm. Làm $4\,000$ sản phẩm ứng với $x=4$. Thêm một sản phẩm thì $\Delta x=0{,}001$. Vì $C'(x)=6x+8$, ta có
 
-$$\Delta C\approx C'(2)\Delta x=38\cdot0{,}001=0{,}038$$
+$$\Delta C\approx C'(4)\Delta x=32\cdot0{,}001=0{,}032$$
 
-triệu đồng, tức $38\,000$ đồng. $C'(2)$ có đơn vị triệu đồng trên một nghìn sản phẩm; không được đọc là $38$ triệu đồng cho một sản phẩm. Hiệu chính xác $C(2{,}001)-C(2)=0{,}038002$ triệu đồng, tức $38\,002$ đồng.
+triệu đồng, tức $32\,000$ đồng. Đơn vị của $C'(4)$ là triệu đồng trên một nghìn sản phẩm. Mức tăng chính xác là $C(4{,}001)-C(4)=0{,}032003$ triệu đồng, tức $32\,003$ đồng.
 
-**Làm tiếp một bước.** Với $C(x)=x^2+10x+20$ triệu đồng và $x$ vẫn đo bằng nghìn sản phẩm, đang làm $1\,000$ sản phẩm và thêm $2$ sản phẩm: xác định giá trị của $x$ và $\Delta x$. Dùng $C'(1)=12$ để ước tính mức tăng chi phí rồi đổi kết quả ra đồng.
+**Làm tiếp một bước.** Tổng chi phí $C(x)=x^2+10x+20$ triệu đồng, $x$ đo bằng nghìn sản phẩm. Cơ sở đang làm $1\,000$ sản phẩm và muốn làm thêm $2$ sản phẩm. Xác định $x$ và $\Delta x$, tính đạo hàm tại mức sản xuất ban đầu rồi ước tính mức tăng chi phí bằng đồng.
 
 <details id="g05-doi-chieu-don-vi" class="zo-learning-guidance">
 <summary>Đối chiếu bước vừa làm</summary>
 
-$x=1$, $\Delta x=0{,}002$. Mức tăng xấp xỉ $0{,}024$ triệu đồng, tức $24\,000$ đồng. Hiệu chính xác là $0{,}024004$ triệu đồng; hai kết quả không đồng nhất.
+Ta có $x=\frac{1\,000}{1\,000}=1$, $\Delta x=\frac{2}{1\,000}=0{,}002$. Vì $C'(x)=2x+10$ nên $C'(1)=12$ triệu đồng trên một nghìn sản phẩm. Mức tăng xấp xỉ $12\cdot0{,}002=0{,}024$ triệu đồng, tức $24\,000$ đồng. Tính trực tiếp, $C(1{,}002)-C(1)=0{,}024004$ triệu đồng, tức $24\,004$ đồng.
 
 </details>
 
@@ -1220,7 +1226,7 @@ Giá ban đầu $45$ nghìn đồng/sản phẩm, bán $30$ sản phẩm/ngày. 
 
 ### Tra lỗi {#nut-that data-zo-remediation-chooser="true"}
 
-Tìm dòng có **Biểu hiện dễ nhầm** khớp bước em vừa đánh dấu. Dùng câu hỏi để tìm nguyên nhân. Chỉ dùng ý chưa làm và chưa xem lời giải để tự kiểm; bài đã gặp dùng để đối chiếu. Nếu hết bài phù hợp, ghi bước cần thử lại vào [Nhật kí](#nhat-ky) và để dành đề của lượt sau.
+Tìm dòng có **Biểu hiện dễ nhầm** khớp bước em vừa đánh dấu. Dùng câu hỏi để tìm nguyên nhân. Chỉ dùng ý chưa làm và chưa xem lời giải để tự kiểm; bài đã gặp dùng để đối chiếu. Nếu hết bài phù hợp, ghi bước cần thử lại vào [Nhật kí](#nhat-ky) và để dành đề của lượt sau. Với Nhiệm vụ 35, ý 2 dành cho lượt 7 ngày, ý 1 dành cho lượt 28 ngày. Nếu đã xem lời giải một ý, ghi **chờ xác nhận** cho kĩ năng chưa tự kiểm được bằng bài khác.
 
 ::: {#g05-table-06 .table-scroll data-zo-remediation="bottlenecks-v1"}
 | Nút thắt nhận thức | Biểu hiện dễ nhầm | Câu hỏi và cách tháo gỡ | Tự kiểm tra |
@@ -1233,10 +1239,10 @@ Tìm dòng có **Biểu hiện dễ nhầm** khớp bước em vừa đánh dấ
 | Chi phí biên | Đặt dấu bằng giữa đạo hàm và hiệu chi phí khi tăng một đơn vị. | **Đang tìm tốc độ tại một mức hay hiệu giữa hai mức?** Tính cả hai như ở [Chi phí biên](#bh-13). | **Sau Luyện tập:** [Nhiệm vụ 26, ý 2](#nv-24-y2). **Sau Kiểm tra:** [Nhiệm vụ 29, ý 1](#nv-27-y1). Sau Ôn lại có thể dùng [Nhiệm vụ 24](#N01-Q) nếu chưa gặp; câu ngắn ở Nhiệm vụ 21 đã làm chỉ dùng đối chiếu. |
 | Đại lượng phụ thuộc | Đổi cạnh vuông góc tường mà vẫn giữ nguyên cạnh dọc tường dù tổng độ dài rào cố định. | **Phần còn lại của hàng rào thay đổi bao nhiêu?** Vẽ hoặc đếm các cạnh rồi dùng [ràng buộc](#bh-21). | **Sau Luyện tập:** [Nhiệm vụ 26, ý 1](#nv-24-y1). **Sau Kiểm tra:** [Nhiệm vụ 28](#nv-26), có thêm vách ngăn. Cần phân biệt các đoạn cùng chiều dài trước khi lập hàm. |
 | Tập xác định của biểu thức và các giá trị thực hiện được | Giữ kích thước không dương hoặc lượng vượt công suất. | **Giá trị thay vào được có thỏa điều kiện thực hiện không?** Đọc [Chọn biến và lập ràng buộc](#bh-21) hoặc [Lập hàm lợi nhuận](#bh-22). | Với kích thước: **Sau Luyện tập** [Nhiệm vụ 26, ý 1](#nv-24-y1), **Sau Kiểm tra** [Nhiệm vụ 28](#nv-26). Với công suất: **Khi cần Ôn nền** [Nhiệm vụ 25](#N02-Q), **Sau Ôn lại** [Nhiệm vụ 34, ý 1](#nv-28-y1). |
-| Quan hệ chưa có căn cứ | Từ vài cặp giá và lượng, áp dụng cùng quy luật cho mọi mức. | **Quy luật là giả thiết của đề hay suy ra chắc chắn từ những số đã đo?** Đối chiếu [Lập hàm lợi nhuận](#bh-22). | **Sau Kiểm tra:** [Nhiệm vụ 31](#SK-GL), bác việc suy quy luật từ ba cặp. **Sau Ôn lại:** [Nhiệm vụ 34, ý 1](#nv-28-y1), chỉ ra kết luận phải tính lại khi giả thiết đổi. |
-| Ứng viên và tối ưu toàn tập đang xét | Giải đạo hàm bằng 0 rồi gắn nhãn “tối ưu” mà chưa loại các phương án khác. | **Căn cứ nào loại được mọi phương án còn lại, kể cả biên được phép?** Xem [Chứng minh tối ưu](#bh-03). | **Sau Luyện tập:** [Nhiệm vụ 26, ý 1](#nv-24-y1). **Sau Kiểm tra:** [Nhiệm vụ 28](#nv-26). **Sau Ôn lại:** [Nhiệm vụ 34, ý 1](#nv-28-y1), nghiệm tốt nhất ở biên nguyên. |
+| Quan hệ chưa có căn cứ | Từ vài cặp giá và lượng, áp dụng cùng quy luật cho mọi mức. | **Quy luật là giả thiết của đề hay suy ra chắc chắn từ những số đã đo?** Đối chiếu [Lập hàm lợi nhuận](#bh-22). | **Sau Kiểm tra:** [Nhiệm vụ 31](#SK-GL), đánh giá căn cứ suy ra quy luật từ ba cặp giá và lượng. **Sau Ôn lại:** [Nhiệm vụ 34, ý 1](#nv-28-y1), xét xem kết luận còn đúng không khi giả thiết thay đổi. |
+| Ứng viên và tối ưu toàn tập đang xét | Giải đạo hàm bằng 0 rồi gắn nhãn “tối ưu” mà chưa loại các phương án khác. | **Căn cứ nào loại được mọi phương án còn lại, kể cả biên được phép?** Xem [Chứng minh tối ưu](#bh-03). | **Sau Luyện tập:** [Nhiệm vụ 26, ý 1](#nv-24-y1). **Sau Kiểm tra:** [Nhiệm vụ 28](#nv-26). **Sau Ôn lại:** [Nhiệm vụ 34, ý 1](#nv-28-y1), so các phương án nguyên, kể cả hai đầu mút. |
 | Mức tiến tới và mức đạt | Gọi giới hạn là giá trị nhỏ nhất dù không đạt ở bất kì sản lượng được phép nào. | **Có giá trị của biến nào cho đúng mức đó?** Kiểm việc đạt và điều kiện về sản lượng như ở [Chứng minh tối ưu](#bh-03). | **Sau Luyện tập:** [Nhiệm vụ 27, ý 2](#nv-25-y2). **Sau Kiểm tra:** [Nhiệm vụ 33](#SK-GH). **Sau Ôn lại:** [Nhiệm vụ 34, ý 2](#nv-28-y2). |
-| Nghiệm liên tục và chọn nguyên | Làm tròn số lô tốt nhất trong bài liên tục mà không so chi phí hai phía. | **Hai ứng viên nguyên kề nhau cho cùng thứ tự như khoảng cách không?** Xem [Chọn phương án nguyên](#bh-04). | **Sau Luyện tập:** [Nhiệm vụ 27, ý 1](#nv-25-y1), làm tròn cho kết quả sai. **Sau Kiểm tra:** [Nhiệm vụ 29, ý 2](#nv-27-y2). **Sau Ôn lại:** [Nhiệm vụ 35, ý 2](#nv-29-y2). |
+| Nghiệm liên tục và chọn nguyên | Làm tròn số lô tốt nhất trong bài liên tục mà không so chi phí hai phía. | **Hai ứng viên nguyên kề nhau cho cùng thứ tự như khoảng cách không?** Xem [Chọn phương án nguyên](#bh-04). | **Sau Luyện tập:** [Nhiệm vụ 27, ý 1](#nv-25-y1), đối chiếu kết quả làm tròn với lựa chọn sau khi so chi phí. **Sau Kiểm tra:** [Nhiệm vụ 29, ý 2](#nv-27-y2). **Sau Ôn lại:** [Nhiệm vụ 35, ý 2](#nv-29-y2). |
 | Đáp số và kết luận | Chỉ ghi số lần giảm, bỏ giá và lượng tương ứng hoặc khuyên dùng kết quả ngoài giả thiết. | **Người hỏi cần giá, lượng hay sản lượng? Kết luận còn đúng với điều kiện nào?** Thế lại và ghi đơn vị như ở [Kết luận theo tình huống](#bh-05). | **Sau Kiểm tra:** [Nhiệm vụ 31](#SK-GL) đọc giá/lượng và [Nhiệm vụ 33](#SK-GH) kiểm điều kiện khuyến nghị. **Sau Ôn lại:** [Nhiệm vụ 34, ý 1](#nv-28-y1) giải thích lại khi quan hệ giá–lượng đổi. |
 :::
 
@@ -1270,7 +1276,7 @@ Một khu đất chữ nhật dựa vào tường được chia thành hai ô b�
 
 #### Nhiệm vụ 29 — Chi phí biên và lựa chọn nguyên {#nv-27 .zo-learning-task data-zo-type="task" data-zo-task="G05-NV27" data-zo-function="function.remediation" data-zo-number="29"}
 
-1. []{#nv-27-y1}Cho $C(x)=\frac{1}{4}x^2+6x+40$ nghìn đồng. Tính chi phí biên tại $x=8$, mức tăng chính xác từ $8$ lên $9$, tổng và trung bình tại $8$; diễn giải.
+1. []{#nv-27-y1}Gọi $x$ là số sản phẩm, tổng chi phí là $C(x)=\frac{1}{4}x^2+6x+40$ nghìn đồng. Khi tính đạo hàm, coi $x$ là biến thực. Tính chi phí biên tại $x=8$, mức tăng chính xác từ $8$ lên $9$, tổng và trung bình tại $8$; ghi đơn vị và diễn giải từng kết quả.
 2. []{#nv-27-y2}Cho $F(n)=3n+\frac{19}{n}$ triệu đồng/lô, $n\in\{1;2;\ldots;6\}$. Tìm chi phí trung bình nhỏ nhất; chứng minh đã xét đủ ứng viên.
 
 [Xem lời giải](#lg-27)
@@ -1295,7 +1301,7 @@ Tổng chi phí $C(x)=x^2+20x+50$ triệu đồng, $x$ đo bằng nghìn sản p
 
 #### Nhiệm vụ 32 — Đọc mô hình chuyển động {#SK-CD .zo-learning-task data-zo-type="task" data-zo-task="G05-SK-CD" data-zo-function="function.remediation" data-zo-number="32"}
 
-Một vật có độ cao $h(t)=10t-t^2$ mét, $0\le t\le10$ giây. Tính tốc độ thay đổi trung bình của độ cao trên $[1;3]$, vận tốc và gia tốc tại $t=3$. Tìm thời điểm cao nhất và thời điểm đi lên nhanh nhất trong khoảng đã cho; giải thích vì sao đó là hai câu hỏi khác nhau.
+Một vật có độ cao $h(t)=14t-2t^2$ mét, $0\le t\le7$ giây. Tính tốc độ thay đổi trung bình của độ cao trên $[1;2]$, vận tốc và gia tốc tại $t=2$. Tìm thời điểm và giá trị lớn nhất của độ cao, rồi của vận tốc theo chiều đi lên. Giải thích vì sao đó là hai câu hỏi khác nhau.
 
 [Xem lời giải](#lg-SK-CD)
 
@@ -1313,7 +1319,7 @@ Quay về [Điểm dừng 05](#cp-05), giữ kết quả lượt Kiểm tra gố
 
 <!-- zo-section nv-28 block-reading-copy -->
 
-1. []{#nv-28-y1}Ở giá $30$ nghìn đồng/sản phẩm, dự kiến bán $40$ sản phẩm/ngày. Mỗi lần giảm $1$ nghìn đồng làm tăng $4$ sản phẩm/ngày theo mô hình, tối đa $10$ lần giảm nguyên. Chi phí mỗi sản phẩm $10$ nghìn đồng, chi phí cố định $80$ nghìn đồng/ngày. Loại những mức giá có lượng bán dự kiến vượt $56$ sản phẩm/ngày. Chọn giá, lượng và lợi nhuận tối ưu. Nếu quan hệ giá–lượng thực khác giả thiết thì kết luận nào cần xem lại?
+1. []{#nv-28-y1}Ở giá $30$ nghìn đồng/sản phẩm, dự kiến bán $40$ sản phẩm/ngày. Mỗi lần giảm $1$ nghìn đồng làm tăng $4$ sản phẩm/ngày theo mô hình, tối đa $10$ lần giảm nguyên. Chi phí mỗi sản phẩm $10$ nghìn đồng, chi phí cố định $80$ nghìn đồng/ngày. Loại những mức giá có lượng bán dự kiến vượt $56$ sản phẩm/ngày. Tìm giá bán, lượng bán và lợi nhuận lớn nhất. Giải thích vì sao đã xét đủ các phương án nguyên, kể cả hai đầu mút. Nếu quan hệ giữa giá và lượng bán thực tế khác giả thiết, em có còn đủ căn cứ để khuyến nghị mức giá vừa tìm không? Vì sao?
 2. []{#nv-28-y2}Cho $A(x)=2+\frac{10}{x}$, $x\ge1$. Sửa kết luận “nhỏ nhất bằng $2$” và chỉ ra điều thiếu nếu muốn khuyến nghị một sản lượng cụ thể.
 
 [Xem lời giải](#lg-28)
@@ -1324,6 +1330,8 @@ Quay về [Điểm dừng 05](#cp-05), giữ kết quả lượt Kiểm tra gố
 
 1. []{#nv-29-y1}Cho $s(t)=2t^2+t$ mét, $0\le t\le3$ giây. Tính vận tốc trung bình trên $[1;2]$, vận tốc và gia tốc tại $t=2$, giải thích sự khác nhau.
 2. []{#nv-29-y2}Chi phí trung bình $F(n)=n+\frac{13}{n}$ triệu đồng/lô, $n\in\{1;2;\ldots;8\}$. Tìm lựa chọn tối ưu và giải thích.
+
+Sau 7 ngày, chỉ làm và đối chiếu ý 2. Sau 28 ngày, làm ý 1 trước khi mở lời giải của ý đó. Nếu đã xem trước lời giải, ghi **chờ xác nhận** cho phần chưa tự kiểm được.
 
 [Xem lời giải](#lg-29)
 
@@ -1345,7 +1353,7 @@ Quay về Điểm dừng [06](#cp-06), [07](#cp-07) hoặc [08](#cp-08) đã g�
 
 **Ví dụ về một đoạn nhật kí.**
 
-> Ngày 22/10, khi đối chiếu [Nhiệm vụ 19, ý 1](#nv-19) ở [Điểm dừng 05](#cp-05), mình thấy đã chọn giảm giá $4$ lần dù lượng bán dự kiến là $80$ sản phẩm/ngày, vượt công suất $75$. Mình đọc lại [cách lập hàm lợi nhuận](#bh-22) và bấm Xem lời giải sau khi kết thúc lượt. Dùng $60+5k\le75$ cùng điều kiện nguyên, mình sửa tập số lần giảm thành $\{0;1;2;3\}$ rồi mới so lợi nhuận. Mình giữ kết quả Kiểm tra cũ. Mình chưa thử bài mới: sẽ làm [Nhiệm vụ 31](#SK-GL), tự ghi các mức giá khả thi trước khi tính lợi nhuận. Ngày 25/10, mình hẹn kiểm riêng lỗi này bằng một bài tương đương chưa làm.
+> Ngày 22/10, mình tự đặt bài cho một quầy bánh. Sau $k$ lần giảm giá, quầy dự kiến bán $18+3k$ hộp mỗi ngày. Quầy cho phép giảm tối đa $5$ lần và loại phương án vượt $25$ hộp mỗi ngày. Mình đã giữ phương án giảm $3$ lần vì chưa vượt số lần cho phép. Nhưng $18+3\cdot3=27>25$. Đọc lại [cách lập hàm lợi nhuận](#bh-22), mình dùng cả điều kiện $18+3k\le25$, nên chỉ so lợi nhuận khi $k\in\{0;1;2\}$. Mình chưa thử bài mới. Mình sẽ làm [Nhiệm vụ 31](#SK-GL) nếu chưa làm và chưa xem lời giải. Ngày 25/10, mình hẹn tự kiểm lại bằng một bài khác.
 
 <h3 id="ghi-chi-tiet-nhat-ki" data-anchor-id="mau-nhat-ki-chi-tiet">Ghi chi tiết</h3>
 
@@ -1385,18 +1393,18 @@ Quay về Điểm dừng [06](#cp-06), [07](#cp-07) hoặc [08](#cp-08) đã g�
 | --- | --- |
 | Ngày–giờ | 22/10/2026, 19:40 |
 | Gói / mục tiêu | Ứng dụng đạo hàm trong thực tiễn: dùng công suất để lọc phương án trước khi so lợi nhuận. |
-| Nguồn phát hiện | [Nhiệm vụ 19, ý 1](#nv-19), khi đối chiếu ở [Điểm dừng 05](#cp-05) sau Kiểm tra. |
-| Bài làm ban đầu | “Giảm giá $4$ lần là phương án tốt nhất.” |
-| Mức hỗ trợ ban đầu | Tự làm; chưa xem gợi ý hoặc lời giải khi nộp bài. |
-| Bằng chứng quan sát | Thay $k=4$ vào $60+5k$ cho $80$ sản phẩm/ngày, trong khi giới hạn là $75$. |
+| Nguồn phát hiện | Bài tự đặt về quầy bánh. Với $k$ nguyên từ $0$ đến $5$, lượng bán dự kiến là $18+3k$ hộp/ngày. Quầy loại phương án vượt $25$ hộp/ngày. |
+| Bài làm ban đầu | “Giảm giá $3$ lần vẫn được vì quầy cho phép giảm tới $5$ lần.” |
+| Mức hỗ trợ ban đầu | Tự làm trước khi đọc lại Bài học. |
+| Bằng chứng quan sát | Với $k=3$, lượng bán dự kiến là $18+3\cdot3=27$ hộp/ngày, vượt công suất $25$ hộp/ngày. |
 | Phân loại | Đã dùng điều kiện nguyên nhưng chưa kiểm công suất. |
 | Mã lỗi hoặc mã Nền | [Tra lỗi: Tập xác định của biểu thức và các giá trị thực hiện được](#g05-table-06). |
-| Hành động | Đọc lại [Lập hàm lợi nhuận](#bh-22) và bấm Xem lời giải sau khi kết thúc lượt. Dùng $60+5k\le75$ và điều kiện nguyên để sửa tập lựa chọn thành $\{0;1;2;3\}$, rồi chỉ so các lựa chọn ấy ở ý 1. |
+| Hành động | Đọc lại [Lập hàm lợi nhuận](#bh-22). Vì $18+3k\le25$ nên $k\le\frac{7}{3}$. Kết hợp với điều kiện số lần giảm, chỉ so lợi nhuận khi $k\in\{0;1;2\}$. |
 | Bài khắc phục mới | [Nhiệm vụ 31](#SK-GL), nhóm Sau Kiểm tra: tự lập bất phương trình công suất, liệt kê các số lần giảm được phép rồi mới so lợi nhuận. Chỉ tính là tự kiểm nếu chưa làm và chưa xem lời giải. |
 | Trạng thái sau sửa | Chưa thử lại. |
 | Hẹn Ôn lại | 25/10/2026: kiểm riêng việc xét công suất bằng bài tương đương chưa làm. Lịch Ôn lại toàn chuyên đề tính riêng. |
 | Kết quả sau khoảng trễ | Chưa kiểm lại. |
-| Quyết định tiếp theo | Quay về [Điểm dừng 05](#cp-05) rà ý 1, giữ kết quả Kiểm tra ban đầu, rồi tự làm Nhiệm vụ 31. |
+| Quyết định tiếp theo | Tự làm Nhiệm vụ 31 nếu chưa làm và chưa xem lời giải. Ghi tập lựa chọn trước khi so lợi nhuận. |
 
 :::
 
@@ -1711,13 +1719,13 @@ $P'(k)=80-20k>0$ trên $[0;3]$, chọn $k=3$. Giá $54$ nghìn đồng/sản ph�
 
 
 1. Hàm biến thực $F(x)=6x+\frac{40}{x}$ có đạo hàm $6-\frac{40}{x^2}$, giảm đến $\sqrt{\frac{20}{3}}\approx2{,}58$ rồi tăng. So $F(2)=32$ và $F(3)=\frac{94}{3}<32$. Chọn $3$ lô, nhỏ nhất $\frac{94}{3}$ triệu đồng/lô. Biến thiên chứng minh xét đủ.
-2. $B'(x)=-\frac{12}{x^2}<0$, $B(x)>3$, $\lim_{x\to+\infty}B(x)=3$. Không có giá trị nhỏ nhất trên tập giá trị đã cho. Mô hình chưa cho giới hạn công suất và chưa bảo đảm công thức đúng với sản lượng tùy lớn; không suy một nhà máy thật có thể tăng vô hạn hoặc đạt đúng mức $3$.
+2. Với mỗi $x\ge1$, ta có $x+1$ vẫn là sản lượng được phép trong mô hình và $B(x+1)<B(x)$ vì $\frac{12}{x+1}<\frac{12}{x}$. Vậy không có giá trị nhỏ nhất. Cũng có thể thấy $B(x)>3$ với mọi $x\ge1$ trong khi $\lim_{x\to+\infty}B(x)=3$. Mô hình chưa cho giới hạn công suất và chưa bảo đảm công thức đúng với sản lượng tùy lớn; không suy một nhà máy thật có thể tăng vô hạn hoặc đạt đúng mức $3$.
 
 **Căn cứ cho điểm (5 điểm)**
 
 - **Ý 1, 1,5 điểm.** Chứng minh đã xét đủ lựa chọn nguyên, chẳng hạn dùng biến thiên để thu hẹp về hai ứng viên rồi so sánh, hoặc so trực tiếp cả bảy phương án.
 - **Ý 1, 1 điểm.** Kết luận chọn $3$ lô, chi phí trung bình nhỏ nhất là $\frac{94}{3}$ triệu đồng/lô.
-- **Ý 2, 1,5 điểm.** Chứng minh chi phí tiến tới $3$ triệu đồng/tấn nhưng luôn lớn hơn $3$ ở mọi sản lượng trong mô hình, rồi kết luận không có giá trị nhỏ nhất.
+- **Ý 2, 1,5 điểm.** Chứng minh không có giá trị nhỏ nhất. Chấp nhận lập luận hàm giảm nghiêm ngặt và luôn có thể chọn sản lượng lớn hơn trong mô hình, hoặc chứng minh chi phí tiến tới $3$ triệu đồng/tấn nhưng luôn lớn hơn $3$. Không bắt buộc tìm cận dưới nếu đã có chứng minh khác đầy đủ.
 - **Ý 2, 1 điểm.** Nêu rõ mô hình chưa cho phép kết luận cơ sở có thể tăng sản lượng tùy ý hoặc đạt chi phí $3$ triệu đồng/tấn trong thực tế.
 
 ::: {.answer-link}
@@ -1774,7 +1782,7 @@ Có thể chứng minh trực tiếp: với mọi $k$ được phép, $P(k)-P(0)
 <summary class="zo-block-title">Nhiệm vụ 23 — Chuyển động theo phương thẳng đứng</summary>
 
 
-$h(2)=20$, $h(4)=32$; trung bình trên $[2;4]$ là $\frac{32-20}{4-2}=6$ m/s. $v(t)=12-2t$, nên $v(4)=4$ m/s; gia tốc $-2$ m/s$^2$. Độ cao tăng đến $t=6$ rồi giảm, lớn nhất $h(6)=36$ m. Vận tốc theo chiều lên lớn nhất tại $t=0$, bằng $12$ m/s, trong khi $v(6)=0$. Cao nhất không phải đi lên nhanh nhất.
+$h(2)=20$, $h(4)=32$; trung bình trên $[2;4]$ là $\frac{32-20}{4-2}=6$ m/s. $v(t)=12-2t$, nên $v(4)=4$ m/s; gia tốc $-2$ m/s$^2$. Độ cao tăng đến $t=6$ rồi giảm, lớn nhất $h(6)=36$ m. Vận tốc trung bình từ $0$ đến $\Delta t$ là $12-\Delta t$, tiến tới $12$ m/s khi $\Delta t\to0^+$. Vì $v$ giảm, vận tốc theo chiều lên lớn nhất tại $t=0$, trong khi $v(6)=0$. Cao nhất không phải đi lên nhanh nhất.
 
 **Câu ngắn.** Công suất cho $30+4k\le46$, nên $k\in\{0;1;2;3;4\}$. Lợi nhuận $P(k)=(15-k)(30+4k)-60=390+30k-4k^2$ nghìn đồng/ngày. Phải dùng cả bước giá, lượng thay đổi và công suất; không chỉ điều kiện $0\le k\le6$.
 
@@ -1818,8 +1826,35 @@ $x=2$, $\Delta x=0{,}001$. $C'(x)=6x+12$, nên $C'(2)=24$ triệu đồng trên 
 <summary class="zo-block-title">Nhiệm vụ 26 — Quan hệ và mức thay đổi</summary>
 
 
-1. Chọn $x$ là cạnh vuông góc tường. $y=36-2x$, $0<x<18$, $A(x)=36x-2x^2$. $A'(x)=36-4x$ đổi từ dương sang âm tại $9$. Chọn $x=9$ m, $y=18$ m, diện tích $162$ m$^2$. Giả thiết tường đủ dài và chỉ ba cạnh cần rào; kiểm $2\cdot9+18=36$.
-2. $C(10)=85$ nghìn đồng; trung bình $8{,}5$ nghìn đồng/sản phẩm. $C'(x)=\frac{x}{10}+2$, nên chi phí biên $3$ nghìn đồng/sản phẩm. Mức tăng chính xác $C(11)-C(10)=\frac{21}{20}+2=3{,}05$ nghìn đồng. Phân biệt tổng, trung bình, tốc độ và mức tăng; không dùng dấu bằng giữa $3$ và $3{,}05$.
+```{=html}
+<details class="zo-learning-guidance">
+<summary>Ý 1 – Kích thước khu đất</summary>
+```
+
+::: {.content-visible when-format="pdf"}
+**Ý 1 – Kích thước khu đất**
+:::
+
+Chọn $x$ là cạnh vuông góc tường. $y=36-2x$, $0<x<18$, $A(x)=36x-2x^2$. $A'(x)=36-4x$ đổi từ dương sang âm tại $9$. Chọn $x=9$ m, $y=18$ m, diện tích $162$ m$^2$. Giả thiết tường đủ dài và chỉ ba cạnh cần rào; kiểm $2\cdot9+18=36$.
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="zo-learning-guidance">
+<summary>Ý 2 – Các đại lượng chi phí</summary>
+```
+
+::: {.content-visible when-format="pdf"}
+**Ý 2 – Các đại lượng chi phí**
+:::
+
+$C(10)=85$ nghìn đồng; trung bình $8{,}5$ nghìn đồng/sản phẩm. $C'(x)=\frac{x}{10}+2$, nên chi phí biên $3$ nghìn đồng/sản phẩm. Mức tăng chính xác $C(11)-C(10)=\frac{21}{20}+2=3{,}05$ nghìn đồng. Phân biệt tổng, trung bình, tốc độ và mức tăng; không dùng dấu bằng giữa $3$ và $3{,}05$.
+
+```{=html}
+</details>
+```
 
 ::: {.answer-link}
 [Xem đề bài](#nv-24)
@@ -1831,8 +1866,35 @@ $x=2$, $\Delta x=0{,}001$. $C'(x)=6x+12$, nên $C'(2)=24$ triệu đồng trên 
 <summary class="zo-block-title">Nhiệm vụ 27 — Nguyên và sự đạt được</summary>
 
 
-1. $F'(x)=5-\frac{31}{x^2}$. Trên đoạn $[1;6]$, hàm $F$ giảm đến $\sqrt{\frac{31}{5}}\approx2{,}49$ rồi tăng. Vì vậy, trong các số nguyên không quá $2$, số $2$ cho giá trị nhỏ nhất; trong các số nguyên từ $3$ trở lên, số $3$ cho giá trị nhỏ nhất. Chỉ cần so hai giá trị ấy: $F(2)-F(3)=\frac{51}{2}-\frac{76}{3}=\frac{1}{6}>0$. Chọn $3$ lô; làm tròn về $2$ sẽ sai.
-2. $A'(x)=-\frac{8}{x^2}<0$, $A(x)>7$ và $\lim_{x\to+\infty}A(x)=7$, nên không có nhỏ nhất trên $[2;+\infty)$. Trên $[2;8]$, nhỏ nhất $A(8)=8$.
+```{=html}
+<details class="zo-learning-guidance">
+<summary>Ý 1 – Chọn số lô</summary>
+```
+
+::: {.content-visible when-format="pdf"}
+**Ý 1 – Chọn số lô**
+:::
+
+$F'(x)=5-\frac{31}{x^2}$. Trên đoạn $[1;6]$, hàm $F$ giảm đến $\sqrt{\frac{31}{5}}\approx2{,}49$ rồi tăng. Vì vậy, trong các số nguyên không quá $2$, số $2$ cho giá trị nhỏ nhất; trong các số nguyên từ $3$ trở lên, số $3$ cho giá trị nhỏ nhất. Chỉ cần so hai giá trị ấy: $F(2)-F(3)=\frac{51}{2}-\frac{76}{3}=\frac{1}{6}>0$. Chọn $3$ lô; làm tròn về $2$ sẽ sai.
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="zo-learning-guidance">
+<summary>Ý 2 – Hai tập sản lượng</summary>
+```
+
+::: {.content-visible when-format="pdf"}
+**Ý 2 – Hai tập sản lượng**
+:::
+
+$A'(x)=-\frac{8}{x^2}<0$, $A(x)>7$ và $\lim_{x\to+\infty}A(x)=7$, nên không có nhỏ nhất trên $[2;+\infty)$. Trên $[2;8]$, nhỏ nhất $A(8)=8$.
+
+```{=html}
+</details>
+```
 
 ::: {.answer-link}
 [Xem đề bài](#nv-25)
@@ -1858,8 +1920,35 @@ Chọn $x$ là chiều vuông góc tường và $y$ là chiều dọc tường. 
 <summary class="zo-block-title">Nhiệm vụ 29 — Chi phí biên và lựa chọn nguyên</summary>
 
 
-1. $C'(x)=\frac{x}{2}+6$, $C'(8)=10$ nghìn đồng/sản phẩm. Mức tăng chính xác $C(9)-C(8)=\frac{17}{4}+6=10{,}25$ nghìn đồng. Tổng $C(8)=104$ nghìn đồng; trung bình $13$ nghìn đồng/sản phẩm. Đạo hàm là tốc độ của mô hình, dùng xấp xỉ cho mức tăng thêm một sản phẩm.
-2. $F'(x)=3-\frac{19}{x^2}$. Hàm $F$ giảm đến $\sqrt{\frac{19}{3}}\approx2{,}52$ rồi tăng trên đoạn đang xét. Vậy $F(1)>F(2)$, còn với $n=4,5,6$ thì $F(n)>F(3)$. So $F(2)=\frac{31}{2}$ và $F(3)=\frac{46}{3}$, có $F(2)-F(3)=\frac{1}{6}>0$. Chọn $3$ lô, nhỏ nhất $\frac{46}{3}$ triệu đồng/lô.
+```{=html}
+<details class="zo-learning-guidance">
+<summary>Ý 1 – Chi phí ở mức tám sản phẩm</summary>
+```
+
+::: {.content-visible when-format="pdf"}
+**Ý 1 – Chi phí ở mức tám sản phẩm**
+:::
+
+$C'(x)=\frac{x}{2}+6$, $C'(8)=10$ nghìn đồng/sản phẩm. Mức tăng chính xác $C(9)-C(8)=\frac{17}{4}+6=10{,}25$ nghìn đồng. Tổng $C(8)=104$ nghìn đồng; trung bình $13$ nghìn đồng/sản phẩm. Trung bình là tổng chi phí chia cho số sản phẩm đã làm. Chi phí biên là tốc độ thay đổi tức thời của tổng chi phí theo sản lượng. Với $\Delta x=1$, ta ước tính chi phí tăng $10$ nghìn đồng, thấp hơn mức tăng chính xác $250$ đồng.
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="zo-learning-guidance">
+<summary>Ý 2 – Tối ưu số lô</summary>
+```
+
+::: {.content-visible when-format="pdf"}
+**Ý 2 – Tối ưu số lô**
+:::
+
+$F'(x)=3-\frac{19}{x^2}$. Hàm $F$ giảm đến $\sqrt{\frac{19}{3}}\approx2{,}52$ rồi tăng trên đoạn đang xét. Vậy $F(1)>F(2)$, còn với $n=4,5,6$ thì $F(n)>F(3)$. So $F(2)=\frac{31}{2}$ và $F(3)=\frac{46}{3}$, có $F(2)-F(3)=\frac{1}{6}>0$. Chọn $3$ lô, nhỏ nhất $\frac{46}{3}$ triệu đồng/lô.
+
+```{=html}
+</details>
+```
 
 ::: {.answer-link}
 [Xem đề bài](#nv-27)
@@ -1894,7 +1983,9 @@ $x=3$, $\Delta x=0{,}005$; $C'(x)=2x+20$, nên $C'(3)=26$ triệu đồng trên 
 <details id="lg-SK-CD" class="zo-block zo-block-gray r1-solution zo-learning-solution" data-reading-disclosure="solution">
 <summary class="zo-block-title">Nhiệm vụ 32 — Đọc mô hình chuyển động</summary>
 
-$h(1)=9$, $h(3)=21$, nên tốc độ thay đổi trung bình là $6$ m/s. $v(t)=10-2t$, $v(3)=4$ m/s; $a(t)=-2$ m/s$^2$. Độ cao lớn nhất $25$ m tại $t=5$. Vận tốc theo chiều đi lên lớn nhất là $10$ m/s tại $t=0$, vì $v$ giảm trên $[0;10]$. Ở thời điểm cao nhất, vận tốc bằng $0$. Không lấy độ cao (m) thay vận tốc (m/s), không lấy vận tốc thay gia tốc (m/s$^2$).
+Vì $h(1)=12$ m và $h(2)=20$ m nên tốc độ thay đổi trung bình của độ cao là $\frac{20-12}{2-1}=8$ m/s. Ta có $v(t)=14-4t$, do đó $v(2)=6$ m/s và $a(2)=-4$ m/s$^2$.
+
+Vận tốc đổi dấu từ dương sang âm tại $t=3{,}5$ s, nên độ cao lớn nhất là $h(3{,}5)=24{,}5$ m. Lúc ấy vận tốc bằng $0$. Trong khi đó, vận tốc giảm trên $[0;7]$ nên vật đi lên nhanh nhất lúc $t=0$. Từ phía phải, $v(0)=\lim_{\Delta t\to0^+}(14-2\Delta t)=14$ m/s.
 
 ::: {.answer-link}
 [Xem đề bài](#SK-CD)
@@ -1919,8 +2010,35 @@ Với $x\ge2$, $A(x)>6$, $A'(x)=-\frac{15}{x^2}<0$ và $A(x)\to6$ khi $x\to+\inf
 <summary class="zo-block-title">Nhiệm vụ 34 — Công suất và giới hạn mô hình</summary>
 
 
-1. Chọn số lần giảm $k$: giá $30-k$, lượng $40+4k$. Công suất cho $k\le4$, nên $k\in\{0;1;2;3;4\}$. Lợi nhuận $P(k)=(20-k)(40+4k)-80=720+40k-4k^2$. Đạo hàm $40-8k>0$ trên $[0;4]$, chọn $k=4$. Giá $26$ nghìn đồng/sản phẩm, lượng $56$, lợi nhuận $816$ nghìn đồng/ngày. Nếu quan hệ nhu cầu thực khác giả thiết, cần lập lại lượng theo giá, hàm lợi nhuận và kiểm phương án; kết quả cũ không tự chứng minh tối ưu thực tế.
-2. $A(x)>2$, $A'(x)=-\frac{10}{x^2}<0$, $\lim_{x\to+\infty}A(x)=2$. Không có nhỏ nhất trên tập giá trị đã cho. Muốn khuyến nghị sản lượng thực cần giới hạn khả thi và phạm vi công thức còn phù hợp.
+```{=html}
+<details class="zo-learning-guidance">
+<summary>Ý 1 – Giá bán và lượng bán</summary>
+```
+
+::: {.content-visible when-format="pdf"}
+**Ý 1 – Giá bán và lượng bán**
+:::
+
+Chọn số lần giảm $k$: giá $30-k$, lượng $40+4k$. Công suất cho $k\le4$, nên $k\in\{0;1;2;3;4\}$. Lợi nhuận $P(k)=(20-k)(40+4k)-80=720+40k-4k^2$. Vì $P$ liên tục trên $[0;4]$ và $40-8k>0$ với $0<k<4$, lợi nhuận tăng từ $k=0$ đến $k=4$. Do đó chọn $k=4$. Giá $26$ nghìn đồng/sản phẩm, lượng $56$, lợi nhuận $816$ nghìn đồng/ngày. Nếu quan hệ nhu cầu thực khác giả thiết, cần lập lại lượng theo giá, hàm lợi nhuận và kiểm phương án; kết quả cũ không tự chứng minh tối ưu thực tế.
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="zo-learning-guidance">
+<summary>Ý 2 – Phạm vi mô hình</summary>
+```
+
+::: {.content-visible when-format="pdf"}
+**Ý 2 – Phạm vi mô hình**
+:::
+
+$A(x)>2$, $A'(x)=-\frac{10}{x^2}<0$, $\lim_{x\to+\infty}A(x)=2$. Không có nhỏ nhất trên tập giá trị đã cho. Muốn khuyến nghị sản lượng thực cần giới hạn khả thi và phạm vi công thức còn phù hợp.
+
+```{=html}
+</details>
+```
 
 ::: {.answer-link}
 [Xem đề bài](#nv-28)
@@ -1932,8 +2050,35 @@ Với $x\ge2$, $A(x)>6$, $A'(x)=-\frac{15}{x^2}<0$ và $A(x)\to6$ khi $x\to+\inf
 <summary class="zo-block-title">Nhiệm vụ 35 — Tự phân biệt và tự chọn</summary>
 
 
-1. $s(1)=3$, $s(2)=10$, trung bình $7$ m/s. $v(t)=4t+1$, $v(2)=9$ m/s, gia tốc $4$ m/s$^2$. Từng kết quả trả lời câu hỏi khác nhau; tọa độ $10$ m không phải vận tốc.
-2. $F'(x)=1-\frac{13}{x^2}$. Hàm $F$ giảm đến $\sqrt{13}\approx3{,}61$ rồi tăng. Trong các số $1,2,3$, số $3$ cho giá trị nhỏ nhất; trong các số $4,5,\ldots,8$, số $4$ cho giá trị nhỏ nhất. Vì $F(3)-F(4)=\frac{22}{3}-\frac{29}{4}=\frac{1}{12}>0$, chọn $4$ lô, nhỏ nhất $\frac{29}{4}$ triệu đồng/lô.
+```{=html}
+<details class="zo-learning-guidance">
+<summary>Ý 1 – Chuyển động</summary>
+```
+
+::: {.content-visible when-format="pdf"}
+**Ý 1 – Chuyển động**
+:::
+
+$s(1)=3$, $s(2)=10$, trung bình $7$ m/s. $v(t)=4t+1$, $v(2)=9$ m/s, gia tốc $4$ m/s$^2$. Từng kết quả trả lời câu hỏi khác nhau; tọa độ $10$ m không phải vận tốc.
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="zo-learning-guidance">
+<summary>Ý 2 – Chọn số lô</summary>
+```
+
+::: {.content-visible when-format="pdf"}
+**Ý 2 – Chọn số lô**
+:::
+
+$F'(x)=1-\frac{13}{x^2}$. Hàm $F$ giảm đến $\sqrt{13}\approx3{,}61$ rồi tăng. Trong các số $1,2,3$, số $3$ cho giá trị nhỏ nhất; trong các số $4,5,\ldots,8$, số $4$ cho giá trị nhỏ nhất. Vì $F(3)-F(4)=\frac{22}{3}-\frac{29}{4}=\frac{1}{12}>0$, chọn $4$ lô, nhỏ nhất $\frac{29}{4}$ triệu đồng/lô.
+
+```{=html}
+</details>
+```
 
 ::: {.answer-link}
 [Xem đề bài](#nv-29)

@@ -10,13 +10,16 @@ def display_size(svg):
  return float(ET.parse(svg).getroot().attrib["viewBox"].split()[2])/WEB_SVG_BP_PER_EM
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def declared(source):return (Path(source).parent/'giao_dien/minh_hoa_manifest.json').is_file()
+from zo_course_geometry_archive import archived_inputs
+
 def source_checks(source,repo=ROOT):
  p=Path(source).parent;m=json.loads((p/'giao_dien/minh_hoa_manifest.json').read_text(encoding='utf-8'));s=Path(source).read_text(encoding='utf-8');checks={}
  checks['scene manifest kind']=m.get('kind')=='parametric-scenes-v1'
  checks['canonical scene generator']=m.get('generator')=='_quy_trinh/sinh_hinh.py' and sha(p/m['generator'])==m.get('generator_sha256')
  checks['canonical scene data']=sha(p/'du_lieu/minh_hoa.json')==m.get('data_sha256')
  checks['no draft/audit source dependency']=not re.search(r'ban_thao|_audit', (p/m['generator']).read_text(encoding='utf-8'))
- for key in ['style','font','math_font']:checks[key+' current']=sha(m[key+'_source'])==m[key+'_sha256']
+ for key in ['style','font','math_font']:
+  checks[key+' provenance']=archived_inputs(repo,p.name,{key:m[key+'_sha256']},{key:sha(m[key+'_source'])})
  for name,digest in m['outputs'].items():checks['scene '+name]=Path(name).name==name and sha(p/'hinh'/name)==digest
  data=json.loads((p/'du_lieu/minh_hoa.json').read_text(encoding='utf-8'));body={v['id'] for v in data['scenes'] if not v.get('cover')}
  images={Path(v).stem for v in re.findall(r'!\[[^\n]*\]\(([^)]+\.svg)\)',s)}

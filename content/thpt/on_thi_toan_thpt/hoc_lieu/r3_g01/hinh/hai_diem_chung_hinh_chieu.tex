@@ -2,11 +2,12 @@
 \usepackage{fontspec,amsmath,unicode-math,pgfplots}
 \usetikzlibrary{arrows.meta,positioning}
 \input{zo_graph_v02.tex}
+\input{zo-3d-line-roles.tex}
 \pgfplotsset{compat=1.18}
 \tikzset{
   position axis/.style={draw=zoGraphVTwoAxis,line width=.65pt,-{Latex[length=5pt,width=4pt]}},
   position tick/.style={draw=zoGraphVTwoAxis,line width=.45pt},
-  projection guide/.style={draw=zoGraphVTwoAxis!64,line width=.4pt,densely dashed},
+  projection guide/.style={zo 3d projection},
   position label/.style={text=zoGraphVTwoText,inner sep=.65pt}
 }
 \begin{document}

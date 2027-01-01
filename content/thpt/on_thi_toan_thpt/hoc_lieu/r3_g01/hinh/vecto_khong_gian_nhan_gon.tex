@@ -2,12 +2,13 @@
 \usepackage{fontspec,amsmath,unicode-math,pgfplots}
 \usetikzlibrary{arrows.meta,backgrounds,calc}
 \input{zo_graph_v02.tex}
+\input{zo-3d-line-roles.tex}
 \tikzset{
   vector axis/.style={draw=zoGraphVTwoAxis,line width=.65pt,-{Latex[length=5pt,width=4pt]}},
-  vector tip/.style={-{Straight Barb[length=6pt,width=4.8pt]},shorten >=1.6pt},
+  vector tip/.style={-{Straight Barb[length=6pt,width=4.8pt]}},
   component/.style={vector tip,draw=zoGraphVTwoAxis,line width=.83pt},
   vector main/.style={vector tip,draw=zoGraphVTwoMain,line width=1.32pt},
-  projection guide/.style={draw=zoGraphVTwoAxis!52,line width=.36pt,densely dashed},
+  projection guide/.style={zo 3d projection},
   label text/.style={text=zoGraphVTwoText,inner sep=.65pt}
 }
 \begin{document}

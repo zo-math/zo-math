@@ -193,7 +193,7 @@ Ta cần bổ sung một cách đo ***độ phân tán***: mức độ các giá
 
 **[Nhiệm vụ 05]{.zo-activity-kind} — Trung bình còn thiếu thông tin gì?**
 
-Xét hai mẫu mới, $C:6;9;10;11;14$ và $D:4;8;10;12;16$. Tính trung bình và trung vị của từng mẫu. Một bạn thấy hai kết quả trùng nhau nên cho rằng hai mẫu trải ra như nhau. Hãy dùng khoảng cách của các giá trị ngoài cùng đến $10$ để kiểm tra nhận xét ấy.
+Xét hai mẫu mới, $C:6;9;10;11;14$ và $D:4;8;10;12;16$. Tính trung bình và trung vị của từng mẫu. Hai mẫu có trải ra như nhau không? Hãy so sánh khoảng cách từ các giá trị nhỏ nhất và lớn nhất của mỗi mẫu đến trung bình của chính mẫu đó.
 
 [Xem lời giải](#giai02)
 
@@ -484,9 +484,9 @@ Với các nhóm nửa kín này, giá trị nhỏ nhất của mẫu gốc ít 
 
 Khi còn mẫu gốc, ta tìm tứ phân vị qua các vị trí trong dãy đã sắp xếp. Khi chỉ còn bảng nhóm, vị trí bên trong từng nhóm không được biết. Quy tắc ước lượng phân bổ tần số đều trên độ rộng của nhóm chứa tứ phân vị, rồi dùng tỉ lệ tần số để xác định phần độ rộng tính từ đầu trái.
 
-Giả sử cần tích lũy tới $6$ lượt. Nếu trước nhóm đã có $2$ lượt và nhóm chứa $8$ lượt, ta còn thiếu $4$, bằng một nửa tần số của nhóm. ***Chỉ trong mô hình tần số tăng đều theo độ rộng, đi qua một nửa tần số mới tương ứng với đi qua một nửa độ rộng.*** Vì thế, ta xuất phát ở đầu trái và đi thêm nửa độ rộng nhóm.
+Giả sử cần tích lũy tới $6$ lượt. Nếu trước nhóm đã có $2$ lượt và nhóm chứa $8$ lượt, ta còn thiếu $4$, bằng một nửa tần số của nhóm. ***Trong mô hình tần số tích lũy tăng đều theo độ rộng nhóm, để tích lũy thêm một nửa tần số của nhóm, ta đi qua một nửa độ rộng nhóm.*** Vì thế, ta xuất phát ở đầu trái và đi thêm nửa độ rộng nhóm.
 
-Với $k=1$ hoặc $k=3$, mốc cần tìm là $\frac{kn}{4}$. Nếu nhóm chứa mốc này có đầu trái $L$, độ rộng $h>0$, tần số $f>0$ và tần số tích lũy trước nhóm là $F$, thì phần tần số còn thiếu là $\frac{kn}{4}-F$. Chia cho $f$ để tìm phần độ rộng cần đi, rồi cộng vào $L$:
+Với $k=1$ hoặc $k=3$, ta cần đạt mức $\frac{kn}{4}$ trên cột tần số tích lũy. Đây là mốc để đếm, còn $Q_k$ là giá trị cần ước lượng trên thang đo của dữ liệu. Đọc từ trên xuống, ta dùng nhóm đầu tiên có tần số tích lũy đạt hoặc vượt mốc. Nếu nhóm này có đầu trái $L$, độ rộng $h>0$, tần số $f>0$ và tần số tích lũy trước nhóm là $F$, thì phần tần số cần thêm là $\frac{kn}{4}-F$. Chia phần này cho $f$ để biết cần đi bao nhiêu phần độ rộng nhóm. Nhân tỉ lệ đó với $h$ rồi cộng vào $L$, ta được
 
 $$
 Q_k=L+\frac{\frac{kn}{4}-F}{f}h.
@@ -531,7 +531,7 @@ Nguồn: [SGK Toán 11, tập hai, Cánh Diều, tr. 11, mục IV.1](https://tai
 | Số lượt | $2$ | $4$ | $2$ |
 :::
 
-Có $n=8$ lượt. Mốc $\frac n4=2$ nằm ở cuối nhóm đầu: $Q_1=0+\frac{2-0}{2}\cdot10=10$. Mốc $\frac{3n}{4}=6$ nằm ở cuối nhóm thứ hai: $Q_3=10+\frac{6-2}{4}\cdot10=20$. Khoảng tứ phân vị của mẫu ghép nhóm là $20-10=10$ phút.
+Có $n=8$ lượt. Tần số tích lũy đến hết nhóm đầu vừa đạt $\frac n4=2$, nên $Q_1=0+\frac{2-0}{2}\cdot10=10$. Đến hết nhóm thứ hai, tần số tích lũy vừa đạt $\frac{3n}{4}=6$, nên $Q_3=10+\frac{6-2}{4}\cdot10=20$. Khoảng tứ phân vị của mẫu ghép nhóm là $20-10=10$ phút.
 
 Các giá trị $10$ và $20$ đến từ quy tắc nội suy, không khẳng định rằng trong mẫu gốc có hai quan sát đúng bằng chúng. Nếu biết thêm mẫu gốc, ta phải tính lại tứ phân vị từ mẫu ấy để có kết quả theo quy ước dành cho mẫu gốc.
 
@@ -725,7 +725,7 @@ Nguồn: [Số đo chim cánh cụt ở quần đảo Palmer](#palmer-penguins),
 
 :::: {#nv08 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV08" data-zo-function="function.practice" data-zo-number="11"}
 
-#### Nhiệm vụ 11 — Cùng trung bình và khoảng biến thiên
+#### Nhiệm vụ 11 — So sánh hai mẫu A và B
 
 Hai mẫu giả định $A:4;5;6;7;8$ và $B:4;6;6;6;8$.
 
@@ -751,7 +751,7 @@ b) Tính khoảng tứ phân vị và phương sai của mỗi mẫu. Giải th�
 
 **Nhiệm vụ 11**
 
-- Ở ý a–b, hai mẫu giống nhau ở thông tin nào, nhưng các giá trị ở giữa cách trung bình thế nào? Kết quả nào em dùng để bảo vệ nhận xét?
+- Ở ý a–b, em đã so sánh những số đo nào? Các giá trị ở giữa mỗi mẫu cách trung bình bao xa? Dùng kết quả đó để giải thích nhận xét của em.
 
 Nếu phân biệt được các số đo độ phân tán và giải thích được cách tính, em có thể sang [chặng 2](#chang2). Nếu còn vướng, xem lại mục tương ứng rồi chọn một ý em chưa làm và chưa xem lời giải.
 
@@ -800,7 +800,7 @@ b) Phản bác cả hai khẳng định: “Ghép nhóm luôn làm phương sai 
 
 <!-- zo-section dung02 reading-body -->
 
-Nhìn lại bảng nhóm, nhóm chứa mỗi tứ phân vị và các giá trị em dùng để ước lượng.
+Nhìn lại bảng nhóm, nhóm dùng để nội suy từng tứ phân vị và các giá trị em dùng để ước lượng.
 
 **Nhiệm vụ 12**
 
@@ -813,8 +813,8 @@ Nhìn lại bảng nhóm, nhóm chứa mỗi tứ phân vị và các giá trị
 
 Nếu chỉ ra được dữ kiện nào còn biết và kết quả nào chỉ là ước lượng, em có thể sang [chặng 3](#chang3). Nếu còn vướng, xem lại mục tương ứng rồi chọn một ý em chưa làm và chưa xem lời giải.
 
-- Nếu dùng nhóm trống làm biên ngoài, xem [Ví dụ 05 về đầu mút](#vd05). Nếu nhầm bước chọn nhóm chứa tứ phân vị hoặc cách dùng trung điểm, xem [Ví dụ 06 về nội suy](#vd06) và [Ví dụ 07 về phương sai từ trung điểm](#vd07). Em có thể thử lại cả ba thao tác ở [Nhiệm vụ 28(a)](#nv25).
-- Nếu cho rằng ghép nhóm luôn làm phương sai tăng hoặc luôn làm giảm, xem [hình hai mẫu dùng chung bảng nhóm](#r2g02-cung_bang_nhom). [Nhiệm vụ 28(b)](#nv25) chỉ kiểm lại giới hạn của bảng; chưa có bài mới yêu cầu bác bỏ cả hai chiều thay đổi.
+- Nếu dùng nhóm trống làm biên ngoài, xem [Ví dụ 05 về đầu mút](#vd05). Nếu nhầm bước chọn nhóm để nội suy hoặc cách dùng trung điểm, xem [Ví dụ 06 về nội suy](#vd06) và [Ví dụ 07 về phương sai từ trung điểm](#vd07). Em có thể thử lại cả ba thao tác ở [Nhiệm vụ 28(a)](#r2g02-nv28-a).
+- Nếu cho rằng ghép nhóm luôn làm phương sai tăng hoặc luôn làm giảm, xem [hình hai mẫu dùng chung bảng nhóm](#r2g02-cung_bang_nhom). [Nhiệm vụ 28(b)](#r2g02-nv28-b) yêu cầu dựng hai mẫu gốc cùng bảng để kiểm xem bảng xác định được những gì. Chưa có bài mới yêu cầu bác bỏ cả hai chiều thay đổi.
 
 <!-- /zo-section -->
 
@@ -981,9 +981,9 @@ Bảng dưới đây tóm tắt thời gian xử lí, tính bằng phút, của 
 
 a) So sánh thời gian trung bình và mức phân tán quanh trung bình.
 
-b) Chỉ từ bảng này, có thể khẳng định mọi lượt của $A$ đều nhanh hơn mọi lượt của $B$ không?
+b) Chỉ từ bảng này, có thể khẳng định mọi lượt của $A$ đều nhanh hơn mọi lượt của $B$ không? Giải thích.
 
-c) Viết một câu lựa chọn có điều kiện theo tiêu chí mà em nêu rõ.
+c) Viết một câu nêu tiêu chí, lựa chọn quy trình theo tiêu chí ấy và dùng số liệu trong bảng để bảo vệ lựa chọn.
 
 ::::
 
@@ -1009,10 +1009,12 @@ Ghi riêng điểm ban đầu và kết quả sau khi sửa vào [Nhật kí](#n
 | Các số đo của mẫu gốc | [16a, c](#nv13) | **16a:** Em dùng những vị trí nào để tìm hai tứ phân vị? **16c:** Sau khi so với hai ngưỡng, em còn cần kiểm điều gì trước khi loại số đo? | Xem [Khoảng tứ phân vị](#khoảng-tứ-phân-vị) hoặc [quy tắc đánh dấu](#giá-trị-bất-thường-và-việc-kiểm-tra-dữ-liệu), rồi thử [Nhiệm vụ 29](#nv26). |
 | Phương sai và độ lệch chuẩn | [16b](#nv13), [18a, c](#nv15) | **16b:** Tổng bình phương độ lệch được chia cho gì? **18a:** Tử và mẫu biến đổi thế nào nếu lặp lại mọi quan sát? **18c:** Một bình phương độ lệch dương có thể xuất hiện khi tổng bằng không không? | Xem [Phương sai](#hoc-phuong-sai). Thử [Nhiệm vụ 24](#nv21) nếu vướng bước bình phương, căn bậc hai. Chưa có bài mới cùng lượt kiểm riêng 18a hoặc 18c. |
 | Đọc bảng ghép nhóm | [17](#nv14), [18d](#nv15) | **17a:** Em đã dùng biên của nhóm nào và số cộng dồn nào? **17b–c:** Số dùng trong phép tính là thời gian từng lượt hay giá trị thay thế? **18d:** Có thể chuyển các số đo bên trong nhóm mà vẫn giữ bảng không? | Xem [Bảng ghép nhóm](#hoc-ghep-nhom). [Nhiệm vụ 28](#nv25) thuộc Sau Luyện tập: dùng để xem lại cách làm, không thay cho bài mới Sau Kiểm tra. |
-| Đổi đơn vị và cộng cùng một số | [16b](#nv13), [18b](#nv15) | **16b:** Một độ lệch ghi bằng giây thay đổi thế nào so với khi ghi bằng phút? Bình phương của độ lệch ấy thì sao? **18b:** Khi cộng cùng một số, số trung bình dịch thế nào so với từng quan sát? | Xem [Cộng cùng một số và đổi đơn vị](#cộng-cùng-một-số-và-đổi-đơn-vị), rồi thử [Nhiệm vụ 30](#nv27). |
+| Đổi đơn vị và cộng cùng một số | [16b](#nv13), [18b](#nv15) | **16b:** Một độ lệch ghi bằng giây thay đổi thế nào so với khi ghi bằng phút? Bình phương của độ lệch ấy thì sao? **18b:** Khi cộng cùng một số, số trung bình dịch thế nào so với từng quan sát? | Xem [Cộng cùng một số và đổi đơn vị](#cộng-cùng-một-số-và-đổi-đơn-vị), rồi thử [Nhiệm vụ 30(a)](#r2g02-nv30-a) để đổi đơn vị hoặc [30(b)](#r2g02-nv30-b) để xét phép cộng. |
 | Cùng trung bình, khác độ phân tán | [18e](#nv15) | Khi cùng lấy một số làm trung bình, các độ lệch của từng mẫu là bao nhiêu? Sau khi bình phương, hai tổng có còn bằng nhau không? | Xem [So sánh hai mẫu](#hoc-trung-tam). [Nhiệm vụ 25](#nv22) thuộc Sau Luyện tập; chưa có bài mới cùng lượt thay thế. |
-| So sánh có điều kiện | [19](#nv16) | **19a:** Em dùng số nào cho mỗi tiêu chí? **19b:** Muốn kết luận mọi lượt của A đều nhanh hơn mọi lượt của B, em cần so hai đầu mút nào? **19c:** Câu chọn của em có nói rõ tiêu chí không? | Xem [Chọn số đo](#hoc-so-sanh), rồi thử [Nhiệm vụ 31](#nv28) nếu chưa làm và chưa xem lời giải. Bài này đổi tiêu chí từng lượt thành khoảng cách đến chuẩn. |
+| So sánh có điều kiện | [19](#nv16) | **19a:** Em dùng số nào cho mỗi tiêu chí? **19b:** Muốn kết luận mọi lượt của A đều nhanh hơn mọi lượt của B, em cần so hai đầu mút nào? **19c:** Câu chọn của em dựa vào tiêu chí và số liệu nào? | Xem [Chọn số đo](#hoc-so-sanh), rồi thử [Nhiệm vụ 31(a)](#r2g02-nv31-a) để so sánh theo tiêu chí hoặc [31(b)](#r2g02-nv31-b) để xét nhận định về từng phép đo nếu chưa làm và chưa xem lời giải. Bài này đổi tiêu chí từng lượt thành khoảng cách đến chuẩn. |
 :::
+
+**Nhiệm vụ 18.** Nếu chỉ kết luận đúng, em được 0,25 điểm cho ý đó nhưng chưa chứng tỏ mình giải thích được. Hãy ghi rõ căn cứ còn thiếu và kiểm lại lập luận trên bài khác. Nếu chưa có bài mới, ghi “chờ xác nhận”.
 
 Nếu thiếu kiến thức nền, mở [Ôn nền](#on-nen). Nếu đã xác định lỗi, dùng [bảng Tra lỗi](#tra-loi) hoặc [Sửa lỗi sau Kiểm tra](#sua-sau-kiem). Để kiểm lại độc lập, chọn bài hoặc ý đúng lượt em chưa làm và chưa xem lời giải. Nếu chưa có bài phù hợp, ghi lại bước cần kiểm trong [Nhật kí](#nhat-ky).
 
@@ -1062,8 +1064,8 @@ Sau khi đối chiếu lời giải, nhìn lại bài làm ban đầu của [Nhi
 
 Nếu còn vướng, chọn bài hoặc ý em chưa làm và chưa xem lời giải.
 
-- **Khoảng biến thiên và khoảng tứ phân vị.** Xem lại [Ví dụ 01](#vd01). Chưa có bài mới trong lượt này kiểm đồng thời cách chọn cả bốn vị trí.
-- **Phương sai và độ lệch chuẩn.** Xem [Ví dụ 03](#vd03). Chưa có bài mới cùng lượt kiểm đúng cả phép tính lẫn đơn vị.
+- **Khoảng biến thiên và khoảng tứ phân vị.** Xem lại [Ví dụ 01](#vd01) về khoảng biến thiên và [Ví dụ 02](#vd02) về cách chia hai nửa để tìm khoảng tứ phân vị. Chưa có bài mới trong lượt này kiểm đồng thời cách chọn cả bốn vị trí.
+- **Phương sai và độ lệch chuẩn.** Xem [Ví dụ 03](#vd03) về phương sai và [mục 3.3](#độ-lệch-chuẩn-đơn-vị-và-bảng-tần-số) về độ lệch chuẩn và đơn vị. Chưa có bài mới cùng lượt kiểm đúng cả phép tính lẫn đơn vị.
 - **Giá trị bất thường.** Xem [kiểm tra giá trị bất thường](#giá-trị-bất-thường-và-việc-kiểm-tra-dữ-liệu). Chưa có bài mới cùng lượt kiểm thao tác lập và dùng ngưỡng.
 - **Cộng cùng một số.** Xem [cộng cùng một số và đổi đơn vị](#cộng-cùng-một-số-và-đổi-đơn-vị). Chưa có bài mới cùng lượt kiểm cả bốn số đo sau khi tịnh tiến.
 
@@ -1102,14 +1104,14 @@ Tính trung bình và bốn số đo độ phân tán từ bảng. Nếu một n
 Sau khi đối chiếu lời giải, nhìn lại bài làm ban đầu của [Nhiệm vụ 21](#nv18).
 
 - **Trung điểm, tần số và biên nhóm.** Khi tính trung bình và phương sai nhóm, em đã gắn mỗi trung điểm với tần số nào? Khi tính khoảng biến thiên, em dùng trung điểm hay biên của hai nhóm có quan sát ở ngoài cùng?
-- **Nhóm chứa tứ phân vị.** Tại mỗi mốc tứ phân vị, dòng nào là nhóm chứa mốc, số nào là tần số cộng dồn ***trước*** nhóm ấy?
+- **Chọn nhóm để nội suy.** Ở dòng nào tần số tích lũy lần đầu đạt hoặc vượt mốc cần tìm? Trước dòng đó đã tích lũy được bao nhiêu?
 - **Giới hạn kết luận từ bảng.** Em đã viết khoảng cách cho phép quanh ***trung bình ước lượng từ bảng*** chưa? Nhóm nào của bảng đủ để quyết định có quan sát nằm ngoài khoảng ấy, dù chưa biết số đo chính xác?
 - **Đối chiếu mẫu chưa ghép nhóm.** Với mẫu chưa ghép nhóm, em tìm hai tứ phân vị bằng cách nào? Trong phép tính phương sai, những số đo nào vẫn lệch khỏi trung bình?
 
 Nếu còn vướng, chọn ý em chưa làm và chưa xem lời giải.
 
 - **Trung điểm, tần số và biên nhóm.** Xem [Ví dụ 05](#vd05) và [Ví dụ 07](#vd07). Chưa có bài mới trong lượt này kiểm riêng việc chọn các biên.
-- **Nhóm chứa tứ phân vị.** Xem [Ví dụ 06](#vd06). Chưa có bài mới đúng lượt để tìm lại hai mốc từ một bảng khác.
+- **Chọn nhóm để nội suy.** Xem [Ví dụ 06](#vd06). Chưa có bài mới đúng lượt để tìm lại hai mốc từ một bảng khác.
 - **Giới hạn kết luận từ bảng.** Xem [cách giới hạn kết luận từ bảng ghép nhóm](#hoc-ghep-nhom). Chưa có bài mới cùng lượt để thử lại đúng bước dùng cả một nhóm làm chứng cứ.
 - **Đối chiếu mẫu chưa ghép nhóm.** Xem lại [khoảng tứ phân vị](#hoc-khoang) và [phương sai](#hoc-phuong-sai), rồi thử [Nhiệm vụ 32](#nv29) nếu chưa làm và chưa xem lời giải.
 
@@ -1208,6 +1210,8 @@ a) Viết mẫu dưới dạng danh sách. Tìm cỡ mẫu, trung bình, $Q_1$ v
 
 b) Giá trị $5$ thuộc khoảng nào trong hai khoảng $[2;5)$ và $[5;8)$? Dùng đầu mút chung để giải thích.
 
+Nếu chỉ kiểm cách đọc đầu mút, làm ý b và chỉ mở lời giải b.
+
 [Xem lời giải](#giai20).
 
 ::::
@@ -1280,6 +1284,8 @@ Tiếp tục tự làm với các số đo $1;3;7$ cm có tần số $1;2;1$: t�
 
 Nếu đang làm Kiểm tra, kết thúc lượt tự làm trước khi tra lỗi. Khi cần trở về đầu phần, chọn [Luyện tập](#luyen-tap), [Điểm dừng sau Kiểm tra](#dung04) hoặc [Ôn lại](#on-lai).
 
+Nếu cần tự kiểm cả hai ý dùng chung dữ liệu, hãy làm cả hai trước khi mở bất cứ lời giải nào. Dù đã xem ý nào trước, chỉ ghi nhận bước em tự làm mà lời giải chưa cho biết. Với phần đã biết, chọn bài mới chưa xem. Nếu hết bài, ghi “chờ xác nhận”.
+
 <!-- /zo-section -->
 :::
 
@@ -1292,8 +1298,8 @@ Nếu đang làm Kiểm tra, kết thúc lượt tự làm trước khi tra lỗ
 | Độ lệch có dấu và độ lệch chuẩn | Ghi độ lệch chuẩn bằng tổng độ lệch có dấu hoặc bằng trung bình khoảng cách tuyệt đối | Em đã giữ dấu, lấy trị tuyệt đối hay bình phương từng độ lệch rồi lấy căn? Xem [Ví dụ 03](#vd03). | **Sau Luyện tập:** [NV26](#nv23) tính và so ba biểu thức. |
 | Tần số và cỡ mẫu | Chia cho hai vì bảng có hai giá trị, hoặc mỗi số chỉ được tính một lần | Có bao nhiêu quan sát đóng góp vào tổng bình phương? Xem [Ví dụ 04](#vd04). | **Sau Luyện tập:** [NV27](#nv24) đếm đúng mẫu số và kiểm điều gì xảy ra khi lặp cả mẫu. |
 | Biên nhóm có quan sát | Lấy đầu hai nhóm ngoài cùng mặc dù hai nhóm ấy có tần số bằng 0 | Hai nhóm đầu tiên và cuối cùng thực sự chứa số đo là nhóm nào? Xem [Ví dụ 05](#vd05). | **Sau Luyện tập:** [NV28(a)](#r2g02-nv28-a), phần tìm khoảng biến thiên. |
-| Mốc tứ phân vị và tần số tích lũy | Chọn nhóm theo cột tần số riêng hoặc trừ cả tần số của nhóm chứa mốc | Mốc rơi vào hàng nào theo tần số tích lũy? Tổng trước hàng ấy bằng bao nhiêu? Xem [Ví dụ 06](#vd06). | **Sau Luyện tập:** [NV28(a)](#r2g02-nv28-a), phần tìm hai tứ phân vị. |
-| Bảng ghép nhóm và mẫu gốc | Chép khoảng biến thiên hoặc phương sai ghép nhóm thành kết quả chính xác của mẫu gốc | Trong mỗi khoảng, đổi vị trí quan sát có làm đổi tần số không? Xem [Ví dụ 07](#vd07). | **Sau Luyện tập:** [NV28(b)](#r2g02-nv28-b) dựng một mẫu. **Sau Ôn lại:** [NV33](#nv30) kiểm cả hai chiều chênh lệch của phương sai. |
+| Mốc tứ phân vị và tần số tích lũy | Chọn nhóm theo cột tần số riêng hoặc trừ cả tần số của nhóm dùng để nội suy | Ở hàng nào tần số tích lũy lần đầu đạt hoặc vượt mốc? Tổng trước hàng ấy bằng bao nhiêu? Xem [Ví dụ 06](#vd06). | **Sau Luyện tập:** [NV28(a)](#r2g02-nv28-a), ghi mốc, tần số trước nhóm và phần cần thêm để nội suy. |
+| Bảng ghép nhóm và mẫu gốc | Chép khoảng biến thiên hoặc phương sai ghép nhóm thành kết quả chính xác của mẫu gốc | Trong mỗi khoảng, đổi vị trí quan sát có làm đổi tần số không? Xem [Ví dụ 07](#vd07). | **Sau Luyện tập:** [NV28(b)](#r2g02-nv28-b) dựng hai mẫu cùng bảng, so sánh khoảng biến thiên và phương sai. **Sau Ôn lại:** [NV33](#nv30) kiểm cả hai chiều chênh lệch của phương sai. |
 | Giá trị bất thường và lỗi dữ liệu | Gạch bỏ số đo chỉ vì nó vượt ngưỡng | Ngưỡng có chỉ ra lỗi ghi số không? Cần kiểm nguồn và điều kiện đo nào? Xem [kiểm tra giá trị bất thường](#giá-trị-bất-thường-và-việc-kiểm-tra-dữ-liệu). | **Sau Kiểm tra:** [NV29](#nv26) đánh dấu rồi phân biệt hai khả năng. |
 | Đổi đơn vị phương sai và độ lệch chuẩn | Nhân độ lệch chuẩn và phương sai cùng một hệ số | Mỗi độ lệch đổi bao nhiêu lần? Bình phương độ lệch đổi bao nhiêu lần? Xem [Ví dụ 08](#vd08). | **Sau Kiểm tra:** [NV30(a)](#r2g02-nv30-a) đổi cm sang mm. |
 | Cộng cùng một số | Đổi phương sai vì tất cả số đo tăng thêm một lượng bằng nhau | Trung bình dịch bao nhiêu so với từng số đo? Hiệu giữa chúng đổi không? Xem [cộng cùng một số](#cộng-cùng-một-số-và-đổi-đơn-vị). | **Sau Kiểm tra:** [NV30(b)](#r2g02-nv30-b) xét phép cộng sau khi đã đổi đơn vị. |
@@ -1344,14 +1350,14 @@ Với mẫu giả định $0;0;6$, tính tổng độ lệch có dấu, trung b�
 
 :::::: {#nv24 .zo-learning-task data-zo-type="task" data-zo-task="R2G02-NV24" data-zo-function="function.confirmation" data-zo-number="27"}
 
-#### Nhiệm vụ 27 — Hai giá trị, sáu quan sát
+#### Nhiệm vụ 27 — Tính phương sai từ tần số
 
 ::::: {.zo-learning-guidance}
 ::: {.zo-learning-summary}
 Mở đề tự kiểm
 :::
 
-Giá trị $1$ xuất hiện $4$ lần, giá trị $3$ xuất hiện $2$ lần. Tính trung bình và phương sai của mẫu. Giải thích vì sao mẫu số không phải $2$. Nếu mọi tần số cùng gấp ba thì phương sai có đổi không?
+Giá trị $1$ xuất hiện $4$ lần, giá trị $3$ xuất hiện $2$ lần. Tính trung bình và phương sai của mẫu. Khi tính phương sai, em dùng mẫu số nào? Vì sao? Hãy chỉ rõ vai trò của từng tần số trong tử số. Nếu mọi tần số cùng gấp ba thì phương sai có đổi không?
 
 [Xem lời giải](#giai24).
 
@@ -1368,15 +1374,17 @@ Giá trị $1$ xuất hiện $4$ lần, giá trị $3$ xuất hiện $2$ lần. 
 Mở đề tự kiểm
 :::
 
-Các nhóm $[0;4),[4;8),[8;12),[12;16)$ có tần số $0;2;2;0$.
+Các nhóm $[0;4),[4;8),[8;12),[12;16)$ có tần số $0;3;2;0$.
 
 []{#r2g02-nv28-a}
 
-a) Tính khoảng biến thiên, khoảng tứ phân vị và phương sai của mẫu ghép nhóm.
+a) Tính khoảng biến thiên, khoảng tứ phân vị và phương sai của mẫu ghép nhóm. Với mỗi tứ phân vị, ghi mốc cần đạt, tần số tích lũy trước nhóm được chọn, phần cần thêm và phép nội suy.
 
 []{#r2g02-nv28-b}
 
-b) Cho một mẫu gốc phù hợp có khoảng biến thiên nhỏ hơn kết quả ý a. Giải thích vì sao bảng chưa cho phương sai chính xác của mẫu gốc.
+b) Dựng hai mẫu gốc phù hợp với bảng nhưng có khoảng biến thiên khác nhau. Tính phương sai của từng mẫu, rồi dùng kết quả để xét xem bảng có xác định duy nhất phương sai của mẫu gốc không.
+
+Hai ý dùng chung bảng. Muốn kiểm cả cách đọc tần số, hãy làm cả hai trước khi mở lời giải một ý. Nếu đã xem b, em vẫn có thể tự nội suy ở a. Nếu đã xem a, em vẫn có thể tự dựng mẫu và tính phương sai gốc ở b.
 
 [Xem lời giải](#giai25).
 
@@ -1422,7 +1430,9 @@ a) Tính độ lệch chuẩn theo cm, rồi phương sai và độ lệch chu�
 
 []{#r2g02-nv30-b}
 
-b) Cộng $100$ mm vào mọi số đo đã đổi đơn vị. Hai số đo phân tán có thay đổi không? Giải thích.
+b) Sau khi đổi sang mm, ta cộng $100$ mm vào từng số đo. So với ngay trước khi cộng, phương sai và độ lệch chuẩn thay đổi thế nào? Giải thích bằng độ lệch so với trung bình.
+
+Có thể làm riêng từng ý. Khi đối chiếu, chỉ mở lời giải của phép biến đổi vừa xét.
 
 [Xem lời giải](#giai27).
 
@@ -1446,6 +1456,8 @@ a) Viết nhận xét riêng về độ phân tán và khoảng cách từ trung
 []{#r2g02-nv31-b}
 
 b) Có thể kết luận mọi phép đo của $B$ đều gần chuẩn hơn mọi phép đo của $A$ không? Giải thích.
+
+Nếu cần tự kiểm cả hai nhận xét, hãy làm a và b trước khi xem. Dù mở ý nào trước, chỉ ghi nhận phần lập luận em chưa đọc, chẳng hạn cách dựng phản ví dụ sau khi xem a.
 
 [Xem lời giải](#giai28).
 
@@ -1496,6 +1508,8 @@ b) Hãy tự chọn hai bộ thời gian chờ giả định, mỗi bộ gồm b
 
 <!-- /zo-section -->
 
+Ý b dùng kết quả ý a. Làm trọn hai ý trước khi đối chiếu.
+
 [Xem lời giải](#giai30).
 
 :::::
@@ -1515,7 +1529,7 @@ b) Hãy tự chọn hai bộ thời gian chờ giả định, mỗi bộ gồm b
 
 **Ví dụ ghi nhanh**
 
-> Khi làm [Nhiệm vụ 12](#nv09), mình đã nhân bình phương độ lệch với tần số, nhưng chia tổng cho 3 vì bảng có ba nhóm có lượt. Đọc [Điểm dừng 02](#dung02) và xem [Ví dụ 04](#vd04), mình nhận ra mẫu số đếm số lượt, nên sửa thành $4+6+2=12$. Mình sẽ tự làm [Nhiệm vụ 27](#nv24) để kiểm có còn chia nhầm không. Mình chưa thử lại, hẹn kiểm riêng lỗi này ngày 30/10.
+> Ngày 29/10, mình tự lập bảng thời gian chờ giả định gồm hai nhóm $[1;3)$ và $[3;5)$ phút với tần số $5$ và $4$. Mình nhân từng bình phương độ lệch của trung điểm với tần số nhưng lại chia tổng cho $2$. Xem [Ví dụ 04](#vd04), mình giữ phép tính ban đầu và sửa mẫu số thành $5+4=9$ vì có chín lượt chờ. Mình chưa thử lại. Ngày 30/10 mình sẽ làm [Nhiệm vụ 27](#nv24) nếu chưa làm và chưa xem lời giải để kiểm lại cách đếm.
 
 <h3 id="ghi-chi-tiet-nhat-ki" data-anchor-id="mau-nhat-ki-chi-tiet">Ghi chi tiết</h3>
 
@@ -1552,13 +1566,13 @@ b) Hãy tự chọn hai bộ thời gian chờ giả định, mỗi bộ gồm b
 |---|---|
 | Ngày–giờ | 29/10/2026, 19:30. |
 | Gói / mục tiêu | R2-G02 / dùng tổng tần số khi tính phương sai mẫu ghép nhóm. |
-| Nguồn phát hiện | [Nhiệm vụ 12](#nv09), khi đọc [Điểm dừng 02](#dung02). |
-| Bài làm ban đầu | Dùng ba trung điểm và tần số, nhưng chia tổng bình phương có trọng số cho 3. |
+| Nguồn phát hiện | Bảng tự đặt về thời gian chờ giả định, hai nhóm $[1;3)$ và $[3;5)$ phút có tần số lần lượt $5$ và $4$. |
+| Bài làm ban đầu | Dùng trung điểm $2$ và $4$ phút, nhân từng bình phương độ lệch với tần số tương ứng rồi chia tổng cho $2$. |
 | Mức hỗ trợ ban đầu | Tự làm, chưa xem lời giải. |
-| Bằng chứng quan sát | Mình viết số 3 ở mẫu số, dù bảng ghi 12 lượt. |
+| Bằng chứng quan sát | Mình đếm hai nhóm ở mẫu số dù đã tính đủ chín lượt ở tử số. |
 | Phân loại | Nhầm số nhóm với số quan sát khi chia. |
 | Mã lỗi hoặc mã Nền | [Tra lỗi](#tra-loi), dòng **Tần số và cỡ mẫu**. |
-| Hành động | Xem [Ví dụ 04](#vd04); viết lại mẫu số bằng $4+6+2=12$. |
+| Hành động | Xem [Ví dụ 04](#vd04). Giữ bài ban đầu và ghi bên cạnh mẫu số đã sửa là $5+4=9$. |
 | Bài khắc phục mới | [Nhiệm vụ 27](#nv24), nhóm Sau Luyện tập. Chỉ dùng nếu chưa làm và chưa xem lời giải. Bài kiểm mẫu số, không kiểm bước chọn trung điểm nhóm. |
 | Trạng thái sau sửa | Đã sửa mẫu số trong bài cũ; chưa tự làm bài mới. |
 | Hẹn Ôn lại | 30/10/2026: kiểm riêng bước đếm đủ quan sát. Ba ngày [Ôn lại](#on-lai) của chuyên đề tính từ ngày hoàn tất lượt học chính. |
@@ -1736,7 +1750,7 @@ Do đó $s^2=25{,}2$ mm bình phương và $s\approx5{,}02$ mm. Hai ngưỡng l�
 
 :::: {#giai08 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV08"}
 ::: {.r1-summary .zo-learning-summary}
-Lời giải Nhiệm vụ 11 — Cùng trung bình và khoảng biến thiên
+Lời giải Nhiệm vụ 11 — So sánh hai mẫu A và B
 :::
 
 Cả hai mẫu có trung bình $6$, khoảng biến thiên $4$. Với $A$, $Q_1=4{,}5$, $Q_3=7{,}5$, nên $\Delta_Q=3$; tổng bình phương độ lệch bằng $10$, phương sai $2$. Với $B$, $Q_1=5$, $Q_3=7$, nên $\Delta_Q=2$; tổng bình phương độ lệch bằng $8$, phương sai $1{,}6$. Mẫu $B$ có ba quan sát đúng ở trung bình, trong khi hai đầu mút giống $A$. Khoảng biến thiên chưa ghi lại sự tập trung ấy.
@@ -1754,7 +1768,7 @@ Lời giải Nhiệm vụ 12 — Hai nhóm ngoài cùng không có số liệu
 
 Có $n=4+6+2=12$ lượt. Nhóm có số liệu đầu tiên và cuối cùng lần lượt là $[5;10)$ và $[15;20)$, nên $R_g=20-5=15$ phút. Hai nhóm tần số $0$ không thể chứa giá trị nhỏ nhất hoặc lớn nhất. Với mẫu gốc, giá trị nhỏ nhất ít nhất là $5$ và giá trị lớn nhất nhỏ hơn $20$, nên khoảng biến thiên thật nhỏ hơn $15$ phút. Bảng không cho biết hiệu đó chính xác bằng bao nhiêu.
 
-Tần số tích lũy của ba nhóm có số liệu là $4;10;12$. Mốc $\frac n4=3$ nằm trong nhóm đầu có số liệu; mốc $\frac{3n}{4}=9$ nằm trong nhóm thứ hai có số liệu. Theo quy ước nội suy của Bài học,
+Tần số tích lũy của ba nhóm có số liệu là $4;10;12$. Nhóm đầu có số liệu đã vượt mốc $\frac n4=3$. Với mốc $\frac{3n}{4}=9$, ta có $4<9<10$ nên đến nhóm thứ hai có số liệu mới vượt mốc. Nội suy trong hai nhóm đó, ta được
 
 $$
 Q_1=5+\frac{3}{4}\cdot5=\frac{35}{4},\qquad
@@ -1915,7 +1929,7 @@ e) Sai. Hai trung bình đều bằng $2$, nhưng phương sai lần lượt là
 
 <!-- /zo-section -->
 
-- Mỗi ý **0,5 điểm** khi kết luận kèm lí do hoặc phản ví dụ đúng; chỉ kết luận đúng mà chưa giải thích nhận 0,25 điểm mỗi ý.
+- Mỗi ý được **0,5 điểm** nếu kết luận đúng kèm lí do hoặc phản ví dụ đúng. Nếu chỉ kết luận đúng, cho 0,25 điểm. Khi thiếu căn cứ, cần kiểm lại khả năng giải thích trước khi xác nhận đã đạt.
 
 ::: {.answer-link}
 [Xem đề bài](#nv15)
@@ -1934,7 +1948,7 @@ b) Chưa đủ căn cứ. Muốn khẳng định như vậy phải biết thời
 
 Chẳng hạn, $A$ có $100$ lượt $11{,}97$ phút và một lượt $15$ phút. Trung bình bằng $12$ phút và phương sai bằng $\bigl(100\cdot0{,}03^2+3^2\bigr)/101=0{,}09$ phút bình phương. Nếu hai lượt của $B$ là $12{,}9$ và $13{,}1$ phút thì trung bình bằng $13$ phút, độ lệch chuẩn bằng $0{,}1$ phút. Cả hai mẫu khớp bảng, nhưng lượt $15$ phút của $A$ lâu hơn cả hai lượt của $B$.
 
-c) Chẳng hạn: “Nếu ưu tiên thời gian trung bình trong hai mẫu quan sát, chọn $A$; nếu ưu tiên độ phân tán quanh trung bình nhỏ, $B$ đáp ứng tiêu chí ấy hơn.” Có thể chấp nhận lựa chọn khác khi tiêu chí rõ và được dữ liệu hỗ trợ.
+c) Chẳng hạn, “Nếu ưu tiên thời gian xử lí trung bình thấp trong hai mẫu, tôi chọn $A$ vì trung bình là $12$ phút so với $13$ phút của $B$.” Cũng có thể chọn $B$ nếu ưu tiên độ lệch chuẩn nhỏ hơn ($0{,}1$ phút so với $0{,}3$ phút).
 
 **Căn cứ cho điểm (1,5 điểm)**
 
@@ -1972,7 +1986,7 @@ Khi cộng $5$ phút, các đầu mút, tứ phân vị và trung bình đều t
 Lời giải Nhiệm vụ 21 — Thời gian chờ nhận hàng
 :::
 
-$n=10$; trung điểm $2;6;10;14$; trung bình nhóm $8{,}8$ phút. $R_g=16$ phút. Mốc $2{,}5$ thuộc nhóm thứ hai, mốc $7{,}5$ thuộc nhóm thứ ba:
+$n=10$; trung điểm $2;6;10;14$; trung bình nhóm $8{,}8$ phút. $R_g=16$ phút. Tần số tích lũy lần lượt là $1;4;8;10$. Vì $1<2{,}5<4$ và $4<7{,}5<8$, ta nội suy ở nhóm thứ hai cho $Q_1$ và nhóm thứ ba cho $Q_3$.
 
 $$
 Q_1=4+\frac{2{,}5-1}{3}\cdot4=6,\qquad
@@ -2022,7 +2036,35 @@ d) Trung điểm là $2;6;10$, cỡ mẫu $4$, trung bình nhóm $6$. Phương s
 Lời giải Nhiệm vụ 23 — Đếm đủ quan sát
 :::
 
-Danh sách là $2;2;5;5;5;8$, cỡ mẫu $6$, trung bình $\frac{27}{6}=4{,}5$. Hai nửa cho $Q_1=2$, $Q_3=5$. Ở ý b, giá trị $5$ thuộc $[5;8)$ vì $5\leq 5<8$. Nó không thuộc $[2;5)$ vì bất đẳng thức $5<5$ không đúng. Đạt khi mỗi tần số được chuyển thành đúng số lần xuất hiện và giữ đúng biên nửa kín.
+~~~{=html}
+<details class="zo-learning-guidance">
+<summary>Ý a – Từ tần số đến danh sách</summary>
+~~~
+
+::: {.content-visible when-format="pdf"}
+**Ý a – Từ tần số đến danh sách**
+:::
+
+Danh sách là $2;2;5;5;5;8$, cỡ mẫu $6$, trung bình $\frac{27}{6}=4{,}5$. Hai nửa cho $Q_1=2$, $Q_3=5$. Mỗi lần xuất hiện chiếm đúng một vị trí trong dãy.
+
+~~~{=html}
+</details>
+~~~
+
+~~~{=html}
+<details class="zo-learning-guidance">
+<summary>Ý b – Đọc đầu mút</summary>
+~~~
+
+::: {.content-visible when-format="pdf"}
+**Ý b – Đọc đầu mút**
+:::
+
+Giá trị $5$ thuộc $[5;8)$ vì $5\leq 5<8$. Nó không thuộc $[2;5)$ vì bất đẳng thức $5<5$ không đúng.
+
+~~~{=html}
+</details>
+~~~
 
 ::: {.answer-link}
 [Xem đề bài](#nv20)
@@ -2075,7 +2117,7 @@ Trung bình bằng $2$. Tổng độ lệch có dấu là $-2-2+4=0$; trung bìn
 
 :::: {#giai24 .r1-details .r1-solution .zo-learning-solution data-zo-task="R2G02-NV24"}
 ::: {.r1-summary .zo-learning-summary}
-Lời giải Nhiệm vụ 27 — Hai giá trị, sáu quan sát
+Lời giải Nhiệm vụ 27 — Tính phương sai từ tần số
 :::
 
 $n=6$, $\bar{x}=\frac{4\cdot1+2\cdot3}{6}=\frac53$.
@@ -2084,7 +2126,7 @@ $$
 s^2=\frac{4\left(1-\frac53\right)^2+2\left(3-\frac53\right)^2}{6}=\frac89.
 $$
 
-Có sáu đóng góp từ sáu quan sát, không phải hai. Gấp ba mọi tần số làm cả tổng có trọng số và cỡ mẫu gấp ba, giữ trung bình và phương sai. Đạt khi giải thích đúng mẫu số và tính bất biến này.
+Mỗi quan sát đóng góp một bình phương độ lệch. Do đó hai bình phương trong tử số lần lượt có hệ số $4$ và $2$, còn mẫu số là $4+2=6$. Gấp ba mọi tần số làm tổng và cỡ mẫu cùng gấp ba, nên trung bình giữ nguyên. Khi ấy tổng bình phương độ lệch cũng gấp ba, nên phương sai giữ nguyên. Bài này kiểm cách đếm quan sát, chưa kiểm cách chọn trung điểm nhóm.
 
 ::: {.answer-link}
 [Xem đề bài](#nv24)
@@ -2097,9 +2139,64 @@ Có sáu đóng góp từ sáu quan sát, không phải hai. Gấp ba mọi tầ
 Lời giải Nhiệm vụ 28 — Bảng không giữ vị trí từng giá trị
 :::
 
-Các nhóm có số liệu trải từ $4$ đến $12$, nên $R_g=8$. Có $n=4$; mốc $1$ thuộc $[4;8)$, mốc $3$ thuộc $[8;12)$. Nội suy cho $Q_1=4+\frac12\cdot4=6$, $Q_3=8+\frac{3-2}{2}\cdot4=10$, nên $\Delta_{Q,g}=4$. Trung điểm $6;10$ với tần số $2;2$ cho trung bình $8$, phương sai $4$.
+~~~{=html}
+<details class="zo-learning-guidance">
+<summary>Ý a – Tính từ bảng nhóm</summary>
+~~~
 
-Chẳng hạn mẫu $7;7;8;8$ phù hợp với bảng nhưng có khoảng biến thiên $1$, trung bình $7{,}5$ và phương sai $0{,}25$. Đạt đúng lỗi đang sửa khi bỏ đúng nhóm trống ngoài cùng, chọn đúng nhóm và nội suy đúng tứ phân vị nếu đó là chỗ đã sai, hoặc dùng một mẫu gốc cụ thể để chỉ ra số đo thật chưa được bảng xác định. Không lấy việc đúng một phép tính thay cho xác nhận các phép tính còn lại.
+::: {.content-visible when-format="pdf"}
+**Ý a – Tính từ bảng nhóm**
+:::
+
+Hai nhóm ngoài cùng có tần số bằng $0$ nên $R_g=12-4=8$. Có $n=5$ và các tần số tích lũy là $0;3;5;5$. Ta đọc mốc trên cột tích lũy rồi mới tính giá trị trên thang đo.
+
+- Với $Q_1$, mốc là $5/4=1{,}25$. Đến nhóm $[4;8)$, tần số tích lũy tăng từ $0$ lên $3$. Cần thêm $1{,}25$ trong số $3$, nên đi $\frac{5}{12}$ độ rộng nhóm.
+- Với $Q_3$, mốc là $15/4=3{,}75$. Trước nhóm $[8;12)$ đã có $3$, cần thêm $0{,}75$ trong số $2$, nên đi $\frac38$ độ rộng nhóm.
+
+Theo mô hình tần số tích lũy tăng đều trong mỗi nhóm có số liệu,
+
+$$
+\begin{aligned}
+Q_1&=4+\frac{1{,}25-0}{3}\cdot4=\frac{17}{3},\\
+Q_3&=8+\frac{3{,}75-3}{2}\cdot4=9{,}5,\\
+\Delta_{Q,g}&=\frac{19}{2}-\frac{17}{3}=\frac{23}{6}.
+\end{aligned}
+$$
+
+Hai trung điểm $6$ và $10$ đại diện cho lần lượt ba và hai quan sát. Vì vậy
+
+$$
+\begin{aligned}
+\bar{x}_g&=\frac{3\cdot6+2\cdot10}{5}=7{,}6,\\
+s_g^2&=\frac{3\cdot6^2+2\cdot10^2}{5}-7{,}6^2=3{,}84.
+\end{aligned}
+$$
+
+~~~{=html}
+</details>
+~~~
+
+~~~{=html}
+<details class="zo-learning-guidance">
+<summary>Ý b – Dựng mẫu gốc</summary>
+~~~
+
+::: {.content-visible when-format="pdf"}
+**Ý b – Dựng mẫu gốc**
+:::
+
+Chọn $7;7;7;8;8$ và $4;4;4;11;11$. Mỗi mẫu có ba giá trị trong $[4;8)$ và hai trong $[8;12)$. Giá trị $8$ được tính vào nhóm sau.
+
+- Mẫu thứ nhất có khoảng biến thiên $8-7=1$, trung bình $7{,}4$ và phương sai $\frac{3\cdot7^2+2\cdot8^2}{5}-7{,}4^2=0{,}24$.
+- Mẫu thứ hai có khoảng biến thiên $11-4=7$, trung bình $6{,}8$ và phương sai $\frac{3\cdot4^2+2\cdot11^2}{5}-6{,}8^2=11{,}76$.
+
+Hai phương sai khác nhau dù bảng giống nhau. Chỉ so hai khoảng biến thiên thì chưa đủ để kết luận về phương sai.
+
+~~~{=html}
+</details>
+~~~
+
+Chỉ ghi nhận thao tác đã tự làm đúng. Nếu đã xem một ý, việc đọc lại các nhóm có số liệu và tần số chung không còn là bước tự kiểm độc lập.
 
 ::: {.answer-link}
 [Xem đề bài](#nv25)
@@ -2125,7 +2222,35 @@ $Q_1=5{,}5$, $Q_3=7$, $\Delta_Q=1{,}5$. Hai ngưỡng $3{,}25$ và $9{,}25$, nê
 Lời giải Nhiệm vụ 30 — Đổi đơn vị một lần nữa
 :::
 
-Độ lệch chuẩn $5$ cm; đổi đơn vị được phương sai $2\,500$ mm bình phương và độ lệch chuẩn $50$ mm. Cộng $100$ mm vào mọi giá trị không đổi độ lệch so với trung bình, nên hai số đo phân tán giữ nguyên. Đạt khi phân biệt hệ số $10$ của độ lệch chuẩn với hệ số $100$ của phương sai.
+~~~{=html}
+<details class="zo-learning-guidance">
+<summary>Ý a – Đổi đơn vị</summary>
+~~~
+
+::: {.content-visible when-format="pdf"}
+**Ý a – Đổi đơn vị**
+:::
+
+Độ lệch chuẩn là $\sqrt{25}=5$ cm. Đổi từ cm sang mm làm mỗi độ lệch gấp $10$ lần về trị số. Độ lệch chuẩn là $5\cdot10=50$ mm, còn phương sai là $25\cdot10^2=2\,500$ mm bình phương.
+
+~~~{=html}
+</details>
+~~~
+
+~~~{=html}
+<details class="zo-learning-guidance">
+<summary>Ý b – Cộng cùng một số</summary>
+~~~
+
+::: {.content-visible when-format="pdf"}
+**Ý b – Cộng cùng một số**
+:::
+
+Gọi $x_i$ và $\bar{x}$ là số đo và trung bình tính bằng mm ngay trước khi cộng. Trung bình cũng tăng $100$ mm nên $(x_i+100)-(\bar{x}+100)=x_i-\bar{x}$. Mọi độ lệch giữ nguyên, do đó phương sai và độ lệch chuẩn đều giữ nguyên.
+
+~~~{=html}
+</details>
+~~~
 
 ::: {.answer-link}
 [Xem đề bài](#nv27)
@@ -2138,10 +2263,41 @@ Lời giải Nhiệm vụ 30 — Đổi đơn vị một lần nữa
 Lời giải Nhiệm vụ 31 — Hai đặc điểm của phép đo
 :::
 
-Mẫu $A$ ít phân tán quanh trung bình hơn theo độ lệch chuẩn. Trung bình mẫu $B$ gần chuẩn hơn: khoảng cách $0{,}1$ g so với $1$ g của $A$. Chưa biết từng giá trị nên không kết luận mọi phép đo của $B$ gần chuẩn hơn mọi phép đo của $A$. Hai trường hợp sau cho thấy các số tóm tắt chưa quyết định kết luận. Giữ mẫu $A$ gồm năm số $50{,}9$ và năm số $51{,}1$; các khoảng cách đến $50$ lần lượt là $0{,}9$ và $1{,}1$ g.
+~~~{=html}
+<details class="zo-learning-guidance">
+<summary>Ý a – So sánh theo từng tiêu chí</summary>
+~~~
+
+::: {.content-visible when-format="pdf"}
+**Ý a – So sánh theo từng tiêu chí**
+:::
+
+Mẫu $A$ ít phân tán quanh trung bình hơn theo độ lệch chuẩn. Trung bình mẫu $B$ gần chuẩn hơn: khoảng cách $0{,}1$ g so với $1$ g của $A$.
+
+~~~{=html}
+</details>
+~~~
+
+~~~{=html}
+<details class="zo-learning-guidance">
+<summary>Ý b – Xét từng phép đo</summary>
+~~~
+
+::: {.content-visible when-format="pdf"}
+**Ý b – Xét từng phép đo**
+:::
+
+Chưa biết từng giá trị nên không kết luận mọi phép đo của $B$ gần chuẩn hơn mọi phép đo của $A$. Hai trường hợp sau cho thấy các số tóm tắt chưa quyết định kết luận. Giữ mẫu $A$ gồm năm số $50{,}9$ và năm số $51{,}1$; các khoảng cách đến $50$ lần lượt là $0{,}9$ và $1{,}1$ g.
 
 - Nếu $B$ gồm năm số $49{,}6$ và năm số $50{,}2$, trung bình là $49{,}9$, độ lệch chuẩn là $0{,}3$ g. Hai khoảng cách $0{,}4$ và $0{,}2$ g đều nhỏ hơn $0{,}9$ g.
 - Nếu $B$ gồm một số $49{,}0$ và chín số $50{,}0$, trung bình vẫn là $49{,}9$ và phương sai là $\frac{0{,}9^2+9\cdot0{,}1^2}{10}=0{,}09$ g bình phương. Nhưng số $49{,}0$ cách chuẩn $1$ g, lớn hơn khoảng cách $0{,}9$ g của một số đo ở $A$.
+
+~~~{=html}
+</details>
+~~~
+
+
+
 
 ::: {.answer-link}
 [Xem đề bài](#nv28)

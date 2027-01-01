@@ -12,6 +12,9 @@ class Builder(HomeBuilder):
  def __init__(self,output_root,key):
   super().__init__(output_root/f'assets/zo_web_2027/{key}/index.html',output_root);self.runtime=self.output
  def common_assets(self):PreviewBuilder.common_assets(self)
+ def materialize_math_figure(self, source, figure, image):
+  from zo_course_ink_display import materialize_figure
+  return materialize_figure(self,source,figure,image)
 
 def normalize_source_notes(root):
  """Keep source-note paragraphs and explicit link targets intact."""

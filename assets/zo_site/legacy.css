@@ -1,0 +1,61 @@
+/* Shared interaction sizes for older Quarto pages and the edition gateway. */
+@media screen {
+ :root{--zo-hit:32px;--zo-fill:var(--zo-g300);--zo-text:var(--zo-g900);--zo-ring:var(--zo-r750)}
+ body.quarto-dark,body[data-bs-theme=dark],html[data-bs-theme=dark]{--zo-fill:var(--zo-g750);--zo-text:var(--zo-g000);--zo-ring:var(--zo-r100)}
+ a.anchorjs-link{display:none!important}
+ .math.display mjx-container[display=true]{max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:.25em}
+ a[href]{text-decoration:none!important}
+ :is(.toc-toggle-btn.only-icon,.aa-Autocomplete .aa-DetachedSearchButton,button.quarto-btn-toggle){
+   display:inline-grid;place-items:center;width:var(--zo-hit);height:var(--zo-hit);
+   padding:0;border-radius:50%!important
+ }
+ .aa-Autocomplete .aa-DetachedSearchButton :is(.aa-DetachedSearchButtonIcon,.aa-SubmitIcon){
+   color:inherit!important;transition:none
+ }
+ .navbar .aa-DetachedSearchButton .aa-SubmitIcon{width:18px!important;height:18px!important}
+ .navbar .navbar-brand-logo{border-radius:.375em}
+ body .navbar .navbar-nav a.nav-link:has(.menu-text > .bi-house-door:only-child){
+   display:inline-grid;place-items:center;width:var(--zo-hit);height:var(--zo-hit);
+   padding:0;border-radius:50%
+ }
+ :is(main,footer,.reading-region) :is(p,li,td,figcaption,.csl-entry) a[href]:not(:where(nav a,.btn,.button,.zo-card-pill,.zo-pdf-download__link,:has(img,svg))){
+   padding:.14em .22em;margin-inline:-.12em;border-radius:.375em;
+   -webkit-box-decoration-break:clone;box-decoration-break:clone
+ }
+ :is(.navbar,.sidebar,nav,footer,.site-top,.rail,.breadcrumb) a[href]:not(:where(:has(img),.navbar-brand,.btn,.sidebar-item-toggle)){
+   border-radius:.375em;padding:.25em .5em;line-height:1.5
+ }
+ :is(.sidebar,nav#TOC,footer,.rail,.breadcrumb,.zo-site-footer__links) a[href]:not(:has(img)){
+   width:fit-content;max-width:100%
+ }
+ :is(button.navbar-toggler,button.code-copy-button,.gray-toggle,button.quarto-search-button,.sidebar-item-toggle){
+   width:var(--zo-hit);height:var(--zo-hit);padding:0;border-radius:50%;
+   align-items:center;justify-content:center
+ }
+ button.code-copy-button{display:inline-grid;place-items:center}
+ summary{border-radius:.375em}
+ a[href]:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--zo-ring);outline-offset:3px}
+}
+@media screen and (any-hover:hover) {
+ /* Bootstrap marks some white navbars as dark. Use the page's color pair. */
+ body .navbar :is(.nav-link,.aa-DetachedSearchButton):hover{transition:none}
+ body button.quarto-btn-toggle.btn:hover > i.bi,
+ body button.quarto-btn-toggle.btn:hover > i.bi::before{
+   color:var(--zo-text)!important;transition:none
+ }
+ body .navbar a.nav-link:hover,
+ body .navbar a.nav-link:hover .menu-text,
+ body main details > summary:hover,
+ body main a[href]:hover:not(:where(.btn,.button,.zo-card-pill,.zo-pdf-download__link,.quarto-grid-link,:has(img),[aria-disabled=true])),
+ body :is(.toc-toggle-btn.only-icon,.aa-Autocomplete .aa-DetachedSearchButton,button.quarto-btn-toggle):enabled:hover {
+   color:var(--zo-text)!important;
+   background-color:var(--zo-fill)!important;
+ }
+ .navbar .navbar-brand-logo:hover,
+ main .quarto-grid-link:hover .card{outline:2px solid var(--zo-fill);outline-offset:1px}
+ :is(main,footer,nav,.sidebar,.site-top,.rail,.breadcrumb,.reading-region) a[href]:hover:not(:where(.btn,.button,.zo-card-pill,.zo-pdf-download__link,.quarto-grid-link,:has(img),[aria-disabled=true])),
+ :is(button.navbar-toggler,button.code-copy-button,button.quarto-search-button,.gray-toggle,.drawer-close,.mobile-trigger):enabled:hover,
+ summary:hover{
+   background-color:var(--zo-fill);color:var(--zo-text)
+ }
+}

@@ -66,7 +66,7 @@ def run(page):
  checks['regression missing PDF card rejected']=rejected
  from unittest.mock import patch
  bad=copy.deepcopy(doc)
- with patch('zo_course_pdf_download_state.validate_canonical_pdf_provenance',return_value=['Stale input fixture']):
+ with patch('zo_course_pdf_download_state.inspect_print_states',return_value={v:{'status':'stale','errors':['Stale input fixture']} for v in variants}):
   states=pdf_state(bad,ROOT,PACKAGE)
  checks['regression stale PDFs cannot receive current label']=not any(states) and all(c.get('data-pdf-current')=='false' and c.select_one('.zo-pdf-version-note').get_text(strip=True)=='PDF đang chờ cập nhật.' for c in bad.select('.zo-pdf-card'))
  broken=[];cache={page:doc}

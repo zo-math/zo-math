@@ -68,6 +68,27 @@ def retained_figure_reading_width(root, source, figure, svg_path, image, wrapper
                and row['image_em'] == widths[0] for row in receipt['figures'])
 
 
+def normalized_geometry_width(root, source, svg_path, image, wrapper_em):
+    """Match the approved solid figure at the course's 17px reading size."""
+    from zo_course_ink_assets import BINDINGS
+    manifest = Path(root) / BINDINGS
+    if not manifest.is_file() or not svg_path.is_relative_to(Path(root).resolve()):
+        return False
+    width = round(17 * wrapper_em)
+    if width <= 0 or image.get('width') != str(width):
+        return False
+    widths = re.findall(r'(?:^|;)\s*width\s*:\s*([^;]*)', image.get('style', ''), re.I)
+    if widths and [w.strip() for w in widths] != ['var(--figure-width)']:
+        return False
+    relative = svg_path.relative_to(Path(root).resolve()).as_posix()
+    page = source.resolve().relative_to(Path(root).resolve()).with_suffix('.html').as_posix()
+    sha = hashlib.sha256(svg_path.read_bytes()).hexdigest()
+    return any(row.get('family') == 'solid' and row.get('source') == relative
+               and page in row.get('pages', []) and row.get('source_sha256') == sha
+               and row.get('width_css') == width
+               for row in json.loads(manifest.read_bytes())['assets'].values())
+
+
 def enabled(source):
     binding = Path(source).parent / 'giao_dien/html.json'
     return binding.is_file() and json.loads(binding.read_text('utf-8')).get('presentation_contract') == CONTRACT
@@ -150,7 +171,8 @@ def source_checks(source, root, text=None):
         width = svg.attrib['width'].removesuffix('pt')
         return (abs(float(scale[1]) - float(width) / 10) < 0.001
                 or owned_graph_reading_width(svg_path, svg, image, float(scale[1])) is not None
-                or retained_figure_reading_width(root, source, figure, svg_path, image, float(scale[1])))
+                or retained_figure_reading_width(root, source, figure, svg_path, image, float(scale[1]))
+                or normalized_geometry_width(root, source, svg_path, image, float(scale[1])))
     return {
         **checks,
         'presentation title has no dash': not re.search(r'[-–—]', title),

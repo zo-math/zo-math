@@ -1,12 +1,40 @@
 <!-- Cloudflare Web Analytics: production hostnames only. -->
 <script type="module" id="zo-web-analytics">
-  if (["zomath.vn", "www.zomath.vn"].includes(window.location.hostname)
-      && !document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
-    const beacon = document.createElement("script");
-    beacon.type = "module";
-    beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
-    beacon.setAttribute("data-cf-beacon", JSON.stringify({token: "d941fa2270504b35bfe69a628b3ed8b8"}));
-    document.body.appendChild(beacon);
+  const host = window.location.hostname;
+  const setting = {
+    "#zo-khong-tinh-luot-xem": true,
+    "#zo-tinh-luot-xem-lai": false,
+  };
+  const cookie = "zo_internal_view";
+  const excluded = () => document.cookie.split(";").some(
+    (entry) => entry.trim() === `${cookie}=1`
+  );
+
+  if (["zomath.vn", "www.zomath.vn"].includes(host)) {
+    const action = window.location.hash;
+    if (Object.hasOwn(setting, action)) {
+      const exclude = setting[action];
+      const question = exclude
+        ? "Không tính lượt xem từ trình duyệt này trên ZO Math?"
+        : "Tính lại lượt xem từ trình duyệt này trên ZO Math?";
+      if (window.confirm(question)) {
+        const maxAge = exclude ? 31536000 : 0;
+        document.cookie = `${cookie}=${exclude ? "1" : ""}; Domain=zomath.vn; Path=/; Max-Age=${maxAge}; Secure; SameSite=Lax`;
+        window.alert(excluded() !== exclude
+          ? "Không lưu được tùy chọn. Hãy kiểm tra quyền lưu cookie."
+          : exclude
+            ? "Đã loại lượt xem trên trình duyệt này. Cần bật lại nếu xóa cookie hoặc dùng trình duyệt khác."
+            : "Đã bật lại thống kê lượt xem trên trình duyệt này.");
+      }
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    } else if (!excluded()
+        && !document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+      const beacon = document.createElement("script");
+      beacon.type = "module";
+      beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      beacon.setAttribute("data-cf-beacon", JSON.stringify({token: "d941fa2270504b35bfe69a628b3ed8b8"}));
+      document.body.appendChild(beacon);
+    }
   }
 </script>
 <!-- End Cloudflare Web Analytics -->

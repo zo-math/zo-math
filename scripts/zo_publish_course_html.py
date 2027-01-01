@@ -23,11 +23,17 @@ def require_current_nam_series(root, output):
     expected = nam_videos.series_page()
     if output.read_text('utf-8') != expected:
         raise p.ConfigError('Build Hành trình của Nam from its current sources first.')
+    from zo_course_ink_assets import BINDINGS, displayed_cover
+    bindings = json.loads((root/BINDINGS).read_bytes()) if (root/BINDINGS).exists() else {}
     for name, source in nam_videos.asset_sources(episodes).items():
         target = c.OUT / name
         if not target.is_file():
             raise p.ConfigError('Series resource differs from its current source: ' + name.as_posix())
-        actual, expected = target.read_bytes(), source.read_bytes()
+        actual = target.read_bytes()
+        try:
+            expected = displayed_cover(c.OUT, target, source.read_bytes(), bindings)
+        except (ValueError, OSError) as exc:
+            raise p.ConfigError(str(exc)) from exc
         if target.suffix.lower() in {'.json', '.js', '.css'}:
             # The site output normalizer canonicalizes text line endings.
             actual, expected = actual.replace(b'\r\n', b'\n'), expected.replace(b'\r\n', b'\n')

@@ -16,7 +16,7 @@
   function linkHint(link) {
     const url = new URL(link.href);
     if (url.origin !== location.origin) return 'Đọc văn bản nguồn của hướng dẫn này.';
-    // The correction and return scripts can resolve relative links and add a query.
+    // A return link may carry a query string.
     const sameFolder = new URL('.', url).pathname === new URL('.', location.href).pathname;
     const page = url.pathname.split('/').pop();
     const hash = decodeURIComponent(url.hash);

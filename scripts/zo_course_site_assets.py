@@ -42,6 +42,9 @@ def refresh_course_search(site, report):
             raise ValueError('Expected a list in the local search index.')
         records = course_search_records(docs, pages, allow_body=True)
         merged = merge_search_records(old, records, pages, config)
+        removed = {r['href'] for r in old} - {r['href'] for r in merged}
+        if removed:
+            raise ValueError('Search refresh would remove existing links: '+str(sorted(removed)[:5]))
         after = (json.dumps(merged, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
         limit = config['size_exceptions'].get('search.json', config['default_max_file_size'])
         if len(after) > limit:
@@ -785,7 +788,7 @@ def apply(site, report):
     return 0
 
 
-def refresh_practice_stage_headings(site, pages, report, *, activity_titles=False):
+def refresh_practice_stage_headings(site, pages, report, *, activity_titles=False, table_accessibility=False):
     """Repair a verified local reader baseline without replacing task content."""
     from bs4 import BeautifulSoup
     from zo_course_reading_regions import ACTIVITY_TITLE, project_activity_titles, separate_practice_stage_headings
@@ -813,6 +816,17 @@ def refresh_practice_stage_headings(site, pages, report, *, activity_titles=Fals
             if digest(previous) != record['outputs'].get(name):
                 raise ValueError('Current HTML differs from its recorded output: ' + name)
             text = previous.decode('utf-8')
+            if table_accessibility:
+                from zo_course_site_sources.table_accessibility import project
+                after = project(text).encode('utf-8')
+                if after != previous:
+                    label = re.compile(rb' aria-label="[^"]*"')
+                    if label.sub(b'', previous) != label.sub(b'', after):
+                        raise ValueError('Unexpected change outside aria-label: ' + name)
+                    changes[output] = previous, after
+                    updated[name] = sum(a != b for a,b in zip(label.findall(previous), label.findall(after)))
+                    record['outputs'][name] = digest(after)
+                continue
             if activity_titles:
                 after_text, converted = project_activity_titles(text)
                 if any(converted.values()):
@@ -857,7 +871,8 @@ def refresh_practice_stage_headings(site, pages, report, *, activity_titles=Fals
             changes[site.CURRENT] = record_before, next_record
             changes[manifest_path] = manifest_before, encode(manifest, manifest_before)
             publish_changes(changes)
-    result = ({'activity_titles_by_page': updated, 'content_unchanged': True} if activity_titles else
+    result = ({'table_labels_by_page': updated, 'content_unchanged': True} if table_accessibility else
+              {'activity_titles_by_page': updated, 'content_unchanged': True} if activity_titles else
               {'repaired_stages_by_page': updated, 'scope': 'phieu-luyen', 'content_unchanged': True})
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

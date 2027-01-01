@@ -2,11 +2,12 @@
 \usepackage{fontspec,unicode-math,pgfplots}
 \usetikzlibrary{arrows.meta,calc,positioning}
 \input{zo_graph_v02.tex}
+\input{zo-3d-line-roles.tex}
 \tikzset{
   edge line/.style={draw=zoGraphVTwoAxis,line width=.55pt},
-  hidden pattern/.style={dash pattern=on 3.5pt off 2.2pt},
-  hidden edge/.style={edge line,hidden pattern},
-  guide/.style={draw=zoGraphVTwoAxis!62,line width=.4pt,dash pattern=on 1.5pt off 1.2pt},
+  hidden pattern/.style={zo 3d hidden pattern},
+  hidden edge/.style={zo 3d hidden},
+  guide/.style={zo 3d projection},
   annotation leader/.style={draw=zoGraphVTwoAxis!52,line width=.35pt},
   coordinate axis/.style={edge line,-{Latex[length=4pt,width=3.5pt]}},
   vector/.style={draw=zoGraphVTwoAxis,line width=.85pt,-{Straight Barb[length=5pt,width=4.5pt]}},

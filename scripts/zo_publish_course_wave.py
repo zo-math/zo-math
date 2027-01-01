@@ -34,6 +34,14 @@ NOTICE = (
 )
 
 
+def notice_for(name):
+    if name == "404.html":
+        return NOTICE
+    # Keep notices usable under a nested local preview as well as at the domain root.
+    back = posixpath.relpath(HOME + "index.html", posixpath.dirname(name))
+    return NOTICE.replace("/" + HOME + "index.html", back)
+
+
 def selected_pages(config):
     pages = config.get("course_release_pages")
     if not isinstance(pages, list) or not pages or len(set(pages)) != len(pages):
@@ -44,7 +52,14 @@ def selected_pages(config):
             raise p.ConfigError("Invalid course release page: " + name)
     if CATALOG not in pages or HOME + "index.html" not in pages:
         raise p.ConfigError("Course release requires Home and the catalog.")
-    return set(pages)
+    gateways = config.get("course_release_gateways", [])
+    if not isinstance(gateways, list) or len(set(gateways)) != len(gateways):
+        raise p.ConfigError("Invalid gateway list")
+    for name in gateways:
+        if (p.safe_relative(name, "gateway") != name or course_path(name)
+                or not name.endswith(".html")):
+            raise p.ConfigError("Invalid gateway: " + name)
+    return set(pages) | set(gateways)
 
 
 def course_path(name):
@@ -150,18 +165,35 @@ def held_path(name, config, pages):
     return False
 
 
+TITLE_INDEX = 'assets/zo_site/pages.json'
+
+
+def held_titles(tree, config, pages):
+    titles = json.loads((tree / TITLE_INDEX).read_bytes())
+    if not isinstance(titles, dict) or not all(isinstance(v, str) for v in titles.values()):
+        raise ValueError('Invalid site title index')
+    hidden = {key for key in titles if held_path(destination(key, 'index.html') or '', config, pages)}
+    return titles, hidden
+
+
 def release_issues(tree, files, config):
     """Also used by the normal publication validator to prevent a full-tree release."""
     if not config.get("course_release_pages"):
         return []
     pages = selected_pages(config)
     issues = []
-    notice_bytes = NOTICE.encode("utf-8")
+    if TITLE_INDEX in files:
+        try:
+            _, hidden = held_titles(tree, config, pages)
+            issues.extend({'type':'course-wave-unreleased-index','path':TITLE_INDEX,'target':name}
+                          for name in sorted(hidden))
+        except (OSError, ValueError):
+            issues.append({'type':'course-wave-invalid-index','path':TITLE_INDEX})
     for name in sorted(files):
         if not held_path(name, config, pages):
             continue
         if name.endswith(".html") and name not in pages:
-            if (tree / name).read_bytes() != notice_bytes:
+            if (tree / name).read_bytes() not in (NOTICE.encode("utf-8"), notice_for(name).encode("utf-8")):
                 issues.append({"type": "course-wave-unreleased-html", "path": name})
         elif name not in pages:
             issues.append({"type": "course-wave-unreleased-asset", "path": name})
@@ -188,6 +220,11 @@ def release_issues(tree, files, config):
     return issues
 
 
+def visible_titles(docs, pages):
+    titles = json.loads((docs / TITLE_INDEX).read_bytes())
+    return json.dumps({name: titles[name] for name in sorted(pages)}, ensure_ascii=False, indent=1)
+
+
 def build(root, output, config):
     docs = (root / "docs").resolve()
     pages = selected_pages(config)
@@ -199,6 +236,11 @@ def build(root, output, config):
         if path.suffix.lower() in {".ttf", ".otf", ".woff", ".woff2"}:
             dependencies.update(path.parent.glob("OFL*.txt"))
     paths = {path.relative_to(docs).as_posix() for path in dependencies}
+    if config.get('course_release_gateways'):
+        paths.update({'assets/zo_site/search-worker.js', 'site_libs/quarto-search/fuse.min.js',
+                      'assets/zo_site/thot-trac.webm'})
+        # Existing public PDF downloads stay in the baseline. Never package a PDF.
+        paths = {n for n in paths if not (n.endswith('.pdf') and not course_path(n))}
     for name in paths - pages:
         if (name.endswith((".html", ".htm", ".pdf")) or held_asset(name, pages)
                 or p.path_denied(name, config["denylist"]["paths"], config["denylist"]["globs"])):
@@ -237,7 +279,9 @@ def build(root, output, config):
     for name in sorted(notices | {"404.html"}):
         target = output / name
         target.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text_lf(target, NOTICE)
+        p.write_text_lf(target, notice_for(name))
+    if TITLE_INDEX in paths:
+        p.write_text_lf(output / TITLE_INDEX, visible_titles(docs, pages))
     selected_indexes(output, sorted(pages), config, allow_body=True)
     # Preserve exact canonical assets and detect concurrent edits during packaging.
     if any(p.sha256(docs / name) != digest for name, digest in source_hashes.items()):
@@ -264,12 +308,16 @@ def validate(tree, config, source_hashes, notices):
     if files != expected:
         issues.append({"type": "inventory", "missing": sorted(expected - files), "extra": sorted(files - expected)})
     for name in sorted(set(source_hashes) - pages):
+        if name == TITLE_INDEX:
+            if (tree / name).read_text('utf-8').strip() != visible_titles(Path(__file__).resolve().parents[1] / "docs", pages):
+                issues.append({"type": "title-index-scope"})
+            continue
         if name in files and p.sha256(tree / name) != source_hashes[name]:
             issues.append({"type": "asset-hash", "path": name})
     for name in sorted(set(notices) | {"404.html"}):
-        if name in files and (tree / name).read_bytes() != NOTICE.encode("utf-8"):
+        if name in files and (tree / name).read_bytes() != notice_for(name).encode("utf-8"):
             issues.append({"type": "notice-hash", "path": name})
-    indexed = {record["href"] for record in json.loads((tree / "search.json").read_text("utf-8"))}
+    indexed = {record["href"].split("#", 1)[0] for record in json.loads((tree / "search.json").read_text("utf-8"))}
     mapped = {urlsplit(node.text).path.lstrip("/") for node in ElementTree.parse(tree / "sitemap.xml").iter()
               if node.tag.split("}")[-1] == "loc"}
     if indexed != pages or mapped != pages:
@@ -298,7 +346,7 @@ def assemble(tree, baseline, output, config):
     overlay = {name: item for name, item in payload["files"].items()
                if name not in {"404.html", "search.json", "sitemap.xml"} | preserve}
     p.copy_manifest(tree, output, {"files": overlay})
-    # Remove old search entries for scope now held and replace the twelve selected ones.
+    # Retain old public search results, replacing only the selected pages.
     merge_indexes(baseline, tree, output, sorted(pages), config)
     search = json.loads((output / "search.json").read_text("utf-8"))
     def kept(value):
@@ -308,6 +356,18 @@ def assemble(tree, baseline, output, config):
         return not held_path(name, config, pages) and name not in removed
     search = [item for item in search if all(kept(value) for _, value in p.search_navigation_targets(item))]
     p.write_text_lf(output / "search.json", json.dumps(search, ensure_ascii=False, indent=2) + "\n")
+    if (output / TITLE_INDEX).is_file():
+        titles, hidden = held_titles(output, config, pages)
+        visible = {name:title for name,title in titles.items() if name not in hidden}
+        if config.get("course_release_gateways"):
+            # The worker scopes body hits to this index. Include real baseline HTML,
+            # excluding draft content, fallback notices and withheld lessons.
+            for name, title in json.loads((Path(__file__).resolve().parents[1] / 'docs' / TITLE_INDEX).read_bytes()).items():
+                if (name in before['files'] and name.endswith('.html') and kept(name)
+                        and name not in receipt['notices'] and name not in visible
+                        and (output/name).read_bytes() not in (NOTICE.encode(), notice_for(name).encode())):
+                    visible[name] = title
+        p.write_text_lf(output / TITLE_INDEX, json.dumps(visible, ensure_ascii=False, indent=1))
     sitemap = ElementTree.parse(output / "sitemap.xml").getroot()
     for entry in list(sitemap):
         locations = [node.text for node in entry if node.tag.split("}")[-1] == "loc"]

@@ -1,10 +1,10 @@
-# Hệ màu ZO Math: Nguyên tắc và bảng màu
+# Hệ màu chính thức ZO Math
 
-**Phiên bản 0.1 · Thử nghiệm song song với hệ màu hiện hành**
+**Phiên bản 0.1 · Chính thức từ ngày 30/12/2026 theo quyết định của Tổng biên tập**
 
 ## 1. Ý niệm
 
-Màu giúp người học thấy điều cần nhìn trước, điều cần đọc tiếp và mối quan hệ giữa các đối tượng. Trong hệ màu mới, **trắng và đỏ là cặp màu chính–phụ có thể đổi vai**. Trên nền trắng, đối tượng chính mang màu đỏ. Trên nền đỏ, đối tượng chính mang màu trắng. Đỏ có thể là màu của cả nền, không chỉ là một chấm nhấn. Khi đổi vai, không nhất thiết phải dùng cùng một bậc đỏ.
+Màu giúp người học thấy điều cần nhìn trước, điều cần đọc tiếp và mối quan hệ giữa các đối tượng. Trong hệ màu ZO Math, **trắng và đỏ là cặp màu chính–phụ có thể đổi vai**. Trên nền trắng, đối tượng chính mang màu đỏ. Trên nền đỏ, đối tượng chính mang màu trắng. Đỏ có thể là màu của cả nền, không chỉ là một chấm nhấn. Khi đổi vai, không nhất thiết phải dùng cùng một bậc đỏ.
 
 **Xám ấm làm phần việc còn lại.** Dải xám đi từ trắng thuần đến đen thuần; các bậc trung gian ngả ấm nhẹ, không dùng xám lạnh ngả xanh. Dùng xám để phân cấp chữ, trục, lưới, nét phụ và các mảng nền. Xám ấm không có nghĩa là phủ màu kem lên nền trắng.
 
@@ -60,9 +60,15 @@ Các bậc trong mỗi phổ đi từ sáng đến tối. Ba màu nhận diện 
 - **Cùng vai trò thì nhất quán:** hai điểm được đặt để người học so sánh nên có độ nổi tương đương, trừ khi chủ ý là hướng mắt về một trong hai. Khi màu biểu thị sự khác nhau về toán học, thêm nhãn, kí hiệu hoặc kiểu nét để người xem không phải đoán chỉ bằng màu.
 - **Hình và chữ thuộc cùng một bố cục:** kiểm tra nét mảnh, nhãn trong hình và phụ đề ở kích thước điện thoại, trên cả nền sáng và nền đỏ. Chữ trong hình không tự nhiên lớn hơn chữ ngoài hình, trừ khi có chủ ý rõ.
 
-Riêng Hành trình của Nam và tranh mở đầu Ôn toán 2027 đã chốt [bộ ảnh V2](bo_anh_v2.md) ngày 18/12/2026. Mục 4 tiếp tục áp dụng cho thử nghiệm và quyết định mở rộng ngoài phạm vi này.
+Riêng Hành trình của Nam và tranh mở đầu Ôn toán 2027 đã chốt [bộ ảnh V2](bo_anh_v2.md) ngày 18/12/2026. Bộ ảnh V2 giữ phạm vi đã duyệt. Quyết định ngày 30/12/2026 áp dụng cho hệ màu.
 
-## 4. Thử nghiệm và thời điểm chuyển hệ
+## 4. Hiệu lực
+
+Hệ màu này là nguồn chuẩn cho thiết kế mới của ZO Math. Quyết định ngày 30/12/2026 giữ nguyên mã, sắc độ, vai trò và ngoại lệ đã duyệt. Các đầu ra đã chuẩn hóa, logo, ảnh và video dùng lại giữ màu gốc. Đường dẫn kỹ thuật của bảng giữ nguyên để các bộ dựng tiếp tục đọc cùng một nguồn. Việc đổi trạng thái không tự kích hoạt đổi màu sản phẩm cũ.
+
+## 5. Lịch sử thử nghiệm
+
+Các đoạn dưới đây ghi lại quy trình trước quyết định chính thức ngày 30/12/2026.
 
 Bắt đầu với video **Giới thiệu Ôn toán 2027**. Dựng **một bộ ảnh neo cho cả video**, gồm hai khung cùng tỉ lệ: một khung nền trắng có hình toán học màu đỏ và một khung nền đỏ có đối tượng trắng. Đặt hai khung cạnh nhau để duyệt một lần. Trình bày cả ba phổ trong bảng tham chiếu. Không thêm vàng vào phần thiết kế mới của hai khung nếu chưa được yêu cầu. Với ảnh và logo đã duyệt được dùng lại, giữ màu gốc. Ảnh neo đã duyệt là căn cứ áp dụng cho video, không phải lí do để thử và duyệt lại từng cảnh.
 

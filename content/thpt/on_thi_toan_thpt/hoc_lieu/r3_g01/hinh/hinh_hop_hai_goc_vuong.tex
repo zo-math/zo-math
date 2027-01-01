@@ -2,13 +2,14 @@
 \usepackage{fontspec,amsmath,unicode-math,pgfplots,tikz-3dplot}
 \usetikzlibrary{positioning}
 \input{zo_graph_v02.tex}
+\input{zo-3d-line-roles.tex}
 \pgfplotsset{compat=1.18}
 \tikzset{
   box edge/.style={draw=zoGraphVTwoAxis,line width=.65pt},
-  box hidden/.style={box edge,draw=zoGraphVTwoAxis!65,densely dashed},
+  box hidden/.style={zo 3d hidden},
   triangle side/.style={draw=zoGraphVTwoAxis,line width=.95pt},
-  triangle hidden/.style={triangle side,densely dashed},
-  target diagonal/.style={draw=zoGraphVTwoMain,line width=.95pt,densely dashed},
+  triangle hidden/.style={zo 3d hidden},
+  target diagonal/.style={draw=zoGraphVTwoMain,line width=.95pt,zo 3d hidden pattern},
   angle corner/.style={draw=zoGraphVTwoStrong,line width=.8pt},
   box label/.style={text=zoGraphVTwoText,inner sep=.65pt},
   box length/.style={box label,fill=white}

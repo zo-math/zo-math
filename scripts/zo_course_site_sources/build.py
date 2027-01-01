@@ -50,7 +50,7 @@ def header(active='course', reader=False):
     if reader:active='topics'
     course_title = esc(course_program()['title'])
     return f'''<a class="skip-link" href="#main-content">Đến nội dung</a>
-<header class="site-header"><a class="brand" href="index.html" aria-label="ZO Math · {course_title}"><img src="logo.svg" alt="ZO Math" width="117" height="32"></a>
+<header class="site-header"><a class="brand" href="/index.html" aria-label="Trang chủ ZO Math"><img src="logo.svg" alt="ZO Math" width="117" height="32"></a>
 <nav class="global-nav" aria-label="Điều hướng khóa học"><a href="index.html" {'aria-current="page"' if active=='course' else ''}>{course_title}</a><a href="chuyen-de.html" {'aria-current="page"' if active=='topics' else ''}>Chuyên đề</a><a href="cach-hoc.html" {'aria-current="page"' if active=='guide' else ''}>Cách học</a></nav>
 <div class="header-controls"><a class="header-saved" href="da-luu.html" aria-label="Học liệu đã lưu" {'aria-current="page"' if active=='saved' else ''}>{icon('bookmark')}<span class="saved-count" hidden>0</span></a><button class="icon-button appearance-open" data-open-presence="appearance" aria-label="Tùy chọn giao diện" title="Tùy chọn giao diện">{icon(APPEARANCE_ICON)}</button></div></header>'''
 
@@ -186,6 +186,8 @@ def course_program():
 
 
 def topics(items, *, square_assets=None):
+    from zo_course_ink_assets import BINDINGS, displayed_cover
+    bindings = json.loads((c.ROOT/BINDINGS).read_bytes()) if (c.ROOT/BINDINGS).exists() else {}
     from zo_course_cover import square_catalog_cover, website_library
     from zo_topic_art import load_registry
     program=course_program()
@@ -207,6 +209,7 @@ def topics(items, *, square_assets=None):
         source = (c.OUT / c.PAGE).parent / item['cover']
         suffix, data = square_catalog_cover(c.ROOT, key, source, art_registry, library)
         target = c.ASSETS / 'catalog-covers' / (key + suffix)
+        data = displayed_cover(c.OUT, target, data, bindings, build=square_assets is None)
         if square_assets is not None:
             square_assets[target] = data
         elif not target.is_file() or target.read_bytes() != data:
@@ -348,7 +351,7 @@ def reader(p,items,section_ids=()):
             css.append(resolved_ref(n['href'],source))
     overview='' if 'tong-quan' in section_ids else overview_content(p,content,icon,btn)
     video_loader=''
-    if p['id'] in {'r1_g03','r1_g04','r1_g05','r2_g01'} and content.select_one('.zo-learning-video'):
+    if p['id'] in {'r1_g03','r1_g04','r1_g05','r2_g01','r3_g01'} and content.select_one('.zo-learning-video'):
         # These native shells discard raw imports outside learning sections.
         # Restore the existing shared player only for this media-bearing page.
         video_base='../r1_g01/giao_dien/'

@@ -1,6 +1,7 @@
 """Render named QMD fragments and replace only the corresponding HTML interiors."""
 from collections import Counter
 from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 import errno
 from html import escape
@@ -19,6 +20,21 @@ from urllib.parse import unquote, urlsplit, urlunsplit
 from bs4 import BeautifulSoup, Comment
 from zo_course_editorial import closure
 from zo_course_site_sources import context as c
+
+
+# Only the validated native pages of this invocation may satisfy forward
+# references. The finished HTML and every anchor are checked by local_check.
+_BATCH_TARGETS = ContextVar('course_batch_targets', default=frozenset())
+
+
+@contextmanager
+def batch_targets(native):
+    targets = frozenset((c.OUT / page).resolve() for page, body in native.items() if body.strip())
+    token = _BATCH_TARGETS.set(targets)
+    try:
+        yield
+    finally:
+        _BATCH_TARGETS.reset(token)
 
 
 SECTION_ASSETS = {
@@ -1288,7 +1304,7 @@ def project(text, fragments, output, *, reading_bodies=(), reading_prefixes=(), 
         if url.path:
             path = (c.OUT / unquote(url.path).lstrip('/') if url.path.startswith('/')
                     else output.parent / unquote(url.path)).resolve()
-            if not path.is_relative_to(c.OUT) or not path.is_file():
+            if not path.is_relative_to(c.OUT) or (not path.is_file() and path not in _BATCH_TARGETS.get()):
                 raise ValueError('Missing local section resource: ' + value)
     for key, (start, end) in sorted(index.spans.items(), key=lambda pair: pair[1][0], reverse=True):
         opening = opening_updates.get(key)
@@ -1781,6 +1797,15 @@ def separate_full_text_overview_anchors(fragments):
 
 
 def full_projection(text, sections, output):
+    # A full native render has all page bodies available before the first write.
+    # Local links between them are verified on disk after the projection.
+    if not _BATCH_TARGETS.get() and set(c.FRESH) == set(c.PAGES):
+        with batch_targets({c.PAGES[k]: body for k, body in c.FRESH.items()}):
+            return _project_complete_page(text, sections, output)
+    return _project_complete_page(text, sections, output)
+
+
+def _project_complete_page(text, sections, output):
     from zo_course_solution_prompts import project_solution_prompts
     marker = sections.get('huong-dan-tai-pdf')
     if (marker and c.pdf_downloads_paused()
@@ -1790,7 +1815,19 @@ def full_projection(text, sections, output):
         # It has no learner content or live HTML span to project or attest.
         sections = {key: section for key, section in sections.items() if key != marker.target}
     native_foundation = {key for key, section in sections.items() if section.layout == 'foundation-solutions'}
-    fragments = {key: render(section) for key, section in sections.items() if key not in native_foundation}
+    jobs = {k: v for k, v in sections.items() if k not in native_foundation}
+    if len(jobs) > 4 and _BATCH_TARGETS.get():
+        from concurrent.futures import ThreadPoolExecutor
+        # Independent Pandoc calls use private directories. Preserve declaration order.
+        # Graphics adapters temporarily modify Python import paths. Run those
+        # and the video renderer on the main thread, outside the worker pool.
+        serial = {'block-variation-labels', 'block-variation-data', 'reading-structured', 'video-card'}
+        safe = {k: v for k, v in jobs.items() if v.layout not in serial}
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            converted = dict(zip(safe, pool.map(render, safe.values())))
+        fragments = {k: converted[k] if k in converted else render(v) for k, v in jobs.items()}
+    else:
+        fragments = {k: render(v) for k, v in jobs.items()}
     reading_bodies = {key for key, section in sections.items() if section.layout == 'reading-body'}
     reading_prefixes = {key for key, section in sections.items() if section.layout == 'reading-prefix'}
     structured = {key for key, section in sections.items() if section.layout == 'reading-structured'}

@@ -30,6 +30,8 @@ def graph_inputs(package,repo=ROOT):
         [graphics/"zo_graph.py",graphics/"graph/zo_graph_build.py",graphics/"graph/axis_ticks.py",graphics/"graph/tex/zo_graph_v02.tex",graphics/"graph/tex/zo_graph_v04.tex",graphics/"graph/tex/zo_course_2027_graph.tex",graphics/"graph/tex/zo_course_2027_graph_approved.tex",graphics/"graph/profiles/lesson-g03.json",*sorted((graphics/"assets/fonts").glob("STIXTwo*.otf"))]})
     return {name:digest(p) for name,p in paths.items()}
 
+from zo_course_geometry_archive import archived_inputs
+
 def source_checks(source,repo=ROOT):
     source=Path(source);repo=Path(repo)
     if not source.is_absolute():source=repo/source
@@ -51,7 +53,7 @@ def source_checks(source,repo=ROOT):
         import yaml
         production=yaml.safe_load(config_path.read_text(encoding="utf-8")) or {}
         requires_pdf=bool(((production.get("extensions") or {}).get("pdf_variants") or {}))
-    values={"graph dependencies match":manifest.get("source_hashes")==graph_inputs(p,repo),
+    values={"graph dependencies match":archived_inputs(repo,p.name,manifest.get("source_hashes"),graph_inputs(p,repo)),
             "graph inventory exact":{f["name"] for f in manifest["figures"]}==set(by_id) and len(manifest["figures"])==len(by_id)}
     from zo_graphics import load_graph
     graph_engine=load_graph("course_graph_axis_gate",repo)
@@ -356,7 +358,7 @@ def legacy_graph_checks(source,repo=ROOT):
             verify_print();c=json.loads((p/'giao_dien/web_2027_figures.json').read_text('utf-8'));files=[p/'giao_dien/assets/figures_0_4'/(Path(v['source']).stem+'.pdf') for v in c['figures'] if v['role']!='cover']
         else:
             from zo_course_graph_refresh import inputs
-            m=json.loads((p/'giao_dien/hinh_manifest.json').read_text('utf-8'));values['current owned graph tool dependencies']=m.get('source_hashes')==inputs(repo);files=[]
+            m=json.loads((p/'giao_dien/hinh_manifest.json').read_text('utf-8'));values['current owned graph tool dependencies']=archived_inputs(repo,p.name,m.get('source_hashes'),inputs(repo));files=[]
             for v in m['figures']:
                 for key in ['input','pdf','svg']:values[v['name']+'/'+key+' hash']=digest(p/v[key])==v[key+'_sha256']
                 files.append(p/v['pdf'])

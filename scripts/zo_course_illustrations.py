@@ -31,7 +31,10 @@ def materialize(root, package, builder):
         src=(package/img['src']).resolve()
         if not src.is_relative_to((package/'hinh').resolve()) or not src.is_file():
             raise ValueError('Illustration escapes canonical image directory')
-        img['src']=builder.materialize(src,'illustrations/'+src.name)
+        if display_figure := getattr(builder,'materialize_math_figure',None):
+            img['src']=display_figure(src,figure,img)
+        else:
+            img['src']=builder.materialize(src,'illustrations/'+src.name)
         figure.attrs.pop('data-insert-before',None)
 
 def refresh(page,report,selected):
