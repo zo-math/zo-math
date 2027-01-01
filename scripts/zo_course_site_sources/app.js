@@ -1976,7 +1976,31 @@
     }
   }
 
+  let anchorGuard;
+  function alignReaderAnchor(node) {
+    // Opening disclosures and loading figures above the target can move it
+    // after the first layout. Never compete with a later route or user input.
+    const guard = anchorGuard = new AbortController();
+    const stop = () => guard.abort();
+    const align = () => {
+      if (guard.signal.aborted || !node.getClientRects().length) return;
+      const margin = parseFloat(getComputedStyle(node).scrollMarginTop) || 0;
+      const delta = node.getBoundingClientRect().top - margin;
+      if (Math.abs(delta) > 1) window.scrollBy({top:delta, behavior:'instant'});
+    };
+    for (const event of ['wheel','touchstart','pointerdown','keydown'])
+      window.addEventListener(event, stop, {once:true, passive:true, signal:guard.signal});
+    // A lazy figure can finish after the document load event. Its new height
+    // may also be offset by another disclosure collapsing in the same frame.
+    const observer = new ResizeObserver(align);
+    observer.observe(node.closest('.level2') || root);
+    root.addEventListener('load', align, {capture:true, signal:guard.signal});
+    guard.signal.addEventListener('abort', () => observer.disconnect(), {once:true});
+    align();
+    requestAnimationFrame(align);
+  }
   function renderRoute(target, options = {}) {
+    anchorGuard?.abort();
     disclosureReloadGuard?.abort();
     disclosureReloadGuard = undefined;
     const oldTarget = target;
@@ -2143,14 +2167,17 @@
       else if (options.position) restorePosition(options.position);
       else if (options.scroll !== undefined) window.scrollTo({top:options.scroll, behavior:'instant'});
       else if (target === view) window.scrollTo({top:0, behavior:'instant'});
-      else if (!options.initial && node && target !== 'tong-quan' && target !== 'toan-van') node.scrollIntoView({block:'start', behavior:'instant'});
+      else if (!options.initial && node && target !== 'tong-quan' && target !== 'toan-van') alignReaderAnchor(node);
       else if (!options.initial || topicOverview && target === 'tong-quan') window.scrollTo({top:0, behavior:'instant'});
-      else if (node && target !== view) node.scrollIntoView({block:'start', behavior:'instant'});
+      else if (node && target !== view) alignReaderAnchor(node);
       if ((options.fromOutline || options.focusDestination) && node) {
         const disclosure = referenceDisclosures.get(node.id)?.details || (node.matches('details.zo-full-text-disclosure') ? node
           : $(':scope > details.zo-full-text-disclosure', node));
         const toggle = disclosure && $(':scope > .zo-full-text-toggle', disclosure.previousElementSibling);
-        if (toggle) toggle.parentElement.scrollIntoView({block:'start', behavior:'instant'});
+        if (toggle) {
+          anchorGuard?.abort();
+          toggle.parentElement.scrollIntoView({block:'start', behavior:'instant'});
+        }
         const destination = toggle || (node.matches('details') ? $(':scope > summary', node)
           : (node.matches('[data-zo-type="checkpoint"]') && $(':scope > .reading-region > details > summary', node))
             || $(':scope > .reading-region > :is(h2,h3,h4,h5), :scope > :is(h2,h3,h4,h5)', node) || node);

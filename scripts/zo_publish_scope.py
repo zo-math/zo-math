@@ -43,6 +43,24 @@ def asset_hashes(root, config, before, names):
     return hashes
 
 
+
+# Exact public baseline and approved outputs for the reader link correction.
+READER_LINKS = {
+    'content/thpt/on_thi_toan_thpt/hoc_lieu/r2_g01/index.html': (
+        'd0d602ff13222e38e9f894cafa5c88505f700cb7697f1879eeef6bd5cb221bea',
+        '3185e3852ff395c9b2de5ca5b1d3d877ccbd945696691998424dbf98b225ae7e'),
+    'content/thpt/on_thi_toan_thpt/hoc_lieu/r2_g02/index.html': (
+        '3ec4fd17be9abb1ac9936f83061ce9603a46678e4f2a53e629462136f529e690',
+        '373daab6f56c9e7ffa29f095709a41ff9e43ee669813f022aa5af843305b3dfc'),
+    'content/thpt/on_thi_toan_thpt/hoc_lieu/_dung_chung/nen/so_gan_dung_sai_so.html': (
+        '53ac49367a0c19dbcd50230fff72cbc4e0a2b97dc231673a57c199ea140269be',
+        '73f0ed7f05b76561cd63de07b43e29a3ecb06ccf4cc7b548612a5c9c341b9bbb'),
+    'assets/course_site_2027/app.js': (
+        '193ca68e1ad51dc0cefb02e37de400f6cbb694d530c15c52f8021eda7f11daae',
+        'b06a53d8aafba6b293c2e24838c55631034ee9752394c870b2468a77bb26d3a5'),
+}
+
+
 def verify_scope(root, config, payload):
     scope = payload['release_scope']
     before, manifest = payload['target_before_manifest'], payload['manifest']
@@ -59,6 +77,14 @@ def verify_scope(root, config, payload):
         if not selected_pages(config) <= set(hashes):
             raise p.ConfigError('Incomplete site selection.')
         inputs(root, hashes)
+        if scope.get('overlay') == 'reader-links':
+            diff = p.exact_diff(before, manifest)
+            if diff['add'] or diff['delete'] or set(diff['update']) != set(READER_LINKS):
+                raise p.ConfigError('Unexpected changes outside the four reader files.')
+            for name, (old, new) in READER_LINKS.items():
+                if (before['files'][name]['sha256'] != old or hashes.get(name) != new
+                        or manifest['files'][name]['sha256'] != new):
+                    raise p.ConfigError('Unverified reader input or output: ' + name)
     else:
         raise p.ConfigError('Unknown release scope.')
 
@@ -153,6 +179,20 @@ def candidate(root, target, config, args, stage, before):
         p.asset_dependencies(public, manifest, list(hashes), missing)
         if missing:
             raise p.ConfigError('Missing asset dependencies: ' + str(sorted(set(missing))))
+    elif getattr(args, 'reader_links', False):
+        from zo_publish_course_wave import selected_pages
+        render.mkdir()
+        p.copy_manifest(target, public, before)
+        names = selected_pages(config) | set(READER_LINKS)
+        hashes = {name: p.sha256(root/'docs'/name) for name in names}
+        inputs(root, hashes)
+        for name in names:
+            old = before['files'][name]['sha256']
+            if name not in READER_LINKS and hashes[name] != old:
+                raise p.ConfigError('Unexpected page drift: ' + name)
+        p.copy_manifest(root/'docs', public, {'files': {n: hashes[n] for n in READER_LINKS}})
+        manifest = p.tree_manifest(public)
+        scope = {'kind': 'site', 'inputs': hashes, 'overlay': 'reader-links'}
     elif getattr(args, 'share_cards', False):
         render.mkdir()
         p.copy_manifest(target, public, before)
