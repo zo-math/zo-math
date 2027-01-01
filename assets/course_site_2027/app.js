@@ -2807,7 +2807,8 @@
 
 /* zo-section-style inline-links */
 (() => {
-  const reader = document.querySelector('.site-reader .reader-content');
+  // The overview and the lesson panels are siblings under the same main.
+  const reader = document.querySelector('.site-reader #main-content');
   if (!reader) return;
   const globe = document.createElement('span');
   globe.className = 'zo-link-globe';

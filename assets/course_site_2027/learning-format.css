@@ -3059,25 +3059,26 @@ body.site-reader #reader-sidebar .nav-course:has(img[src$="/covers/d0.svg"]) + .
 /* Inline references in the main content across the 2027 course. */
 .zo-link-globe { display: none; }
 @media screen {
-  .reader-content .zo-link-globe { display: inline; white-space: nowrap; }
-  .reader-content .zo-link-globe svg {
+  .site-reader .zo-link-globe { display: inline; white-space: nowrap; }
+  .site-reader .zo-link-globe svg {
     display: inline-block;
     width: .88em;
     height: .88em;
     vertical-align: -.09em;
     margin-inline-end: .2em;
   }
-  .reader-content .zo-link-globe::after { content: "\2060"; }
+  .site-reader .zo-link-globe::after { content: "\2060"; }
   .zo-web-2027-production #main-content :is(p, li, td, th, dt, dd, figcaption)
+    a[href]:not(:where(nav a, .button, .icon-button, .zo-pdf-download, [role="button"], .zo-answer-action, .zo-page-navigation a)) {
+    color: inherit;
+    font-weight: inherit;
+    background: transparent;
+    text-decoration: none;
+  }
+  .zo-web-2027-production:not(.site-reader) #main-content :is(p, li, td, th, dt, dd, figcaption)
     a[href]:not(:where(nav a, .button, .icon-button, .zo-pdf-download, [role="button"], .zo-answer-action, .zo-page-navigation a)) {
     color: var(--zo-course-accent);
     font-weight: 600;
-    &:has(> .zo-link-globe) {
-      color: inherit;
-      font-weight: inherit;
-    }
-    background: transparent;
-    text-decoration: none;
   }
   .zo-web-2027-production #main-content :is(p, li, td, th, dt, dd, figcaption)
     a[href]:not(:where(nav a, .button, .icon-button, .zo-pdf-download, [role="button"], .zo-answer-action, .zo-page-navigation a)):is(:focus-visible, :active) {
