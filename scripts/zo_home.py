@@ -110,8 +110,12 @@ def build(output, check, pages):
     for weight in ("Regular", "SemiBold"):
         name = f"BeVietnamPro_{weight}.ttf"
         files[SITE / name] = (DESIGN / "assets" / name).read_bytes()
-    for path in (Path(website["favicon"]), Path("assets/fonts/STIXTwoText-SemiBold.woff2")):
-        files[path] = (ROOT / path).read_bytes()
+    favicon = Path(website["favicon"])
+    files[favicon] = (ROOT / favicon).read_bytes()
+    # Keep the case-sensitive public URL shared with the existing site.
+    files[Path("assets/fonts/STIXTwoText-Semibold.woff2")] = (
+        ROOT / "assets/fonts/STIXTwoText-SemiBold.woff2"
+    ).read_bytes()
     # This illustration belongs to the course. Reuse its existing public URL.
     image = Path(doc.select_one(".course-strip img")["src"])
     files[image] = (ROOT / image).read_bytes()
