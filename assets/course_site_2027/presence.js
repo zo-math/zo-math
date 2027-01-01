@@ -15,7 +15,12 @@
   const courseLink = document.querySelector('.site-header .global-nav > a:first-child');
   if (courseLink?.textContent.trim() === 'Khóa 2027') {
     courseLink.textContent = supportCopy.course_title;
-    document.querySelector('.site-header .brand')?.setAttribute('aria-label', 'ZO Math · ' + supportCopy.course_title);
+  }
+  // Older readers share this script at assets/course_site_2027/presence.js.
+  const brand = document.querySelector('.site-header a.brand');
+  if (brand && document.currentScript?.src) {
+    brand.href = new URL('../../index.html', document.currentScript.src).href;
+    brand.setAttribute('aria-label', 'Trang chủ ZO Math');
   }
   const homeTitle = document.querySelector('.course-home #home-title');
   const oldCourseTitle = 'Ôn thi Toán THPT 2027';

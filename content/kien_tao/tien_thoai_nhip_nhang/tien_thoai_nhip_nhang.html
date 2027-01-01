@@ -1,98 +1,11 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="vi" xml:lang="vi"><head>
 
-<meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.35">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-<meta name="author" content="ZO Math">
-<meta name="description" content="Bài viết phân tích chứng minh của Cauchy cho bất đẳng thức trung bình số học–trung bình hình học và hình thức hóa phương pháp quy nạp tiến–thoái.">
-
-<title>Tiến thoái nhịp nhàng – ZO Math</title>
-<style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
-code{white-space: pre-wrap;}
-span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
-div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-ul.task-list{list-style: none;}
-ul.task-list li input[type="checkbox"] {
-  width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
-  vertical-align: middle;
-}
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
-
-
-<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../../../">
-<link href="../../../images/favicon.ico" rel="icon">
-<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../../site_libs/quarto-html/popper.min.js"></script>
-<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
-<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-46f66b053e56abd73bb6e954d61a315b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-64f807840416e55af80c4fb7553251ed.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
-  "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
-    "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
-  }
-}</script>
-<script>
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><link as="fetch" crossorigin="" href="../../../assets/zo_site/pages.json" rel="preload"/>
+<title>Tiến thoái nhịp nhàng · ZO Math</title>
+<meta content="Bài viết phân tích chứng minh của Cauchy cho bất đẳng thức trung bình số học–trung bình hình học và hình thức hóa phương pháp quy nạp tiến–thoái." name="description"/>
+<link href="../../../images/favicon.ico" rel="icon"/>
+<link href="https://zomath.vn/content/kien_tao/tien_thoai_nhip_nhang/tien_thoai_nhip_nhang.html" rel="canonical"/>
+<link href="../../../assets/zo_site/zo-colors.css" rel="stylesheet"/><link href="../../../assets/zo_site/site.css" rel="stylesheet"/><script defer="" src="../../../assets/zo_site/site.js"></script><meta content="ZO Math" name="author"/><meta content="../../../" name="quarto:offset"/><script src="../../../site_libs/clipboard/clipboard.min.js"></script><script src="../../../site_libs/quarto-html/popper.min.js"></script><script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script><script src="../../../site_libs/quarto-html/anchor.min.js"></script><link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet"/><link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet"/><script>
   MathJax = {
     loader: { load: ['[tex]/ams'] },
     tex: {
@@ -105,75 +18,7 @@ div.csl-indent {
       renderActions: { addMenu: [] }
     }
   };
-</script>
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const tooltipTriggerList = Array.from(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-    const tooltipList = tooltipTriggerList.map(tooltipTriggerEl => {
-      const title = tooltipTriggerEl.getAttribute('title');
-      if (!title) return null;
-
-      const hasMath = /\\\(.*\\\)|\\\[.*\\\]/.test(title);
-      const newTitle = hasMath ? `<span class="mathjax-tooltip">${title}</span>` : title;
-      tooltipTriggerEl.setAttribute('data-bs-title', newTitle);
-      tooltipTriggerEl.setAttribute('title', '');
-
-      return new bootstrap.Tooltip(tooltipTriggerEl, {
-        html: true,
-        trigger: 'hover focus',
-        boundary: 'viewport',
-        placement: 'auto'
-      });
-    }).filter(tooltip => tooltip !== null);
-
-    tooltipTriggerList.forEach(tooltipTriggerEl => {
-      const tooltipInstance = bootstrap.Tooltip.getInstance(tooltipTriggerEl);
-      tooltipTriggerEl.addEventListener('shown.bs.tooltip', function () {
-        // Tìm phần tử .tooltip
-        const tooltip = document.querySelector('.tooltip');
-        if (tooltip) {
-          // Kiểm tra xem có .tooltip-arrow không
-          const tooltipArrow = tooltip.querySelector('.tooltip-arrow');
-          if (tooltipArrow) {
-            tooltipArrow.style.background = 'transparent';
-          } else {
-            // Nếu không có .tooltip-arrow, kiểm tra pseudo-elements của .tooltip hoặc .tooltip-inner
-            const tooltipInner = tooltip.querySelector('.tooltip-inner');
-            if (tooltipInner) {
-              // Thử làm trong suốt pseudo-elements của .tooltip
-              tooltip.style.setProperty('--tooltip-before-background', 'transparent', 'important');
-              // Thử làm trong suốt pseudo-elements của .tooltip-inner
-              tooltipInner.style.setProperty('--tooltip-inner-before-background', 'transparent', 'important');
-            }
-          }
-        }
-
-        // Xử lý MathJax trong tooltip
-        const tooltipEl = document.querySelector('.tooltip-inner');
-        if (!tooltipEl || !tooltipEl.querySelector('.mathjax-tooltip')) return;
-
-        if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
-          MathJax.typesetPromise([tooltipEl.querySelector('.mathjax-tooltip')]).then(() => {
-            console.log('MathJax rendered successfully in tooltip');
-            if (tooltipInstance) {
-              tooltipInstance.update();
-            }
-          }).catch(err => {
-            console.error('MathJax render error:', err);
-          });
-        } else {
-          console.error('MathJax is not loaded. Ensure MathJax script is included.');
-        }
-      });
-    });
-  });
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
-
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
+</script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -198,215 +43,74 @@ const typesetMath = (el) => {
 window.Quarto = {
   typesetMath
 };
-</script>
-
-<link rel="stylesheet" href="../../../assets/css/custom.css">
-</head>
-
-<body class="nav-sidebar docked nav-fixed zo-page-article zo-page-kien-tao-article quarto-light">
-
-<div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
-      <div class="navbar-container container-fluid">
-      <div class="navbar-brand-container mx-auto">
-    <a href="../../../index.html" class="navbar-brand navbar-brand-logo">
-    <img src="../../../assets/logo/zo_math_logo_black_on_transprentt_1024.png" alt="ZO Math" class="navbar-logo light-content">
-    <img src="../../../assets/logo/zo_math_logo_black_on_transprentt_1024.png" alt="ZO Math" class="navbar-logo dark-content">
-    </a>
-  </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-  <span class="navbar-toggler-icon"></span>
+</script><link href="../../../assets/zo_site/article.css" rel="stylesheet"/><script defer="" src="../../../assets/zo_site/article.js"></script></head>
+<body id="top"><a class="skip" href="#main">Đến nội dung</a>
+<header><div class="wrap bar"><a aria-label="Trang chủ ZO Math" class="logo" href="../../../index.html"><img alt="ZO Math" class="word" height="43" src="../../../assets/zo_site/logo.svg" width="126"/></a><nav aria-label="Mạch nội dung" id="nav"><a href="../../../content/thpt/index.html">Phổ thông</a><a href="../../../content/khoa_hoc/index.html">Khóa học</a><a href="../../../content/di_tim/index.html">Đi tìm</a><a aria-current="location" href="../../../content/kien_tao/index.html">Kiến tạo</a><a href="../../../content/cong_cu/index.html">Công cụ</a></nav>
+<button aria-label="Tìm trang" id="find" title="Tìm trang"><svg aria-hidden="true" height="24" viewBox="0 0 24 24" width="24"><path d="M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10ZM15 15L21 21"></path></svg></button>
+<button aria-label="Chế độ tối" aria-pressed="false" id="mode" title="Chế độ tối"><svg aria-hidden="true" height="24" viewBox="0 0 24 24" width="24"><path d="M20 15A9 9 0 0 1 9 3A9 9 0 1 0 20 15Z"></path></svg></button>
+<button aria-controls="nav" aria-expanded="false" aria-label="Điều hướng" id="menu" title="Điều hướng"><svg aria-hidden="true" height="24" viewBox="0 0 24 24" width="24"><path d="M3 6H21M3 12H21M3 18H21"></path></svg></button></div></header>
+<dialog aria-labelledby="label"><form method="dialog"><label for="query" id="label">Tìm kiếm</label><button aria-label="Đóng">×</button></form>
+<input autofocus="" id="query" placeholder="Tên, nội dung" type="search"/><div aria-live="polite" id="results"></div></dialog>
+<main class="wrap reading" id="main"><aside aria-label="Điều hướng bài viết" class="reading-guide">
+<div class="guide-bar wrap">
+<div class="guide-section">
+<button aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Điều hướng Kiến tạo" data-tip="Điều hướng Kiến tạo" type="button">
+<svg aria-hidden="true" height="22" viewBox="0 0 24 24" width="22">
+<rect height="16" rx="2" width="18" x="3" y="4"></rect><path d="M9 4V20M5.5 8H6.5M5.5 12H6.5"></path></svg>
 </button>
-          <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../../../index.html"> 
-<span class="menu-text"><i class="bi bi-house-door"></i></span></a>
-  </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-giới-thiệu" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Giới Thiệu</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-giới-thiệu">    
-        <li>
-    <a class="dropdown-item" href="../../../content/about.html">
- <span class="dropdown-text">Giới thiệu về ZO Math</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../../content/triet_li_va_dinh_huong.html">
- <span class="dropdown-text">Triết lí và định hướng</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-phổ-thông" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Phổ Thông</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-phổ-thông">    
-        <li>
-    <a class="dropdown-item" href="../../../content/thpt/toan_11/index.html">
- <span class="dropdown-text">Toán 11</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../../content/thpt/toan_12/index.html">
- <span class="dropdown-text">Toán 12</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../../content/thpt/zo_math_100/index.html">
- <span class="dropdown-text">ZO Math 100+</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../../content/thpt/on_thi_toan_thpt/index.html">
- <span class="dropdown-text">Ôn thi Toán THPT</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link" href="../../../content/di_tim/index.html"> 
-<span class="menu-text">Đi Tìm</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../../content/khoa_hoc/index.html"> 
-<span class="menu-text">Khóa Học</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="../../../content/kien_tao/index.html" aria-current="page"> 
-<span class="menu-text">Kiến Tạo</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../../content/cong_cu/index.html"> 
-<span class="menu-text">Công Cụ</span></a>
-  </li>  
-</ul>
-            <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../../../content/shop/index.html"> 
-<span class="menu-text">Shop</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../../content/support/donate.html"> 
-<span class="menu-text">Bảo Trợ</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../../content/contact.html"> 
-<span class="menu-text">Liên Hệ</span></a>
-  </li>  
-</ul>
-          </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
+<a href="../index.html">Kiến tạo</a>
 </div>
-      </div> <!-- /container-fluid -->
-    </nav>
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../content/kien_tao/tien_thoai_nhip_nhang/tien_thoai_nhip_nhang.html">Tiến thoái nhịp nhàng</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-        </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
-    </div>
-  </nav>
-</header>
-<!-- content -->
-<header id="title-block-header" class="quarto-title-block default page-columns page-full">
-  <div class="quarto-title-banner page-columns page-full">
-    <div class="quarto-title column-body">
-      <h1 class="title">Tiến thoái nhịp nhàng</h1>
-            <p class="subtitle lead">Phương pháp quy nạp tiến–thoái</p>
-                  <div>
-        <div class="description">
+<a href="#title-block-header">Tiến thoái nhịp nhàng</a>
+<button aria-controls="TOC" aria-expanded="false" aria-label="Mục lục" data-tip="Mục lục" type="button">
+<svg aria-hidden="true" height="22" viewBox="0 0 24 24" width="22">
+<path d="M4 6H5M4 12H5M4 18H5M9 6H21M9 12H21M9 18H21"></path></svg>
+</button>
+<nav aria-label="Kiến tạo" hidden="" id="quarto-sidebar"><a href="../diu_dang_va_gai_goc/diu_dang_va_gai_goc.html">Dịu dàng và gai góc</a><a aria-current="page" href="../tien_thoai_nhip_nhang/tien_thoai_nhip_nhang.html">Tiến thoái nhịp nhàng</a></nav>
+<nav aria-label="Mục lục" class="toc-active" hidden="" id="TOC" role="doc-toc">
+<h2 id="toc-title">Nội dung</h2>
+<ul>
+<li><a class="nav-link active" data-scroll-target="#sec-dan-nhap" href="#sec-dan-nhap" id="toc-sec-dan-nhap">Dẫn nhập</a></li>
+<li><a class="nav-link" data-scroll-target="#sec-chung-minh-cua-co-si" href="#sec-chung-minh-cua-co-si" id="toc-sec-chung-minh-cua-co-si">Chứng minh của Cauchy</a></li>
+<li><a class="nav-link" data-scroll-target="#sec-tien-thoai-cauchy" href="#sec-tien-thoai-cauchy" id="toc-sec-tien-thoai-cauchy">Tiến và thoái trong chứng minh của Cauchy</a></li>
+<li><a class="nav-link" data-scroll-target="#bài-tập" href="#bài-tập" id="toc-bài-tập">Bài tập</a></li>
+<li><a href="#quarto-appendix">Tài liệu và trích dẫn</a></li></ul>
+</nav></div>
+</aside><div class="prose"><div class="quarto-title-block default page-columns page-full" id="title-block-header">
+<div class="quarto-title-banner page-columns page-full">
+<div class="quarto-title column-body">
+<h1 class="title">Tiến thoái nhịp nhàng</h1>
+<p class="subtitle lead">Phương pháp quy nạp tiến–thoái</p>
+<div>
+<div class="description">
           Bài viết phân tích chứng minh của Cauchy cho bất đẳng thức trung bình số học–trung bình hình học và hình thức hóa phương pháp quy nạp tiến–thoái.
         </div>
-      </div>
-                </div>
-  </div>
-    
-  
-  <div class="quarto-title-meta">
-
-      <div>
-      <div class="quarto-title-meta-heading">Tác giả</div>
-      <div class="quarto-title-meta-contents">
-               <p>ZO Math </p>
-            </div>
-    </div>
-      
-      <div>
-      <div class="quarto-title-meta-heading">Ngày cập nhật</div>
-      <div class="quarto-title-meta-contents">
-        <p class="date">03-09-2026</p>
-      </div>
-    </div>
-    
-      
-    </div>
-    
-  <div>
-    <div class="abstract">
-      <div class="block-title">Tóm tắt</div>
-      <p>Quy nạp thông thường đôi khi chỉ thuận lợi trên một dãy trường hợp thưa. Trong phương pháp được gọi là quy nạp tiến–thoái, chiều tiến tạo ra các mốc ngày càng lớn, còn chiều thoái đi từ một mốc đã biết về các trường hợp nhỏ hơn; nhờ phối hợp hai chiều, những khoảng trống giữa các mốc có thể được lấp. Bài viết dùng chứng minh bất đẳng thức AM-GM của Cauchy để minh họa và hình thức hóa phương pháp này.</p>
-    </div>
-  </div>
-  
-  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
-<!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
-    <div class="sidebar-menu-container"> 
-    <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../content/kien_tao/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Kiến tạo</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../content/kien_tao/diu_dang_va_gai_goc/diu_dang_va_gai_goc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Dịu dàng và gai góc</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../content/kien_tao/tien_thoai_nhip_nhang/tien_thoai_nhip_nhang.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Tiến thoái nhịp nhàng</span></a>
-  </div>
-</li>
-    </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Nội dung</h2>
-   
-  <ul>
-  <li><a href="#sec-dan-nhap" id="toc-sec-dan-nhap" class="nav-link active" data-scroll-target="#sec-dan-nhap">Dẫn nhập</a></li>
-  <li><a href="#sec-chung-minh-cua-co-si" id="toc-sec-chung-minh-cua-co-si" class="nav-link" data-scroll-target="#sec-chung-minh-cua-co-si">Chứng minh của Cauchy</a></li>
-  <li><a href="#sec-tien-thoai-cauchy" id="toc-sec-tien-thoai-cauchy" class="nav-link" data-scroll-target="#sec-tien-thoai-cauchy">Tiến và thoái trong chứng minh của Cauchy</a></li>
-  <li><a href="#bài-tập" id="toc-bài-tập" class="nav-link" data-scroll-target="#bài-tập">Bài tập</a></li>
-  </ul>
-</nav>
-    </div>
-<!-- main -->
-<main class="content quarto-banner-title-block" id="quarto-document-content">
-
-
-
-
-
-<section id="sec-dan-nhap" class="level2">
+</div>
+</div>
+</div>
+<div class="quarto-title-meta">
+<div>
+<div class="quarto-title-meta-heading">Tác giả</div>
+<div class="quarto-title-meta-contents">
+<p>ZO Math </p>
+</div>
+</div>
+<div>
+<div class="quarto-title-meta-heading">Ngày cập nhật</div>
+<div class="quarto-title-meta-contents">
+<p class="date">03-09-2026</p>
+</div>
+</div>
+<div class="zo-pdf-download">
+<p><a aria-label="Tải PDF" class="zo-pdf-download__link" data-tip="Tải PDF" download="" href="tien_thoai_nhip_nhang.pdf"><i aria-hidden="true" class="bi bi-file-earmark-pdf"></i></a></p>
+</div></div>
+<div>
+<details class="abstract">
+<summary class="block-title">Tóm tắt</summary>
+<p>Quy nạp thông thường đôi khi chỉ thuận lợi trên một dãy trường hợp thưa. Trong phương pháp được gọi là quy nạp tiến–thoái, chiều tiến tạo ra các mốc ngày càng lớn, còn chiều thoái đi từ một mốc đã biết về các trường hợp nhỏ hơn; nhờ phối hợp hai chiều, những khoảng trống giữa các mốc có thể được lấp. Bài viết dùng chứng minh bất đẳng thức AM-GM của Cauchy để minh họa và hình thức hóa phương pháp này.</p>
+</details>
+</div>
+</div><article class="content quarto-banner-title-block" id="quarto-document-content">
+<section class="level2" id="sec-dan-nhap">
 <h2 class="anchored" data-anchor-id="sec-dan-nhap">Dẫn nhập</h2>
 <p>Tổng các số tự nhiên liên tiếp <span class="math inline">\(1,2,\dots,n\)</span> thường được tính nhanh bởi công thức</p>
 <p><span class="math display">\[
@@ -443,9 +147,9 @@ window.Quarto = {
 <p>Bất đẳng thức này được gọi là bất đẳng thức trung bình số học–trung bình hình học (tiếng Anh: <em>arithmetic mean–geometric mean inequality</em>, viết tắt AM-GM). Phép chứng minh trình bày dưới đây gắn với Augustin-Louis Cauchy (Cô-si) và có thể được tìm thấy trong <em>Cours d’Analyse de l’École Royale Polytechnique</em> (trang 457).</p>
 <p>Tên gọi quy nạp tiến–thoái mô tả hai chiều vận động của lập luận. Cách quy nạp này cũng gắn với tên Cauchy vì ông đã sử dụng nó trong phép chứng minh bất đẳng thức trung bình số học–trung bình hình học theo cách riêng của mình.</p>
 </section>
-<section id="sec-chung-minh-cua-co-si" class="level2">
+<section class="level2" id="sec-chung-minh-cua-co-si">
 <h2 class="anchored" data-anchor-id="sec-chung-minh-cua-co-si">Chứng minh của Cauchy</h2>
-<p>Trước tiên, viết lại trung bình hình học dưới dạng lũy thừa, bất đẳng thức (<a href="#eq-am-gm" class="quarto-xref">1</a>) trở thành</p>
+<p>Trước tiên, viết lại trung bình hình học dưới dạng lũy thừa, bất đẳng thức (<a class="quarto-xref" href="#eq-am-gm">1</a>) trở thành</p>
 <p><span class="math display">\[
 (x_1\cdot x_2\cdot\cdots\cdot x_n)^\frac{1}{n}\leq\frac{x_1+x_2+\cdots+x_n}{n},
 \]</span></p>
@@ -487,13 +191,13 @@ x_1x_2x_3x_4x_5x_6x_7x_8&amp;=(x_1x_2x_3x_4)(x_5x_6x_7x_8)\\
 <p><span id="eq-am-gm-2-mu-m"><span class="math display">\[
 x_1x_2\cdots x_{2^k}\leq\left(\frac{x_1+x_2+\cdots+x_{2^k}}{2^k}\right)^{2^k}.
 \tag{3}\]</span></span></p>
-<div id="fig-cac-moc-luy-thua-cua-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Dãy các ô được đánh số từ 1 đến 20; các ô 1, 2, 4, 8 và 16 được tô đen để biểu thị các lũy thừa của 2 đã được xác nhận.">
+<div alt="Dãy các ô được đánh số từ 1 đến 20; các ô 1, 2, 4, 8 và 16 được tô đen để biểu thị các lũy thừa của 2 đã được xác nhận." class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" id="fig-cac-moc-luy-thua-cua-2">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-cac-moc-luy-thua-cua-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/cac_moc_luy_thua_cua_2/cac_moc_luy_thua_cua_2.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Dãy các ô được đánh số từ 1 đến 20; các ô 1, 2, 4, 8 và 16 được tô đen để biểu thị các lũy thừa của 2 đã được xác nhận.">
+<img alt="Dãy các ô được đánh số từ 1 đến 20; các ô 1, 2, 4, 8 và 16 được tô đen để biểu thị các lũy thừa của 2 đã được xác nhận." class="img-fluid quarto-figure quarto-figure-center figure-img" src="figures/cac_moc_luy_thua_cua_2/cac_moc_luy_thua_cua_2.svg" style="width:100.0%"/>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cac-moc-luy-thua-cua-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Hình&nbsp;1: Ô đen đại diện cho các số tự nhiên đã được xác nhận tới thời điểm này. Việc tiếp theo là tìm cách tô đen các ô còn lại.
+Hình 1: Ô đen đại diện cho các số tự nhiên đã được xác nhận tới thời điểm này. Việc tiếp theo là tìm cách tô đen các ô còn lại.
 </figcaption>
 </figure>
 </div>
@@ -533,7 +237,7 @@ x_1x_2x_3x_4x_5\leq A^5
 <p><span class="math display">\[
 A=\frac{x_1+x_2+\cdots+x_m}{m}
 \]</span></p>
-<p>và bổ sung <span class="math inline">\(2^k-m\)</span> số hạng đều bằng <span class="math inline">\(A\)</span>. Áp dụng (<a href="#eq-am-gm-2-mu-m" class="quarto-xref">3</a>) cho <span class="math inline">\(2^k\)</span> số hạng ấy, ta được</p>
+<p>và bổ sung <span class="math inline">\(2^k-m\)</span> số hạng đều bằng <span class="math inline">\(A\)</span>. Áp dụng (<a class="quarto-xref" href="#eq-am-gm-2-mu-m">3</a>) cho <span class="math inline">\(2^k\)</span> số hạng ấy, ta được</p>
 <p><span class="math display">\[
 \begin{aligned}
 x_1x_2&amp;\cdots x_m\left(\frac{x_1+x_2+\cdots+x_m}{m}\right)^{2^k-m}\\
@@ -547,9 +251,9 @@ x_1x_2\cdots x_m\leq\left(\frac{x_1+x_2+\cdots+x_m}{m}\right)^m.
 \]</span></p>
 <p>Điều này khẳng định rằng bất đẳng thức đúng với <span class="math inline">\(2^k\)</span> thì cũng đúng với tất cả các giá trị nguyên dương bé hơn. Vì thế, các mốc <span class="math inline">\(P(2),P(4),P(8),\dots\)</span> được thiết lập từ cơ sở ban đầu và pha tiến đều có thể làm cơ sở cho pha thoái.</p>
 </section>
-<section id="sec-tien-thoai-cauchy" class="level2">
+<section class="level2" id="sec-tien-thoai-cauchy">
 <h2 class="anchored" data-anchor-id="sec-tien-thoai-cauchy">Tiến và thoái trong chứng minh của Cauchy</h2>
-<p>Kí hiệu mệnh đề AM-GM với <span class="math inline">\(n\)</span> biến là <span class="math inline">\(P(n)\)</span>. Nhìn lại chứng minh của Cauchy ở <a href="#sec-chung-minh-cua-co-si" class="quarto-xref">Mục&nbsp;2</a>, ta có thể tách cấu trúc lập luận thành ba bước:</p>
+<p>Kí hiệu mệnh đề AM-GM với <span class="math inline">\(n\)</span> biến là <span class="math inline">\(P(n)\)</span>. Nhìn lại chứng minh của Cauchy ở <a class="quarto-xref" href="#sec-chung-minh-cua-co-si">Mục 2</a>, ta có thể tách cấu trúc lập luận thành ba bước:</p>
 <ul>
 <li><em>Cơ sở:</em> chứng minh <span class="math inline">\(P(2)\)</span>.</li>
 <li><em>Bước tiến:</em> chứng minh <span class="math inline">\(P(2^k)\)</span> kéo theo <span class="math inline">\(P(2^{k+1})\)</span>.</li>
@@ -586,9 +290,9 @@ P(n)\Rightarrow P(n-1),
 \]</span></p>
 <p>Từ cơ sở ban đầu <span class="math inline">\(P(2)\)</span>, bước tiến tạo ra một họ vô hạn các mốc cơ sở cho pha thoái; bước thoái lấp những khoảng trống còn lại. Hơn nữa, bước thoái của Cauchy mạnh hơn điều kiện tối thiểu trong nguyên lí: từ <span class="math inline">\(P(2^k)\)</span> ông suy ra được trực tiếp <span class="math inline">\(P(m)\)</span> với mọi <span class="math inline">\(m&lt;2^k\)</span>. Chính sự phối hợp ấy làm nên nhịp điệu <em>tiến–thoái</em> của phương pháp.</p>
 </section>
-<section id="bài-tập" class="level2">
+<section class="level2" id="bài-tập">
 <h2 class="anchored" data-anchor-id="bài-tập">Bài tập</h2>
-<div id="exr-1" class="theorem exercise">
+<div class="theorem exercise" id="exr-1">
 <p><span class="theorem-title"><strong>Bài tập 1</strong></span> Hãy biện luận theo quy trình bên dưới để chứng minh bất đẳng thức AM-GM.</p>
 <ul>
 <li>Chứng minh <span class="math inline">\(P(2)\)</span>.</li>
@@ -596,7 +300,7 @@ P(n)\Rightarrow P(n-1),
 <li>Chứng minh <span class="math inline">\(P(n)\)</span> kéo theo <span class="math inline">\(P(n-1)\)</span>.</li>
 </ul>
 </div>
-<div id="exr-2" class="theorem exercise">
+<div class="theorem exercise" id="exr-2">
 <p><span class="theorem-title"><strong>Bài tập 2</strong></span> Cho <span class="math inline">\(n\)</span> là một số nguyên dương và <span class="math inline">\(x_1,x_2,\dots,x_n\)</span> là các số thuộc khoảng <span class="math inline">\(\left(0,\frac{1}{2}\right)\)</span>. Theo Ky Fan (Chí Phán),</p>
 <p><span class="math display">\[
 \frac{x_1x_2\cdots x_n}{(x_1+x_2+\cdots+x_n)^n}\leq\frac{(1-x_1)(1-x_2)\cdots(1-x_n)}{\left((1-x_1)+(1-x_2)+\cdots+(1-x_n)\right)^n}.
@@ -609,16 +313,9 @@ P(n)\Rightarrow P(n-1),
 \]</span></p>
 </div>
 <p><span class="citation" data-cites="BradleySandifer2009">(<a href="#ref-BradleySandifer2009" role="doc-biblioref">Bradley và Sandifer 2009</a>)</span></p>
-
-
-<div class="zo-pdf-download">
-<p><a href="tien_thoai_nhip_nhang.pdf" class="zo-pdf-download__link" download="" aria-label="Tải PDF" title="Tải bản PDF"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Tải PDF</a></p>
-</div>
-
 </section>
-
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Tài liệu tham khảo</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-BradleySandifer2009" class="csl-entry" role="listitem">
+<div class="default" id="quarto-appendix"><section class="quarto-appendix-contents" id="quarto-bibliography" role="doc-bibliography"><h2 class="anchored quarto-appendix-heading">Tài liệu tham khảo</h2><div class="references csl-bib-body hanging-indent" id="refs" role="list">
+<div class="csl-entry" id="ref-BradleySandifer2009" role="listitem">
 Bradley, Robert E., và C. Edward Sandifer. 2009. <em>Cauchy’s Cours d’analyse: An Annotated Translation</em>. Biên tập bởi J. Z. Buchwald. Sources and Studies in The History of Mathematics and Physical Sciences. Springer. <a href="https://doi.org/10.1007/978-1-4419-0549-9">https://doi.org/10.1007/978-1-4419-0549-9</a>.
 </div>
 </div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Trích dẫn</h2><div><div class="quarto-appendix-secondary-label">Trích dẫn BibTeX:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{zo_math2026,
@@ -636,413 +333,60 @@ Bradley, Robert E., và C. Edward Sandifer. 2009. <em>Cauchy’s Cours d’analy
     bất đẳng thức AM-GM của Cauchy để minh họa và hình thức hóa phương
     pháp này.}
 }
-</code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">Để ghi rõ nguồn, vui lòng trích dẫn ấn phẩm này như sau:</div><div id="ref-zo_math2026" class="csl-entry quarto-appendix-citeas" role="listitem">
+</code><button aria-label="Sao chép" class="code-copy-button" data-tip="Sao chép" type="button"><svg aria-hidden="true" height="18" viewBox="0 0 24 24" width="18">
+<rect height="13" rx="2" width="12" x="8" y="8"></rect><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2"></path></svg><svg aria-hidden="true" class="done" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"></path></svg></button></pre><div class="quarto-appendix-secondary-label">Để ghi rõ nguồn, vui lòng trích dẫn ấn phẩm này như sau:</div><div class="csl-entry quarto-appendix-citeas" id="ref-zo_math2026" role="listitem">
 ZO Math. 2026. <span>“Tiến thoái nhịp nhàng.”</span> ZO Math, September
 3. <a href="https://zomath.vn/content/kien_tao/tien_thoai_nhip_nhang/tien_thoai_nhip_nhang.html">https://zomath.vn/content/kien_tao/tien_thoai_nhip_nhang/tien_thoai_nhip_nhang.html</a>.
-</div></div></section></div></main> <!-- /main -->
-<!-- Overlay để click ra ngoài và đóng sidebar -->
-
-<div class="sidebar-overlay" aria-hidden="true"></div>
-
-
-
-<script>
-
-  document.addEventListener("DOMContentLoaded", function () {
-
-    const body = document.body;
-
-
-
-    // Đảm bảo chỉ có 1 overlay trong DOM
-
-    let overlay = document.querySelector(".sidebar-overlay");
-
-    if (!overlay) {
-
-      overlay = document.createElement("div");
-
-      overlay.className = "sidebar-overlay";
-
-      body.appendChild(overlay);
-
-    } else {
-
-      // xóa overlay dư thừa nếu có
-
-      const all = document.querySelectorAll(".sidebar-overlay");
-
-      for (let i = 1; i < all.length; i++) all[i].remove();
-
-    }
-
-
-
-    // Sidebar (ưu tiên #quarto-sidebar); nếu dùng lớp khác, thêm vào đây
-
-    const sidebar = document.getElementById("quarto-sidebar");
-
-    if (!sidebar) return;
-
-
-
-    const toggles = Array.from(document.querySelectorAll(".quarto-btn-toggle, #quarto-header .quarto-btn-toggle"));
-
-
-
-    // Gỡ data-bs-* để Bootstrap không tự toggle song song
-
-    toggles.forEach(btn => {
-
-      if (btn.hasAttribute("data-bs-toggle")) btn.removeAttribute("data-bs-toggle");
-
-      if (btn.hasAttribute("data-bs-target")) btn.removeAttribute("data-bs-target");
-
-    });
-
-
-
-    const isOpen = () => sidebar.classList.contains("show");
-
-
-
-    function openSidebar() {
-
-      sidebar.classList.add("show");
-
-      overlay.classList.add("active");
-
-      overlay.style.display = "block";
-
-      body.classList.add("sidebar-open");
-
-      toggles.forEach(btn => btn.setAttribute("aria-expanded", "true"));
-
-    }
-
-
-
-    function closeSidebar() {
-
-      sidebar.classList.remove("show");
-
-      // tắt overlay ngay để không "kẹt xám"
-
-      overlay.classList.remove("active");
-
-      overlay.style.display = "none";
-
-      body.classList.remove("sidebar-open");
-
-      toggles.forEach(btn => btn.setAttribute("aria-expanded", "false"));
-
-    }
-
-
-
-    function toggleSidebar(e) {
-
-      if (e) { e.preventDefault(); e.stopImmediatePropagation(); }
-
-      if (isOpen()) closeSidebar(); else openSidebar();
-
-    }
-
-
-
-    // Bắt click toggle (capture để chạy trước handler khác)
-
-    toggles.forEach(btn => {
-
-      btn.addEventListener("click", toggleSidebar, { capture: true });
-
-    });
-
-
-
-    // Click overlay -> luôn đóng
-
-    overlay.addEventListener("click", function (e) {
-
-      e.preventDefault();
-
-      e.stopImmediatePropagation();
-
-      if (isOpen()) closeSidebar();
-
-    }, { capture: true });
-
-
-
-    // ESC -> đóng
-
-    document.addEventListener("keydown", (e) => {
-
-      if (e.key === "Escape" && isOpen()) closeSidebar();
-
-    });
-
-
-
-    // Đồng bộ ban đầu
-
-    if (isOpen()) {
-
-      overlay.classList.add("active");
-
-      overlay.style.display = "block";
-
-      body.classList.add("sidebar-open");
-
-    } else {
-
-      overlay.classList.remove("active");
-
-      overlay.style.display = "none";
-
-      body.classList.remove("sidebar-open");
-
-    }
-
-  });
-
-</script>
-
-
-
-<!-- nav#TOC -->
-
-
-
-<script>
-
-  document.addEventListener("DOMContentLoaded", function () {
-
-    const body = document.body;
-
-
-
-    // Lấy TOC Quarto (1 trong 3 biến thể)
-
-    const rawToc =
-
-      document.querySelector("nav#TOC") ||
-
-      document.querySelector(".quarto-toc") ||
-
-      document.querySelector(".toc");
-
-
-
-    // Vùng breadcrumb/secondary nav để gắn nút & panel
-
-    const secNav = document.querySelector("#quarto-header .quarto-secondary-nav");
-
-    const secContainer = secNav?.querySelector(".container-fluid") || secNav;
-
-
-
-    // Nếu trang không có TOC thật thì không tạo nút TOC.
-
-    let tocBtn = secNav?.querySelector(".toc-toggle-btn");
-
-    if (!rawToc) {
-
-      tocBtn?.closest(".toc-toggle-holder")?.remove();
-
-      return;
-
-    }
-
-
-
-    // ----- Tạo nút TOC: CHỈ ICON, KHÔNG CHỮ
-
-    if (secContainer && !tocBtn) {
-
-      tocBtn = document.createElement("button");
-
-      tocBtn.type = "button";
-
-      tocBtn.className = "toc-toggle-btn only-icon";
-
-      tocBtn.setAttribute("aria-expanded", "false");
-
-      tocBtn.setAttribute("aria-label", "Trên trang này");
-
-      // Inline SVG (không phụ thuộc data-URI/CSP), nét rõ, dùng currentColor
-
-      tocBtn.innerHTML = `
-
-      <svg class="toc-icon" xmlns="http://www.w3.org/2000/svg"
-
-           width="24" height="24" viewBox="0 0 24 24" fill="none"
-
-           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-
-           aria-hidden="true" focusable="false">
-
-        <path d="M10 6h10M10 12h10M10 18h10"></path>
-
-        <circle cx="5" cy="6" r="1.15" fill="currentColor"></circle>
-
-        <circle cx="5" cy="12" r="1.15" fill="currentColor"></circle>
-
-        <circle cx="5" cy="18" r="1.15" fill="currentColor"></circle>
-
-      </svg>
-
-    `;
-
-      const holder = document.createElement("div");
-
-      holder.className = "toc-toggle-holder";
-
-      holder.style.marginLeft = "auto";
-
-      holder.appendChild(tocBtn);
-
-      secContainer.appendChild(holder);
-
-    }
-
-
-
-    // ----- Chuẩn hoá panel TOC
-
-    let tocEl = null;
-
-    if (rawToc && secNav) {
-
-      tocEl = rawToc;
-
-      tocEl.classList.add("q-toc");
-
-      // GIỮ id = "TOC" để ScrollSpy bắt đúng
-
-      tocEl.id = "TOC";
-
-      if (tocEl.parentElement !== secNav) secNav.appendChild(tocEl);
-
-      tocEl.setAttribute("role", "region");
-
-      tocEl.setAttribute("aria-label", "Trên trang này");
-
-      tocBtn?.setAttribute("aria-controls", tocEl.id);
-
-      const t = tocEl.querySelector(".toc-title, h2, h3");
-
-      if (t) t.classList.add("toc-title");
-
-
-
-      // Hiện các cấp mục lục đã được Quarto sinh ra theo toc-depth.
-
-      // Quarto/Bootstrap có thể gắn class "collapse" cho mục con, khiến ### bị ẩn.
-
-      tocEl.querySelectorAll("ul.collapse").forEach((ul) => {
-
-        ul.classList.remove("collapse");
-
-      });
-
-
-
-      // Khởi tạo/refresh ScrollSpy sau khi đã di chuyển TOC
-
-      initScrollSpy();
-
-    }
-
-
-
-    // ----- Toggle: chỉ bấm icon mới đóng/mở (KHÔNG close khi click ra ngoài)
-
-    function toggleTOC() {
-
-      if (!tocEl) return;
-
-      const open = tocEl.classList.toggle("is-open");
-
-      document.body.classList.toggle("toc-open", open);   // fallback cho CSS nếu cần
-
-      tocBtn?.setAttribute("aria-expanded", String(open));
-
-    }
-
-    tocBtn?.addEventListener("click", toggleTOC);
-
-
-
-    // Khi sidebar mở -> đóng TOC để tránh chồng chéo (giữ nguyên logic cũ)
-
-    const mo = new MutationObserver(() => {
-
-      if (body.classList.contains("sidebar-open")) {
-
-        tocEl?.classList.remove("is-open");
-
-        tocBtn?.setAttribute("aria-expanded", "false");
-
+</div></div></section></div></article>
+<div class="related"><a href="../index.html">Kiến tạo</a>
+<a href="../diu_dang_va_gai_goc/diu_dang_va_gai_goc.html">Dịu dàng và gai góc →</a></div>
+</div></main>
+<footer><div class="wrap foot">
+<nav aria-label="Thông tin"><strong><a aria-label="Trang chủ ZO Math" href="../../../index.html">ZO Math</a></strong><a href="../../../content/about.html">Giới thiệu</a><a href="../../../content/triet_li_va_dinh_huong.html">Triết lí và định hướng</a><a href="../../../content/contact.html">Liên hệ</a></nav>
+<nav aria-label="Đồng hành"><strong>Đồng hành</strong><a href="../../../content/support/donate.html">Bảo trợ</a><a href="../../../content/shop/index.html">Shop</a></nav>
+<nav aria-label="Kênh chính thức"><strong>Theo dõi</strong><a href="https://www.facebook.com/profile.php?id=61591689772259">Facebook</a><a href="https://www.tiktok.com/@zo.math">TikTok</a><a href="https://www.youtube.com/@ZO-Math">YouTube</a></nav>
+<div class="return"><a aria-label="Đầu trang" href="#top" title="Đầu trang"><svg aria-hidden="true" height="24" viewBox="0 0 24 24" width="24"><path d="M12 21V4M5 11L12 4L19 11"></path></svg></a></div>
+</div></footer>
+<!-- Cloudflare Web Analytics: production hostnames only. -->
+<script id="zo-web-analytics" type="module">
+  const host = window.location.hostname;
+  const setting = {
+    "#zo-khong-tinh-luot-xem": true,
+    "#zo-tinh-luot-xem-lai": false,
+  };
+  const cookie = "zo_internal_view";
+  const excluded = () => document.cookie.split(";").some(
+    (entry) => entry.trim() === `${cookie}=1`
+  );
+
+  if (["zomath.vn", "www.zomath.vn"].includes(host)) {
+    const action = window.location.hash;
+    if (Object.hasOwn(setting, action)) {
+      const exclude = setting[action];
+      const question = exclude
+        ? "Không tính lượt xem từ trình duyệt này trên ZO Math?"
+        : "Tính lại lượt xem từ trình duyệt này trên ZO Math?";
+      if (window.confirm(question)) {
+        const maxAge = exclude ? 31536000 : 0;
+        document.cookie = `${cookie}=${exclude ? "1" : ""}; Domain=zomath.vn; Path=/; Max-Age=${maxAge}; Secure; SameSite=Lax`;
+        window.alert(excluded() !== exclude
+          ? "Không lưu được tùy chọn. Hãy kiểm tra quyền lưu cookie."
+          : exclude
+            ? "Đã loại lượt xem trên trình duyệt này. Cần bật lại nếu xóa cookie hoặc dùng trình duyệt khác."
+            : "Đã bật lại thống kê lượt xem trên trình duyệt này.");
       }
-
-    });
-
-    mo.observe(body, { attributes: true, attributeFilter: ["class"] });
-
-
-
-    // ----- Hàm khởi tạo Bootstrap ScrollSpy (đánh dấu mục đang đọc)
-
-    function initScrollSpy() {
-
-      if (!window.bootstrap) return; // Quarto thường có sẵn Bootstrap
-
-
-
-      // Gắn thuộc tính cho body (nếu chưa có)
-
-      document.body.setAttribute("data-bs-spy", "scroll");
-
-      document.body.setAttribute("data-bs-target", "#TOC");
-
-
-
-      // offset = navbar + breadcrumb (đọc từ CSS vars)
-
-      const cs = getComputedStyle(document.documentElement);
-
-      const nb = parseInt(cs.getPropertyValue("--navbar-h")) || 56;
-
-      const bc = parseInt(cs.getPropertyValue("--bc-h")) || 32;
-
-      const offset = nb + bc + 10;
-
-
-
-      const spy = bootstrap.ScrollSpy.getOrCreateInstance(document.body, {
-
-        target: "#TOC",
-
-        offset
-
-      });
-
-      spy.refresh();
-
-
-
-      // Refresh lại khi load xong ảnh/resize để tính chuẩn vị trí
-
-      window.addEventListener("load", () => spy.refresh(), { once: true });
-
-      window.addEventListener("resize", () => spy.refresh());
-
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    } else if (!excluded()
+        && !document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+      const beacon = document.createElement("script");
+      beacon.type = "module";
+      beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      beacon.setAttribute("data-cf-beacon", JSON.stringify({token: "d941fa2270504b35bfe69a628b3ed8b8"}));
+      document.body.appendChild(beacon);
     }
-
-  });
-
+  }
 </script>
+<!-- End Cloudflare Web Analytics -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -1051,7 +395,7 @@ ZO Math. 2026. <span>“Tiến thoái nhịp nhàng.”</span> ZO Math, Septembe
       placement: 'right',
       icon: icon
     };
-    anchorJS.add('.anchored');
+
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -1067,13 +411,13 @@ ZO Math. 2026. <span>“Tiến thoái nhịp nhàng.”</span> ZO Math, Septembe
       button.blur();
       // flash "checked"
       button.classList.add('code-copy-button-checked');
-      var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      var currentTitle = button.getAttribute("data-tip");
+      button.setAttribute("data-tip", "Đã sao chép");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "Đã sao chép");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1087,7 +431,7 @@ ZO Math. 2026. <span>“Tiến thoái nhịp nhàng.”</span> ZO Math, Septembe
           button.removeAttribute("data-bs-toggle");
           button.removeAttribute("data-bs-placement");
         }
-        button.setAttribute("title", currentTitle);
+        button.setAttribute("data-tip", currentTitle);
         button.classList.remove('code-copy-button-checked');
       }, 1000);
       // clear code selection
@@ -1442,23 +786,4 @@ ZO Math. 2026. <span>“Tiến thoái nhịp nhàng.”</span> ZO Math, Septembe
       }
     }
   });
-  </script>
-</div> <!-- /content -->
-<footer class="footer">
-  <div class="nav-footer">
-    <div class="nav-footer-left">
-      &nbsp;
-    </div>   
-    <div class="nav-footer-center">
-<p><a href="../../../content/about.html">Giới thiệu</a> | <a href="../../../content/triet_li_va_dinh_huong.html">Triết lí và định hướng</a> | <a href="../../../content/contact.html">Liên hệ</a> <br> <a href="https://www.facebook.com/profile.php?id=61591689772259" title="Facebook"><i class="bi bi-facebook"></i></a> <a href="https://www.tiktok.com/@zo.math" title="TikTok"><i class="bi bi-tiktok"></i></a> <a href="https://www.youtube.com/@ZO-Math" title="YouTube"><i class="bi bi-youtube"></i></a> <br> © 2026 ZO Math</p>
-</div>
-    <div class="nav-footer-right">
-      &nbsp;
-    </div>
-  </div>
-</footer>
-
-
-
-
-</body></html>
+  </script></body></html>

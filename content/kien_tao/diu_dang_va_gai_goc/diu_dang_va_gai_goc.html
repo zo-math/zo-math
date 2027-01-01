@@ -1,98 +1,11 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="vi" xml:lang="vi"><head>
 
-<meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.35">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-<meta name="author" content="ZO Math">
-<meta name="description" content="Bài viết giải thích cách khai triển biểu thức (1+x)^n bằng quy tắc nhân phân phối, minh họa sự xuất hiện tự nhiên của tam giác Pascal trong định lý nhị thức.">
-
-<title>Dịu dàng và gai góc – ZO Math</title>
-<style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
-code{white-space: pre-wrap;}
-span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
-div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-ul.task-list{list-style: none;}
-ul.task-list li input[type="checkbox"] {
-  width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
-  vertical-align: middle;
-}
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
-
-
-<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
-<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
-<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="../../../">
-<link href="../../../images/favicon.ico" rel="icon">
-<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../../site_libs/quarto-html/popper.min.js"></script>
-<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
-<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-46f66b053e56abd73bb6e954d61a315b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-64f807840416e55af80c4fb7553251ed.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
-  "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
-    "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
-  }
-}</script>
-<script>
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><link as="fetch" crossorigin="" href="../../../assets/zo_site/pages.json" rel="preload"/>
+<title>Dịu dàng và gai góc · ZO Math</title>
+<meta content="Bài viết giải thích cách khai triển biểu thức (1+x)^n bằng quy tắc nhân phân phối, minh họa sự xuất hiện tự nhiên của tam giác Pascal trong định lý nhị thức." name="description"/>
+<link href="../../../images/favicon.ico" rel="icon"/>
+<link href="https://zomath.vn/content/kien_tao/diu_dang_va_gai_goc/diu_dang_va_gai_goc.html" rel="canonical"/>
+<link href="../../../assets/zo_site/zo-colors.css" rel="stylesheet"/><link href="../../../assets/zo_site/site.css" rel="stylesheet"/><script defer="" src="../../../assets/zo_site/site.js"></script><meta content="ZO Math" name="author"/><meta content="../../../" name="quarto:offset"/><script src="../../../site_libs/clipboard/clipboard.min.js"></script><script src="../../../site_libs/quarto-html/popper.min.js"></script><script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script><script src="../../../site_libs/quarto-html/anchor.min.js"></script><link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet"/><link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet"/><script>
   MathJax = {
     loader: { load: ['[tex]/ams'] },
     tex: {
@@ -105,75 +18,7 @@ div.csl-indent {
       renderActions: { addMenu: [] }
     }
   };
-</script>
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const tooltipTriggerList = Array.from(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-    const tooltipList = tooltipTriggerList.map(tooltipTriggerEl => {
-      const title = tooltipTriggerEl.getAttribute('title');
-      if (!title) return null;
-
-      const hasMath = /\\\(.*\\\)|\\\[.*\\\]/.test(title);
-      const newTitle = hasMath ? `<span class="mathjax-tooltip">${title}</span>` : title;
-      tooltipTriggerEl.setAttribute('data-bs-title', newTitle);
-      tooltipTriggerEl.setAttribute('title', '');
-
-      return new bootstrap.Tooltip(tooltipTriggerEl, {
-        html: true,
-        trigger: 'hover focus',
-        boundary: 'viewport',
-        placement: 'auto'
-      });
-    }).filter(tooltip => tooltip !== null);
-
-    tooltipTriggerList.forEach(tooltipTriggerEl => {
-      const tooltipInstance = bootstrap.Tooltip.getInstance(tooltipTriggerEl);
-      tooltipTriggerEl.addEventListener('shown.bs.tooltip', function () {
-        // Tìm phần tử .tooltip
-        const tooltip = document.querySelector('.tooltip');
-        if (tooltip) {
-          // Kiểm tra xem có .tooltip-arrow không
-          const tooltipArrow = tooltip.querySelector('.tooltip-arrow');
-          if (tooltipArrow) {
-            tooltipArrow.style.background = 'transparent';
-          } else {
-            // Nếu không có .tooltip-arrow, kiểm tra pseudo-elements của .tooltip hoặc .tooltip-inner
-            const tooltipInner = tooltip.querySelector('.tooltip-inner');
-            if (tooltipInner) {
-              // Thử làm trong suốt pseudo-elements của .tooltip
-              tooltip.style.setProperty('--tooltip-before-background', 'transparent', 'important');
-              // Thử làm trong suốt pseudo-elements của .tooltip-inner
-              tooltipInner.style.setProperty('--tooltip-inner-before-background', 'transparent', 'important');
-            }
-          }
-        }
-
-        // Xử lý MathJax trong tooltip
-        const tooltipEl = document.querySelector('.tooltip-inner');
-        if (!tooltipEl || !tooltipEl.querySelector('.mathjax-tooltip')) return;
-
-        if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
-          MathJax.typesetPromise([tooltipEl.querySelector('.mathjax-tooltip')]).then(() => {
-            console.log('MathJax rendered successfully in tooltip');
-            if (tooltipInstance) {
-              tooltipInstance.update();
-            }
-          }).catch(err => {
-            console.error('MathJax render error:', err);
-          });
-        } else {
-          console.error('MathJax is not loaded. Ensure MathJax script is included.');
-        }
-      });
-    });
-  });
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
-
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
+</script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -198,216 +43,75 @@ const typesetMath = (el) => {
 window.Quarto = {
   typesetMath
 };
-</script>
-
-<link rel="stylesheet" href="../../../assets/css/custom.css">
-</head>
-
-<body class="nav-sidebar docked nav-fixed zo-page-article zo-page-kien-tao-article quarto-light">
-
-<div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
-      <div class="navbar-container container-fluid">
-      <div class="navbar-brand-container mx-auto">
-    <a href="../../../index.html" class="navbar-brand navbar-brand-logo">
-    <img src="../../../assets/logo/zo_math_logo_black_on_transprentt_1024.png" alt="ZO Math" class="navbar-logo light-content">
-    <img src="../../../assets/logo/zo_math_logo_black_on_transprentt_1024.png" alt="ZO Math" class="navbar-logo dark-content">
-    </a>
-  </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-  <span class="navbar-toggler-icon"></span>
+</script><link href="../../../assets/zo_site/article.css" rel="stylesheet"/><script defer="" src="../../../assets/zo_site/article.js"></script></head>
+<body id="top"><a class="skip" href="#main">Đến nội dung</a>
+<header><div class="wrap bar"><a aria-label="Trang chủ ZO Math" class="logo" href="../../../index.html"><img alt="ZO Math" class="word" height="43" src="../../../assets/zo_site/logo.svg" width="126"/></a><nav aria-label="Mạch nội dung" id="nav"><a href="../../../content/thpt/index.html">Phổ thông</a><a href="../../../content/khoa_hoc/index.html">Khóa học</a><a href="../../../content/di_tim/index.html">Đi tìm</a><a aria-current="location" href="../../../content/kien_tao/index.html">Kiến tạo</a><a href="../../../content/cong_cu/index.html">Công cụ</a></nav>
+<button aria-label="Tìm trang" id="find" title="Tìm trang"><svg aria-hidden="true" height="24" viewBox="0 0 24 24" width="24"><path d="M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10ZM15 15L21 21"></path></svg></button>
+<button aria-label="Chế độ tối" aria-pressed="false" id="mode" title="Chế độ tối"><svg aria-hidden="true" height="24" viewBox="0 0 24 24" width="24"><path d="M20 15A9 9 0 0 1 9 3A9 9 0 1 0 20 15Z"></path></svg></button>
+<button aria-controls="nav" aria-expanded="false" aria-label="Điều hướng" id="menu" title="Điều hướng"><svg aria-hidden="true" height="24" viewBox="0 0 24 24" width="24"><path d="M3 6H21M3 12H21M3 18H21"></path></svg></button></div></header>
+<dialog aria-labelledby="label"><form method="dialog"><label for="query" id="label">Tìm kiếm</label><button aria-label="Đóng">×</button></form>
+<input autofocus="" id="query" placeholder="Tên, nội dung" type="search"/><div aria-live="polite" id="results"></div></dialog>
+<main class="wrap reading" id="main"><aside aria-label="Điều hướng bài viết" class="reading-guide">
+<div class="guide-bar wrap">
+<div class="guide-section">
+<button aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Điều hướng Kiến tạo" data-tip="Điều hướng Kiến tạo" type="button">
+<svg aria-hidden="true" height="22" viewBox="0 0 24 24" width="22">
+<rect height="16" rx="2" width="18" x="3" y="4"></rect><path d="M9 4V20M5.5 8H6.5M5.5 12H6.5"></path></svg>
 </button>
-          <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../../../index.html"> 
-<span class="menu-text"><i class="bi bi-house-door"></i></span></a>
-  </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-giới-thiệu" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Giới Thiệu</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-giới-thiệu">    
-        <li>
-    <a class="dropdown-item" href="../../../content/about.html">
- <span class="dropdown-text">Giới thiệu về ZO Math</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../../content/triet_li_va_dinh_huong.html">
- <span class="dropdown-text">Triết lí và định hướng</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-phổ-thông" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Phổ Thông</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-phổ-thông">    
-        <li>
-    <a class="dropdown-item" href="../../../content/thpt/toan_11/index.html">
- <span class="dropdown-text">Toán 11</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../../content/thpt/toan_12/index.html">
- <span class="dropdown-text">Toán 12</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../../content/thpt/zo_math_100/index.html">
- <span class="dropdown-text">ZO Math 100+</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../../content/thpt/on_thi_toan_thpt/index.html">
- <span class="dropdown-text">Ôn thi Toán THPT</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link" href="../../../content/di_tim/index.html"> 
-<span class="menu-text">Đi Tìm</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../../content/khoa_hoc/index.html"> 
-<span class="menu-text">Khóa Học</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="../../../content/kien_tao/index.html" aria-current="page"> 
-<span class="menu-text">Kiến Tạo</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../../content/cong_cu/index.html"> 
-<span class="menu-text">Công Cụ</span></a>
-  </li>  
-</ul>
-            <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../../../content/shop/index.html"> 
-<span class="menu-text">Shop</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../../content/support/donate.html"> 
-<span class="menu-text">Bảo Trợ</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../../content/contact.html"> 
-<span class="menu-text">Liên Hệ</span></a>
-  </li>  
-</ul>
-          </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
+<a href="../index.html">Kiến tạo</a>
 </div>
-      </div> <!-- /container-fluid -->
-    </nav>
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../content/kien_tao/diu_dang_va_gai_goc/diu_dang_va_gai_goc.html">Dịu dàng và gai góc</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-        </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
-    </div>
-  </nav>
-</header>
-<!-- content -->
-<header id="title-block-header" class="quarto-title-block default page-columns page-full">
-  <div class="quarto-title-banner page-columns page-full">
-    <div class="quarto-title column-body">
-      <h1 class="title">Dịu dàng và gai góc</h1>
-            <p class="subtitle lead">Khai triển lũy thừa nhị thức thành đa thức</p>
-                  <div>
-        <div class="description">
+<a href="#title-block-header">Dịu dàng và gai góc</a>
+<button aria-controls="TOC" aria-expanded="false" aria-label="Mục lục" data-tip="Mục lục" type="button">
+<svg aria-hidden="true" height="22" viewBox="0 0 24 24" width="22">
+<path d="M4 6H5M4 12H5M4 18H5M9 6H21M9 12H21M9 18H21"></path></svg>
+</button>
+<nav aria-label="Kiến tạo" hidden="" id="quarto-sidebar"><a aria-current="page" href="../diu_dang_va_gai_goc/diu_dang_va_gai_goc.html">Dịu dàng và gai góc</a><a href="../tien_thoai_nhip_nhang/tien_thoai_nhip_nhang.html">Tiến thoái nhịp nhàng</a></nav>
+<nav aria-label="Mục lục" class="toc-active" hidden="" id="TOC" role="doc-toc">
+<h2 id="toc-title">Nội dung</h2>
+<ul>
+<li><a class="nav-link active" data-scroll-target="#sec-dan-nhap" href="#sec-dan-nhap" id="toc-sec-dan-nhap">Dẫn nhập</a></li>
+<li><a class="nav-link" data-scroll-target="#sec-dang-dieu-pn" href="#sec-dang-dieu-pn" id="toc-sec-dang-dieu-pn">Dáng điệu <span class="math inline">\(p_n\)</span></a></li>
+<li><a class="nav-link" data-scroll-target="#sec-dang-dieu-hsnt" href="#sec-dang-dieu-hsnt" id="toc-sec-dang-dieu-hsnt">Dáng điệu <span class="math inline">\(\binom{n}{j}\)</span></a></li>
+<li><a class="nav-link" data-scroll-target="#sec-dinh-ly-nhi-thuc" href="#sec-dinh-ly-nhi-thuc" id="toc-sec-dinh-ly-nhi-thuc">Định lý nhị thức</a></li>
+<li><a class="nav-link" data-scroll-target="#bài-tập" href="#bài-tập" id="toc-bài-tập">Bài tập</a></li>
+<li><a href="#quarto-appendix">Tài liệu và trích dẫn</a></li></ul>
+</nav></div>
+</aside><div class="prose"><div class="quarto-title-block default page-columns page-full" id="title-block-header">
+<div class="quarto-title-banner page-columns page-full">
+<div class="quarto-title column-body">
+<h1 class="title">Dịu dàng và gai góc</h1>
+<p class="subtitle lead">Khai triển lũy thừa nhị thức thành đa thức</p>
+<div>
+<div class="description">
           Bài viết giải thích cách khai triển biểu thức <span class="math inline">\((1+x)^n\)</span> bằng quy tắc nhân phân phối, minh họa sự xuất hiện tự nhiên của tam giác Pascal trong định lý nhị thức.
         </div>
-      </div>
-                </div>
-  </div>
-    
-  
-  <div class="quarto-title-meta">
-
-      <div>
-      <div class="quarto-title-meta-heading">Tác giả</div>
-      <div class="quarto-title-meta-contents">
-               <p>ZO Math </p>
-            </div>
-    </div>
-      
-      <div>
-      <div class="quarto-title-meta-heading">Ngày cập nhật</div>
-      <div class="quarto-title-meta-contents">
-        <p class="date">03-09-2026</p>
-      </div>
-    </div>
-    
-      
-    </div>
-    
-  <div>
-    <div class="abstract">
-      <div class="block-title">Tóm tắt</div>
-      <p>Bài viết đi sâu vào từng chi tiết của quá trình khai triển biểu thức <span class="math inline">\((1+x)^n\)</span> thành đa thức <span class="math display">\[1+nx+\frac{(n-1)n}{2}x^2+\frac{(n-2)(n-1)n}{6}x^3+\cdots+x^n\]</span> bằng quy tắc nhân phân phối. Quy tắc này được áp dụng khéo léo vào các trường hợp đơn giản, kèm theo sơ đồ minh họa phù hợp, làm xuất hiện các hình mẫu cần thiết để diễn giải định lý nhị thức. Sự xuất hiện tự nhiên của tam giác Pascal, nổi tiếng là một hình mẫu để tính các hệ số nhị thức, đã minh chứng cho sự khéo léo này. Bài viết không chỉ truyền đạt kiến thức kỹ thuật, mà còn thúc đẩy khả năng tư duy hợp lý và sáng tạo trong nghiên cứu, từ khi phát hiện đến khi hoàn thiện một vấn đề toán học.</p>
-    </div>
-  </div>
-  
-  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
-<!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
-    <div class="sidebar-menu-container"> 
-    <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../content/kien_tao/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Kiến tạo</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../content/kien_tao/diu_dang_va_gai_goc/diu_dang_va_gai_goc.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Dịu dàng và gai góc</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../../content/kien_tao/tien_thoai_nhip_nhang/tien_thoai_nhip_nhang.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Tiến thoái nhịp nhàng</span></a>
-  </div>
-</li>
-    </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Nội dung</h2>
-   
-  <ul>
-  <li><a href="#sec-dan-nhap" id="toc-sec-dan-nhap" class="nav-link active" data-scroll-target="#sec-dan-nhap">Dẫn nhập</a></li>
-  <li><a href="#sec-dang-dieu-pn" id="toc-sec-dang-dieu-pn" class="nav-link" data-scroll-target="#sec-dang-dieu-pn">Dáng điệu <span class="math inline">\(p_n\)</span></a></li>
-  <li><a href="#sec-dang-dieu-hsnt" id="toc-sec-dang-dieu-hsnt" class="nav-link" data-scroll-target="#sec-dang-dieu-hsnt">Dáng điệu <span class="math inline">\(\binom{n}{j}\)</span></a></li>
-  <li><a href="#sec-dinh-ly-nhi-thuc" id="toc-sec-dinh-ly-nhi-thuc" class="nav-link" data-scroll-target="#sec-dinh-ly-nhi-thuc">Định lý nhị thức</a></li>
-  <li><a href="#bài-tập" id="toc-bài-tập" class="nav-link" data-scroll-target="#bài-tập">Bài tập</a></li>
-  </ul>
-</nav>
-    </div>
-<!-- main -->
-<main class="content quarto-banner-title-block page-columns page-full" id="quarto-document-content">
-
-
-
-
-
-<section id="sec-dan-nhap" class="level2">
+</div>
+</div>
+</div>
+<div class="quarto-title-meta">
+<div>
+<div class="quarto-title-meta-heading">Tác giả</div>
+<div class="quarto-title-meta-contents">
+<p>ZO Math </p>
+</div>
+</div>
+<div>
+<div class="quarto-title-meta-heading">Ngày cập nhật</div>
+<div class="quarto-title-meta-contents">
+<p class="date">20-11-2026</p>
+</div>
+</div>
+<div class="zo-pdf-download">
+<p><a aria-label="Tải PDF" class="zo-pdf-download__link" data-tip="Tải PDF" download="" href="diu_dang_va_gai_goc.pdf"><i aria-hidden="true" class="bi bi-file-earmark-pdf"></i></a></p>
+</div></div>
+<div>
+<details class="abstract">
+<summary class="block-title">Tóm tắt</summary>
+<p>Bài viết đi sâu vào từng chi tiết của quá trình khai triển biểu thức <span class="math inline">\((1+x)^n\)</span> thành đa thức <span class="math display">\[1+nx+\frac{(n-1)n}{2}x^2+\frac{(n-2)(n-1)n}{6}x^3+\cdots+x^n\]</span> bằng quy tắc nhân phân phối. Quy tắc này được áp dụng khéo léo vào các trường hợp đơn giản, kèm theo sơ đồ minh họa phù hợp, làm xuất hiện các hình mẫu cần thiết để diễn giải định lý nhị thức. Sự xuất hiện tự nhiên của tam giác Pascal, nổi tiếng là một hình mẫu để tính các hệ số nhị thức, đã minh chứng cho sự khéo léo này. Bài viết không chỉ truyền đạt kiến thức kỹ thuật, mà còn thúc đẩy khả năng tư duy hợp lý và sáng tạo trong nghiên cứu, từ khi phát hiện đến khi hoàn thiện một vấn đề toán học.</p>
+</details>
+</div>
+</div><article class="content quarto-banner-title-block page-columns page-full" id="quarto-document-content">
+<section class="level2" id="sec-dan-nhap">
 <h2 class="anchored" data-anchor-id="sec-dan-nhap">Dẫn nhập</h2>
 <p>Hai biểu thức này,</p>
 <p><span class="math display">\[
@@ -422,7 +126,7 @@ window.Quarto = {
     (1+x)^n
         = 1+nx+\frac{(n-1)n}{2}x^2+\frac{(n-2)(n-1)n}{6}x^3+\cdots+x^n.
 \]</span></p>
-<p>Đây chính là công thức <span data-bs-toggle="tooltip" title="Còn gọi là định lý nhị thức">khai triển nhị thức</span>, được trình bày đầy đủ hơn trong mục <a href="#sec-dinh-ly-nhi-thuc" class="quarto-xref">Mục&nbsp;4</a>, cho thấy hai biểu thức tưởng chừng quá khác biệt nhưng hóa ra chỉ là hai biểu hiện của cùng một giá trị.</p>
+<p>Đây chính là công thức <span data-bs-toggle="tooltip" title="Còn gọi là định lý nhị thức">khai triển nhị thức</span>, được trình bày đầy đủ hơn trong mục <a class="quarto-xref" href="#sec-dinh-ly-nhi-thuc">Mục 4</a>, cho thấy hai biểu thức tưởng chừng quá khác biệt nhưng hóa ra chỉ là hai biểu hiện của cùng một giá trị.</p>
 <p>Ngược lại, mình nói “tuy một mà hai” là vì mỗi biểu thức lại có vị trí và vai trò riêng trong những ngữ cảnh khác nhau. Chẳng hạn, nếu bạn thay <span class="math inline">\(x=1\)</span> vào cả hai vế để tính toán, sự khác biệt sẽ bộc lộ rõ ràng. Nhìn vào vế phải, bạn đối mặt với một phép tính dài dòng và phức tạp:</p>
 <p><span class="math display">\[
     1+n\cdot 1+\frac{(n-1)n}{2}\cdot 1^2+\frac{(n-2)(n-1)n}{6}\cdot 1^3+\cdots+1^n.
@@ -465,7 +169,7 @@ Liên tưởng
 <p>Để bài toán được hoàn thiện về mặt phát biểu, mình xác định hai trường hợp đặc biệt, <span class="math inline">\((1+x)^0=1\)</span> theo qui ước và <span class="math inline">\((1+x)^1=1+x\)</span> là tầm thường. Kể từ đây, mình hiểu <span class="math inline">\(n\)</span> là một số nguyên không âm, <span class="math inline">\(p_0=1\)</span> và <span class="math inline">\(p_1=1+x\)</span>.</p>
 <p>Bạn và mình có thể gọi việc khai triển biểu thức <span class="math inline">\((1+x)^n\)</span> hay <span class="math inline">\((x+y)^n\)</span> là <em>khai triển nhị thức</em> vì biểu thức <span class="math inline">\(1+x\)</span> hay <span class="math inline">\(x+y\)</span> có dạng nhị thức. Mục tiêu là xác định <span class="math inline">\(p_n\)</span> và kết quả này được gọi là <em>định lý nhị thức</em>.</p>
 </section>
-<section id="sec-dang-dieu-pn" class="level2 page-columns page-full">
+<section class="level2 page-columns page-full" id="sec-dang-dieu-pn">
 <h2 class="anchored" data-anchor-id="sec-dang-dieu-pn">Dáng điệu <span class="math inline">\(p_n\)</span></h2>
 <p>Có một sự thật mà đôi khi bạn và mình đã lãng quên, biểu thức <span class="math inline">\((1+x)^n\)</span> là cách viết ngắn gọn của tích</p>
 <p><span class="math display">\[
@@ -481,14 +185,14 @@ Liên tưởng
     &amp; = 1 + 2x + x^2.
 \end{aligned}
 \]</span></p>
-<p>Ở đây, nhị thức thứ nhất được nhân phân phối với từng số hạng của nhị thức thứ hai. Nói một cách hình thức, việc tìm <span class="math inline">\(p_2\)</span> được thực hiện bằng cách nhân phân phối <span class="math inline">\(1+x\)</span> với <span class="math inline">\(p_1\)</span>. Quá trình nhân phân phối này được mô tả thông qua sơ đồ tại <a href="#fig-so-do-nhan-phan-phoi-hai-nhi-thuc" class="quarto-xref">Hình&nbsp;1</a>.</p>
-<div id="fig-so-do-nhan-phan-phoi-hai-nhi-thuc" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Sơ đồ nhân phân phối hai nhị thức bậc nhất để thu được một tam thức bậc hai.">
+<p>Ở đây, nhị thức thứ nhất được nhân phân phối với từng số hạng của nhị thức thứ hai. Nói một cách hình thức, việc tìm <span class="math inline">\(p_2\)</span> được thực hiện bằng cách nhân phân phối <span class="math inline">\(1+x\)</span> với <span class="math inline">\(p_1\)</span>. Quá trình nhân phân phối này được mô tả thông qua sơ đồ tại <a class="quarto-xref" href="#fig-so-do-nhan-phan-phoi-hai-nhi-thuc">Hình 1</a>.</p>
+<div alt="Sơ đồ nhân phân phối hai nhị thức bậc nhất để thu được một tam thức bậc hai." class="quarto-float quarto-figure quarto-figure-center anchored" id="fig-so-do-nhan-phan-phoi-hai-nhi-thuc">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-so-do-nhan-phan-phoi-hai-nhi-thuc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/so_do_nhan_phan_phoi_hai_nhi_thuc/so_do_nhan_phan_phoi_hai_nhi_thuc.svg" class="img-fluid figure-img" alt="Sơ đồ nhân phân phối hai nhị thức bậc nhất để thu được một tam thức bậc hai.">
+<img alt="Sơ đồ nhân phân phối hai nhị thức bậc nhất để thu được một tam thức bậc hai." class="img-fluid figure-img" src="figures/so_do_nhan_phan_phoi_hai_nhi_thuc/so_do_nhan_phan_phoi_hai_nhi_thuc.svg"/>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-so-do-nhan-phan-phoi-hai-nhi-thuc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Hình&nbsp;1: Sơ đồ nhân phân phối <span class="math inline">\((1+x)\)</span> với <span class="math inline">\((1+x)\)</span> thu được <span class="math inline">\(p_2\)</span>.
+Hình 1: Sơ đồ nhân phân phối <span class="math inline">\((1+x)\)</span> với <span class="math inline">\((1+x)\)</span> thu được <span class="math inline">\(p_2\)</span>.
 </figcaption>
 </figure>
 </div>
@@ -503,25 +207,25 @@ Hình&nbsp;1: Sơ đồ nhân phân phối <span class="math inline">\((1+x)\)</
         &amp; = 1 + 3x + 3x^2 + x^3.
 \end{aligned}
 \]</span></p>
-<p>Quá trình nhân phân phối này cũng được mô tả thông qua sơ đồ tại <a href="#fig-so-do-nhan-phan-phoi-nhi-thuc-voi-tam-thuc" class="quarto-xref">Hình&nbsp;2</a>.</p>
-<div id="fig-so-do-nhan-phan-phoi-nhi-thuc-voi-tam-thuc" class="quarto-float quarto-figure quarto-figure-center anchored">
+<p>Quá trình nhân phân phối này cũng được mô tả thông qua sơ đồ tại <a class="quarto-xref" href="#fig-so-do-nhan-phan-phoi-nhi-thuc-voi-tam-thuc">Hình 2</a>.</p>
+<div class="quarto-float quarto-figure quarto-figure-center anchored" id="fig-so-do-nhan-phan-phoi-nhi-thuc-voi-tam-thuc">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-so-do-nhan-phan-phoi-nhi-thuc-voi-tam-thuc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/so_do_nhan_phan_phoi_nhi_thuc_voi_tam_thuc/so_do_nhan_phan_phoi_nhi_thuc_voi_tam_thuc.svg" class="img-fluid figure-img">
+<img class="img-fluid figure-img" src="figures/so_do_nhan_phan_phoi_nhi_thuc_voi_tam_thuc/so_do_nhan_phan_phoi_nhi_thuc_voi_tam_thuc.svg"/>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-so-do-nhan-phan-phoi-nhi-thuc-voi-tam-thuc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Hình&nbsp;2: Sơ đồ nhân phân phối <span class="math inline">\((1+x)\)</span> với <span class="math inline">\(p_2\)</span> thu được <span class="math inline">\(p_3\)</span>.
+Hình 2: Sơ đồ nhân phân phối <span class="math inline">\((1+x)\)</span> với <span class="math inline">\(p_2\)</span> thu được <span class="math inline">\(p_3\)</span>.
 </figcaption>
 </figure>
 </div>
-<p>Nói chung, để tìm <span class="math inline">\(p_n\)</span>, mình áp dụng qui tắc nhân phân phối cho biểu thức <span class="math inline">\((1+x)p_{n-1}\)</span> tương tự như đã làm ở trên. Minh họa chi tiết cho thủ thuật này được thể hiện qua sơ đồ tìm <span class="math inline">\(p_5\)</span> tại <a href="#fig-thap-nhan-phan-phoi-den-n-bang-5" class="quarto-xref">Hình&nbsp;3</a>. Rồi bạn sẽ thấy, nó chứa các hình mẫu xác định <span class="math inline">\(p_n\)</span>.</p>
-<div id="fig-thap-nhan-phan-phoi-den-n-bang-5" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-align="center">
+<p>Nói chung, để tìm <span class="math inline">\(p_n\)</span>, mình áp dụng qui tắc nhân phân phối cho biểu thức <span class="math inline">\((1+x)p_{n-1}\)</span> tương tự như đã làm ở trên. Minh họa chi tiết cho thủ thuật này được thể hiện qua sơ đồ tìm <span class="math inline">\(p_5\)</span> tại <a class="quarto-xref" href="#fig-thap-nhan-phan-phoi-den-n-bang-5">Hình 3</a>. Rồi bạn sẽ thấy, nó chứa các hình mẫu xác định <span class="math inline">\(p_n\)</span>.</p>
+<div class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-align="center" id="fig-thap-nhan-phan-phoi-den-n-bang-5">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-thap-nhan-phan-phoi-den-n-bang-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="figures/thap_nhan_phan_phoi_den_n_bang_5/thap_nhan_phan_phoi_den_n_bang_5.svg" class="img-fluid quarto-figure quarto-figure-center figure-img column-screen-inset-shaded" style="width:100.0%">
+<img class="img-fluid quarto-figure quarto-figure-center figure-img column-screen-inset-shaded" src="figures/thap_nhan_phan_phoi_den_n_bang_5/thap_nhan_phan_phoi_den_n_bang_5.svg" style="width:100.0%"/>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-thap-nhan-phan-phoi-den-n-bang-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Hình&nbsp;3: Sơ đồ nhân phân phối <span class="math inline">\(1+x\)</span> với <span class="math inline">\(p_0, p_1, p_2, p_3, p_4\)</span> thu được <span class="math inline">\(p_5\)</span>.
+Hình 3: Sơ đồ nhân phân phối <span class="math inline">\(1+x\)</span> với <span class="math inline">\(p_0, p_1, p_2, p_3, p_4\)</span> thu được <span class="math inline">\(p_5\)</span>.
 </figcaption>
 </figure>
 </div>
@@ -530,7 +234,7 @@ Hình&nbsp;3: Sơ đồ nhân phân phối <span class="math inline">\(1+x\)</sp
 <p>Ví dụ, <span class="math inline">\(p_2\)</span> và <span class="math inline">\(p_3\)</span> được viết lại theo các kí hiệu của hệ số nhị thức là <span class="math inline">\(p_2=\binom{2}{0}+\binom{2}{1}x+\binom{2}{2}x^2\)</span> và <span class="math inline">\(p_3=\binom{3}{0}+\binom{3}{1}x+\binom{3}{2}x^2+\binom{3}{3}x^3\)</span>.</p>
 <div class="zo-block zo-block-red">
 <div class="zo-block-body">
-<p>Sơ đồ tại <a href="#fig-thap-nhan-phan-phoi-den-n-bang-5" class="quarto-xref">Hình&nbsp;3</a> gợi ý rằng, với mọi số nguyên không âm <span class="math inline">\(n\)</span>, mình có thể viết <span class="math inline">\(p_n\)</span> là</p>
+<p>Sơ đồ tại <a class="quarto-xref" href="#fig-thap-nhan-phan-phoi-den-n-bang-5">Hình 3</a> gợi ý rằng, với mọi số nguyên không âm <span class="math inline">\(n\)</span>, mình có thể viết <span class="math inline">\(p_n\)</span> là</p>
 <p><span id="eq-dang-khai-trien"><span class="math display">\[
     p_n=\binom{n}{0}+\binom{n}{1}x+\cdots+\binom{n}{n-1}x^{n-1}+\binom{n}{n}x^n.
 \tag{1}\]</span></span></p>
@@ -545,8 +249,8 @@ Hình&nbsp;3: Sơ đồ nhân phân phối <span class="math inline">\(1+x\)</sp
 </div>
 </div>
 <p>Để chứng minh các công thức trên, mình sử dụng phương pháp qui nạp.</p>
-<p>Lấy <span class="math inline">\(p_2=1+2x+x^2\)</span> và <span class="math inline">\(p_3=1+3x+3x^2+x^3\)</span> làm cơ sở qui nạp, vì dễ dàng kiểm chứng chúng thỏa mãn các Công thức <a href="#eq-dang-khai-trien" class="quarto-xref">Phương trình&nbsp;1</a>, <a href="#eq-tinh-he-so-nhi-thuc-theo-chieu-doc" class="quarto-xref">Phương trình&nbsp;2</a> và <a href="#eq-tinh-doi-xung" class="quarto-xref">Phương trình&nbsp;3</a>.</p>
-<p>Xem Công thức <a href="#eq-dang-khai-trien" class="quarto-xref">Phương trình&nbsp;1</a> và <a href="#eq-tinh-he-so-nhi-thuc-theo-chieu-doc" class="quarto-xref">Phương trình&nbsp;2</a> là các giả thiết qui nạp, áp dụng chúng để có phép biến đổi</p>
+<p>Lấy <span class="math inline">\(p_2=1+2x+x^2\)</span> và <span class="math inline">\(p_3=1+3x+3x^2+x^3\)</span> làm cơ sở qui nạp, vì dễ dàng kiểm chứng chúng thỏa mãn các Công thức <a class="quarto-xref" href="#eq-dang-khai-trien">Phương trình 1</a>, <a class="quarto-xref" href="#eq-tinh-he-so-nhi-thuc-theo-chieu-doc">Phương trình 2</a> và <a class="quarto-xref" href="#eq-tinh-doi-xung">Phương trình 3</a>.</p>
+<p>Xem Công thức <a class="quarto-xref" href="#eq-dang-khai-trien">Phương trình 1</a> và <a class="quarto-xref" href="#eq-tinh-he-so-nhi-thuc-theo-chieu-doc">Phương trình 2</a> là các giả thiết qui nạp, áp dụng chúng để có phép biến đổi</p>
 <p><span class="math display">\[
 \begin{aligned}
     (1+x)p_{n}
@@ -555,8 +259,8 @@ Hình&nbsp;3: Sơ đồ nhân phân phối <span class="math inline">\(1+x\)</sp
         &amp; = \binom{n+1}{0} + \binom{n+1}{1}x+\cdots+\binom{n+1}{n}x^n+\binom{n+1}{n+1}x^{n+1}.
 \end{aligned}
 \]</span></p>
-<p>Đây chính là kết luận qui nạp cần rút ra cho hai công thức <a href="#eq-dang-khai-trien" class="quarto-xref">Phương trình&nbsp;1</a> và <a href="#eq-tinh-he-so-nhi-thuc-theo-chieu-doc" class="quarto-xref">Phương trình&nbsp;2</a>, với lưu ý <span class="math inline">\(\binom{n+1}{0}\)</span> được viết thay cho <span class="math inline">\(\binom{n}{0}\)</span> là vì cả hai đều bằng <span class="math inline">\(1\)</span> theo định nghĩa. Tương tự, <span class="math inline">\(\binom{n}{n}\)</span> được thay bởi <span class="math inline">\(\binom{n+1}{n+1}\)</span> với cùng lý do.</p>
-<p>Áp dụng công thức <a href="#eq-tinh-he-so-nhi-thuc-theo-chieu-doc" class="quarto-xref">Phương trình&nbsp;2</a>, mà ở trên vừa chứng minh xong, để chỉ ra</p>
+<p>Đây chính là kết luận qui nạp cần rút ra cho hai công thức <a class="quarto-xref" href="#eq-dang-khai-trien">Phương trình 1</a> và <a class="quarto-xref" href="#eq-tinh-he-so-nhi-thuc-theo-chieu-doc">Phương trình 2</a>, với lưu ý <span class="math inline">\(\binom{n+1}{0}\)</span> được viết thay cho <span class="math inline">\(\binom{n}{0}\)</span> là vì cả hai đều bằng <span class="math inline">\(1\)</span> theo định nghĩa. Tương tự, <span class="math inline">\(\binom{n}{n}\)</span> được thay bởi <span class="math inline">\(\binom{n+1}{n+1}\)</span> với cùng lý do.</p>
+<p>Áp dụng công thức <a class="quarto-xref" href="#eq-tinh-he-so-nhi-thuc-theo-chieu-doc">Phương trình 2</a>, mà ở trên vừa chứng minh xong, để chỉ ra</p>
 <p><span class="math display">\[
     \binom{n+1}{j}=\binom{n}{j-1}+\binom{n}{j}
 \]</span></p>
@@ -564,43 +268,43 @@ Hình&nbsp;3: Sơ đồ nhân phân phối <span class="math inline">\(1+x\)</sp
 <p><span class="math display">\[
     \binom{n+1}{n+1-j}=\binom{n}{n-j}+\binom{n}{n+1-j}.
 \]</span></p>
-<p>Theo giả thiết qui nạp <a href="#eq-tinh-doi-xung" class="quarto-xref">Phương trình&nbsp;3</a>, mình có <span class="math inline">\(\binom{n}{j}=\binom{n}{n-j}\)</span> với <span class="math inline">\(0\leq j\leq n\)</span>. Điều này cũng ngụ ý rằng nếu <span class="math inline">\(0\leq j-1\leq n\)</span> thì <span class="math inline">\(\binom{n}{j-1}=\binom{n}{n-(j-1)}\)</span>. Vậy, suy ra</p>
+<p>Theo giả thiết qui nạp <a class="quarto-xref" href="#eq-tinh-doi-xung">Phương trình 3</a>, mình có <span class="math inline">\(\binom{n}{j}=\binom{n}{n-j}\)</span> với <span class="math inline">\(0\leq j\leq n\)</span>. Điều này cũng ngụ ý rằng nếu <span class="math inline">\(0\leq j-1\leq n\)</span> thì <span class="math inline">\(\binom{n}{j-1}=\binom{n}{n-(j-1)}\)</span>. Vậy, suy ra</p>
 <p><span class="math display">\[
     \binom{n+1}{j}=\binom{n+1}{n+1-j}.
 \]</span></p>
-<p>Đây chính là kết luận qui nạp dành cho công thức <a href="#eq-tinh-doi-xung" class="quarto-xref">Phương trình&nbsp;3</a>. <span class="math inline">\(\square\)</span></p>
+<p>Đây chính là kết luận qui nạp dành cho công thức <a class="quarto-xref" href="#eq-tinh-doi-xung">Phương trình 3</a>. <span class="math inline">\(\square\)</span></p>
 <p>Kết thúc mục này tại đây, mình tạm kết luận rằng, khi viết dưới dạng tổng sigma (xích-mơ), <span class="math inline">\(p_n\)</span> có dạng</p>
 <p><span class="math display">\[
     p_n=\sum_{j=0}^n\binom{n}{j}x^j.
 \]</span></p>
-<p>Tuy nhiên, bạn nên lưu ý, công thức này vẫn chưa hoàn chỉnh. Bởi vì các hệ số nhị thức <span class="math inline">\(\binom{n}{j}\)</span> chứa trong nó, ngoài hai tính chất <a href="#eq-tinh-he-so-nhi-thuc-theo-chieu-doc" class="quarto-xref">Phương trình&nbsp;2</a> và <a href="#eq-tinh-doi-xung" class="quarto-xref">Phương trình&nbsp;3</a>, vẫn chưa có một công thức tường minh để tính toán chúng. Cả hai công thức kia đều thể hiện tính chất truy hồi hoặc đối xứng của các hệ số nhị thức, nhưng không cung cấp một cách tính trực tiếp và rõ ràng các giá trị của chúng. Trong mục tiếp theo, chúng ta sẽ cố gắng giải quyết vấn đề này.</p>
+<p>Tuy nhiên, bạn nên lưu ý, công thức này vẫn chưa hoàn chỉnh. Bởi vì các hệ số nhị thức <span class="math inline">\(\binom{n}{j}\)</span> chứa trong nó, ngoài hai tính chất <a class="quarto-xref" href="#eq-tinh-he-so-nhi-thuc-theo-chieu-doc">Phương trình 2</a> và <a class="quarto-xref" href="#eq-tinh-doi-xung">Phương trình 3</a>, vẫn chưa có một công thức tường minh để tính toán chúng. Cả hai công thức kia đều thể hiện tính chất truy hồi hoặc đối xứng của các hệ số nhị thức, nhưng không cung cấp một cách tính trực tiếp và rõ ràng các giá trị của chúng. Trong mục tiếp theo, chúng ta sẽ cố gắng giải quyết vấn đề này.</p>
 </section>
-<section id="sec-dang-dieu-hsnt" class="level2 page-columns page-full">
+<section class="level2 page-columns page-full" id="sec-dang-dieu-hsnt">
 <h2 class="anchored" data-anchor-id="sec-dang-dieu-hsnt">Dáng điệu <span class="math inline">\(\binom{n}{j}\)</span></h2>
-<p>Nhờ vào công thức <a href="#eq-tinh-he-so-nhi-thuc-theo-chieu-doc" class="quarto-xref">Phương trình&nbsp;2</a>, mình có thể tiếp tục mở rộng chân tháp tại <a href="#fig-thap-nhan-phan-phoi-den-n-bang-5" class="quarto-xref">Hình&nbsp;3</a>. Ví dụ, mình có thể lần lượt viết thêm các <span class="math inline">\(p_6\)</span>, <span class="math inline">\(p_7\)</span>, <span class="math inline">\(p_8\)</span> và <span class="math inline">\(p_9\)</span>. Để đơn giản, lần này mình chỉ viết các hệ số, kết quả được hiển thị tại <a href="#fig-thap-he-so-nhi-thuc-den-n-bang-9" class="quarto-xref">Hình&nbsp;4</a>. Thay thế các con số cụ thể bằng các kí hiệu, mình có được <a href="#fig-thap-he-so-nhi-thuc-dang-ki-hieu-den-n-bang-9" class="quarto-xref">Hình&nbsp;5</a>, trong đó các kí hiệu giúp dễ dàng theo dõi các qui luật hình thành tháp mà đôi khi các con số cụ thể chưa thể hiện được.</p>
+<p>Nhờ vào công thức <a class="quarto-xref" href="#eq-tinh-he-so-nhi-thuc-theo-chieu-doc">Phương trình 2</a>, mình có thể tiếp tục mở rộng chân tháp tại <a class="quarto-xref" href="#fig-thap-nhan-phan-phoi-den-n-bang-5">Hình 3</a>. Ví dụ, mình có thể lần lượt viết thêm các <span class="math inline">\(p_6\)</span>, <span class="math inline">\(p_7\)</span>, <span class="math inline">\(p_8\)</span> và <span class="math inline">\(p_9\)</span>. Để đơn giản, lần này mình chỉ viết các hệ số, kết quả được hiển thị tại <a class="quarto-xref" href="#fig-thap-he-so-nhi-thuc-den-n-bang-9">Hình 4</a>. Thay thế các con số cụ thể bằng các kí hiệu, mình có được <a class="quarto-xref" href="#fig-thap-he-so-nhi-thuc-dang-ki-hieu-den-n-bang-9">Hình 5</a>, trong đó các kí hiệu giúp dễ dàng theo dõi các qui luật hình thành tháp mà đôi khi các con số cụ thể chưa thể hiện được.</p>
 <div class="column-screen-inset-shaded">
 <div class="quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div id="fig-thap-he-so-nhi-thuc-den-n-bang-9" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<div class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" id="fig-thap-he-so-nhi-thuc-den-n-bang-9">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-thap-he-so-nhi-thuc-den-n-bang-9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/thap_he_so_nhi_thuc_den_n_bang_9/thap_he_so_nhi_thuc_den_n_bang_9.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+<img class="img-fluid quarto-figure quarto-figure-center figure-img" src="figures/thap_he_so_nhi_thuc_den_n_bang_9/thap_he_so_nhi_thuc_den_n_bang_9.svg" style="width:100.0%"/>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-thap-he-so-nhi-thuc-den-n-bang-9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Hình&nbsp;4: Trong các văn bản toán học, tháp này thường được gọi là tam giác Pascal (Pát-can) <span class="citation" data-cites="edwards2019pascal">(<a href="#ref-edwards2019pascal" role="doc-biblioref">Edwards 2019</a>)</span>.
+Hình 4: Trong các văn bản toán học, tháp này thường được gọi là tam giác Pascal (Pát-can) <span class="citation" data-cites="edwards2019pascal">(<a href="#ref-edwards2019pascal" role="doc-biblioref">Edwards 2019</a>)</span>.
 </figcaption>
 </figure>
 </div>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div id="fig-thap-he-so-nhi-thuc-dang-ki-hieu-den-n-bang-9" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<div class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" id="fig-thap-he-so-nhi-thuc-dang-ki-hieu-den-n-bang-9">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-thap-he-so-nhi-thuc-dang-ki-hieu-den-n-bang-9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/thap_he_so_nhi_thuc_dang_ki_hieu_den_n_bang_9/thap_he_so_nhi_thuc_dang_ki_hieu_den_n_bang_9.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+<img class="img-fluid quarto-figure quarto-figure-center figure-img" src="figures/thap_he_so_nhi_thuc_dang_ki_hieu_den_n_bang_9/thap_he_so_nhi_thuc_dang_ki_hieu_den_n_bang_9.svg" style="width:100.0%"/>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-thap-he-so-nhi-thuc-dang-ki-hieu-den-n-bang-9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Hình&nbsp;5: Tháp hệ số nhị thức dạng kí hiệu.
+Hình 5: Tháp hệ số nhị thức dạng kí hiệu.
 </figcaption>
 </figure>
 </div>
@@ -608,9 +312,9 @@ Hình&nbsp;5: Tháp hệ số nhị thức dạng kí hiệu.
 </div>
 </div>
 </div>
-<p>Tháp tại <a href="#fig-thap-he-so-nhi-thuc-den-n-bang-9" class="quarto-xref">Hình&nbsp;4</a> còn có thể mở rộng vô hạn về phía đáy chỉ bằng cách sử dụng phép cộng để viết tiếp các <span class="math inline">\(p_{10}\)</span>, <span class="math inline">\(p_{11}\)</span>, vân vân. Tuy nhiên, khi <span class="math inline">\(n\)</span> tăng lên, khối lượng cần ghi chú ngày càng lớn, điều này bộc lộ hạn chế khi muốn viết một <span class="math inline">\(p_n\)</span> với <span class="math inline">\(n\)</span> lớn. Như đã thấy, mình cần viết từ <span class="math inline">\(p_0\)</span> đến <span class="math inline">\(p_8\)</span> trước khi có thể viết <span class="math inline">\(p_9\)</span>, và tương tự, cần viết từ <span class="math inline">\(p_0\)</span> đến <span class="math inline">\(p_{n-1}\)</span> trước khi viết <span class="math inline">\(p_n\)</span>. Về mặt lý thuyết, điều này có thể thực hiện được, nhưng trong thực tế, công việc trở nên quá nhàm chán, mặc dù chỉ đơn giản là phép cộng và ghi chú.</p>
+<p>Tháp tại <a class="quarto-xref" href="#fig-thap-he-so-nhi-thuc-den-n-bang-9">Hình 4</a> còn có thể mở rộng vô hạn về phía đáy chỉ bằng cách sử dụng phép cộng để viết tiếp các <span class="math inline">\(p_{10}\)</span>, <span class="math inline">\(p_{11}\)</span>, vân vân. Tuy nhiên, khi <span class="math inline">\(n\)</span> tăng lên, khối lượng cần ghi chú ngày càng lớn, điều này bộc lộ hạn chế khi muốn viết một <span class="math inline">\(p_n\)</span> với <span class="math inline">\(n\)</span> lớn. Như đã thấy, mình cần viết từ <span class="math inline">\(p_0\)</span> đến <span class="math inline">\(p_8\)</span> trước khi có thể viết <span class="math inline">\(p_9\)</span>, và tương tự, cần viết từ <span class="math inline">\(p_0\)</span> đến <span class="math inline">\(p_{n-1}\)</span> trước khi viết <span class="math inline">\(p_n\)</span>. Về mặt lý thuyết, điều này có thể thực hiện được, nhưng trong thực tế, công việc trở nên quá nhàm chán, mặc dù chỉ đơn giản là phép cộng và ghi chú.</p>
 <p>Chưa hoàn hảo chưa ngừng cải tiến. mình tự hỏi liệu có cách nào để viết trực tiếp <span class="math inline">\(p_n\)</span> hay không? Cụ thể hơn, liệu có tồn tại công thức tính <span class="math inline">\(\binom{n}{j}\)</span> thông qua <span class="math inline">\(\binom{n}{j-1}\)</span> hay không?</p>
-<p>Mình đã quan sát dãy hệ số của <span class="math inline">\(p_5\)</span> bao gồm <span class="math inline">\(\binom{5}{0}=1\)</span>, <span class="math inline">\(\binom{5}{1}=5\)</span>, <span class="math inline">\(\binom{5}{2}=10\)</span>, <span class="math inline">\(\binom{5}{3}=10\)</span>, <span class="math inline">\(\binom{5}{4}=5\)</span>, <span class="math inline">\(\binom{5}{5}=1\)</span>. Lấy các hệ số này nhân với các số mũ tương ứng của <span class="math inline">\(x\)</span>, sẽ thu được kết quả như ở cột bên trái dưới đây. Mặt khác, theo công thức <a href="#eq-tinh-doi-xung" class="quarto-xref">Phương trình&nbsp;3</a>, từ cột bên trái, mình cũng viết được cột bên phải.</p>
+<p>Mình đã quan sát dãy hệ số của <span class="math inline">\(p_5\)</span> bao gồm <span class="math inline">\(\binom{5}{0}=1\)</span>, <span class="math inline">\(\binom{5}{1}=5\)</span>, <span class="math inline">\(\binom{5}{2}=10\)</span>, <span class="math inline">\(\binom{5}{3}=10\)</span>, <span class="math inline">\(\binom{5}{4}=5\)</span>, <span class="math inline">\(\binom{5}{5}=1\)</span>. Lấy các hệ số này nhân với các số mũ tương ứng của <span class="math inline">\(x\)</span>, sẽ thu được kết quả như ở cột bên trái dưới đây. Mặt khác, theo công thức <a class="quarto-xref" href="#eq-tinh-doi-xung">Phương trình 3</a>, từ cột bên trái, mình cũng viết được cột bên phải.</p>
 <p><span class="math display">\[
 \begin{aligned}
     0\cdot\binom{5}{0}&amp;=0 &amp;\qquad (5-5)\cdot\binom{5}{5}&amp;=0 \\
@@ -639,8 +343,8 @@ Hình&nbsp;5: Tháp hệ số nhị thức dạng kí hiệu.
 \tag{4}\]</span></span></p>
 </div>
 </div>
-<p>Cơ sở qui nạp là bất kì trường hợp nào được liệt kê trong tháp hệ số ở <a href="#fig-thap-he-so-nhi-thuc-den-n-bang-9" class="quarto-xref">Hình&nbsp;4</a>, cũng như trường hợp vừa xét qua ở trên, các hệ số của <span class="math inline">\(p_5\)</span>.</p>
-<p>Sử dụng công thức <a href="#eq-tinh-he-so-nhi-thuc-theo-chieu-doc" class="quarto-xref">Phương trình&nbsp;2</a> kết hợp với giả thiết qui nạp là công thức <a href="#eq-tinh-he-so-nhi-thuc-theo-chieu-ngang" class="quarto-xref">Phương trình&nbsp;4</a> để có hai phép biến đổi</p>
+<p>Cơ sở qui nạp là bất kì trường hợp nào được liệt kê trong tháp hệ số ở <a class="quarto-xref" href="#fig-thap-he-so-nhi-thuc-den-n-bang-9">Hình 4</a>, cũng như trường hợp vừa xét qua ở trên, các hệ số của <span class="math inline">\(p_5\)</span>.</p>
+<p>Sử dụng công thức <a class="quarto-xref" href="#eq-tinh-he-so-nhi-thuc-theo-chieu-doc">Phương trình 2</a> kết hợp với giả thiết qui nạp là công thức <a class="quarto-xref" href="#eq-tinh-he-so-nhi-thuc-theo-chieu-ngang">Phương trình 4</a> để có hai phép biến đổi</p>
 <p><span class="math display">\[
 \begin{aligned}
     \binom{n+1}{j}
@@ -662,7 +366,7 @@ Hình&nbsp;5: Tháp hệ số nhị thức dạng kí hiệu.
 <p><span class="math display">\[
     j\binom{n+1}{j} = (n-j+2)\binom{n+1}{j-1}.\square
 \]</span></p>
-<p>Để xây dựng tháp hệ số như tại <a href="#fig-thap-he-so-nhi-thuc-den-n-bang-9" class="quarto-xref">Hình&nbsp;4</a>, công thức <a href="#eq-tinh-he-so-nhi-thuc-theo-chieu-doc" class="quarto-xref">Phương trình&nbsp;2</a> cho phép mình tiến hành theo chiều dọc và công thức <a href="#eq-tinh-he-so-nhi-thuc-theo-chieu-ngang" class="quarto-xref">Phương trình&nbsp;4</a> cho phép mình tiến hành theo chiều ngang. Nương theo chiều hướng suy luận như thế, một câu hỏi hợp lý phát sinh là liệu có thể tiến hành theo các đường chéo được hay không? Diễn đạt toán học cho câu hỏi này là liệu có thể tính được <span class="math inline">\(\binom{n}{j}\)</span> hoặc thông qua <span class="math inline">\(\binom{n-1}{j-1}\)</span> - đường chéo hướng từ trái sang phải, hoặc thông qua <span class="math inline">\(\binom{n-1}{j}\)</span> - đường chéo còn lại, hay không?</p>
+<p>Để xây dựng tháp hệ số như tại <a class="quarto-xref" href="#fig-thap-he-so-nhi-thuc-den-n-bang-9">Hình 4</a>, công thức <a class="quarto-xref" href="#eq-tinh-he-so-nhi-thuc-theo-chieu-doc">Phương trình 2</a> cho phép mình tiến hành theo chiều dọc và công thức <a class="quarto-xref" href="#eq-tinh-he-so-nhi-thuc-theo-chieu-ngang">Phương trình 4</a> cho phép mình tiến hành theo chiều ngang. Nương theo chiều hướng suy luận như thế, một câu hỏi hợp lý phát sinh là liệu có thể tiến hành theo các đường chéo được hay không? Diễn đạt toán học cho câu hỏi này là liệu có thể tính được <span class="math inline">\(\binom{n}{j}\)</span> hoặc thông qua <span class="math inline">\(\binom{n-1}{j-1}\)</span> - đường chéo hướng từ trái sang phải, hoặc thông qua <span class="math inline">\(\binom{n-1}{j}\)</span> - đường chéo còn lại, hay không?</p>
 <p>Câu trả lời là có thể, bạn hãy xem hai phép biến đổi dưới đây. Với <span class="math inline">\(1\leq j\leq n-1\)</span>, mình có</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -706,14 +410,14 @@ Mở rộng
 Lưu ý
 </summary>
 <div class="zo-block-body">
-<p>Bạn và mình phải cùng lưu ý điểm này. Cách nói chiều dọc, chiều ngang, đường chéo trái và đường chéo phải chỉ là tương đối, vì tam giác Pascal tại <a href="#fig-thap-he-so-nhi-thuc-den-n-bang-9" class="quarto-xref">Hình&nbsp;4</a> không phải là cách trình bày duy nhất, xem <a href="#fig-thap-he-so-nhi-thuc-dang-tam-giac-vuong-den-n-bang-9" class="quarto-xref">Hình&nbsp;6</a>, thậm chí ngay cả Pascal cũng không viết như thế <span class="citation" data-cites="edwards2019pascal">(<a href="#ref-edwards2019pascal" role="doc-biblioref">Edwards 2019</a>)</span>. Do đó, mấy chữ mở rộng ý tưởng ở đoạn trước là quan trọng, nó được hiểu là cần có sự linh hoạt trong cách trình bày và sự tương đồng giữa các hình thức diễn đạt, tương tự như cách chúng ta xem xét điểm trong không gian nhiều chiều dựa trên khái niệm điểm trong không gian ba chiều và điểm trên mặt phẳng hai chiều.</p>
-<div id="fig-thap-he-so-nhi-thuc-dang-tam-giac-vuong-den-n-bang-9" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<p>Bạn và mình phải cùng lưu ý điểm này. Cách nói chiều dọc, chiều ngang, đường chéo trái và đường chéo phải chỉ là tương đối, vì tam giác Pascal tại <a class="quarto-xref" href="#fig-thap-he-so-nhi-thuc-den-n-bang-9">Hình 4</a> không phải là cách trình bày duy nhất, xem <a class="quarto-xref" href="#fig-thap-he-so-nhi-thuc-dang-tam-giac-vuong-den-n-bang-9">Hình 6</a>, thậm chí ngay cả Pascal cũng không viết như thế <span class="citation" data-cites="edwards2019pascal">(<a href="#ref-edwards2019pascal" role="doc-biblioref">Edwards 2019</a>)</span>. Do đó, mấy chữ mở rộng ý tưởng ở đoạn trước là quan trọng, nó được hiểu là cần có sự linh hoạt trong cách trình bày và sự tương đồng giữa các hình thức diễn đạt, tương tự như cách chúng ta xem xét điểm trong không gian nhiều chiều dựa trên khái niệm điểm trong không gian ba chiều và điểm trên mặt phẳng hai chiều.</p>
+<div class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" id="fig-thap-he-so-nhi-thuc-dang-tam-giac-vuong-den-n-bang-9">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-thap-he-so-nhi-thuc-dang-tam-giac-vuong-den-n-bang-9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/thap_he_so_nhi_thuc_dang_tam_giac_vuong_den_n_bang_9/thap_he_so_nhi_thuc_dang_tam_giac_vuong_den_n_bang_9.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+<img class="img-fluid quarto-figure quarto-figure-center figure-img" src="figures/thap_he_so_nhi_thuc_dang_tam_giac_vuong_den_n_bang_9/thap_he_so_nhi_thuc_dang_tam_giac_vuong_den_n_bang_9.svg" style="width:100.0%"/>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-thap-he-so-nhi-thuc-dang-tam-giac-vuong-den-n-bang-9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Hình&nbsp;6: Một cách viết khác của tam giác Pascal.
+Hình 6: Một cách viết khác của tam giác Pascal.
 </figcaption>
 </figure>
 </div>
@@ -721,7 +425,7 @@ Hình&nbsp;6: Một cách viết khác của tam giác Pascal.
 </details>
 <p>Quay trở lại với vấn đề đang cần giải quyết, mình tiếp tục đặt ra câu hỏi sâu hơn, có một công thức tổng quát để tính <span class="math inline">\(\binom{n}{j}\)</span> chỉ phụ thuộc vào <span class="math inline">\(n\)</span> và <span class="math inline">\(j\)</span> mà không cần dựa vào các hệ số khác hay không?</p>
 <p>Câu hỏi này quan trọng bởi nếu có một công thức tổng quát như vậy, mình có thể tính trực tiếp các hệ số nhị thức mà không cần sử dụng các hệ số nhị thức khác làm trung gian. Điều này sẽ giúp tiết kiệm thời gian và công sức, đặc biệt là khi làm việc với các hệ số nhị thức lớn. Hơn nữa, điều quan trọng là một công thức như vậy sẽ cung cấp một cái nhìn sâu sắc hơn về bản chất của các hệ số nhị thức và mối quan hệ giữa chúng với <span class="math inline">\(n\)</span> và <span class="math inline">\(j\)</span>.</p>
-<p>Căn cứ vào công <a href="#eq-tinh-he-so-nhi-thuc-theo-duong-cheo-trai" class="quarto-xref">Phương trình&nbsp;5</a>, xét phép biến đổi</p>
+<p>Căn cứ vào công <a class="quarto-xref" href="#eq-tinh-he-so-nhi-thuc-theo-duong-cheo-trai">Phương trình 5</a>, xét phép biến đổi</p>
 <p><span class="math display">\[
 \begin{aligned}
     \binom{n}{j}
@@ -731,12 +435,12 @@ Hình&nbsp;6: Một cách viết khác của tam giác Pascal.
         &amp;= \frac{n(n-1)\cdots (n-j+1)}{j(j-1)\cdots 1}.
 \end{aligned}
 \]</span></p>
-<p>Với các công thức <a href="#eq-tinh-he-so-nhi-thuc-theo-chieu-doc" class="quarto-xref">Phương trình&nbsp;2</a>, <a href="#eq-tinh-he-so-nhi-thuc-theo-chieu-ngang" class="quarto-xref">Phương trình&nbsp;4</a>, <a href="#eq-tinh-he-so-nhi-thuc-theo-duong-cheo-trai" class="quarto-xref">Phương trình&nbsp;5</a> và <a href="#eq-tinh-he-so-nhi-thuc-theo-duong-cheo-phai" class="quarto-xref">Phương trình&nbsp;6</a>, mình có thể tính một hệ số nhị thức thông qua các hệ số nhị thức khác ở xung quanh. Nhưng với công thức vừa tìm được, mình có thể tính trực tiếp một hệ số nhị thức chỉ cần biết vị trí của nó trong tháp ở <a href="#fig-thap-he-so-nhi-thuc-dang-ki-hieu-den-n-bang-9" class="quarto-xref">Hình&nbsp;5</a>. Nói cách khác là bây giờ mình đã có thể tính được hệ số của bất kì <span class="math inline">\(x^j\)</span> với <span class="math inline">\(0\leq j \leq n\)</span> khi khai triển <span class="math inline">\((1+x)^n\)</span> với <span class="math inline">\(n\)</span> tùy ý. Ví dụ, hệ số của <span class="math inline">\(x^6\)</span> khi khai triển <span class="math inline">\((1+x)^9\)</span> là</p>
+<p>Với các công thức <a class="quarto-xref" href="#eq-tinh-he-so-nhi-thuc-theo-chieu-doc">Phương trình 2</a>, <a class="quarto-xref" href="#eq-tinh-he-so-nhi-thuc-theo-chieu-ngang">Phương trình 4</a>, <a class="quarto-xref" href="#eq-tinh-he-so-nhi-thuc-theo-duong-cheo-trai">Phương trình 5</a> và <a class="quarto-xref" href="#eq-tinh-he-so-nhi-thuc-theo-duong-cheo-phai">Phương trình 6</a>, mình có thể tính một hệ số nhị thức thông qua các hệ số nhị thức khác ở xung quanh. Nhưng với công thức vừa tìm được, mình có thể tính trực tiếp một hệ số nhị thức chỉ cần biết vị trí của nó trong tháp ở <a class="quarto-xref" href="#fig-thap-he-so-nhi-thuc-dang-ki-hieu-den-n-bang-9">Hình 5</a>. Nói cách khác là bây giờ mình đã có thể tính được hệ số của bất kì <span class="math inline">\(x^j\)</span> với <span class="math inline">\(0\leq j \leq n\)</span> khi khai triển <span class="math inline">\((1+x)^n\)</span> với <span class="math inline">\(n\)</span> tùy ý. Ví dụ, hệ số của <span class="math inline">\(x^6\)</span> khi khai triển <span class="math inline">\((1+x)^9\)</span> là</p>
 <p><span class="math display">\[
     \binom{9}{6}
         =\frac{9\cdot 8\cdot 7\cdot 6\cdot 5 \cdot 4}{6\cdot 5\cdot 4\cdot 3\cdot 2\cdot 1}=84.
 \]</span></p>
-<p>Hãy đối chiếu kết quả này với con số tại vị trí thứ bảy thuộc dòng thứ mười trong tháp ở <a href="#fig-thap-he-so-nhi-thuc-den-n-bang-9" class="quarto-xref">Hình&nbsp;4</a> để xác nhận kết quả.</p>
+<p>Hãy đối chiếu kết quả này với con số tại vị trí thứ bảy thuộc dòng thứ mười trong tháp ở <a class="quarto-xref" href="#fig-thap-he-so-nhi-thuc-den-n-bang-9">Hình 4</a> để xác nhận kết quả.</p>
 <p>Định nghĩa <span class="math inline">\(0!=1\)</span> và <span class="math inline">\(n!=n\cdot (n-1)\cdots 1\)</span>. Gọi vế trái của mỗi đẳng thức lần lượt là <em><span class="math inline">\(0\)</span> giai thừa </em> và <em><span class="math inline">\(n\)</span> giai thừa</em>. Công thức tính hệ số nhị thức vừa tìm được ở trên viết theo định nghĩa này có dạng</p>
 <div class="zo-block zo-block-red">
 <div class="zo-block-body">
@@ -747,7 +451,7 @@ Hình&nbsp;6: Một cách viết khác của tam giác Pascal.
 </div>
 </div>
 <p>Định nghĩa <span class="math inline">\(0!=1\)</span> là hợp lý, vì nó biểu diễn được hai trường hợp đặc biệt là <span class="math inline">\(\binom{n}{0}=\frac{n!}{0!(n-0)!}=\frac{n!}{0!n!}=1\)</span> và <span class="math inline">\(\binom{n}{n}=\frac{n!}{n!(n-n)!}=\frac{n!}{n!0!}=1\)</span>.</p>
-<p>Công thức <a href="#eq-tinh-he-so-nhi-thuc" class="quarto-xref">Phương trình&nbsp;7</a> là một bất ngờ vì nó cho thấy rằng các hệ số nhị thức thực sự liên quan đến một công thức có ý nghĩa quan trọng trong lý thuyết tổ hợp. Cụ thể, công thức này còn được biết đến khi cần đếm số tập con <span class="math inline">\(j\)</span> phần tử của tập <span class="math inline">\(n\)</span> phần tử, hay số cách chọn <span class="math inline">\(j\)</span> phần tử không kể thứ tự từ <span class="math inline">\(n\)</span> phần tử. Do đó mình có thể gọi <span class="math inline">\(\binom{n}{j}\)</span> là <em><span class="math inline">\(n\)</span> chọn <span class="math inline">\(j\)</span></em> hay số <em>tổ hợp</em> chập <span class="math inline">\(j\)</span> của <span class="math inline">\(n\)</span>. Vì sao lại có mối liên hệ này giữa hệ số nhị thức và số tổ hợp?</p>
+<p>Công thức <a class="quarto-xref" href="#eq-tinh-he-so-nhi-thuc">Phương trình 7</a> là một bất ngờ vì nó cho thấy rằng các hệ số nhị thức thực sự liên quan đến một công thức có ý nghĩa quan trọng trong lý thuyết tổ hợp. Cụ thể, công thức này còn được biết đến khi cần đếm số tập con <span class="math inline">\(j\)</span> phần tử của tập <span class="math inline">\(n\)</span> phần tử, hay số cách chọn <span class="math inline">\(j\)</span> phần tử không kể thứ tự từ <span class="math inline">\(n\)</span> phần tử. Do đó mình có thể gọi <span class="math inline">\(\binom{n}{j}\)</span> là <em><span class="math inline">\(n\)</span> chọn <span class="math inline">\(j\)</span></em> hay số <em>tổ hợp</em> chập <span class="math inline">\(j\)</span> của <span class="math inline">\(n\)</span>. Vì sao lại có mối liên hệ này giữa hệ số nhị thức và số tổ hợp?</p>
 <p>Ví dụ, trong khai triển <span class="math inline">\((1+x)^3=\binom{3}{0}+\binom{3}{1}x+\binom{3}{2}x^2+\binom{3}{3}x^3\)</span>, hệ số <span class="math inline">\(\binom{3}{2}\)</span> chính là số lượng <span class="math inline">\(x^2\)</span> có trong tích <span class="math inline">\((1+x)(1+x)(1+x)\)</span>. Mặt khác, nó cũng có thể được hiểu là số cách chọn hai phần tử <span class="math inline">\(x\)</span> từ ba phần tử là các thừa số ở vế trái để viết một số hạng là tích ba thừa số ở vế phải, bao gồm hai thừa số <span class="math inline">\(x\)</span> và một thừa số <span class="math inline">\(1\)</span>. Điều này thể hiện qua cách viết khai triển chưa rút gọn của <span class="math inline">\((1+x)^3\)</span> như sau</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -760,7 +464,7 @@ Hình&nbsp;6: Một cách viết khác của tam giác Pascal.
 \underbrace{(1+x)(1+x)\cdots(1+x)}_{\text{có $n$ thừa số}}.
 \]</span></p>
 </section>
-<section id="sec-dinh-ly-nhi-thuc" class="level2">
+<section class="level2" id="sec-dinh-ly-nhi-thuc">
 <h2 class="anchored" data-anchor-id="sec-dinh-ly-nhi-thuc">Định lý nhị thức</h2>
 <p>Giờ đây bạn và mình đã có đủ chất liệu để phát biểu định lý nhị thức, tổng hợp lại những kiến thức đã phát hiện được trong quá trình khai triển lũy thừa <span class="math inline">\((1+x)^n\)</span> đã tiến hành.</p>
 <div class="zo-block zo-block-red">
@@ -795,7 +499,7 @@ Hình&nbsp;6: Một cách viết khác của tam giác Pascal.
 \]</span></p>
 </div>
 </div>
-<p>Như đã đề cập ở <a href="#sec-dan-nhap" class="quarto-xref">Mục&nbsp;1</a>, nếu <span class="math inline">\(x\ne 0\)</span>, mình có thể khai triển lũy thừa <span class="math inline">\((x+y)^n\)</span> bằng cách áp dụng dạng khai triển của <span class="math inline">\((1+x)^n\)</span> như sau</p>
+<p>Như đã đề cập ở <a class="quarto-xref" href="#sec-dan-nhap">Mục 1</a>, nếu <span class="math inline">\(x\ne 0\)</span>, mình có thể khai triển lũy thừa <span class="math inline">\((x+y)^n\)</span> bằng cách áp dụng dạng khai triển của <span class="math inline">\((1+x)^n\)</span> như sau</p>
 <p><span class="math display">\[
 \begin{aligned}
     (x+y)^n
@@ -814,44 +518,37 @@ Hình&nbsp;6: Một cách viết khác của tam giác Pascal.
 </div>
 </div>
 </section>
-<section id="bài-tập" class="level2">
+<section class="level2" id="bài-tập">
 <h2 class="anchored" data-anchor-id="bài-tập">Bài tập</h2>
-<div id="exr-1" class="theorem exercise">
+<div class="theorem exercise" id="exr-1">
 <p><span class="theorem-title"><strong>Bài tập 1</strong></span> Bạn có thể viết tiếp số hạng chứa <span class="math inline">\(x^4\)</span> của vế phải không?</p>
 </div>
-<div id="exr-2" class="theorem exercise">
+<div class="theorem exercise" id="exr-2">
 <p><span class="theorem-title"><strong>Bài tập 2</strong></span> Một tập hợp có <span class="math inline">\(n\)</span> phần tử thì có bao nhiêu tập con, kể cả tập rỗng và chính nó?</p>
 </div>
-<div id="exr-3" class="theorem exercise">
+<div class="theorem exercise" id="exr-3">
 <p><span class="theorem-title"><strong>Bài tập 3</strong></span> Bạn hãy chứng minh lại các đẳng thức trên bằng công thức tính hệ số nhị thức mới tìm được.</p>
 </div>
-<div id="exr-4" class="theorem exercise">
+<div class="theorem exercise" id="exr-4">
 <p><span class="theorem-title"><strong>Bài tập 4</strong></span> Chứng minh</p>
 <p><span class="math display">\[
     \binom{2n}{0} -\binom{2n}{2} +\binom{2n}{4}-\cdots+(-1)^{n}\binom{2n}{2n}=2^n\cos{\frac{n\pi}{2}}.
 \]</span></p>
 <p>Sự hiện diện của <span class="math inline">\(\cos{\frac{n\pi}{2}}\)</span> trong đẳng thức này gợi lên trong bạn những suy nghĩ gì?</p>
 </div>
-<div id="exr-5" class="theorem exercise">
+<div class="theorem exercise" id="exr-5">
 <p><span class="theorem-title"><strong>Bài tập 5</strong></span> Cho <span class="math inline">\(n\)</span> là số nguyên không âm, chứng minh rằng khi <span class="math inline">\(n\)</span> tăng vô hạn, <span class="math inline">\(\sum_{j=0}^n\frac{1}{j!}\)</span> và <span class="math inline">\(\left(1+\frac{1}{n}\right)^n\)</span> cùng hội tụ về một giới hạn. Được biết giới hạn đó chính là số <span class="math inline">\(\operatorname{e}=2,718\ldots\)</span>.</p>
 </div>
-
-
-<div class="zo-pdf-download">
-<p><a href="diu_dang_va_gai_goc.pdf" class="zo-pdf-download__link" download="" aria-label="Tải PDF" title="Tải bản PDF"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Tải PDF</a></p>
-</div>
-
 </section>
-
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Tài liệu tham khảo</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-edwards2019pascal" class="csl-entry" role="listitem">
+<div class="default" id="quarto-appendix"><section class="quarto-appendix-contents" id="quarto-bibliography" role="doc-bibliography"><h2 class="anchored quarto-appendix-heading">Tài liệu tham khảo</h2><div class="references csl-bib-body hanging-indent" id="refs" role="list">
+<div class="csl-entry" id="ref-edwards2019pascal" role="listitem">
 Edwards, A. W. F. 2019. <em>Pascal’s Arithmetical Triangle: The Story of a Mathematical Idea</em>. Dover edition. Dover Publications, Inc.
 </div>
 </div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Trích dẫn</h2><div><div class="quarto-appendix-secondary-label">Trích dẫn BibTeX:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{zo_math2026,
   author = {{ZO Math}},
   publisher = {ZO Math},
   title = {Dịu dàng và gai góc},
-  date = {2026-09-03},
+  date = {2026-11-20},
   url = {https://zomath.vn/content/kien_tao/diu_dang_va_gai_goc/diu_dang_va_gai_goc.html},
   langid = {vi},
   abstract = {Bài viết đi sâu vào từng chi tiết của quá trình khai triển
@@ -867,413 +564,60 @@ Edwards, A. W. F. 2019. <em>Pascal’s Arithmetical Triangle: The Story of a Mat
     hợp lý và sáng tạo trong nghiên cứu, từ khi phát hiện đến khi hoàn
     thiện một vấn đề toán học.}
 }
-</code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">Để ghi rõ nguồn, vui lòng trích dẫn ấn phẩm này như sau:</div><div id="ref-zo_math2026" class="csl-entry quarto-appendix-citeas" role="listitem">
-ZO Math. 2026. <span>“Dịu dàng và gai góc.”</span> ZO Math, September 3.
+</code><button aria-label="Sao chép" class="code-copy-button" data-tip="Sao chép" type="button"><svg aria-hidden="true" height="18" viewBox="0 0 24 24" width="18">
+<rect height="13" rx="2" width="12" x="8" y="8"></rect><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2"></path></svg><svg aria-hidden="true" class="done" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"></path></svg></button></pre><div class="quarto-appendix-secondary-label">Để ghi rõ nguồn, vui lòng trích dẫn ấn phẩm này như sau:</div><div class="csl-entry quarto-appendix-citeas" id="ref-zo_math2026" role="listitem">
+ZO Math. 2026. <span>“Dịu dàng và gai góc.”</span> ZO Math, November 20.
 <a href="https://zomath.vn/content/kien_tao/diu_dang_va_gai_goc/diu_dang_va_gai_goc.html">https://zomath.vn/content/kien_tao/diu_dang_va_gai_goc/diu_dang_va_gai_goc.html</a>.
-</div></div></section></div></main> <!-- /main -->
-<!-- Overlay để click ra ngoài và đóng sidebar -->
-
-<div class="sidebar-overlay" aria-hidden="true"></div>
-
-
-
-<script>
-
-  document.addEventListener("DOMContentLoaded", function () {
-
-    const body = document.body;
-
-
-
-    // Đảm bảo chỉ có 1 overlay trong DOM
-
-    let overlay = document.querySelector(".sidebar-overlay");
-
-    if (!overlay) {
-
-      overlay = document.createElement("div");
-
-      overlay.className = "sidebar-overlay";
-
-      body.appendChild(overlay);
-
-    } else {
-
-      // xóa overlay dư thừa nếu có
-
-      const all = document.querySelectorAll(".sidebar-overlay");
-
-      for (let i = 1; i < all.length; i++) all[i].remove();
-
-    }
-
-
-
-    // Sidebar (ưu tiên #quarto-sidebar); nếu dùng lớp khác, thêm vào đây
-
-    const sidebar = document.getElementById("quarto-sidebar");
-
-    if (!sidebar) return;
-
-
-
-    const toggles = Array.from(document.querySelectorAll(".quarto-btn-toggle, #quarto-header .quarto-btn-toggle"));
-
-
-
-    // Gỡ data-bs-* để Bootstrap không tự toggle song song
-
-    toggles.forEach(btn => {
-
-      if (btn.hasAttribute("data-bs-toggle")) btn.removeAttribute("data-bs-toggle");
-
-      if (btn.hasAttribute("data-bs-target")) btn.removeAttribute("data-bs-target");
-
-    });
-
-
-
-    const isOpen = () => sidebar.classList.contains("show");
-
-
-
-    function openSidebar() {
-
-      sidebar.classList.add("show");
-
-      overlay.classList.add("active");
-
-      overlay.style.display = "block";
-
-      body.classList.add("sidebar-open");
-
-      toggles.forEach(btn => btn.setAttribute("aria-expanded", "true"));
-
-    }
-
-
-
-    function closeSidebar() {
-
-      sidebar.classList.remove("show");
-
-      // tắt overlay ngay để không "kẹt xám"
-
-      overlay.classList.remove("active");
-
-      overlay.style.display = "none";
-
-      body.classList.remove("sidebar-open");
-
-      toggles.forEach(btn => btn.setAttribute("aria-expanded", "false"));
-
-    }
-
-
-
-    function toggleSidebar(e) {
-
-      if (e) { e.preventDefault(); e.stopImmediatePropagation(); }
-
-      if (isOpen()) closeSidebar(); else openSidebar();
-
-    }
-
-
-
-    // Bắt click toggle (capture để chạy trước handler khác)
-
-    toggles.forEach(btn => {
-
-      btn.addEventListener("click", toggleSidebar, { capture: true });
-
-    });
-
-
-
-    // Click overlay -> luôn đóng
-
-    overlay.addEventListener("click", function (e) {
-
-      e.preventDefault();
-
-      e.stopImmediatePropagation();
-
-      if (isOpen()) closeSidebar();
-
-    }, { capture: true });
-
-
-
-    // ESC -> đóng
-
-    document.addEventListener("keydown", (e) => {
-
-      if (e.key === "Escape" && isOpen()) closeSidebar();
-
-    });
-
-
-
-    // Đồng bộ ban đầu
-
-    if (isOpen()) {
-
-      overlay.classList.add("active");
-
-      overlay.style.display = "block";
-
-      body.classList.add("sidebar-open");
-
-    } else {
-
-      overlay.classList.remove("active");
-
-      overlay.style.display = "none";
-
-      body.classList.remove("sidebar-open");
-
-    }
-
-  });
-
-</script>
-
-
-
-<!-- nav#TOC -->
-
-
-
-<script>
-
-  document.addEventListener("DOMContentLoaded", function () {
-
-    const body = document.body;
-
-
-
-    // Lấy TOC Quarto (1 trong 3 biến thể)
-
-    const rawToc =
-
-      document.querySelector("nav#TOC") ||
-
-      document.querySelector(".quarto-toc") ||
-
-      document.querySelector(".toc");
-
-
-
-    // Vùng breadcrumb/secondary nav để gắn nút & panel
-
-    const secNav = document.querySelector("#quarto-header .quarto-secondary-nav");
-
-    const secContainer = secNav?.querySelector(".container-fluid") || secNav;
-
-
-
-    // Nếu trang không có TOC thật thì không tạo nút TOC.
-
-    let tocBtn = secNav?.querySelector(".toc-toggle-btn");
-
-    if (!rawToc) {
-
-      tocBtn?.closest(".toc-toggle-holder")?.remove();
-
-      return;
-
-    }
-
-
-
-    // ----- Tạo nút TOC: CHỈ ICON, KHÔNG CHỮ
-
-    if (secContainer && !tocBtn) {
-
-      tocBtn = document.createElement("button");
-
-      tocBtn.type = "button";
-
-      tocBtn.className = "toc-toggle-btn only-icon";
-
-      tocBtn.setAttribute("aria-expanded", "false");
-
-      tocBtn.setAttribute("aria-label", "Trên trang này");
-
-      // Inline SVG (không phụ thuộc data-URI/CSP), nét rõ, dùng currentColor
-
-      tocBtn.innerHTML = `
-
-      <svg class="toc-icon" xmlns="http://www.w3.org/2000/svg"
-
-           width="24" height="24" viewBox="0 0 24 24" fill="none"
-
-           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-
-           aria-hidden="true" focusable="false">
-
-        <path d="M10 6h10M10 12h10M10 18h10"></path>
-
-        <circle cx="5" cy="6" r="1.15" fill="currentColor"></circle>
-
-        <circle cx="5" cy="12" r="1.15" fill="currentColor"></circle>
-
-        <circle cx="5" cy="18" r="1.15" fill="currentColor"></circle>
-
-      </svg>
-
-    `;
-
-      const holder = document.createElement("div");
-
-      holder.className = "toc-toggle-holder";
-
-      holder.style.marginLeft = "auto";
-
-      holder.appendChild(tocBtn);
-
-      secContainer.appendChild(holder);
-
-    }
-
-
-
-    // ----- Chuẩn hoá panel TOC
-
-    let tocEl = null;
-
-    if (rawToc && secNav) {
-
-      tocEl = rawToc;
-
-      tocEl.classList.add("q-toc");
-
-      // GIỮ id = "TOC" để ScrollSpy bắt đúng
-
-      tocEl.id = "TOC";
-
-      if (tocEl.parentElement !== secNav) secNav.appendChild(tocEl);
-
-      tocEl.setAttribute("role", "region");
-
-      tocEl.setAttribute("aria-label", "Trên trang này");
-
-      tocBtn?.setAttribute("aria-controls", tocEl.id);
-
-      const t = tocEl.querySelector(".toc-title, h2, h3");
-
-      if (t) t.classList.add("toc-title");
-
-
-
-      // Hiện các cấp mục lục đã được Quarto sinh ra theo toc-depth.
-
-      // Quarto/Bootstrap có thể gắn class "collapse" cho mục con, khiến ### bị ẩn.
-
-      tocEl.querySelectorAll("ul.collapse").forEach((ul) => {
-
-        ul.classList.remove("collapse");
-
-      });
-
-
-
-      // Khởi tạo/refresh ScrollSpy sau khi đã di chuyển TOC
-
-      initScrollSpy();
-
-    }
-
-
-
-    // ----- Toggle: chỉ bấm icon mới đóng/mở (KHÔNG close khi click ra ngoài)
-
-    function toggleTOC() {
-
-      if (!tocEl) return;
-
-      const open = tocEl.classList.toggle("is-open");
-
-      document.body.classList.toggle("toc-open", open);   // fallback cho CSS nếu cần
-
-      tocBtn?.setAttribute("aria-expanded", String(open));
-
-    }
-
-    tocBtn?.addEventListener("click", toggleTOC);
-
-
-
-    // Khi sidebar mở -> đóng TOC để tránh chồng chéo (giữ nguyên logic cũ)
-
-    const mo = new MutationObserver(() => {
-
-      if (body.classList.contains("sidebar-open")) {
-
-        tocEl?.classList.remove("is-open");
-
-        tocBtn?.setAttribute("aria-expanded", "false");
-
+</div></div></section></div></article>
+<div class="related"><a href="../index.html">Kiến tạo</a>
+<a href="../tien_thoai_nhip_nhang/tien_thoai_nhip_nhang.html">Tiến thoái nhịp nhàng →</a></div>
+</div></main>
+<footer><div class="wrap foot">
+<nav aria-label="Thông tin"><strong><a aria-label="Trang chủ ZO Math" href="../../../index.html">ZO Math</a></strong><a href="../../../content/about.html">Giới thiệu</a><a href="../../../content/triet_li_va_dinh_huong.html">Triết lí và định hướng</a><a href="../../../content/contact.html">Liên hệ</a></nav>
+<nav aria-label="Đồng hành"><strong>Đồng hành</strong><a href="../../../content/support/donate.html">Bảo trợ</a><a href="../../../content/shop/index.html">Shop</a></nav>
+<nav aria-label="Kênh chính thức"><strong>Theo dõi</strong><a href="https://www.facebook.com/profile.php?id=61591689772259">Facebook</a><a href="https://www.tiktok.com/@zo.math">TikTok</a><a href="https://www.youtube.com/@ZO-Math">YouTube</a></nav>
+<div class="return"><a aria-label="Đầu trang" href="#top" title="Đầu trang"><svg aria-hidden="true" height="24" viewBox="0 0 24 24" width="24"><path d="M12 21V4M5 11L12 4L19 11"></path></svg></a></div>
+</div></footer>
+<!-- Cloudflare Web Analytics: production hostnames only. -->
+<script id="zo-web-analytics" type="module">
+  const host = window.location.hostname;
+  const setting = {
+    "#zo-khong-tinh-luot-xem": true,
+    "#zo-tinh-luot-xem-lai": false,
+  };
+  const cookie = "zo_internal_view";
+  const excluded = () => document.cookie.split(";").some(
+    (entry) => entry.trim() === `${cookie}=1`
+  );
+
+  if (["zomath.vn", "www.zomath.vn"].includes(host)) {
+    const action = window.location.hash;
+    if (Object.hasOwn(setting, action)) {
+      const exclude = setting[action];
+      const question = exclude
+        ? "Không tính lượt xem từ trình duyệt này trên ZO Math?"
+        : "Tính lại lượt xem từ trình duyệt này trên ZO Math?";
+      if (window.confirm(question)) {
+        const maxAge = exclude ? 31536000 : 0;
+        document.cookie = `${cookie}=${exclude ? "1" : ""}; Domain=zomath.vn; Path=/; Max-Age=${maxAge}; Secure; SameSite=Lax`;
+        window.alert(excluded() !== exclude
+          ? "Không lưu được tùy chọn. Hãy kiểm tra quyền lưu cookie."
+          : exclude
+            ? "Đã loại lượt xem trên trình duyệt này. Cần bật lại nếu xóa cookie hoặc dùng trình duyệt khác."
+            : "Đã bật lại thống kê lượt xem trên trình duyệt này.");
       }
-
-    });
-
-    mo.observe(body, { attributes: true, attributeFilter: ["class"] });
-
-
-
-    // ----- Hàm khởi tạo Bootstrap ScrollSpy (đánh dấu mục đang đọc)
-
-    function initScrollSpy() {
-
-      if (!window.bootstrap) return; // Quarto thường có sẵn Bootstrap
-
-
-
-      // Gắn thuộc tính cho body (nếu chưa có)
-
-      document.body.setAttribute("data-bs-spy", "scroll");
-
-      document.body.setAttribute("data-bs-target", "#TOC");
-
-
-
-      // offset = navbar + breadcrumb (đọc từ CSS vars)
-
-      const cs = getComputedStyle(document.documentElement);
-
-      const nb = parseInt(cs.getPropertyValue("--navbar-h")) || 56;
-
-      const bc = parseInt(cs.getPropertyValue("--bc-h")) || 32;
-
-      const offset = nb + bc + 10;
-
-
-
-      const spy = bootstrap.ScrollSpy.getOrCreateInstance(document.body, {
-
-        target: "#TOC",
-
-        offset
-
-      });
-
-      spy.refresh();
-
-
-
-      // Refresh lại khi load xong ảnh/resize để tính chuẩn vị trí
-
-      window.addEventListener("load", () => spy.refresh(), { once: true });
-
-      window.addEventListener("resize", () => spy.refresh());
-
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    } else if (!excluded()
+        && !document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+      const beacon = document.createElement("script");
+      beacon.type = "module";
+      beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      beacon.setAttribute("data-cf-beacon", JSON.stringify({token: "d941fa2270504b35bfe69a628b3ed8b8"}));
+      document.body.appendChild(beacon);
     }
-
-  });
-
+  }
 </script>
+<!-- End Cloudflare Web Analytics -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -1282,7 +626,7 @@ ZO Math. 2026. <span>“Dịu dàng và gai góc.”</span> ZO Math, September 3
       placement: 'right',
       icon: icon
     };
-    anchorJS.add('.anchored');
+
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -1298,13 +642,13 @@ ZO Math. 2026. <span>“Dịu dàng và gai góc.”</span> ZO Math, September 3
       button.blur();
       // flash "checked"
       button.classList.add('code-copy-button-checked');
-      var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      var currentTitle = button.getAttribute("data-tip");
+      button.setAttribute("data-tip", "Đã sao chép");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "Đã sao chép");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1318,7 +662,7 @@ ZO Math. 2026. <span>“Dịu dàng và gai góc.”</span> ZO Math, September 3
           button.removeAttribute("data-bs-toggle");
           button.removeAttribute("data-bs-placement");
         }
-        button.setAttribute("title", currentTitle);
+        button.setAttribute("data-tip", currentTitle);
         button.classList.remove('code-copy-button-checked');
       }, 1000);
       // clear code selection
@@ -1673,23 +1017,4 @@ ZO Math. 2026. <span>“Dịu dàng và gai góc.”</span> ZO Math, September 3
       }
     }
   });
-  </script>
-</div> <!-- /content -->
-<footer class="footer">
-  <div class="nav-footer">
-    <div class="nav-footer-left">
-      &nbsp;
-    </div>   
-    <div class="nav-footer-center">
-<p><a href="../../../content/about.html">Giới thiệu</a> | <a href="../../../content/triet_li_va_dinh_huong.html">Triết lí và định hướng</a> | <a href="../../../content/contact.html">Liên hệ</a> <br> <a href="https://www.facebook.com/profile.php?id=61591689772259" title="Facebook"><i class="bi bi-facebook"></i></a> <a href="https://www.tiktok.com/@zo.math" title="TikTok"><i class="bi bi-tiktok"></i></a> <a href="https://www.youtube.com/@ZO-Math" title="YouTube"><i class="bi bi-youtube"></i></a> <br> © 2026 ZO Math</p>
-</div>
-    <div class="nav-footer-right">
-      &nbsp;
-    </div>
-  </div>
-</footer>
-
-
-
-
-</body></html>
+  </script></body></html>

@@ -107,9 +107,16 @@
     return course.url + (query.size ? '?' + query : '') + (record.target ? '#' + encodeURIComponent(record.target) : '');
   }
   let state = {bookmarks: [], recent: null};
-  try {
+  // Scroll updates must never write a tab's snapshot of the bookmarks.
+  const recentKey = storageKey + ':recent';
+  function readBookmarks() {
     const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (saved && Array.isArray(saved.bookmarks)) state = saved;
+    return Array.isArray(saved?.bookmarks) ? saved : {bookmarks: [], recent: null};
+  }
+  try {
+    state = readBookmarks();
+    const recent = localStorage.getItem(recentKey);
+    if (recent !== null) state.recent = JSON.parse(recent);
   } catch (_) { /* The page remains usable with in-memory state. */ }
   let toastTimer;
   function toast(message) {
@@ -117,10 +124,36 @@
     node.textContent = message; node.hidden = false;
     clearTimeout(toastTimer); toastTimer = setTimeout(() => node.hidden = true, 3500);
   }
-  function persist(notify = false) {
-    try { localStorage.setItem(storageKey, JSON.stringify(state)); return true; }
-    catch (_) { if (notify) toast('Trình duyệt chưa cho phép lưu trên máy. Dấu lưu chỉ giữ trong lần mở này.'); return false; }
+  function persistRecent() {
+    try { localStorage.setItem(recentKey, JSON.stringify(state.recent)); }
+    catch (_) { /* Keep the reading position in memory. */ }
   }
+  const sameMark = (a,b) => a.id === b.id && a.kind === b.kind && a.target === b.target;
+  function setMark(mark, add) {
+    let saved;
+    try { saved = readBookmarks(); } catch (_) { /* Use local state below. */ }
+    const marks = (saved || state).bookmarks.filter(b => !sameMark(b, mark));
+    if (add) marks.unshift(mark);
+    state.bookmarks = marks;
+    try {
+      if (saved) {
+        localStorage.setItem(storageKey, JSON.stringify({...saved, bookmarks: marks}));
+        return true;
+      }
+    } catch (_) { /* Storage blocked or full. */ }
+    toast('Trình duyệt chưa cho phép lưu trên máy. Dấu lưu chỉ giữ trong lần mở này.');
+    return false;
+  }
+  let syncView = () => {};
+  function syncMarks() {
+    try { state.bookmarks = readBookmarks().bookmarks; } catch (_) { return; }
+    updateBadges();
+    syncView();
+  }
+  window.addEventListener('storage', e => {
+    if (e.key === storageKey || e.key === null) syncMarks();
+  });
+  window.addEventListener('pageshow', e => { if (e.persisted) syncMarks(); });
   function updateBadges() {
     $$('.saved-count').forEach(n => {n.textContent = state.bookmarks.length; n.hidden = !state.bookmarks.length;});
     $$('[data-save]').forEach(button => {
@@ -132,10 +165,9 @@
   }
   $$('[data-save]').forEach(button => button.addEventListener('click', () => {
     const p = catalog.find(p => p.id === button.dataset.save);
-    const index = state.bookmarks.findIndex(b => b.id === p.id && b.kind === 'course');
-    if (index >= 0) state.bookmarks.splice(index, 1);
-    else state.bookmarks.unshift({id:p.id, kind:'course', title:p.title, code:p.code, url:p.url, label:'Chuyên đề'});
-    if (persist(true)) toast(index >= 0 ? 'Đã bỏ lưu chuyên đề.' : 'Đã lưu chuyên đề. Mở “Đã lưu” để tìm lại.');
+    const add = button.getAttribute('aria-pressed') !== 'true';
+    if (setMark({id:p.id, kind:'course', title:p.title, code:p.code, url:p.url, label:'Chuyên đề'}, add))
+      toast(add ? 'Đã lưu chuyên đề. Mở “Đã lưu” để tìm lại.' : 'Đã bỏ lưu chuyên đề.');
     updateBadges();
   }));
   updateBadges();
@@ -224,7 +256,7 @@
       recent.hidden = false;
       const dismiss = document.createElement('button'); dismiss.className='icon-button'; dismiss.textContent='×';
       dismiss.setAttribute('aria-label','Bỏ vị trí đọc gần nhất');
-      dismiss.addEventListener('click', () => {state.recent=null;persist(true);recent.hidden=true;});
+      dismiss.addEventListener('click', () => {state.recent=null;persistRecent();recent.hidden=true;});
       recent.append(dismiss);
     }
 
@@ -249,12 +281,14 @@
         const remove = document.createElement('button'); remove.textContent = 'Bỏ lưu';
         remove.setAttribute('aria-label', `Bỏ lưu ${p.title} · ${b.label}`);
         remove.addEventListener('click', () => {
-          state.bookmarks = state.bookmarks.filter(x => x !== b); persist(true); renderSaved(); updateBadges(); toast('Đã bỏ dấu lưu.');
+          if (setMark(b, false)) toast('Đã bỏ dấu lưu.');
+          renderSaved(); updateBadges();
         });
         item.append(a, remove); list.append(item);
       });
       $('#saved-empty').hidden = list.children.length > 0;
     }
+    syncView = renderSaved;
     renderSaved();
   }
 
@@ -630,6 +664,11 @@
     ? $$(testReview, root).flatMap(region => $$('details', region)) : [];
   const isTestReview = node => testReview && node?.closest(testReview);
   function requestTestEnd(pending) {
+    // Let cancel return to the test instead of a drawer behind the dialog.
+    if (document.body.classList.contains('nav-open')) {
+      closeNav();
+      if (pending.options) pending.options.fromDrawer = true;
+    }
     pendingSupport = pending;
     supportGate.returnValue = '';
     supportGate.showModal();
@@ -809,6 +848,19 @@
   }, true);
   let renderVersion = 0;
   let bookmarkPosition = null;
+  // Opening an embedded question can scroll its enclosing answer down
+  // past the reading line. Keep that answer while it is still being read.
+  let openedAnswer = null;
+  root.addEventListener('toggle', event => {
+    const panel = event.target;
+    const answer = panel.parentElement?.closest('details.r1-solution[open][id]');
+    if (panel.open && answer && !panel.matches('.r1-solution')) {
+      openedAnswer = answer;
+    } else if (panel === openedAnswer && !panel.open) {
+      openedAnswer = null;
+    } else return;
+    if (!suppressSave) updatePositionButton();
+  }, true);
   history.scrollRestoration = 'manual';
   const originalRecent = state.recent?.id === p.id ? {...state.recent} : null;
   function nodeText(node, {omitReadingLabel = false} = {}) {
@@ -1265,6 +1317,12 @@
         if (node.matches('section,details,.zo-learning-task,[data-zo-type="checkpoint"]') && node.getClientRects().length && node.getBoundingClientRect().top <= 185) chosen = node;
       });
     }
+    if (openedAnswer) {
+      const rect = openedAnswer.getBoundingClientRect();
+      if (!openedAnswer.open || !current?.contains(openedAnswer) || !rect.height ||
+          rect.bottom <= 185 || rect.top >= window.innerHeight - 80) openedAnswer = null;
+      else if (rect.top > 185) chosen = openedAnswer;
+    }
     const heading = chosen && (chosen.matches('details') ? $('summary', chosen) : $('h2,h3,h4,h5,.zo-activity-label', chosen));
     return {id:p.id, view, target:chosen?.id || view, label:nodeText(heading) || labels[view] || view,
       scroll:window.scrollY, width:document.documentElement.clientWidth, offset:chosen?.getBoundingClientRect().top || 0,
@@ -1292,7 +1350,7 @@
     const keepTopicRecent = p.id === 'd0' && state.recent && state.recent.id !== 'd0';
     if (!keepTopicRecent && !diagnosticDetour) {
       state.recent = position();
-      persist();
+      persistRecent();
     }
     saveHistoryPosition();
   }
@@ -2100,6 +2158,7 @@
     });
   }
   function navigate(target, options = {}) {
+    openedAnswer = null;
     const fromOutline = options.fromOutline || (options.source && outlineNav.contains(options.source));
     const withinFullText = view === 'toan-van' && options.source && (root.contains(options.source) || fromOutline);
     target = orientationTarget(target, withinFullText ? 'toan-van' : undefined);
@@ -2202,7 +2261,7 @@
     // D0 provides its own exact return beside each answer, including in full text.
     if (diagnostic) origin = null;
     history.pushState({zoOrigin:origin,zoView:nextView,zoTestEnded:testEnded,zoSolutionReturn:solutionReturn}, '', routeUrl(target,nextView));
-    const mobileWasOpen = document.body.classList.contains('nav-open');
+    const mobileWasOpen = options.fromDrawer || document.body.classList.contains('nav-open');
     closeNav(false);
     renderRoute(target, {...options,mode:nextView,fromOutline});
     if (mobileWasOpen) {const main = $('#main-content'); main.tabIndex = -1; main.focus({preventScroll:true});}
@@ -2300,14 +2359,14 @@
     // Save the same reading location named by the visible control, even if
     // focusing the sticky toolbar changes the viewport during activation.
     const pos = bookmarkPosition || position();
-    const index = state.bookmarks.findIndex(b => b.id === p.id && b.kind === 'position' && b.target === pos.target);
-    if (index >= 0) state.bookmarks.splice(index, 1);
-    else state.bookmarks.unshift({...pos, kind:'position', title:p.title, code:p.code});
+    const add = $('#save-position').getAttribute('aria-pressed') !== 'true';
+    const stored = setMark({...pos, kind:'position', title:p.title, code:p.code}, add);
     // Focusing a sticky control must not move the learner away from the saved spot.
     if (Math.abs(window.scrollY - pos.scroll) > 1) restorePosition(pos);
-    if (persist(true)) toast(index >= 0 ? 'Đã bỏ dấu lưu tại vị trí này.' : 'Đã lưu “' + pos.label + '”.');
+    if (stored) toast(add ? 'Đã lưu “' + pos.label + '”.' : 'Đã bỏ dấu lưu tại vị trí này.');
     updatePositionButton(); updateBadges();
   }
+  syncView = updatePositionButton;
   $('#save-position').addEventListener('click', savePosition);
   $('#mobile-save').addEventListener('click', savePosition);
   $('#text-size').addEventListener('click', () => {
@@ -2754,7 +2813,41 @@
     '.r8g03-overview-hint',
     '.r8g04-overview-hint',
   ];
-  const adjacentHints = '.zo-foundation-figure-pan-note, .r1-table-scroll-hint';
+  const adjacentHints = '.zo-foundation-figure-pan-note, .r1-table-scroll-hint, .zo-figure-scroll-hint';
+  const recoveryGraphs = document.querySelectorAll(
+    '.reader-content[data-r1-code="R1-G03"] :is(#S-L05, #S-O03) .figure-viewport',
+  );
+  for (const frame of recoveryGraphs) {
+    const hint = document.createElement('p');
+    hint.className = 'zo-figure-scroll-hint';
+    hint.id = frame.closest('#S-L05, #S-O03').id + '-graph-scroll-hint';
+    hint.textContent = 'Cuộn ngang để xem hết đồ thị.';
+    hint.hidden = true;
+    if (!frame.hasAttribute('tabindex')) frame.tabIndex = 0;
+    if (!frame.hasAttribute('role')) frame.setAttribute('role', 'region');
+    if (!frame.hasAttribute('aria-label')) frame.setAttribute('aria-label', 'Đồ thị');
+    frame.before(hint);
+  }
+  const reviewReader = document.querySelector('.reader-content[data-r1-code]');
+  const reviewCodes = /^(?:R3-G(?:02|09|1[0-4]|16)|R4-G(?:02|05|06)|R5-G0[345689])$/;
+  if (reviewReader && reviewCodes.test(reviewReader.dataset.r1Code)) {
+    const frames = reviewReader.querySelectorAll(
+      '.zo-geometry-size-scroll, .figure-viewport, .zo-statistical-scroll, math[display="block"]',
+    );
+    for (const [index, frame] of [...frames].entries()) {
+      const formula = frame.matches('math');
+      if (frame.previousElementSibling?.matches(adjacentHints)) continue;
+      if (!formula && frame.closest('figure')?.querySelector(figureHints.join(', '))) continue;
+      const hint = document.createElement(formula ? 'span' : 'p');
+      hint.className = 'zo-figure-scroll-hint';
+      hint.id = 'zo-reading-overflow-' + (index + 1);
+      hint.textContent = formula ? 'Cuộn ngang để xem hết công thức.' : 'Cuộn ngang để xem hết hình.';
+      hint.hidden = true;
+      if (!frame.hasAttribute('tabindex')) hint.dataset.scrollKeyboard = 'true';
+      frame.before(hint);
+    }
+  }
+
   for (const table of document.querySelectorAll('.course-material table')) {
     if (table.closest('.zo-math-grid-source')) {
       table.classList.add('zo-math-grid');
@@ -2811,6 +2904,10 @@
       const overflowing = frame.clientWidth > 0 && frame.scrollWidth > frame.clientWidth
         && (overflowX === 'auto' || overflowX === 'scroll');
       hint.hidden = !overflowing;
+      if (hint.dataset.scrollKeyboard) {
+        if (overflowing) frame.setAttribute('tabindex', '0');
+        else frame.removeAttribute('tabindex');
+      }
       if (hint.id) {
         const descriptions = overflowing ? [...otherDescriptions, hint.id] : otherDescriptions;
         if (descriptions.length) frame.setAttribute('aria-describedby', descriptions.join(' '));
@@ -2821,6 +2918,7 @@
     const observer = new ResizeObserver(() => requestAnimationFrame(syncHint));
     observer.observe(frame);
     for (const content of frame.querySelectorAll('img, svg, table')) observer.observe(content);
+    if (frame.matches('math')) document.fonts?.ready.then(syncHint);
     syncHint();
   }
 })();
