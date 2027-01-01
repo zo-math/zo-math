@@ -3057,11 +3057,25 @@ body.site-reader #reader-sidebar .nav-course:has(img[src$="/covers/d0.svg"]) + .
 }
 /* zo-section-style inline-links */
 /* Inline references in the main content across the 2027 course. */
+.zo-link-globe { display: none; }
 @media screen {
+  .reader-content .zo-link-globe { display: inline; white-space: nowrap; }
+  .reader-content .zo-link-globe svg {
+    display: inline-block;
+    width: .88em;
+    height: .88em;
+    vertical-align: -.09em;
+    margin-inline-end: .2em;
+  }
+  .reader-content .zo-link-globe::after { content: "\2060"; }
   .zo-web-2027-production #main-content :is(p, li, td, th, dt, dd, figcaption)
     a[href]:not(:where(nav a, .button, .icon-button, .zo-pdf-download, [role="button"], .zo-answer-action, .zo-page-navigation a)) {
     color: var(--zo-course-accent);
     font-weight: 600;
+    &:has(> .zo-link-globe) {
+      color: inherit;
+      font-weight: inherit;
+    }
     background: transparent;
     text-decoration: none;
   }
@@ -3071,15 +3085,8 @@ body.site-reader #reader-sidebar .nav-course:has(img[src$="/covers/d0.svg"]) + .
     text-decoration: none;
   }
 }
-
-@media screen and (any-hover: hover) {
-  .zo-web-2027-production #main-content :is(p, li, td, th, dt, dd, figcaption)
-    a[href]:not(:where(nav a, .button, .icon-button, .zo-pdf-download, [role="button"], .zo-answer-action, .zo-icon-answer, .zo-page-navigation a)):hover {
-    color: var(--zo-course-accent);
-    background: transparent;
-  }
-}
 /* /zo-section-style */
+
 
 /* zo-section-style course-section-headings */
 @media screen {
@@ -4665,7 +4672,7 @@ body.site-reader #reader-sidebar .nav-course:has(img[src$="/covers/d0.svg"]) + .
 
     #main-content :is(p, li, td, th, dt, dd, figcaption)
       a[href]:not(:where(nav a, .button, .icon-button, .zo-pdf-download, [role="button"],
-        [aria-disabled="true"], .zo-answer-action, .zo-icon-answer, .zo-page-navigation a, :has(img, svg))) {
+        [aria-disabled="true"], .zo-answer-action, .zo-icon-answer, .zo-page-navigation a, :has(img, svg:not(.zo-link-globe svg)))) {
       padding: .14em .22em;
       margin-inline: -.12em;
       border-radius: .375em;
